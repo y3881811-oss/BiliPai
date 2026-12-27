@@ -5,14 +5,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.clickable
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.interaction.MutableInteractionSource
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.interaction.MutableInteractionSource
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.layout.Box
@@ -74,14 +67,7 @@ internal fun ProfileIdentityHeader(
     photoBottomProvider: () -> Float = statsTopProvider,
     photoScrollConnection: NestedScrollConnection? = null,
     onCollapsePhoto: () -> Unit = {},
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onHeaderBackgroundClick: (() -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onHeaderBackgroundClick: (() -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val context = LocalContext.current
     val textHaptics = rememberAppHapticFeedback(AppHapticScene.TEXT)
@@ -99,12 +85,6 @@ internal fun ProfileIdentityHeader(
     val measuredIdentityHeights = remember(LocalDensity.current, statusBarTopPadding) {
         intArrayOf(-1, -1)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    Box(modifier = modifier) {
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val headerTapModifier = if (onHeaderBackgroundClick != null) {
         Modifier.clickable(
             interactionSource = remember { MutableInteractionSource() },
@@ -119,10 +99,6 @@ internal fun ProfileIdentityHeader(
         Modifier
     }
     Box(modifier = modifier.then(headerTapModifier)) {
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ProfileAvatarEffect(
             user = user,
             expandedFractionProvider = expandedFractionProvider,
@@ -148,41 +124,8 @@ internal fun ProfileIdentityHeader(
                 listState = listState,
                 flingBehavior = flingBehavior,
                 onCollapse = onCollapsePhoto,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 photoScrollConnection = photoScrollConnection,
                 avatarSourceRect = avatarSourceRect,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                photoScrollConnection = photoScrollConnection,
-                avatarSourceRect = avatarSourceRect,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                photoScrollConnection = photoScrollConnection,
-                avatarSourceRect = avatarSourceRect,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                photoScrollConnection = photoScrollConnection,
-                avatarSourceRect = avatarSourceRect,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                photoScrollConnection = photoScrollConnection,
-                avatarSourceRect = avatarSourceRect,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                photoScrollConnection = photoScrollConnection,
-                avatarSourceRect = avatarSourceRect,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                photoScrollConnection = photoScrollConnection,
-                avatarSourceRect = avatarSourceRect,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 modifier = Modifier.matchParentSize(),
             )
         }

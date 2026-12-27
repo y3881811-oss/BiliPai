@@ -49,50 +49,10 @@ import com.android.purebilibili.feature.settings.SettingsPageScrollHost
 import com.android.purebilibili.feature.cast.hasRawLocalNetworkAccess
 import com.android.purebilibili.feature.cast.localNetworkRuntimePermissions
 import androidx.lifecycle.Lifecycle
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.lifecycle.LifecycleEventObserver
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  *  权限管理页面
@@ -163,35 +123,7 @@ fun PermissionSettingsContent(
                 iconResId = glyphs.selectResource(R.drawable.ph_bell_24, R.drawable.ms_notifications_24),
                 iconTint = rememberedSecondaryTextColor,
                 isNormal = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                alwaysGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
-=======
                 customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                customCheck = { NotificationManagerCompat.from(it).areNotificationsEnabled() }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
             PermissionInfo(
                 nameResId = R.string.permission_background_service,
@@ -240,45 +172,6 @@ fun PermissionSettingsContent(
     // 检查权限状态
     var permissionStates by remember { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun refreshPermissionStates() {
-        permissionStates = permissions.associate { info ->
-            info.permission to if (info.alwaysGranted) {
-                true
-            } else {
-                info.customCheck?.invoke(context)
-                    ?: (ContextCompat.checkSelfPermission(context, info.permission) == PackageManager.PERMISSION_GRANTED)
-            }
-        }
-    }
-    LaunchedEffect(permissions) { refreshPermissionStates() }
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner, permissions) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) refreshPermissionStates()
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, permissions, context) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -290,25 +183,6 @@ fun PermissionSettingsContent(
             }
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val scrollState = rememberScrollState()
     StatusBarScrollableContent(scrollState)
     Column(
@@ -335,52 +209,11 @@ fun PermissionSettingsContent(
                         if (index > 0) AppHorizontalDivider()
                         PermissionItem(
                             info = info,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            isGranted = permissionStates[info.permission] ?: false,
-                            onOpenSettings = { openAppSettings(context) },
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             isGranted = permissionStates[info.permission],
                             onOpenSettings = {
                                 if (info.nameResId == R.string.permission_notifications) openSystemNotificationSettings(context)
                                 else openAppSettings(context)
                             },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     }
                 }
@@ -433,35 +266,7 @@ private data class PermissionInfo(
 @Composable
 private fun PermissionItem(
     info: PermissionInfo,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    isGranted: Boolean,
-=======
     isGranted: Boolean?,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    isGranted: Boolean?,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isGranted: Boolean?,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isGranted: Boolean?,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isGranted: Boolean?,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isGranted: Boolean?,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isGranted: Boolean?,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onOpenSettings: (() -> Unit)?
 ) {
     val permissionIcon = rememberSettingsVector(info.iconResId)
@@ -522,70 +327,14 @@ private fun PermissionItem(
         }
 
         // 状态指示器
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (isGranted) {
-=======
         if (isGranted == true) {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        if (isGranted == true) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        if (isGranted == true) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        if (isGranted == true) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        if (isGranted == true) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        if (isGranted == true) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (isGranted == true) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_check_circle_24, R.drawable.ms_check_circle_outline_24),
                 contentDescription = grantedLabel,
                 tint = grantedTint,
                 modifier = Modifier.size(22.dp)
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        } else {
-=======
         } else if (isGranted == false) {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        } else if (isGranted == false) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        } else if (isGranted == false) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        } else if (isGranted == false) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        } else if (isGranted == false) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        } else if (isGranted == false) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        } else if (isGranted == false) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 未授权时显示红色的 X
             AppIcon(
                 rememberSettingsVector(R.drawable.ph_x_circle_24, R.drawable.ms_cancel_24),
@@ -605,27 +354,6 @@ private fun openAppSettings(context: Context) {
         data = Uri.fromParts("package", context.packageName, null)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    context.startActivity(intent)
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     try {
         context.startActivity(intent)
     } catch (_: android.content.ActivityNotFoundException) {
@@ -643,23 +371,4 @@ internal fun openSystemNotificationSettings(context: Context) {
     } catch (_: SecurityException) {
         openAppSettings(context)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -36,30 +36,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal const val PLAYER_MENU_EDITOR_TITLE = "自定义菜单"
 
@@ -190,47 +167,10 @@ internal fun <Entry : PlayerMenuEntry> PlayerMenuEditor(
             onDismissRequest = { exitGuard.resolve(discard = false) },
             title = { AppText(stringResource(R.string.w9v_menu_discard_title)) },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(onClick = { exitGuard.resolve(discard = true) }) { AppText(stringResource(R.string.w9v_menu_discard)) }
-            },
-            dismissButton = {
-                AppTextButton(onClick = { exitGuard.resolve(discard = false) }) { AppText(stringResource(R.string.w9v_menu_continue_editing)) }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppDialogAction(onClick = { exitGuard.resolve(discard = true) }) { AppText(stringResource(R.string.w9v_menu_discard)) }
             },
             dismissButton = {
                 AppDialogAction(onClick = { exitGuard.resolve(discard = false) }) { AppText(stringResource(R.string.w9v_menu_continue_editing)) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
         )
     }
@@ -418,31 +358,7 @@ internal fun <Entry : PlayerMenuEntry> PlayerMenuEditor(
                 title = { AppText(stringResource(R.string.w9v_save_failed)) },
                 text = { AppText(stringResource(R.string.w9v_menu_save_failed_body)) },
                 confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    AppTextButton(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
-=======
                     AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    AppDialogAction(onClick = { saveFailed = false }) { AppText(stringResource(R.string.w9v_got_it)) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 },
             )
         }

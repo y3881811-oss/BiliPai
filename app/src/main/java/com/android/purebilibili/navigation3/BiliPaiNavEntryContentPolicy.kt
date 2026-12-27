@@ -11,36 +11,14 @@ internal enum class BiliPaiNavEntryContentRole {
     SETTINGS,
     SETTINGS_CATEGORY,
     SETTINGS_SEARCH,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     SETTINGS_ASSISTANT,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    SETTINGS_ASSISTANT,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    SETTINGS_ASSISTANT,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    SETTINGS_ASSISTANT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     PROCESS_MEMORY,
     PERFORMANCE_HISTORY,
     OPEN_SOURCE_LICENSES,
     APPEARANCE_SETTINGS,
     HOME_SETTINGS,
     ICON_SETTINGS,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     THEME_SKINS,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    THEME_SKINS,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ANIMATION_SETTINGS,
     PLAYBACK_SETTINGS,
     PERMISSION_SETTINGS,
@@ -135,22 +113,7 @@ private fun resolveCoreNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryC
     is BiliPaiNavKey.TopicDetail -> BiliPaiNavEntryContentRole.TOPIC_DETAIL
     BiliPaiNavKey.Settings -> BiliPaiNavEntryContentRole.SETTINGS
     is BiliPaiNavKey.SettingsCategory -> BiliPaiNavEntryContentRole.SETTINGS_CATEGORY
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    BiliPaiNavKey.SettingsAssistant -> BiliPaiNavEntryContentRole.SETTINGS_ASSISTANT
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.SettingsSearch -> BiliPaiNavEntryContentRole.SETTINGS_SEARCH
     BiliPaiNavKey.ProcessMemory -> BiliPaiNavEntryContentRole.PROCESS_MEMORY
     BiliPaiNavKey.PerformanceHistory -> BiliPaiNavEntryContentRole.PERFORMANCE_HISTORY
@@ -167,39 +130,11 @@ private fun resolveCoreNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryC
 }
 
 private fun resolveSettingsNavEntryContentRole(key: BiliPaiNavKey): BiliPaiNavEntryContentRole? = when (key) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    BiliPaiNavKey.AppearanceSettings -> BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS
-    BiliPaiNavKey.HomeSettings -> BiliPaiNavEntryContentRole.HOME_SETTINGS
-    BiliPaiNavKey.IconSettings -> BiliPaiNavEntryContentRole.ICON_SETTINGS
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     is BiliPaiNavKey.SettingsSection -> resolveSettingsNavEntryContentRole(key.detail.parent)
     BiliPaiNavKey.AppearanceSettings -> BiliPaiNavEntryContentRole.APPEARANCE_SETTINGS
     BiliPaiNavKey.HomeSettings -> BiliPaiNavEntryContentRole.HOME_SETTINGS
     BiliPaiNavKey.IconSettings -> BiliPaiNavEntryContentRole.ICON_SETTINGS
     BiliPaiNavKey.ThemeSkins -> BiliPaiNavEntryContentRole.THEME_SKINS
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.AnimationSettings -> BiliPaiNavEntryContentRole.ANIMATION_SETTINGS
     BiliPaiNavKey.PlaybackSettings -> BiliPaiNavEntryContentRole.PLAYBACK_SETTINGS
     BiliPaiNavKey.PermissionSettings -> BiliPaiNavEntryContentRole.PERMISSION_SETTINGS

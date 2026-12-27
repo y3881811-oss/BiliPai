@@ -1,39 +1,14 @@
 package com.android.purebilibili.core.ui
 
 import androidx.compose.runtime.Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-
-/** Visual work only; never gates audio, downloads, casting or persistence. */
-val LocalVisualWorkAllowed = compositionLocalOf { true }
-
-<<<<<<< HEAD
-=======
-=======
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,7 +45,6 @@ fun rememberVisualWorkActiveState(): androidx.compose.runtime.State<Boolean> {
     }
 }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 引用计数式高优动画降载锁。
  *
@@ -124,10 +98,6 @@ fun HighPriorityMotionScope(
     }
 }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun shouldRunVisualWork(pageActive: Boolean, resumed: Boolean, focused: Boolean): Boolean =
     pageActive && resumed && focused
 
@@ -140,23 +110,6 @@ fun rememberVisualWorkActive(): Boolean {
         focused = LocalWindowInfo.current.isWindowFocused,
     )
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 仅供导航已提交、可见的落位交接使用。手势收尾期间来源页仍为 STARTED。 */
 @Composable
@@ -165,19 +118,3 @@ fun rememberNavigationLandingAllowed(): Boolean {
     return lifecycle.isAtLeast(Lifecycle.State.STARTED) && LocalWindowInfo.current.isWindowFocused &&
         LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

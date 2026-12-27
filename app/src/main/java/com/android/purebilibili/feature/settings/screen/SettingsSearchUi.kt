@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.settings
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.Build
 
 import com.android.purebilibili.core.ui.AppContentColors
@@ -50,25 +43,6 @@ import com.android.purebilibili.core.theme.AppFontSizePreset
 import com.android.purebilibili.core.theme.AppFontWeightPreset
 import com.android.purebilibili.core.theme.AppUiScalePreset
 import com.android.purebilibili.navigation3.BiliPaiNavKey
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.adaptiveSquircleBackground
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppPreference
@@ -130,78 +104,10 @@ internal fun SettingsHomeSearchEntry(
 ) {
     val visualSpec = resolveSettingsVisualSpec()
     val placeholder = stringResource(R.string.settings_search_placeholder)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val search = rememberSystemWindowNavigationControl(BiliPaiNavKey.SettingsSearch, CircleShape, onClick)
-    Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(search.modifier)) {
-        // Material boundary: keep the disabled MD3/Miuix entry and its defaults intact.
-        if (!LocalAppThemeConfig.current.liquidGlassEnabled) {
-            AppSearchEntry(
-                onClick = search.onClick,
-                placeholder = placeholder,
-            )
-            return@Box
-        }
-        BottomBarMatchedReusableLiquidDock(
-            shape = CircleShape,
-            backdrop = settingsSearchBackdrop(contentBackdrop),
-            reuseEnabled = true,
-            elasticFeedbackEnabled = true,
-            elasticFeedbackStrength = com.android.purebilibili.core.ui.components.APP_SEARCH_ELASTIC_FEEDBACK_STRENGTH,
-            useNeutralLiquidContainer = true,
-            captureShellForContent = false,
-            // 矮胶囊按实际高度相对 64dp 基准缩放 lens，避免上下折射在中线相撞成黑线。
-            shellLensIntensity = com.android.purebilibili.feature.home.components.resolveFloatingDockGeometryScale(AppChromeSizeTokens.LiquidSearchFieldHeightDp.toFloat()),
-        ) {
-            // Glass entry is a compact click target, independent of native input-field metrics.
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = AppChromeSizeTokens.LiquidSearchFieldHeightDp.dp)
-                    .clip(CircleShape)
-                    .clickable(onClick = search.onClick)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                AppIcon(
-                    Icons.Default.Search,
-                    contentDescription = null,
-                    tint = AppContentColors.secondaryText(),
-                    modifier = Modifier.size(24.dp),
-                )
-                AppText(
-                    text = placeholder,
-                    color = AppContentColors.secondaryText(),
-                    style = MaterialTheme.typography.bodyLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    SettingsNavigationContainerOrigin(
-        target = BiliPaiNavKey.SettingsSearch,
-        shape = CircleShape,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val entryShape = if (LocalAppThemeConfig.current.liquidGlassEnabled) GlassCapsuleShape else CircleShape
     SettingsNavigationContainerOrigin(
         target = BiliPaiNavKey.SettingsSearch,
         shape = entryShape,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onClick = onClick,
     ) { sourceModifier, open ->
         Box(modifier = modifier.padding(horizontal = visualSpec.screenHorizontalPadding).then(sourceModifier)) {
@@ -214,15 +120,7 @@ internal fun SettingsHomeSearchEntry(
                 return@Box
             }
             BottomBarMatchedReusableLiquidDock(
-<<<<<<< HEAD
-<<<<<<< HEAD
-                shape = CircleShape,
-=======
                 shape = entryShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                shape = entryShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 backdrop = settingsSearchBackdrop(contentBackdrop),
                 reuseEnabled = true,
                 elasticFeedbackEnabled = true,
@@ -237,15 +135,7 @@ internal fun SettingsHomeSearchEntry(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = AppChromeSizeTokens.LiquidSearchFieldHeightDp.dp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        .clip(CircleShape)
-=======
                         .clip(entryShape)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        .clip(entryShape)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .clickable(onClick = open)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -265,22 +155,6 @@ internal fun SettingsHomeSearchEntry(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -364,49 +238,6 @@ internal fun resolveSettingsSearchResultTextLayout(
 }
 
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal fun SettingsSearchResultRow(
-    result: SettingsSearchResult,
-    settingsState: SettingsUiState,
-    query: String,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-) {
-    val context = LocalContext.current
-    val titleResId = settingsSearchResultTitleResource(result.settingId)
-    val localizedTitle = if (titleResId != null) {
-        stringResource(titleResId)
-    } else {
-        settingItemTitleOrNull(result.settingId, context) ?: result.title
-    }
-    val summaryResId = settingsSearchResultSummaryResource(result.settingId)
-    val localizedSummary = if (summaryResId != null) stringResource(summaryResId) else result.subtitle
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val item = remember(result.settingId) {
-        settingsItemDirectory.firstOrNull { it.settingId == result.settingId }
-    }
-=======
-    val item = settingsItemById(result.settingId)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val item = settingsItemById(result.settingId)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val item = settingsItemById(result.settingId)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-    val valueFlow = remember(item, context) { item?.observeValue?.invoke(context) }
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun rememberSettingsSearchCurrentValue(
     result: SettingsSearchResult,
     settingsState: SettingsUiState,
@@ -416,16 +247,6 @@ internal fun rememberSettingsSearchCurrentValue(
     val valueFlow = remember(item, result.settingId, context) {
         item?.observeValue?.invoke(context) ?: legacySettingsValueFlow(context, result.settingId)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val seedValue = when (result.settingId) {
         SETTINGS_ICON_GLYPHS_SETTING_ID -> stringResource(currentSettingsIconGlyphs().labelResId)
         "appearance.app_font_size_preset" -> stringResource(
@@ -461,26 +282,8 @@ internal fun rememberSettingsSearchCurrentValue(
             )
         }
         else -> item?.readState?.invoke(settingsState)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             ?: legacySettingsCurrentValue(result.settingId, settingsState)
                 .takeIf { it.isNotBlank() }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            ?: legacySettingsCurrentValue(result.settingId, settingsState)
-                .takeIf { it.isNotBlank() }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            ?: legacySettingsCurrentValue(result.settingId, settingsState)
-                .takeIf { it.isNotBlank() }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            ?: legacySettingsCurrentValue(result.settingId, settingsState)
-                .takeIf { it.isNotBlank() }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ?: playbackSettingStateValue(result.settingId, settingsState)
     }
     val rawCurrentValue = if (valueFlow != null) {
@@ -489,40 +292,13 @@ internal fun rememberSettingsSearchCurrentValue(
     } else {
         seedValue
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val currentValue = when (rawCurrentValue) {
-=======
     return when (rawCurrentValue) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    return when (rawCurrentValue) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    return when (rawCurrentValue) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    return when (rawCurrentValue) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         "开启" -> stringResource(R.string.pb_sub_opt_on)
         "关闭" -> stringResource(R.string.pb_sub_opt_off)
         "跟随上次" -> stringResource(R.string.pb_follow_last)
         "自动" -> stringResource(R.string.pb_ambient_power_auto)
         else -> rawCurrentValue
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
@@ -543,16 +319,6 @@ internal fun SettingsSearchResultRow(
     val summaryResId = settingsSearchResultSummaryResource(result.settingId)
     val localizedSummary = if (summaryResId != null) stringResource(summaryResId) else result.subtitle
     val currentValue = rememberSettingsSearchCurrentValue(result, settingsState)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val localizedPath = remember(result.path, context) {
         localizeSettingsSearchPath(result.path, context)
     }
@@ -569,32 +335,6 @@ internal fun SettingsSearchResultRow(
         com.android.purebilibili.core.ui.components.LocalAppTextSearchQuery provides query,
     ) {
         AppPreferenceGroup(modifier = modifier) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppPreference(
-                icon = visual.icon,
-                iconPainter = visual.iconResId?.let { painterResource(id = it) },
-                title = localizedTitle,
-                subtitle = textLayout.subtitle,
-                value = textLayout.trailingValue,
-                onClick = onClick,
-                iconTint = visual.iconTint,
-            )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val target = remember(result) {
                 if (result.target == SettingsSearchTarget.NEARBY_HANDOFF) null
                 else resolveSettingsSearchNavigation(result)
@@ -611,22 +351,6 @@ internal fun SettingsSearchResultRow(
                     iconTint = visual.iconTint,
                 )
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

@@ -2,31 +2,8 @@ package com.android.purebilibili.feature.settings
 
 import java.util.Locale
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal val SETTINGS_ASSISTANT_OVERVIEW_CATEGORIES: List<SettingsRootCategory> = listOf(
-    SettingsRootCategory.APPEARANCE_THEME,
-    SettingsRootCategory.ANIMATION_HAPTICS,
-    SettingsRootCategory.PLAYBACK_QUALITY,
-    SettingsRootCategory.FULLSCREEN_GESTURE,
-    SettingsRootCategory.HOME_RECOMMENDATION,
-    SettingsRootCategory.NAVIGATION_INTERACTION,
-    SettingsRootCategory.COMMENTS_CONTENT,
-    SettingsRootCategory.MESSAGE_NOTIFICATION,
-    SettingsRootCategory.PRIVACY_PERMISSION,
-    SettingsRootCategory.STORAGE_BACKUP,
-    SettingsRootCategory.PLUGINS_EXTENSIONS,
-    SettingsRootCategory.GAMEPAD_CONTROL,
-    SettingsRootCategory.SYSTEM_ABOUT,
-)
-=======
 internal val SETTINGS_ASSISTANT_OVERVIEW_CATEGORIES: List<SettingsRootCategory> =
     resolveSettingsRootCategoryOrder()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-internal val SETTINGS_ASSISTANT_OVERVIEW_CATEGORIES: List<SettingsRootCategory> =
-    resolveSettingsRootCategoryOrder()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal const val SETTINGS_CROSS_DOMAIN_GUIDE = """关键规则与联动说明：
 - 后台播放与「退出时停止播放」互斥；开启后台播放会自动关闭「退出时停止播放」。
@@ -60,22 +37,10 @@ internal fun groupSettingsCatalogByCategory(
     for (entry in entries) {
         if (entry.settingId == SETTINGS_ASSISTANT_SETTING_ID) continue
         if (!seenIds.add(entry.settingId)) continue
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val category = entry.page
-            ?: resolveSettingsRootCategoryForSearchTarget(entry.target)
-            ?: SettingsRootCategory.SYSTEM_ABOUT
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val rawCategory = entry.page
             ?: resolveSettingsRootCategoryForSearchTarget(entry.target)
             ?: SettingsRootCategory.SYSTEM_ABOUT
         val category = canonicalSettingsRootCategory(rawCategory)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         grouped.getOrPut(category) { mutableListOf() }.add(entry)
     }
     val ordered = mutableListOf<SettingsCatalogGroup>()

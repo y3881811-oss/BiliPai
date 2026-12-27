@@ -255,45 +255,6 @@ class HomeCoverPreloadWindowPolicyTest {
         assertEquals(12, result.nearCount + result.farCount)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // W23
-    @Test
-    fun scrollDirectionIsDerivedFromPreviousFirstVisibleIndex() {
-        assertEquals(
-            HomeScrollDirection.BACKWARD,
-            resolveHomeScrollDirection(previousFirstVisibleIndex = 12, currentFirstVisibleIndex = 8),
-        )
-        assertEquals(
-            HomeScrollDirection.FORWARD,
-            resolveHomeScrollDirection(previousFirstVisibleIndex = 8, currentFirstVisibleIndex = 12),
-        )
-        assertEquals(
-            HomeScrollDirection.IDLE,
-            resolveHomeScrollDirection(previousFirstVisibleIndex = 8, currentFirstVisibleIndex = 8),
-        )
-        assertEquals(
-            HomeScrollDirection.IDLE,
-            resolveHomeScrollDirection(previousFirstVisibleIndex = null, currentFirstVisibleIndex = 8),
-        )
-    }
-
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // W24
     @Test
     fun decodeBudgetIsDerivedFromPerItemBytes() {
@@ -469,11 +430,6 @@ class HomeCoverPreloadWindowPolicyTest {
         assertNull(lowRam.far)
         assertTrue(lowRam.tintEnabled)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun fastFlingOrHighPriorityMotionSuspendsBothNearAndFar() {
@@ -533,8 +489,4 @@ class HomeCoverPreloadWindowPolicyTest {
         )
         assertEquals(HomeScrollSpeedTier.IDLE, idle)
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

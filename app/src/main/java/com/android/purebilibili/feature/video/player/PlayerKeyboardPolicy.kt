@@ -6,20 +6,8 @@ import androidx.compose.foundation.focusable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
-=======
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -34,30 +22,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.media3.common.Player
 import com.android.purebilibili.core.ui.rememberVisualWorkActive
 import com.android.purebilibili.core.ui.adaptive.CustomKeyBinding
@@ -66,41 +31,8 @@ import com.android.purebilibili.core.ui.adaptive.CustomShortcutSlot
 import com.android.purebilibili.core.ui.adaptive.LocalKeyboardShortcutOverrides
 import com.android.purebilibili.core.ui.adaptive.normalizeShortcutModifiers
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
 import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
-import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
-import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
-import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
-import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
-import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.adaptive.resolveInputDevicePolicy
-import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.usecase.togglePlayerPlaybackFromUserAction
 
 sealed interface PlayerKeyAction {
@@ -238,47 +170,12 @@ internal fun calculateSeekTargetPositionMs(
 @Composable
 internal fun rememberPlayerKeyboardFocusRequester(shouldRequestFocus: Boolean): FocusRequester {
     val focusRequester = remember { FocusRequester() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    LaunchedEffect(focusRequester, shouldRequestFocus) {
-        if (shouldRequestFocus) focusRequester.requestFocus()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val keyboardController = LocalSoftwareKeyboardController.current
     LaunchedEffect(focusRequester, shouldRequestFocus) {
         if (!shouldRequestFocus) return@LaunchedEffect
         androidx.compose.runtime.withFrameNanos { }
         focusRequester.requestFocus()
         keyboardController?.hide()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     return focusRequester
 }
@@ -302,13 +199,6 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
         shouldRequestFocus = pageActive && keyboardConnected && player != null &&
             !isInPipMode && !isTextInputActive,
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var volumeBeforeMute by remember { mutableFloatStateOf(1f) }
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val currentPlayer by rememberUpdatedState(player)
     val currentInPip by rememberUpdatedState(isInPipMode)
     val currentTextInputActive by rememberUpdatedState(isTextInputActive)
@@ -361,20 +251,7 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
                     true
                 }
                 PlayerKeyAction.ToggleMute -> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    if (targetPlayer.volume > 0f) {
-                        volumeBeforeMute = targetPlayer.volume
-                        targetPlayer.volume = 0f
-                    } else {
-                        targetPlayer.volume = volumeBeforeMute.coerceAtLeast(0.5f)
-                    }
-=======
                     com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     true
                 }
                 PlayerKeyAction.ToggleFullscreen -> {
@@ -392,26 +269,6 @@ internal fun Modifier.basicPlayerKeyboardShortcuts(
         }
         .focusable()
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 平板双栏/大屏布局中，当焦点落在右侧评论/推荐或简介列表时，允许不与列表焦点导航
@@ -455,13 +312,6 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
 ): Modifier {
     val inputDevicePolicy = resolveInputDevicePolicy(LocalAppWindowAdaptiveInfo.current)
     if (!inputDevicePolicy.enableKeyboardNavigation) return this
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val context = LocalContext.current
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val currentPlayer by rememberUpdatedState(player)
     val currentInPip by rememberUpdatedState(isInPipMode)
     val currentTextInputActive by rememberUpdatedState(isTextInputActive)
@@ -498,20 +348,7 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
                 true
             }
             PlayerKeyAction.ToggleMute -> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-                audioManager?.adjustStreamVolume(
-                    AudioManager.STREAM_MUSIC,
-                    AudioManager.ADJUST_TOGGLE_MUTE,
-                    AudioManager.FLAG_SHOW_UI,
-                )
-=======
                 com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(targetPlayer)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 true
             }
             PlayerKeyAction.ToggleFullscreen -> {
@@ -529,22 +366,3 @@ internal fun Modifier.twoPanePlayerKeyboardFallback(
         }
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

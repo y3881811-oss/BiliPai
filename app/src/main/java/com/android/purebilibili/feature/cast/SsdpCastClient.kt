@@ -51,8 +51,6 @@ private const val BACKGROUND_CAST_POLL_INTERVAL_MS = 5_000L
 internal fun resolveCastPlaybackPollIntervalMs(isInBackground: Boolean): Long =
     if (isInBackground) BACKGROUND_CAST_POLL_INTERVAL_MS else FOREGROUND_CAST_POLL_INTERVAL_MS
 
-<<<<<<< HEAD
-=======
 /** A prepared receiver can report STOPPED until its first Play command. */
 internal class CastTransportMonitor {
     private var started = false
@@ -78,7 +76,6 @@ internal class CastTransportMonitor {
     }
 }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * SSDP/DLNA caster.
  * 通过 SOAP 调 AVTransport。
@@ -208,13 +205,7 @@ object SsdpCastClient {
             }
             sendSoapAction(endpoint, name, body)
             if (action == CastSessionAction.STOP) {
-<<<<<<< HEAD
-                synchronized(sessionLock) {
-                    if (activeSession === session) clearPlaybackSession()
-                }
-=======
                 clearPlaybackSession(session)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } else {
                 updatePlaybackState(session) { it.copy(isPlaying = action == CastSessionAction.PLAY, isBuffering = false) }
             }
@@ -251,13 +242,6 @@ object SsdpCastClient {
             }
         }
 
-<<<<<<< HEAD
-    fun clearPlaybackSession() = synchronized(sessionLock) {
-        pollJob?.cancel()
-        pollJob = null
-        activeSession = null
-        _playbackState.value = CastPluginPlaybackState()
-=======
     fun clearPlaybackSession() = clearPlaybackSession(expected = null)
 
     private fun clearPlaybackSession(expected: PlaybackSession?) {
@@ -271,7 +255,6 @@ object SsdpCastClient {
         scope.launch {
             commandMutex.withLock { LocalProxyServer.stopIfIdle() }
         }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     suspend fun fetchDeviceProfile(
@@ -487,14 +470,9 @@ object SsdpCastClient {
             sessionId = session.id,
         )
         pollJob = scope.launch {
-<<<<<<< HEAD
-            while (isActive && activeSession === session) {
-                refreshPlaybackState(session)
-=======
             val monitor = CastTransportMonitor()
             while (isActive && activeSession === session) {
                 refreshPlaybackState(session, monitor)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // 投屏会话可能整夜挂着：后台时把每秒一次的 SOAP 轮询降到 5 秒，
                 // 减少无线电唤醒；回前台立即恢复 1 秒精度。
                 delay(resolveCastPlaybackPollIntervalMs(isInBackground = BackgroundManager.isInBackground))
@@ -502,11 +480,7 @@ object SsdpCastClient {
         }
     }
 
-<<<<<<< HEAD
-    private suspend fun refreshPlaybackState(session: PlaybackSession) {
-=======
     private suspend fun refreshPlaybackState(session: PlaybackSession, monitor: CastTransportMonitor) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val endpoint = session.endpoint
         val transportState = runCatching {
             parseDocument(
@@ -532,10 +506,6 @@ object SsdpCastClient {
             )
         }.onFailure { if (it is CancellationException) throw it }.getOrNull()
 
-<<<<<<< HEAD
-        if (transportState == null && positionInfo == null) return
-        val normalizedState = transportState.orEmpty().uppercase()
-=======
         currentCoroutineContext().ensureActive()
         val normalizedState = transportState.orEmpty().trim().uppercase()
         if (monitor.ended(normalizedState, positionInfo != null, android.os.SystemClock.elapsedRealtime())) {
@@ -543,7 +513,6 @@ object SsdpCastClient {
             return
         }
         if (normalizedState.isEmpty() && positionInfo == null) return
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         updatePlaybackState(session) { current ->
             current.copy(
                 isPlaying = normalizedState == "PLAYING" ||

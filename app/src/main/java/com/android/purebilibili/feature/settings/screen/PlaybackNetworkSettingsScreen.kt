@@ -1,25 +1,6 @@
 // 文件路径: feature/settings/screen/PlaybackNetworkSettingsScreen.kt
 package com.android.purebilibili.feature.settings
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.activity.compose.BackHandler
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -35,34 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.runtime.LaunchedEffect
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import androidx.compose.runtime.LaunchedEffect
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.runtime.LaunchedEffect
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.runtime.LaunchedEffect
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.runtime.LaunchedEffect
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.runtime.LaunchedEffect
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.runtime.LaunchedEffect
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -109,30 +63,7 @@ import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPaddi
 import com.android.purebilibili.feature.settings.ui.SettingsPageScaffold
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 播放设置下的唯一「网络与线路」二级设置页：
@@ -144,25 +75,6 @@ internal fun PlaybackNetworkSettingsPage(
     headerBlurEnabled: Boolean,
     onBack: () -> Unit,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    BackHandler(onBack = onBack)
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -199,26 +111,6 @@ internal fun PlaybackNetworkSettingsPage(
     var editingCustomDoh by rememberSaveable { mutableStateOf(false) }
     var customDohDraft by remember { mutableStateOf("") }
     var customDohError by remember { mutableStateOf<String?>(null) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val focusRequest by SettingsSearchFocusController.request.collectAsStateWithLifecycle()
     LaunchedEffect(focusRequest?.token) {
@@ -233,25 +125,6 @@ internal fun PlaybackNetworkSettingsPage(
         listState.scrollToItem(targetIndex)
         clearUnclaimedSettingsFocusRequest(request.token)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     SettingsPageScaffold(
         title = stringResource(R.string.playback_network_hub_title),
@@ -263,34 +136,7 @@ internal fun PlaybackNetworkSettingsPage(
         topBarBlurEnabled = headerBlurEnabled,
     ) {
         AppLazyColumn(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             state = listState,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            state = listState,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            state = listState,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            state = listState,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            state = listState,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            state = listState,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            state = listState,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = LocalSettingsTopContentPadding.current,
@@ -638,31 +484,7 @@ internal fun PlaybackNetworkSettingsPage(
                 }
             },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(
-=======
                 AppDialogAction(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         normalizeLiveCdnHost(liveHostDraft).onSuccess { host ->
                             scope.launch {
@@ -674,31 +496,7 @@ internal fun PlaybackNetworkSettingsPage(
                 ) { AppText(stringResource(R.string.w12_save)) }
             },
             dismissButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(onClick = { editingLiveCdnHost = false }) {
-=======
                 AppDialogAction(onClick = { editingLiveCdnHost = false }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(onClick = { editingLiveCdnHost = false }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(onClick = { editingLiveCdnHost = false }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(onClick = { editingLiveCdnHost = false }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(onClick = { editingLiveCdnHost = false }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(onClick = { editingLiveCdnHost = false }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.w12_cancel))
                 }
             },
@@ -726,31 +524,7 @@ internal fun PlaybackNetworkSettingsPage(
                 }
             },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(
-=======
                 AppDialogAction(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         validateDohEndpoint(customDohDraft).onSuccess { endpoint ->
                             AppDohStore.save(
@@ -766,31 +540,7 @@ internal fun PlaybackNetworkSettingsPage(
                 ) { AppText(stringResource(R.string.w12_save)) }
             },
             dismissButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(onClick = { editingCustomDoh = false }) {
-=======
                 AppDialogAction(onClick = { editingCustomDoh = false }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(onClick = { editingCustomDoh = false }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(onClick = { editingCustomDoh = false }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(onClick = { editingCustomDoh = false }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(onClick = { editingCustomDoh = false }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(onClick = { editingCustomDoh = false }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.w12_cancel))
                 }
             },

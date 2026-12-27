@@ -103,24 +103,6 @@ object UserActionRepository {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun favorite(aid: Long, add: Set<Long>, remove: Set<Long>): Result<Boolean> = dataRequest {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun favorite(
         aid: Long,
         add: Set<Long>,
@@ -128,50 +110,11 @@ object UserActionRepository {
         identity: com.android.purebilibili.core.store.AccountSessionIdentity = TokenManager.accountIdentity.value,
     ): Result<Boolean> = dataRequest {
         check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         check(add.intersect(remove).isEmpty()) { coreDataLocalizedString(R.string.cd_fav_conflict, "收藏夹操作冲突") }
         val response = NetworkModule.api.dealFavorite(rid = aid, addIds = add.sorted().joinToString(","),
             delIds = remove.sorted().joinToString(","), csrf = csrf())
         if (response.code != 0) throw ContentRequestException(response.code, response.message)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        check(identity == TokenManager.accountIdentity.value) { "账号已切换，请重试" }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         invalidateFolders(aid)
         true
     }

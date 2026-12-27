@@ -57,39 +57,18 @@ data class BottomBarUiSkinDecoration(
     val bottomBarIconPaths: Map<BottomNavItem, BottomBarSkinIconPaths> = emptyMap(),
     val distinctRolePool: List<BottomBarSkinIconPaths> = emptyList(),
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun supportsIllustratedIconsForAll(visibleItems: List<BottomNavItem>): Boolean {
         return visibleItems.isNotEmpty() && visibleItems.all { it in bottomBarIconPaths }
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun iconPathFor(
         item: BottomNavItem,
         selected: Boolean = false,
         visibleItems: List<BottomNavItem> = emptyList(),
     ): String? {
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (visibleItems.size > 1 && distinctRolePool.size > 1 && item in visibleItems) {
-            val deduplicated = resolveDeduplicatedVisibleIconPaths(visibleItems)
-            deduplicated[item]?.let { return it.pathFor(selected) }
-=======
         // 整栏一致性：只要当前可见底栏包含无皮肤贴图的自定义槽位，整排统一使用皮肤着色矢量图标，避免一半插画一半线框混搭。
         if (visibleItems.isNotEmpty() && !supportsIllustratedIconsForAll(visibleItems)) {
             return null
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        // 整栏一致性：只要当前可见底栏包含无皮肤贴图的自定义槽位，整排统一使用皮肤着色矢量图标，避免一半插画一半线框混搭。
-        if (visibleItems.isNotEmpty() && !supportsIllustratedIconsForAll(visibleItems)) {
-            return null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         return bottomBarIconPaths[item]?.pathFor(selected)
     }
@@ -101,50 +80,6 @@ data class BottomBarUiSkinDecoration(
     ): String? {
         return iconPathFor(item = item, selected = selected, visibleItems = visibleItems)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    private fun resolveDeduplicatedVisibleIconPaths(
-        visibleItems: List<BottomNavItem>,
-    ): Map<BottomNavItem, BottomBarSkinIconPaths> {
-        val canonical = setOf(
-            BottomNavItem.HOME,
-            BottomNavItem.DYNAMIC,
-            BottomNavItem.LISTEN_VIDEO,
-            BottomNavItem.HISTORY,
-            BottomNavItem.PROFILE,
-        )
-        val assigned = linkedMapOf<BottomNavItem, BottomBarSkinIconPaths>()
-        val usedUnselectedPaths = linkedSetOf<String>()
-        // 1. 先固定匹配官方原生语义槽位
-        visibleItems.filter { it in canonical }.forEach { navItem ->
-            val paths = bottomBarIconPaths[navItem] ?: return@forEach
-            if (usedUnselectedPaths.add(paths.unselected)) {
-                assigned[navItem] = paths
-            }
-        }
-        // 2. 其余可见自定义槽位（如设置、收藏、短视频、直播等）优先分配尚未出场的装扮角色图标，避免相邻 Tab 撞脸
-        visibleItems.forEach { navItem ->
-            if (navItem in assigned) return@forEach
-            val preferred = bottomBarIconPaths[navItem]
-            val picked = if (preferred != null && preferred.unselected !in usedUnselectedPaths) {
-                preferred
-            } else {
-                distinctRolePool.firstOrNull { it.unselected !in usedUnselectedPaths }
-                    ?: preferred
-                    ?: distinctRolePool.firstOrNull()
-            }
-            if (picked != null) {
-                usedUnselectedPaths.add(picked.unselected)
-                assigned[navItem] = picked
-            }
-        }
-        return assigned
-    }
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 data class BottomBarSkinIconPaths(
@@ -357,41 +292,8 @@ fun resolveBottomBarUiSkinDecoration(
 
 
 fun resolveDynamicPublishSkinDecoration(uiSkinState: UiSkinState): DynamicPublishSkinDecoration? {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val activeSkin = uiSkinState.activeSkin
-    if (
-        !uiSkinState.enabled ||
-        activeSkin == null ||
-        UiSkinSurface.DYNAMIC_PUBLISH !in activeSkin.manifest.surfaces
-    ) {
-        return null
-    }
-    val colors = activeSkin.manifest.colors
-    val iconPaths = activeSkin.assetFilePath(activeSkin.manifest.assets.dynamicPublishIcon)
-        ?.let { unselectedPath ->
-            BottomBarSkinIconPaths(
-                unselected = unselectedPath,
-                selected = activeSkin.assetFilePath(activeSkin.manifest.assets.dynamicPublishSelectedIcon),
-            )
-        }
-    val decoration = DynamicPublishSkinDecoration(
-        iconPaths = iconPaths,
-        iconTint = parseUiSkinColor(colors.dynamicPublishIconTint, Color.Unspecified),
-        shadeTop = parseUiSkinColor(colors.dynamicPublishShadeTop, Color.Transparent),
-        shadeBottom = parseUiSkinColor(colors.dynamicPublishShadeBottom, Color.Transparent),
-    )
-    return decoration.takeIf {
-        it.iconPaths != null || it.iconTint != Color.Unspecified || it.hasShade
-    }
-=======
     // Dynamic publish button skinning has been retired to keep skin adaptation focused on supported surfaces.
     return null
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // Dynamic publish button skinning has been retired to keep skin adaptation focused on supported surfaces.
-    return null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 fun resolveHomeUiSkinDecoration(
@@ -404,46 +306,18 @@ fun resolveHomeUiSkinDecoration(
     } else {
         val manifest = activeSkin.manifest
         val hasTopChrome = UiSkinSurface.HOME_TOP_CHROME in manifest.surfaces
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val hasDrawer = UiSkinSurface.HOME_DRAWER in manifest.surfaces
-        val hasProfile = UiSkinSurface.PROFILE in manifest.surfaces
-        val hasTopDecoration = (hasTopChrome || hasDrawer || hasProfile) &&
-=======
         val hasProfile = UiSkinSurface.PROFILE in manifest.surfaces
         val hasTopDecoration = (hasTopChrome || hasProfile) &&
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val hasProfile = UiSkinSurface.PROFILE in manifest.surfaces
-        val hasTopDecoration = (hasTopChrome || hasProfile) &&
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             (
                 manifest.assets.topAtmosphere != null ||
                     manifest.assets.homeTopTabBackground != null ||
                     manifest.assets.searchCapsuleBackground != null ||
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    manifest.assets.homeSideBackground != null ||
-                    manifest.assets.drawerBottomTrim != null ||
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     manifest.assets.homeProfileBackground != null ||
                     manifest.assets.homeProfileSquaredBackground != null ||
                     manifest.assets.homeProfileVideoBackground != null ||
                     manifest.colors.topAtmosphereTint != null ||
                     manifest.colors.topForegroundTint != null ||
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    manifest.colors.searchCapsuleTint != null ||
-                    manifest.colors.sideBackgroundTint != null
-=======
                     manifest.colors.searchCapsuleTint != null
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    manifest.colors.searchCapsuleTint != null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
         if (!hasTopDecoration) return null
         HomeUiSkinDecoration(
@@ -475,29 +349,9 @@ fun resolveHomeUiSkinDecoration(
             topTabBackgroundImagePath = if (hasTopChrome) {
                 activeSkin.assetFilePath(manifest.assets.homeTopTabBackground)
             } else null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-            sideBackgroundImagePath = if (hasDrawer) {
-                activeSkin.assetFilePath(manifest.assets.homeSideBackground)
-            } else null,
-            sideBottomTrimImagePath = if (hasDrawer) {
-                activeSkin.assetFilePath(manifest.assets.drawerBottomTrim)
-            } else null,
-            sideBackgroundTint = if (hasDrawer) {
-                manifest.colors.sideBackgroundTint?.let { value ->
-                    parseUiSkinColor(value = value, fallback = Color.Transparent)
-                }
-            } else null,
-=======
             sideBackgroundImagePath = null,
             sideBottomTrimImagePath = null,
             sideBackgroundTint = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            sideBackgroundImagePath = null,
-            sideBottomTrimImagePath = null,
-            sideBackgroundTint = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             profileBackgroundImagePath = if (hasProfile) {
                 activeSkin.assetFilePath(manifest.assets.homeProfileBackground)
             } else null,
@@ -759,74 +613,9 @@ private fun resolveBottomBarSkinIconPaths(
             }
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (roleIcons.isEmpty()) return emptyMap()
-
-    // Imported Bilibili skins expose five artwork roles while BiliPai lets users choose
-    // other destinations. Keep every visible slot themed by mapping those destinations
-    // to the closest artwork role and falling back to an available skin icon.
-    val preferredRole = mapOf(
-        BottomNavItem.HOME to BottomNavItem.HOME,
-        BottomNavItem.DYNAMIC to BottomNavItem.DYNAMIC,
-        BottomNavItem.STORY to BottomNavItem.HISTORY,
-        BottomNavItem.HISTORY to BottomNavItem.HISTORY,
-        BottomNavItem.LISTEN_VIDEO to BottomNavItem.LISTEN_VIDEO,
-        BottomNavItem.PROFILE to BottomNavItem.PROFILE,
-        BottomNavItem.FAVORITE to BottomNavItem.HISTORY,
-        BottomNavItem.FAVORITE_SUBSCRIBED to BottomNavItem.HISTORY,
-        BottomNavItem.SUBSCRIPTIONS to BottomNavItem.HOME,
-        BottomNavItem.LIVE to BottomNavItem.LISTEN_VIDEO,
-        BottomNavItem.WATCHLATER to BottomNavItem.HISTORY,
-        BottomNavItem.SETTINGS to BottomNavItem.PROFILE,
-        BottomNavItem.PLUGINS to BottomNavItem.PROFILE,
-    )
-    val fallback = roleIcons[BottomNavItem.HOME] ?: roleIcons.values.first()
-    return BottomNavItem.entries.associateWith { item ->
-        roleIcons[preferredRole.getValue(item)] ?: fallback
-    }
-=======
     return roleIcons
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    return roleIcons
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private fun resolveDistinctBottomBarSkinRolePool(
     activeSkin: com.android.purebilibili.core.plugin.skin.InstalledUiSkinPackage,
-<<<<<<< HEAD
-<<<<<<< HEAD
-): List<BottomBarSkinIconPaths> {
-    val manifestIcons = activeSkin.manifest.assets.bottomBarIcons
-    val orderedPairs = listOf(
-        "home" to "home_selected",
-        "following" to "following_selected",
-        "channel" to "channel_selected",
-        "member" to "member_selected",
-        "profile" to "profile_selected",
-    )
-    val pool = mutableListOf<BottomBarSkinIconPaths>()
-    val seen = mutableSetOf<String>()
-    orderedPairs.forEach { (unselectedKey, selectedKey) ->
-        val u = activeSkin.assetFilePath(manifestIcons[unselectedKey]) ?: return@forEach
-        val s = activeSkin.assetFilePath(manifestIcons[selectedKey])
-        val sig = "$u|${s.orEmpty()}"
-        if (seen.add(sig)) {
-            pool.add(BottomBarSkinIconPaths(unselected = u, selected = s))
-        }
-    }
-    activeSkin.assetFilePath(activeSkin.manifest.assets.homeChannelIcon)?.let { u ->
-        val s = activeSkin.assetFilePath(activeSkin.manifest.assets.homeChannelSelectedIcon)
-        if (seen.add("$u|${s.orEmpty()}")) {
-            pool.add(BottomBarSkinIconPaths(unselected = u, selected = s))
-        }
-    }
-    return pool
-}
-=======
 ): List<BottomBarSkinIconPaths> = emptyList()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-): List<BottomBarSkinIconPaths> = emptyList()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

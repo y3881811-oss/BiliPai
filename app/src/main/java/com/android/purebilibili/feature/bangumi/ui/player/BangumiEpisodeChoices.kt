@@ -99,25 +99,6 @@ internal fun BangumiEpisodeChoices(
                 hasPositioned = true
             }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val cardHeight = (60f * density.fontScale.coerceAtLeast(1f)).dp
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LazyRow(
             state = listState,
             modifier = modifier.nestedScroll(PagePreviewNestedScrollConnection),
@@ -150,31 +131,7 @@ internal fun BangumiEpisodeChoices(
                         progressFraction = progressLookup(episode),
                         onClick = { handleEpisodeClick(episode) },
                         compact = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        modifier = Modifier.width(140.dp).height(cardHeight),
-=======
                         modifier = Modifier.width(140.dp),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        modifier = Modifier.width(140.dp),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        modifier = Modifier.width(140.dp),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        modifier = Modifier.width(140.dp),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        modifier = Modifier.width(140.dp),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        modifier = Modifier.width(140.dp),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             }
@@ -224,43 +181,9 @@ private fun BangumiEpisodeGridCard(
         color = if (isSelected) selectedColors.backgroundColor else MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Box(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            modifier = if (compact) Modifier.fillMaxSize() else Modifier.fillMaxWidth().heightIn(min = 68.dp),
-=======
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = if (compact) 76.dp else 68.dp),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = if (compact) 76.dp else 68.dp),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = if (compact) 76.dp else 68.dp),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = if (compact) 76.dp else 68.dp),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = if (compact) 76.dp else 68.dp),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = if (compact) 76.dp else 68.dp),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ) {
             Column(
                 modifier = Modifier
@@ -297,27 +220,6 @@ private fun BangumiEpisodeGridCard(
                     text = episode.longTitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isSelected) selectedColors.contentColor else AppContentColors.secondaryText(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    minLines = if (compact) 1 else 2,
-                    maxLines = if (compact) 1 else 2,
-                    overflow = TextOverflow.Ellipsis,
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
             if (progressFraction != null && progressFraction > 0f) {

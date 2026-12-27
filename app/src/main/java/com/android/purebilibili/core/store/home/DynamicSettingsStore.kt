@@ -17,38 +17,6 @@ internal val dynamicUpListVisiblePreferencesKey = booleanPreferencesKey("dynamic
 
 internal val dynamicUpListSortModePreferencesKey = intPreferencesKey("dynamic_up_list_sort_mode")
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-internal val dynamicUpUpdateRedDotVisiblePreferencesKey =
-    booleanPreferencesKey("dynamic_up_update_red_dot_visible")
-
-internal val dynamicReturnAutoRefreshMinutesPreferencesKey =
-    intPreferencesKey("dynamic_return_auto_refresh_minutes")
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal val dynamicUpUpdateRedDotVisiblePreferencesKey =
     booleanPreferencesKey("dynamic_up_update_red_dot_visible")
 
@@ -58,10 +26,6 @@ internal val dynamicUpListRedDotSinkPreferencesKey =
 internal val dynamicReturnAutoRefreshMinutesPreferencesKey =
     intPreferencesKey("dynamic_return_auto_refresh_minutes")
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 enum class DynamicUpListSortMode(
     val value: Int,
     val label: String,
@@ -89,72 +53,16 @@ data class DynamicFeedTypeFilterPreferences(
     val hideReserve: Boolean = false,
     val hideArticle: Boolean = false,
     val hideLiveRcmd: Boolean = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val hideChargingExclusive: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val hideChargingExclusive: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val hideChargingExclusive: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val hideChargingExclusive: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val hideChargingExclusive: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val hideChargingExclusive: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 object DynamicSettingsStore {
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     const val DEFAULT_RETURN_AUTO_REFRESH_MINUTES = 5
     val RETURN_AUTO_REFRESH_MINUTE_OPTIONS = listOf(0, 3, 5, 10, 30)
 
     private val returnAutoRefreshMinuteValues = RETURN_AUTO_REFRESH_MINUTE_OPTIONS.toSet()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val sidebarLiveUsersVisibleKey = booleanPreferencesKey("dynamic_sidebar_live_users_visible")
     private val filterHideForwardKey = booleanPreferencesKey("dynamic_filter_hide_forward")
     private val filterHideLotteryKey = booleanPreferencesKey("dynamic_filter_hide_lottery")
@@ -162,30 +70,7 @@ object DynamicSettingsStore {
     private val filterHideReserveKey = booleanPreferencesKey("dynamic_filter_hide_reserve")
     private val filterHideArticleKey = booleanPreferencesKey("dynamic_filter_hide_article")
     private val filterHideLiveRcmdKey = booleanPreferencesKey("dynamic_filter_hide_live_rcmd")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     private val filterHideChargingExclusiveKey = booleanPreferencesKey("dynamic_filter_hide_charging_exclusive")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    private val filterHideChargingExclusiveKey = booleanPreferencesKey("dynamic_filter_hide_charging_exclusive")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    private val filterHideChargingExclusiveKey = booleanPreferencesKey("dynamic_filter_hide_charging_exclusive")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    private val filterHideChargingExclusiveKey = booleanPreferencesKey("dynamic_filter_hide_charging_exclusive")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    private val filterHideChargingExclusiveKey = booleanPreferencesKey("dynamic_filter_hide_charging_exclusive")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private val filterHideChargingExclusiveKey = booleanPreferencesKey("dynamic_filter_hide_charging_exclusive")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun observeSidebarLiveUsersVisible(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
@@ -214,22 +99,6 @@ object DynamicSettingsStore {
         context.settingsDataStore.edit { it[dynamicUpListSortModePreferencesKey] = mode.value }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun resolveUpListRedDotSink(preferences: Preferences): Boolean =
         preferences[dynamicUpListRedDotSinkPreferencesKey] ?: false
 
@@ -244,10 +113,6 @@ object DynamicSettingsStore {
         }
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun resolveUpUpdateRedDotVisible(preferences: Preferences): Boolean =
         preferences[dynamicUpUpdateRedDotVisiblePreferencesKey] ?: true
 
@@ -289,22 +154,6 @@ object DynamicSettingsStore {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun resolveCommentPreviewVisible(preferences: Preferences): Boolean =
         preferences[dynamicCommentPreviewVisiblePreferencesKey] ?: false
 
@@ -329,30 +178,7 @@ object DynamicSettingsStore {
                     hideReserve = prefs[filterHideReserveKey] ?: false,
                     hideArticle = prefs[filterHideArticleKey] ?: false,
                     hideLiveRcmd = prefs[filterHideLiveRcmdKey] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     hideChargingExclusive = prefs[filterHideChargingExclusiveKey] ?: false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    hideChargingExclusive = prefs[filterHideChargingExclusiveKey] ?: false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    hideChargingExclusive = prefs[filterHideChargingExclusiveKey] ?: false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    hideChargingExclusive = prefs[filterHideChargingExclusiveKey] ?: false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    hideChargingExclusive = prefs[filterHideChargingExclusiveKey] ?: false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    hideChargingExclusive = prefs[filterHideChargingExclusiveKey] ?: false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
             .distinctUntilChanged()
@@ -365,30 +191,7 @@ object DynamicSettingsStore {
             prefs[filterHideReserveKey] = filters.hideReserve
             prefs[filterHideArticleKey] = filters.hideArticle
             prefs[filterHideLiveRcmdKey] = filters.hideLiveRcmd
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             prefs[filterHideChargingExclusiveKey] = filters.hideChargingExclusive
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            prefs[filterHideChargingExclusiveKey] = filters.hideChargingExclusive
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            prefs[filterHideChargingExclusiveKey] = filters.hideChargingExclusive
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            prefs[filterHideChargingExclusiveKey] = filters.hideChargingExclusive
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            prefs[filterHideChargingExclusiveKey] = filters.hideChargingExclusive
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            prefs[filterHideChargingExclusiveKey] = filters.hideChargingExclusive
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

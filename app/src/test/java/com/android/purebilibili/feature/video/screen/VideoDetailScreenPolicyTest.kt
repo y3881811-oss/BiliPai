@@ -74,31 +74,9 @@ class VideoDetailScreenPolicyTest {
                 ),
             )
             assertEquals(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (phase == ContinuousPlayerTransitionPhase.Inline) {
-=======
                 if (phase == ContinuousPlayerTransitionPhase.Inline ||
                     phase == ContinuousPlayerTransitionPhase.AwaitingPortrait
                 ) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                if (phase == ContinuousPlayerTransitionPhase.Inline ||
-                    phase == ContinuousPlayerTransitionPhase.AwaitingPortrait
-                ) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                if (phase == ContinuousPlayerTransitionPhase.Inline ||
-                    phase == ContinuousPlayerTransitionPhase.AwaitingPortrait
-                ) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                if (phase == ContinuousPlayerTransitionPhase.Inline ||
-                    phase == ContinuousPlayerTransitionPhase.AwaitingPortrait
-                ) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     VideoDetailLocalBackTarget.NAVIGATE_BACK
                 } else {
                     VideoDetailLocalBackTarget.EXIT_LANDSCAPE_FULLSCREEN

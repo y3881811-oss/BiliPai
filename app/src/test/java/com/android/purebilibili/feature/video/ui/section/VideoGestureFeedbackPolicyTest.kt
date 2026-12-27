@@ -15,65 +15,15 @@ import com.android.purebilibili.core.ui.AppTopTabPresentation
 import com.android.purebilibili.feature.video.ui.components.GesturePercentTransitionDirection
 import com.android.purebilibili.feature.video.ui.components.resolveGesturePercentTransitionDirection
 import com.android.purebilibili.feature.video.ui.components.shouldTriggerGesturePercentHaptic
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
 import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
 import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
-import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
-import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
-import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
-import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
-import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
-import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
-import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
-import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.video.ui.gesture.glassDigitBlurFactor
-import com.android.purebilibili.feature.video.ui.gesture.glassIncomingDigitAlpha
-import com.android.purebilibili.feature.video.ui.gesture.resolveGlassDigitRollDecision
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class VideoGestureFeedbackPolicyTest {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun timeAndSpeedRespectSignedValuesAndRapidDirectionChanges() {
         val hour = resolveGlassDigitRollDecision(3599L, 3600L, 80L, false)
@@ -87,22 +37,6 @@ class VideoGestureFeedbackPolicyTest {
         assertEquals(1f, glassIncomingDigitAlpha(reverse.initialProgress))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `resolveGestureIndicatorLabel returns brightness label`() {
@@ -296,23 +230,6 @@ class VideoGestureFeedbackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun disabledStoryEntryKeepsVerticalSwipeInSingleVideoPlayer() {
         assertEquals(
             false,
@@ -376,22 +293,6 @@ class VideoGestureFeedbackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `resolveVerticalGestureMode uses portrait swipe setting for upward entry`() {
         assertEquals(
             VideoGestureMode.SwipeToFullscreen,
@@ -586,23 +487,6 @@ class VideoGestureFeedbackPolicyTest {
         assertEquals(0.6f, resolveGestureRenderProgress(0.6f))
         assertEquals(1f, resolveGestureRenderProgress(1.4f))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `resolveVerticalGestureMode honors reverseGesture for portrait swipe entry`() {
@@ -1108,20 +992,4 @@ class VideoGestureFeedbackPolicyTest {
         val clampedCeiling = applyPlayerPinchRubberBandScale(currentScale = 5.35f, zoomFactor = 1.5f)
         assertEquals(5.35f, clampedCeiling, 0.001f)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

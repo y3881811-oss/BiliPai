@@ -16,14 +16,7 @@ import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.theme.resolveAndroidNativeChromeTokens
 import com.android.purebilibili.core.theme.resolveCornerRadiusScale
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassContour
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassContour
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.squircle.addSquircleRect
 
 /** Uses the same upstream path geometry as native Miuix controls. */
@@ -48,14 +41,7 @@ object AppShapes {
         layoutDirection: LayoutDirection,
         density: Density,
     ): Float = when (shape) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         is GlassContour -> transitionCornerRadiusPx(shape.source, size, layoutDirection, density)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        is GlassContour -> transitionCornerRadiusPx(shape.source, size, layoutDirection, density)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         is MiuixContainerShape -> with(density) { shape.radius.toPx() }
         else -> when (val outline = shape.createOutline(size, layoutDirection, density)) {
             is Outline.Rounded -> outline.roundRect.topLeftCornerRadius.x

@@ -79,93 +79,21 @@ fun BangumiDetailHeader(
     Box(
         modifier = modifier
             .fillMaxWidth()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .height(320.dp)
-=======
             .heightIn(min = 320.dp)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .heightIn(min = 320.dp)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .heightIn(min = 320.dp)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .heightIn(min = 320.dp)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            .heightIn(min = 320.dp)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .heightIn(min = 320.dp)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         // 封面背景（模糊）
         PageAwareAsyncImage(
             colorFilter = rememberContentImageDimFilter(),
             model = FormatUtils.fixImageUrl(detail.cover),
             contentDescription = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            modifier = Modifier.fillMaxSize(),
-=======
             modifier = Modifier.matchParentSize(),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            modifier = Modifier.matchParentSize(),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            modifier = Modifier.matchParentSize(),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            modifier = Modifier.matchParentSize(),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            modifier = Modifier.matchParentSize(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            modifier = Modifier.matchParentSize(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             contentScale = ContentScale.Crop
         )
 
         // 渐变遮罩
         Box(
             modifier = Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .fillMaxSize()
-=======
                 .matchParentSize()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .matchParentSize()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .matchParentSize()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .matchParentSize()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .matchParentSize()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .matchParentSize()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
@@ -179,37 +107,8 @@ fun BangumiDetailHeader(
         // 信息区域
         Row(
             modifier = Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .fillMaxSize()
-=======
                 .fillMaxWidth()
                 .heightIn(min = 320.dp)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .fillMaxWidth()
-                .heightIn(min = 320.dp)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .fillMaxWidth()
-                .heightIn(min = 320.dp)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .fillMaxWidth()
-                .heightIn(min = 320.dp)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .fillMaxWidth()
-                .heightIn(min = 320.dp)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .fillMaxWidth()
-                .heightIn(min = 320.dp)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .padding(paddingValues)
                 .padding(16.dp),
             verticalAlignment = Alignment.Bottom
@@ -235,25 +134,6 @@ fun BangumiDetailHeader(
                     color = Color.White,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    maxLines = 2
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))

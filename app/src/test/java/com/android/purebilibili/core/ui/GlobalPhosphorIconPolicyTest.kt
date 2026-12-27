@@ -43,36 +43,8 @@ class GlobalPhosphorIconPolicyTest {
         assertEquals(R.drawable.ph_magnifying_glass_24, resolver("Search", false))
         assertEquals(R.drawable.ph_gear_24, resolver("Settings", false))
         assertEquals(R.drawable.ph_check_24, resolver("Check", false))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
         assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
-        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
-        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
-        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
-        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(R.drawable.ph_skip_back_24, resolver("SkipPrevious", true))
-        assertEquals(R.drawable.ph_skip_forward_24, resolver("SkipNext", true))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

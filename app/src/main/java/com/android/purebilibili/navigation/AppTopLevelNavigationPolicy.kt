@@ -1,24 +1,11 @@
 package com.android.purebilibili.navigation
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.home.components.BottomNavItem
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.toLegacyRoute
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 保存局部函数引用的最新实例。
  * Kotlin 局部函数引用（`::localFun`）的 `equals` 不比较捕获的局部变量，
@@ -30,10 +17,6 @@ internal class LatestNavigationCallbackRef<T>(var value: T)
 internal fun <T> rememberLatestNavigationCallback(callback: T): LatestNavigationCallbackRef<T> =
     remember { LatestNavigationCallbackRef(callback) }.apply { value = callback }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal enum class TopLevelNavigationAction {
     SKIP,
     POP_EXISTING,

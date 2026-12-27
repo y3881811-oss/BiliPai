@@ -305,31 +305,7 @@ private fun ShortcutGroupCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(AppShapes.container(ContainerLevel.Field))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .background(AppSurfaceTokens.cardContainer())
-=======
             .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .background(com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor())
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         rows.forEachIndexed { index, row ->
             ShortcutRow(
@@ -503,31 +479,7 @@ private fun ShortcutKeyCaptureDialog(
             }
         },
         confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppTextButton(
-=======
             com.android.purebilibili.core.ui.AppDialogAction(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            com.android.purebilibili.core.ui.AppDialogAction(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            com.android.purebilibili.core.ui.AppDialogAction(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            com.android.purebilibili.core.ui.AppDialogAction(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            com.android.purebilibili.core.ui.AppDialogAction(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            com.android.purebilibili.core.ui.AppDialogAction(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 enabled = capturedBinding != null && validationError == null,
                 onClick = { capturedBinding?.let(onSave) },
             ) {
@@ -535,30 +487,6 @@ private fun ShortcutKeyCaptureDialog(
             }
         },
         dismissButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (overrides.isCustomized(slot)) {
-                    AppTextButton(onClick = onResetSlot) {
-                        AppText(stringResource(R.string.common_reset_default))
-                    }
-                }
-                AppTextButton(onClick = onDismiss) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -575,22 +503,6 @@ private fun ShortcutKeyCaptureDialog(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),
                 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_cancel))
                 }
             }

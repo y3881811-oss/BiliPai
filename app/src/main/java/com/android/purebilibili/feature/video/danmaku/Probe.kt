@@ -12,41 +12,11 @@ import android.graphics.Typeface
 import android.text.TextPaint
 import coil3.toBitmap
 import coil3.imageLoader
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import coil3.request.Disposable
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import coil3.request.Disposable
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import coil3.request.Disposable
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import coil3.request.Disposable
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import coil3.request.Disposable
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import coil3.request.Disposable
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-import coil3.request.ImageRequest
-import com.android.purebilibili.danmaku.engine.DanmakuItem
-import com.android.purebilibili.feature.live.components.DanmakuEmoticonMapper
-=======
 import coil3.request.Disposable
 import coil3.request.ImageRequest
 import com.android.purebilibili.danmaku.engine.DanmakuItem
 import com.android.purebilibili.feature.live.components.DanmakuEmoticonMapper
 import kotlinx.coroutines.launch
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 创建支持表情的 BitmapDanmaku
@@ -70,50 +40,9 @@ fun createBitmapDanmaku(
     extraEmotes: Map<String, String> = emptyMap(),
     emoteAspectRatios: Map<String, Float> = emptyMap(),
     // Worker rasterization defers image callbacks until the base bitmap is fully painted.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    deferredImageRequests: MutableList<() -> Unit>? = null,
-    onUpdate: () -> Unit
-=======
     deferredImageRequests: MutableList<() -> Disposable>? = null,
     onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
     onUpdate: () -> Unit = {}
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    deferredImageRequests: MutableList<() -> Disposable>? = null,
-    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
-    onUpdate: () -> Unit = {}
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    deferredImageRequests: MutableList<() -> Disposable>? = null,
-    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
-    onUpdate: () -> Unit = {}
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    deferredImageRequests: MutableList<() -> Disposable>? = null,
-    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
-    onUpdate: () -> Unit = {}
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    deferredImageRequests: MutableList<() -> Disposable>? = null,
-    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
-    onUpdate: () -> Unit = {}
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    deferredImageRequests: MutableList<() -> Disposable>? = null,
-    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
-    onUpdate: () -> Unit = {}
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    deferredImageRequests: MutableList<() -> Disposable>? = null,
-    onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)? = null,
-    onUpdate: () -> Unit = {}
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): DanmakuItem {
     // 1. 解析文本
     val segments = parseSegments(text, enableEmoticon, extraEmotes)
@@ -166,27 +95,6 @@ fun createBitmapDanmaku(
     }
     
     val canvas = Canvas(bitmap)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 先创建引擎无关的位图弹幕对象，异步表情到达时用不可变位图副本替换而不是原地改写像素。
     val danmakuItem = DanmakuItem().apply {
@@ -197,25 +105,6 @@ fun createBitmapDanmaku(
         this.layerType = layerType
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 4. 绘制内容
     try {
         drawContent(
@@ -228,51 +117,10 @@ fun createBitmapDanmaku(
             startOffsetX = strokePad.toFloat(),
             iconSize = iconSize,
             canvasHeight = heightInt,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            onUpdate = onUpdate,
-            targetBitmap = bitmap,
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             danmakuItem = danmakuItem,
             onBitmapUpdated = onBitmapUpdated,
             onUpdate = onUpdate,
             initialBitmap = bitmap,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             deferredImageRequests = deferredImageRequests,
             extraEmotes = extraEmotes,
             emoteWidth = ::emoteWidth,
@@ -280,50 +128,8 @@ fun createBitmapDanmaku(
     } catch (e: Exception) {
         android.util.Log.e("Probe", "❌ Draw content failed: ${e.message}")
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    
-    // 5. 创建引擎无关的位图弹幕，渲染适配器负责转换底层数据类型。
-    return DanmakuItem().apply {
-        this.bitmap = bitmap
-        this.bitmapWidth = widthInt.toFloat()
-        this.bitmapHeight = heightInt.toFloat()
-        this.showAtTime = showAtTime
-        this.layerType = layerType
-    }
-=======
 
     return danmakuItem
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-
-    return danmakuItem
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-
-    return danmakuItem
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-
-    return danmakuItem
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-
-    return danmakuItem
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-
-    return danmakuItem
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-
-    return danmakuItem
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private fun parseSegments(text: String, enableEmoticon: Boolean, extraEmotes: Map<String, String>): List<DanmakuContentSegment> =
@@ -339,53 +145,11 @@ private fun drawContent(
     startOffsetX: Float,
     iconSize: Int,
     canvasHeight: Int,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    onUpdate: () -> Unit,
-    targetBitmap: Bitmap, // 用于重绘
-    deferredImageRequests: MutableList<() -> Unit>?,
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     danmakuItem: DanmakuItem,
     onBitmapUpdated: ((DanmakuItem, Bitmap) -> Unit)?,
     onUpdate: () -> Unit,
     initialBitmap: Bitmap,
     deferredImageRequests: MutableList<() -> Disposable>?,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     extraEmotes: Map<String, String> = emptyMap(),
     emoteWidth: (String) -> Int,
 ) {
@@ -412,49 +176,9 @@ private fun drawContent(
     var emoticonCount = 0
     val maxEmoticonPerDanmaku = 2
     val imageLoader = context.imageLoader
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    
-=======
-    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
-    var latestBitmap = initialBitmap
-
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
-    var latestBitmap = initialBitmap
-
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
-    var latestBitmap = initialBitmap
-
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
-    var latestBitmap = initialBitmap
-
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
-    var latestBitmap = initialBitmap
-
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // Coil .target 回调在主线程串行触发，使用独立副本叠加表情，避免并发改写正在渲染的 Bitmap。
-    var latestBitmap = initialBitmap
-
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     // 同条弹幕按合成顺序累加表情。主线程只发布最新副本，避免迟到的半成品覆盖完整图。
     val latestBitmap = java.util.concurrent.atomic.AtomicReference(initialBitmap)
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     segments.forEach { seg ->
         if (seg.isEmoticon) {
             if (emoticonCount >= maxEmoticonPerDanmaku) {
@@ -471,96 +195,6 @@ private fun drawContent(
                 val startX = xOffset
                 val imageWidth = emoteWidth(seg.content)
                 emoticonCount++
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                
-=======
-
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                // 加载图片
-                val request = ImageRequest.Builder(context)
-                    .data(url)
-                    .allowHardware(false)
-                    .target { result ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        if (targetBitmap.isRecycled) return@target
-                        val loadedBitmap = result.toBitmap()
-                        // 重绘！
-                        // 注意：这里是异步回调。我们需要重新获取 Canvas (因为 Bitmap 是同一个)
-                        val asyncCanvas = Canvas(targetBitmap)
-                        // 擦除这块区域？比较难。
-                        // 简单策略：直接覆盖绘制。
-                        // 计算位置
-                        val top = centerY - iconSize / 2f
-                        val dstRect = Rect(startX.toInt(), top.toInt(), (startX + imageWidth).toInt(), (top + iconSize).toInt())
-                        asyncCanvas.drawBitmap(loadedBitmap, null, dstRect, null)
-
-                        // 通知 UI 刷新
-                        onUpdate()
-                    }
-                    .build()
-                if (deferredImageRequests == null) imageLoader.enqueue(request)
-                else deferredImageRequests.add {
-                    imageLoader.enqueue(request)
-                    Unit
-                }
-                
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                        val base = latestBitmap
-                        if (base.isRecycled) return@target
-                        val nextBitmap = base.copy(Bitmap.Config.ARGB_8888, true) ?: return@target
-                        val loadedBitmap = result.toBitmap()
-                        val top = centerY - iconSize / 2f
-                        val dstRect = Rect(
-                            startX.toInt(),
-                            top.toInt(),
-                            (startX + imageWidth).toInt(),
-                            (top + iconSize).toInt(),
-                        )
-                        Canvas(nextBitmap).drawBitmap(loadedBitmap, null, dstRect, null)
-                        latestBitmap = nextBitmap
-
-                        if (onBitmapUpdated != null) {
-                            onBitmapUpdated(danmakuItem, nextBitmap)
-                        } else {
-                            danmakuItem.bitmap = nextBitmap
-                            onUpdate()
-=======
 
                 // 加载图片：显式指定目标尺寸并允许不精确复用，避免全分辨率软件解码与主线程全图拷贝。
                 val targetWidthPx = imageWidth.toInt().coerceAtLeast(1)
@@ -600,7 +234,6 @@ private fun drawContent(
                                     onUpdate()
                                 }
                             }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                     .build()
@@ -610,25 +243,6 @@ private fun drawContent(
                     deferredImageRequests.add { imageLoader.enqueue(request) }
                 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 xOffset += imageWidth + 4
             } else {
                 val fallback = "[${seg.content}]"

@@ -13,23 +13,6 @@ import okhttp3.Interceptor
 import okhttp3.Response
 import java.security.MessageDigest
 import java.util.UUID
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.util.concurrent.ConcurrentHashMap
 
 private val HEX_DIGITS = charArrayOf(
@@ -60,22 +43,6 @@ internal fun computeSessionStorageKey(sessData: String): String {
     sessionStorageKeyCache.putIfAbsent(sessData, computed)
     return computed
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 请求发送时固定会话；迟到的响应只能更新该会话的 Cookie。 */
 data class AccountCookieSession(
@@ -83,44 +50,9 @@ data class AccountCookieSession(
     val seed: Map<String, String>,
     val explicitCookie: Boolean = false,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val storageKey: String = MessageDigest.getInstance("SHA-256")
-        .digest(sessData.toByteArray()).joinToString("") { "%02x".format(it) }
-=======
     val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
         computeSessionStorageKey(sessData)
     }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        computeSessionStorageKey(sessData)
-    }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        computeSessionStorageKey(sessData)
-    }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        computeSessionStorageKey(sessData)
-    }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        computeSessionStorageKey(sessData)
-    }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val storageKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        computeSessionStorageKey(sessData)
-    }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     companion object {
         fun main(): AccountCookieSession {
@@ -197,30 +129,7 @@ object AccountCookieStore {
     fun remove(context: Context?, session: AccountCookieSession) {
         removedSessions.add(session.storageKey)
         cache.remove(session.storageKey)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         sessionStorageKeyCache.remove(session.sessData)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        sessionStorageKeyCache.remove(session.sessData)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        sessionStorageKeyCache.remove(session.sessData)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        sessionStorageKeyCache.remove(session.sessData)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        sessionStorageKeyCache.remove(session.sessData)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        sessionStorageKeyCache.remove(session.sessData)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         context?.getSharedPreferences(STORE, Context.MODE_PRIVATE)?.edit()
             ?.remove(session.storageKey)?.apply()
     }
@@ -245,32 +154,7 @@ class AccountCookieInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val url = request.url
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val isBiliHost = url.host == "bilibili.com" || url.host.endsWith(".bilibili.com")
-        if (!isBiliHost) return chain.proceed(request)
-=======
         if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (!isBilibiliAccountHost(url.host)) return chain.proceed(request)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val session = request.tag(AccountCookieSession::class.java) ?: AccountCookieSession.main()
         if (session.explicitCookie || request.header(FORCE_COOKIE_HEADER) != null) {
             return chain.proceed(applyForcedCookieHeader(request))
@@ -302,23 +186,6 @@ class AccountCookieInterceptor : Interceptor {
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 仅对 B 站域名固定请求会话，非 B 站域名（图片 CDN / 第三方接口）直接跳过账号锁与会话构造。 */
 internal fun bindBilibiliAccountSession(
     originalRequest: okhttp3.Request,
@@ -344,22 +211,6 @@ internal fun bindBilibiliAccountSession(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 独立播放账号覆盖主账号绑定，显式导入校验请求仍保留自身 Cookie。 */
 internal fun bindPlaybackAccountCookieSession(
     request: okhttp3.Request,

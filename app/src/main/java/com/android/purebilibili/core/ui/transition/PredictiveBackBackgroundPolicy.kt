@@ -172,36 +172,13 @@ internal fun Modifier.predictiveBackBackgroundEffect(
             val tintColor = if (light) Color.White else Color.Black
             drawRect(tintColor.copy(alpha = tintAlpha))
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    }.navigationBlurBlend {
-=======
     }.navigationBlurBlend(freezeOpaqueSource = true) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    }.navigationBlurBlend(freezeOpaqueSource = true) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    }.navigationBlurBlend(freezeOpaqueSource = true) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resolveQuantizedNavigationBlurBlendFrame(
             progress = progressProvider(),
             density = density,
             motionTier = motionTierProvider(),
             isLightBackground = isLightBackgroundProvider(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             fineRadiusSteps = true,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            fineRadiusSteps = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            fineRadiusSteps = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }

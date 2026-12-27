@@ -18,30 +18,7 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.util.localizedString
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal data class MessageAction(val title: String, val run: () -> Unit)
 
@@ -87,36 +64,6 @@ internal fun MessageReportDialog(
             error?.let { AppText(it) }
         }
     }, confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        AppTextButton(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
-    }, dismissButton = { AppTextButton(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
-=======
         AppDialogAction(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
     }, dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        AppDialogAction(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
-    }, dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        AppDialogAction(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
-    }, dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        AppDialogAction(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
-    }, dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        AppDialogAction(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
-    }, dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        AppDialogAction(onClick = { onSubmit(selected, description.trim().ifBlank { privateMessageReportReasons.getValue(selected) }) }, enabled = !busy && (selected != 0 || description.isNotBlank())) { AppText(stringResource(if (busy) R.string.w14_submitting else R.string.w14_submit)) }
-    }, dismissButton = { AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.w14_cancel)) } })
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

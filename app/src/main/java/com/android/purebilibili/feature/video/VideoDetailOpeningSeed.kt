@@ -29,30 +29,7 @@ internal data class VideoDetailOpeningSeed(
     val bvid: String,
     val bitmap: Bitmap,
     val coverPixels: IntRect,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val clickNs: Long? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val clickNs: Long? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val clickNs: Long? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val clickNs: Long? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val clickNs: Long? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val clickNs: Long? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 internal val LocalVideoDetailOpeningSeed = staticCompositionLocalOf<VideoDetailOpeningSeed?> { null }
@@ -62,36 +39,6 @@ internal val LocalVideoDetailOpeningSeed = staticCompositionLocalOf<VideoDetailO
 internal class VideoDetailEntryCover(
     val bvid: String,
     private val previewSlot: State<PageImageSlot>,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-) {
-    var painter by mutableStateOf<Painter?>(null)
-    var defaultInlinePreviewPlaced = false
-    var playerMediaReady by mutableStateOf(false)
-        private set
-
-    val previewPainter: Painter? get() = previewSlot.value.retained
-    private var playerCoverDrawPosted = false
-
-    fun retainPreview(image: BitmapImage) {
-        // The opening composable's PageAwareAsyncImage releases its painter on disposal.
-        val slot = previewSlot.value
-        slot.retain(slot.hold(image, BitmapPainter(image.bitmap.asImageBitmap())))
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val clickNs: Long? = null,
 ) {
     val painter: Painter? get() = previewSlot.value.retained
@@ -136,22 +83,6 @@ internal class VideoDetailEntryCover(
     fun retainCover(painter: Painter, image: coil3.Image? = null) {
         val slot = previewSlot.value
         if (slot.active) slot.retain(slot.hold(image, painter))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun onPlayerCoverDrawn(view: View) {
@@ -162,60 +93,11 @@ internal class VideoDetailEntryCover(
     }
 
     fun onPlayerFrameVisible() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         handoff?.surfaceReady()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        handoff?.surfaceReady()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        handoff?.surfaceReady()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        handoff?.surfaceReady()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        handoff?.surfaceReady()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        handoff?.surfaceReady()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         playerMediaReady = true
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal val LocalVideoDetailEntryCover = staticCompositionLocalOf<VideoDetailEntryCover?> { null }
-
-@Composable
-internal fun rememberVideoDetailEntryCover(bvid: String): VideoDetailEntryCover {
-    val memory = LocalPageImageMemory.current
-    val slot = remember(bvid, memory, memory.generation) { PageImageSlot(memory) }
-    val previewSlot = rememberUpdatedState(slot)
-    val cover = remember(bvid) { VideoDetailEntryCover(bvid, previewSlot) }
-    DisposableEffect(memory, slot) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 两个信号可能以任意顺序到达。只计首次交接，不将缓冲恢复或取消返回当成新入口。 */
 internal class VideoEntryHandoff(private val report: (String) -> Unit) {
     private var released = false
@@ -248,22 +130,6 @@ internal fun rememberVideoDetailEntryCover(bvid: String, clickNs: Long? = null):
     }
     DisposableEffect(memory, slot) {
         cover.onComposed()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         memory.register(slot)
         onDispose { memory.unregister(slot) }
     }
@@ -275,31 +141,7 @@ internal fun videoDetailOpeningSeed(
     source: VideoCardTransitionSession,
 ): VideoDetailOpeningSeed? = resolveVideoDetailOpeningSeedCrop(
     source.cardBounds, source.coverBounds, source.sourceLayout, bitmap.width, bitmap.height,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-)?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it) }
-=======
 )?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it, source.sourcePixelOwner?.clickNs) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-)?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it, source.sourcePixelOwner?.clickNs) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-)?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it, source.sourcePixelOwner?.clickNs) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-)?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it, source.sourcePixelOwner?.clickNs) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-)?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it, source.sourcePixelOwner?.clickNs) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-)?.let { VideoDetailOpeningSeed(source.bvid, bitmap, it, source.sourcePixelOwner?.clickNs) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 卡片和封面使用同一套根坐标；先取相对位置，再映射到实际截图像素。 */
 internal fun resolveVideoDetailOpeningSeedCrop(

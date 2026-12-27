@@ -1,42 +1,9 @@
 package com.android.purebilibili.feature.video.ui.section
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.viewmodel.SponsorContributionEditorAction
 import android.os.Bundle
 import androidx.compose.ui.unit.Dp
@@ -62,10 +29,7 @@ import com.android.purebilibili.feature.video.viewmodel.VideoPlaybackUiState
  * Keep the public composable parameter list small. Adding another playback or presentation value
  * here must not add another JVM parameter to the generated Compose entry point.
  */
-<<<<<<< HEAD
-=======
 @androidx.compose.runtime.Stable
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal data class VideoPlayerSectionState(
     val playerState: VideoPlayerState,
     val uiState: VideoPlaybackUiState,
@@ -77,14 +41,7 @@ internal data class VideoPlayerSectionState(
     val transitionEnabled: Boolean = true,
     val transitionChromeAlphaProvider: () -> Float = { 1f },
     val danmakuHostActive: Boolean = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val keepScreenOnEnabled: Boolean = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val keepScreenOnEnabled: Boolean = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val suppressTransientOverlaysForTransition: Boolean = false,
     val endDrawerRequestKey: Int = 0,
     val commentStateHandle: androidx.compose.runtime.State<com.android.purebilibili.feature.video.viewmodel.CommentUiState>? = null,
@@ -111,24 +68,14 @@ internal data class VideoPlayerSectionState(
     val sponsorContributionState: SponsorContributionUiState = SponsorContributionUiState(),
     val currentCdnIndex: Int = 0,
     val cdnCount: Int = 1,
-<<<<<<< HEAD
-    val cdnLineDiagnostics: List<CdnLineDiagnostic> = emptyList(),
-=======
     val cdnLineDiagnostics: ImmutableList<CdnLineDiagnostic> = persistentListOf(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isCdnProbing: Boolean = false,
     val isAudioOnly: Boolean = false,
     val sleepTimerMinutes: Int? = null,
     val videoshotData: VideoshotData? = null,
-<<<<<<< HEAD
-    val viewPoints: List<ViewPoint> = emptyList(),
-    val sponsorMarkers: List<SponsorProgressMarker> = emptyList(),
-    val sponsorSegmentInfo: List<SponsorProgressMarker> = emptyList(),
-=======
     val viewPoints: ImmutableList<ViewPoint> = persistentListOf(),
     val sponsorMarkers: ImmutableList<SponsorProgressMarker> = persistentListOf(),
     val sponsorSegmentInfo: ImmutableList<SponsorProgressMarker> = persistentListOf(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val pbpProgressData: PbpProgressData? = null,
     val isVerticalVideo: Boolean = false,
     val isPortraitFullscreen: Boolean = false,
@@ -138,11 +85,7 @@ internal data class VideoPlayerSectionState(
     val currentAudioQuality: Int = -1,
     val onlineCount: String = "",
     val currentPlayMode: PlayMode = PlayMode.SEQUENTIAL,
-<<<<<<< HEAD
-    val relatedVideos: List<RelatedVideo> = emptyList(),
-=======
     val relatedVideos: ImmutableList<RelatedVideo> = persistentListOf(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val ugcSeason: UgcSeason? = null,
     val isFollowed: Boolean = false,
     val followStatusKnown: Boolean,
@@ -172,41 +115,11 @@ internal data class VideoPlayerSectionState(
  * Event boundary for the player renderer. Keep callbacks grouped here so new actions do not grow
  * the generated Compose method signature or mix navigation with rendering state.
  */
-<<<<<<< HEAD
-internal data class VideoPlayerSectionActions(
-    val resolveNextWatch: () -> com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion? = { null },
-    val playNextWatch: (com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion) -> Boolean = { false },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
 @androidx.compose.runtime.Stable
 internal data class VideoPlayerSectionActions(
     val resolveNextWatch: () -> com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion? = { null },
     val playNextWatch: (com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion) -> Boolean = { false },
     val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val onToggleFullscreen: () -> Unit,
     val onQualityChange: (Int) -> Unit,
     val onBack: () -> Unit,

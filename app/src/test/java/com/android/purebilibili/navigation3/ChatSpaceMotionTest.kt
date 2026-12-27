@@ -1,32 +1,15 @@
 package com.android.purebilibili.navigation3
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.geometry.Offset
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.geometry.Offset
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntSize
 import com.android.purebilibili.core.store.CardTransitionCurve
 import com.android.purebilibili.core.store.CardTransitionMotionConfig
 import com.android.purebilibili.core.ui.transition.CardMotionTiming
-<<<<<<< HEAD
-<<<<<<< HEAD
-import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.nav.transition.NavGesture
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -36,11 +19,6 @@ class ChatSpaceMotionTest {
     private val avatar = Rect(56f, 40f, 88f, 72f)
     private val host = IntSize(360, 800)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun ChatSpaceReturnDrag.position(
         open: Float,
         gesture: NavGesture? = null,
@@ -300,10 +278,6 @@ class ChatSpaceMotionTest {
         }
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun closedShellMatchesTheSourceCapsule() {
         val source = chatSpaceShell(avatar, host, rtl = false, open = 0f)

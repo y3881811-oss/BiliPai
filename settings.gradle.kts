@@ -37,28 +37,8 @@ providers.gradleProperty("bili.miuix.source").orNull?.let { sourcePath ->
                 .using(project(":miuix-preference"))
             substitute(module("top.yukonga.miuix.kmp:miuix-squircle-android"))
                 .using(project(":miuix-squircle"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            substitute(module("top.yukonga.miuix.kmp:miuix-icons-android"))
-                .using(project(":miuix-icons"))
-=======
             substitute(module("top.yukonga.miuix.kmp:miuix-icons-symbol-android"))
                 .using(project(":miuix-icons-symbol"))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            substitute(module("top.yukonga.miuix.kmp:miuix-icons-symbol-android"))
-                .using(project(":miuix-icons-symbol"))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            substitute(module("top.yukonga.miuix.kmp:miuix-icons-symbol-android"))
-                .using(project(":miuix-icons-symbol"))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            substitute(module("top.yukonga.miuix.kmp:miuix-icons-symbol-android"))
-                .using(project(":miuix-icons-symbol"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             substitute(module("top.yukonga.miuix.kmp:miuix-nav-android"))
                 .using(project(":miuix-nav"))
         }
@@ -68,31 +48,9 @@ providers.gradleProperty("bili.miuix.source").orNull?.let { sourcePath ->
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        google()
-=======
         google {
             content { excludeModule("org.jetbrains.kotlin", "compose-group-mapping") }
         }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        google {
-            content { excludeModule("org.jetbrains.kotlin", "compose-group-mapping") }
-        }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        google {
-            content { excludeModule("org.jetbrains.kotlin", "compose-group-mapping") }
-        }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        google {
-            content { excludeModule("org.jetbrains.kotlin", "compose-group-mapping") }
-        }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         mavenCentral()
         maven {
             url = uri("https://jitpack.io")

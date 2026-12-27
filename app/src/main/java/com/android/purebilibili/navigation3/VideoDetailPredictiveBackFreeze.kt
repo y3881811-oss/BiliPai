@@ -53,16 +53,8 @@ internal fun VideoDetailPredictiveBackFreezeHost(
         return
     }
     val session = remember(scope) { VideoDetailPredictiveBackFreezeSession() }
-<<<<<<< HEAD
-    val gestureActive by remember(scope) {
-        derivedStateOf(structuralEqualityPolicy()) { scope.gesture != null }
-    }
-    val freeze = shouldLatchVideoDetailPredictiveBackFreeze(
-        gestureActive = gestureActive,
-=======
     val freeze = shouldLatchVideoDetailPredictiveBackFreeze(
         gestureActive = scope.isGestureActive,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         transitionRunning = scope.isRunning,
         wasLatched = session.latched,
     )

@@ -65,91 +65,6 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import top.yukonga.miuix.kmp.icon.extended.Add as MiuixAdd
-import top.yukonga.miuix.kmp.icon.extended.AddCircle as MiuixAddCircle
-import top.yukonga.miuix.kmp.icon.extended.Back as MiuixBack
-import top.yukonga.miuix.kmp.icon.extended.Backup as MiuixBackup
-import top.yukonga.miuix.kmp.icon.extended.ChevronBackward as MiuixChevronBackward
-import top.yukonga.miuix.kmp.icon.extended.ChevronForward as MiuixChevronForward
-import top.yukonga.miuix.kmp.icon.extended.Close as MiuixClose
-import top.yukonga.miuix.kmp.icon.extended.Community as MiuixCommunity
-import top.yukonga.miuix.kmp.icon.extended.Contacts as MiuixContacts
-import top.yukonga.miuix.kmp.icon.extended.ContactsCircle as MiuixContactsCircle
-import top.yukonga.miuix.kmp.icon.extended.Copy as MiuixCopy
-import top.yukonga.miuix.kmp.icon.extended.Cut as MiuixCut
-import top.yukonga.miuix.kmp.icon.extended.Delete as MiuixDelete
-import top.yukonga.miuix.kmp.icon.extended.Download as MiuixDownload
-import top.yukonga.miuix.kmp.icon.extended.Edit as MiuixEdit
-import top.yukonga.miuix.kmp.icon.extended.Email as MiuixEmail
-import top.yukonga.miuix.kmp.icon.extended.ExpandLess as MiuixExpandLess
-import top.yukonga.miuix.kmp.icon.extended.ExpandMore as MiuixExpandMore
-import top.yukonga.miuix.kmp.icon.extended.Favorites as MiuixFavorites
-import top.yukonga.miuix.kmp.icon.extended.FavoritesFill as MiuixFavoritesFill
-import top.yukonga.miuix.kmp.icon.extended.Filter as MiuixFilter
-import top.yukonga.miuix.kmp.icon.extended.Folder as MiuixFolder
-import top.yukonga.miuix.kmp.icon.extended.FolderFill as MiuixFolderFill
-import top.yukonga.miuix.kmp.icon.extended.Forward as MiuixForward
-import top.yukonga.miuix.kmp.icon.extended.GridView as MiuixGridView
-import top.yukonga.miuix.kmp.icon.extended.Help as MiuixHelp
-import top.yukonga.miuix.kmp.icon.extended.Hide as MiuixHide
-import top.yukonga.miuix.kmp.icon.extended.Home as MiuixHome
-import top.yukonga.miuix.kmp.icon.extended.Image as MiuixImage
-import top.yukonga.miuix.kmp.icon.extended.Import as MiuixImport
-import top.yukonga.miuix.kmp.icon.extended.Info as MiuixInfo
-import top.yukonga.miuix.kmp.icon.extended.Link as MiuixLink
-import top.yukonga.miuix.kmp.icon.extended.ListView as MiuixListView
-import top.yukonga.miuix.kmp.icon.extended.Location as MiuixLocation
-import top.yukonga.miuix.kmp.icon.extended.Lock as MiuixLock
-import top.yukonga.miuix.kmp.icon.extended.Mic as MiuixMic
-import top.yukonga.miuix.kmp.icon.extended.MicSlash as MiuixMicSlash
-import top.yukonga.miuix.kmp.icon.extended.More as MiuixMore
-import top.yukonga.miuix.kmp.icon.extended.Music as MiuixMusic
-import top.yukonga.miuix.kmp.icon.extended.Notes as MiuixNotes
-import top.yukonga.miuix.kmp.icon.extended.Ok as MiuixOk
-import top.yukonga.miuix.kmp.icon.extended.Pause as MiuixPause
-import top.yukonga.miuix.kmp.icon.extended.Phone as MiuixPhone
-import top.yukonga.miuix.kmp.icon.extended.Pin as MiuixPin
-import top.yukonga.miuix.kmp.icon.extended.Play as MiuixPlay
-import top.yukonga.miuix.kmp.icon.extended.Playlist as MiuixPlaylist
-import top.yukonga.miuix.kmp.icon.extended.Recent as MiuixRecent
-import top.yukonga.miuix.kmp.icon.extended.Redo as MiuixRedo
-import top.yukonga.miuix.kmp.icon.extended.Refresh as MiuixRefresh
-import top.yukonga.miuix.kmp.icon.extended.Remove as MiuixRemove
-import top.yukonga.miuix.kmp.icon.extended.Report as MiuixReport
-import top.yukonga.miuix.kmp.icon.extended.Reset as MiuixReset
-import top.yukonga.miuix.kmp.icon.extended.RotateLeft as MiuixRotateLeft
-import top.yukonga.miuix.kmp.icon.extended.Scan as MiuixScan
-import top.yukonga.miuix.kmp.icon.extended.ScreenCapture as MiuixScreenCapture
-import top.yukonga.miuix.kmp.icon.extended.ScreenMirroring as MiuixScreenMirroring
-import top.yukonga.miuix.kmp.icon.extended.Search as MiuixSearch
-import top.yukonga.miuix.kmp.icon.extended.SelectAll as MiuixSelectAll
-import top.yukonga.miuix.kmp.icon.extended.Send as MiuixSend
-import top.yukonga.miuix.kmp.icon.extended.Settings as MiuixSettings
-import top.yukonga.miuix.kmp.icon.extended.Share as MiuixShare
-import top.yukonga.miuix.kmp.icon.extended.Show as MiuixShow
-import top.yukonga.miuix.kmp.icon.extended.Sidebar as MiuixSidebar
-import top.yukonga.miuix.kmp.icon.extended.Sort as MiuixSort
-import top.yukonga.miuix.kmp.icon.extended.Stopwatch as MiuixStopwatch
-import top.yukonga.miuix.kmp.icon.extended.Theme as MiuixThemeIcon
-import top.yukonga.miuix.kmp.icon.extended.Timer as MiuixTimer
-import top.yukonga.miuix.kmp.icon.extended.Translate as MiuixTranslate
-import top.yukonga.miuix.kmp.icon.extended.Tune as MiuixTune
-import top.yukonga.miuix.kmp.icon.extended.Undo as MiuixUndo
-import top.yukonga.miuix.kmp.icon.extended.Unlock as MiuixUnlock
-import top.yukonga.miuix.kmp.icon.extended.UploadCloud as MiuixUploadCloud
-import top.yukonga.miuix.kmp.icon.extended.VolumeOff as MiuixVolumeOff
-import top.yukonga.miuix.kmp.icon.extended.VolumeUp as MiuixVolumeUp
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.icon.symbol.Add as MiuixAdd
 import top.yukonga.miuix.kmp.icon.symbol.AddCircle as MiuixAddCircle
 import top.yukonga.miuix.kmp.icon.symbol.Back as MiuixBack
@@ -224,16 +139,6 @@ import top.yukonga.miuix.kmp.icon.symbol.Unlock as MiuixUnlock
 import top.yukonga.miuix.kmp.icon.symbol.UploadCloud as MiuixUploadCloud
 import top.yukonga.miuix.kmp.icon.symbol.VolumeOff as MiuixVolumeOff
 import top.yukonga.miuix.kmp.icon.symbol.VolumeUp as MiuixVolumeUp
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 object AppIcons {
     val Telegram: ImageVector
@@ -790,102 +695,6 @@ internal fun resolveMiuixIconForMaterial(materialIcon: ImageVector): ImageVector
     val canonicalKey = resolveMaterialIconCanonicalKey(materialIcon) ?: return materialIcon
     val name = materialIcon.name
     val isFilled = name.startsWith("Filled.") || name.startsWith("AutoMirrored.Filled.")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    return when (canonicalKey) {
-        "ArrowBack" -> MiuixIcons.MiuixBack
-        "KeyboardArrowLeft", "ChevronLeft", "ArrowBackIos", "ArrowBackIosNew" -> MiuixIcons.MiuixChevronBackward
-        "KeyboardArrowRight", "ChevronRight", "ArrowForwardIos" -> MiuixIcons.MiuixChevronForward
-        "OpenInNew" -> MiuixIcons.MiuixForward
-        "Fullscreen", "OpenInFull" -> MiuixIcons.MiuixExpandMore
-        "FullscreenExit", "CloseFullscreen" -> MiuixIcons.MiuixExpandLess
-        "Close", "Clear" -> MiuixIcons.MiuixClose
-        "Check", "Done" -> MiuixIcons.MiuixOk
-        "MoreVert" -> MiuixIcons.MiuixMore
-        "Search" -> MiuixIcons.MiuixSearch
-        "Settings" -> MiuixIcons.MiuixSettings
-        "Refresh", "Sync" -> MiuixIcons.MiuixRefresh
-        "Restore", "Replay" -> MiuixIcons.MiuixReset
-        "Undo" -> MiuixIcons.MiuixUndo
-        "Redo" -> MiuixIcons.MiuixRedo
-        "Download", "FileDownload" -> MiuixIcons.MiuixDownload
-        "CloudUpload", "Backup" -> MiuixIcons.MiuixUploadCloud
-        "Share" -> MiuixIcons.MiuixShare
-        "Delete", "DeleteOutline", "DeleteForever" -> MiuixIcons.MiuixDelete
-        "ContentCopy" -> MiuixIcons.MiuixCopy
-        "Edit" -> MiuixIcons.MiuixEdit
-        "Add" -> MiuixIcons.MiuixAdd
-        "AddCircle", "AddCircleOutline" -> MiuixIcons.MiuixAddCircle
-        "Link" -> MiuixIcons.MiuixLink
-        "Lock" -> MiuixIcons.MiuixLock
-        "LockOpen" -> MiuixIcons.MiuixUnlock
-        "Visibility" -> MiuixIcons.MiuixShow
-        "VisibilityOff" -> MiuixIcons.MiuixHide
-        "PlayArrow" -> MiuixIcons.MiuixPlay
-        "Pause" -> MiuixIcons.MiuixPause
-        "VolumeUp" -> MiuixIcons.MiuixVolumeUp
-        "VolumeOff" -> MiuixIcons.MiuixVolumeOff
-        "Mic", "MicNone" -> MiuixIcons.MiuixMic
-        "MicOff" -> MiuixIcons.MiuixMicSlash
-        "MusicNote", "LibraryMusic" -> MiuixIcons.MiuixMusic
-<<<<<<< HEAD
-<<<<<<< HEAD
-        "PlaylistPlay", "QueueMusic" -> MiuixIcons.MiuixPlaylist
-=======
-        "QueueMusic" -> MiuixIcons.MiuixPlaylist
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        "QueueMusic" -> MiuixIcons.MiuixPlaylist
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-        "Cast", "LiveTv", "Tv" -> MiuixIcons.MiuixScreenMirroring
-        "Send" -> MiuixIcons.MiuixSend
-        "Comment", "ChatBubbleOutline", "ModeComment", "DynamicFeed" -> MiuixIcons.MiuixCommunity
-        "Email", "MailOutline", "Mail" -> MiuixIcons.MiuixEmail
-        "ExitToApp", "Logout" -> MiuixIcons.MiuixRemove
-        "Login" -> MiuixIcons.MiuixImport
-        "Info", "InfoOutline" -> MiuixIcons.MiuixInfo
-        "Help", "HelpOutline" -> MiuixIcons.MiuixHelp
-        "WarningAmber", "Warning", "Report", "ReportProblem", "ErrorOutline" -> MiuixIcons.MiuixReport
-        "Tune" -> MiuixIcons.MiuixTune
-        "FilterList", "FilterAlt" -> MiuixIcons.MiuixFilter
-        "Sort" -> MiuixIcons.MiuixSort
-        "ViewList", "FormatListBulleted" -> MiuixIcons.MiuixListView
-        "GridView" -> MiuixIcons.MiuixGridView
-        "ViewSidebar" -> MiuixIcons.MiuixSidebar
-        "Image", "Photo", "PhotoLibrary" -> MiuixIcons.MiuixImage
-        "Folder" -> if (isFilled) MiuixIcons.MiuixFolderFill else MiuixIcons.MiuixFolder
-        "FolderOpen", "FolderCopy" -> MiuixIcons.MiuixFolder
-        "Home" -> MiuixIcons.MiuixHome
-        "Person", "PersonOutline" -> MiuixIcons.MiuixContacts
-        "AccountCircle" -> MiuixIcons.MiuixContactsCircle
-        "Favorite" -> MiuixIcons.MiuixFavoritesFill
-        "FavoriteBorder" -> MiuixIcons.MiuixFavorites
-        "PushPin" -> MiuixIcons.MiuixPin
-        "QrCodeScanner" -> MiuixIcons.MiuixScan
-        "Translate" -> MiuixIcons.MiuixTranslate
-        "Layers" -> MiuixIcons.MiuixBackup
-        "LocationOn" -> MiuixIcons.MiuixLocation
-        "Description", "Article", "Notes" -> MiuixIcons.MiuixNotes
-        "Brush", "FormatPaint" -> MiuixIcons.MiuixThemeIcon
-        "ContentCut" -> MiuixIcons.MiuixCut
-        "Screenshot" -> MiuixIcons.MiuixScreenCapture
-        "ScreenRotation", "RotateLeft" -> MiuixIcons.MiuixRotateLeft
-        "Phone", "Call" -> MiuixIcons.MiuixPhone
-        "Timer", "HourglassEmpty", "HourglassTop" -> MiuixIcons.MiuixTimer
-        "WatchLater" -> MiuixIcons.MiuixStopwatch
-        "History" -> MiuixIcons.MiuixRecent
-        "Checklist", "FactCheck", "SelectAll" -> MiuixIcons.MiuixSelectAll
-        else -> materialIcon
-    }
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val symbol = when (canonicalKey) {
         "ArrowBack" -> MiuixIcons.Symbol.MiuixBack
         "KeyboardArrowLeft", "ChevronLeft", "ArrowBackIos", "ArrowBackIosNew" -> MiuixIcons.Symbol.MiuixChevronBackward
@@ -964,16 +773,6 @@ internal fun resolveMiuixIconForMaterial(materialIcon: ImageVector): ImageVector
         else -> return materialIcon
     }
     return symbol.toCachedImageVector()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 fun resolveAppBackIcon(iconFamily: AppSemanticIconFamily = AppSemanticIconFamily.MATERIAL): ImageVector =

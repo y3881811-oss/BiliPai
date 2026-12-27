@@ -1,27 +1,15 @@
 package com.android.purebilibili.feature.home
 
 import androidx.compose.foundation.layout.Arrangement
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemScope
 import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 
-<<<<<<< HEAD
-/**
- * Keep the natural tallest-card height for every material. Slot modifiers go on the real
- * card root, avoiding an extra Box (and its intrinsic traversal) around every card.
- *
- * 按列宽查询自然高度后，每张卡只实际测量一次；普通 Layout 不允许同一遍测量中
- * 用不同约束重复测量同一个子项。保留最长内容决定行高的语义，不固定文字区高度，
- * 标题、宽度或字号变化后行高可以缩回。玻璃、MD3 与 Miuix 共用这条测量路径。
-=======
 internal fun shouldMeasureAlignedRowIntrinsics(
     itemCount: Int,
     equalizeHeights: Boolean,
@@ -85,7 +73,6 @@ internal fun LazyStaggeredGridScope.alignedVideoRows(
  * - When [equalizeHeights] is true on a multi-card row (surface-backed cards or mixed card
  *   variants that must stretch bottoms to match), intrinsic height determines the shared row
  *   height before a single fixed-height measure pass.
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 @Composable
 internal fun HomeAlignedVideoRow(
@@ -94,10 +81,7 @@ internal fun HomeAlignedVideoRow(
     columns: Int,
     horizontalArrangement: Arrangement.Horizontal,
     modifier: Modifier = Modifier,
-<<<<<<< HEAD
-=======
     equalizeHeights: Boolean = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable (Int, Modifier) -> Unit,
 ) {
     Layout(
@@ -110,26 +94,6 @@ internal fun HomeAlignedVideoRow(
         },
         modifier = modifier,
     ) { measurables, constraints ->
-<<<<<<< HEAD
-        val slotCount = columns.coerceAtLeast(measurables.size)
-        val gapPx = horizontalArrangement.spacing.roundToPx()
-        val gapTotal = gapPx * (slotCount - 1).coerceAtLeast(0)
-        val availableWidth = (constraints.maxWidth - gapTotal).coerceAtLeast(0)
-        val columnWidth = availableWidth / slotCount
-        val remainder = availableWidth % slotCount
-        // Distribute rounding pixels instead of rounding every column up past the row bounds.
-        val slotWidths = IntArray(measurables.size) { columnWidth + if (it < remainder) 1 else 0 }
-        val naturalMax = measurables.indices.maxOf { measurables[it].minIntrinsicHeight(slotWidths[it]) }
-        val rowHeight = naturalMax.coerceIn(constraints.minHeight, constraints.maxHeight)
-        val placeables = measurables.mapIndexed { index, measurable ->
-            measurable.measure(Constraints.fixed(slotWidths[index], rowHeight))
-        }
-        layout(constraints.maxWidth, rowHeight) {
-            var x = 0
-            placeables.forEach { placeable ->
-                placeable.placeRelative(x, 0)
-                x += placeable.width + gapPx
-=======
         if (measurables.isEmpty()) {
             return@Layout layout(constraints.maxWidth, constraints.minHeight) {}
         }
@@ -174,7 +138,6 @@ internal fun HomeAlignedVideoRow(
                     placeable.placeRelative(x, 0)
                     x += placeable.width + gapPx
                 }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }

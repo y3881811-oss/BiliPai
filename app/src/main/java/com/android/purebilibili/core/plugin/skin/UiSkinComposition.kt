@@ -81,35 +81,7 @@ fun UiSkinAnimatedAsset(
         val text = jsonText ?: return
         val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate()
         val composition by rememberLottieComposition(LottieCompositionSpec.JsonString(text))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val progress by animateLottieCompositionAsState(
-=======
         val progressState = animateLottieCompositionAsState(
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        val progressState = animateLottieCompositionAsState(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val progressState = animateLottieCompositionAsState(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val progressState = animateLottieCompositionAsState(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val progressState = animateLottieCompositionAsState(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val progressState = animateLottieCompositionAsState(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val progressState = animateLottieCompositionAsState(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             composition = composition,
             iterations = iterations,
             isPlaying = animationGate.active,
@@ -117,35 +89,7 @@ fun UiSkinAnimatedAsset(
         )
         LottieAnimation(
             composition = composition,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            progress = { progress },
-=======
             progress = { progressState.value },
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            progress = { progressState.value },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            progress = { progressState.value },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            progress = { progressState.value },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            progress = { progressState.value },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            progress = { progressState.value },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            progress = { progressState.value },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             modifier = modifier.size(size).then(animationGate.modifier),
         )
     } else {

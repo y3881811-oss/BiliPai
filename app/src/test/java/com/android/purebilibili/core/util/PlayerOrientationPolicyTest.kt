@@ -204,26 +204,6 @@ class PlayerOrientationPolicyTest {
         assertTrue(policy.isTabletop)
         // 1200px / 2.625 密度取整为 457dp。
         assertEquals(457, policy.videoHostHeightDp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(457, policy.lowerControlTopDp)
         // 物理遮挡铰链存在高度：下屏控制区起点应落在铰链下缘（1284px / 2.625 = 489dp）。
         val occluding = resolvePlayerTabletopLayoutPolicy(
@@ -238,25 +218,6 @@ class PlayerOrientationPolicyTest {
         assertTrue(occluding.isTabletop)
         assertEquals(457, occluding.videoHostHeightDp)
         assertEquals(489, occluding.lowerControlTopDp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 铰链上缘过高：保留下屏控制条最小高度。
         val clamped = resolvePlayerTabletopLayoutPolicy(
             foldPosture = AppFoldPosture.Tabletop,

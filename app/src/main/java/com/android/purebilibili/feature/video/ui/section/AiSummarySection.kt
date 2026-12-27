@@ -48,33 +48,10 @@ import top.yukonga.miuix.kmp.anim.folmeSpring
 import com.android.purebilibili.core.ui.motion.folmeExpandEnterTransition
 import com.android.purebilibili.core.ui.motion.folmeExpandExitTransition
 import top.yukonga.miuix.kmp.basic.BasicComponent
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Next
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import androidx.compose.ui.res.stringResource
@@ -241,23 +218,7 @@ private fun MiuixAiSummaryHeader(
         },
         endActions = {
             AppIcon(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                imageVector = MiuixIcons.Basic.ArrowRight,
-=======
                 imageVector = MiuixIcons.Symbol.Next.toCachedImageVector(SymbolWeights.Light),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                imageVector = MiuixIcons.Symbol.Next.toCachedImageVector(SymbolWeights.Light),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                imageVector = MiuixIcons.Symbol.Next.toCachedImageVector(SymbolWeights.Light),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                imageVector = MiuixIcons.Symbol.Next.toCachedImageVector(SymbolWeights.Light),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 contentDescription = null,
                 tint = AppSurfaceTokens.onSurfaceVariantActions(),
                 modifier = Modifier

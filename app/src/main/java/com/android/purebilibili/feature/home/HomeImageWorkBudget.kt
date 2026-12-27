@@ -71,50 +71,6 @@ internal fun rememberHomeCardAuxiliaryWorkAllowedState(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-/** 普通封面请求仅覆盖可见范围；离屏封面由可取消的串行预加载入口处理。 */
-internal fun resolveHomeCoverLoadRange(
-    firstVisibleVideoIndex: Int?,
-    lastVisibleVideoIndex: Int?,
-    itemCount: Int,
-): IntRange? {
-    val first = firstVisibleVideoIndex ?: return null
-    val last = lastVisibleVideoIndex ?: return null
-    if (itemCount <= 0 || first !in 0 until itemCount || last !in first until itemCount) return null
-    return first..last
-}
-=======
 /** 瀑布流的可见项可能不连续，首尾下标只用于定位预取边界。 */
 internal fun homeCoverInViewport(visibleKeys: State<Set<Any>>, key: String): State<Boolean> =
     derivedStateOf { key in visibleKeys.value }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-/** 瀑布流的可见项可能不连续，首尾下标只用于定位预取边界。 */
-internal fun homeCoverInViewport(visibleKeys: State<Set<Any>>, key: String): State<Boolean> =
-    derivedStateOf { key in visibleKeys.value }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-/** 瀑布流的可见项可能不连续，首尾下标只用于定位预取边界。 */
-internal fun homeCoverInViewport(visibleKeys: State<Set<Any>>, key: String): State<Boolean> =
-    derivedStateOf { key in visibleKeys.value }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-/** 瀑布流的可见项可能不连续，首尾下标只用于定位预取边界。 */
-internal fun homeCoverInViewport(visibleKeys: State<Set<Any>>, key: String): State<Boolean> =
-    derivedStateOf { key in visibleKeys.value }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-/** 瀑布流的可见项可能不连续，首尾下标只用于定位预取边界。 */
-internal fun homeCoverInViewport(visibleKeys: State<Set<Any>>, key: String): State<Boolean> =
-    derivedStateOf { key in visibleKeys.value }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-/** 瀑布流的可见项可能不连续，首尾下标只用于定位预取边界。 */
-internal fun homeCoverInViewport(visibleKeys: State<Set<Any>>, key: String): State<Boolean> =
-    derivedStateOf { key in visibleKeys.value }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

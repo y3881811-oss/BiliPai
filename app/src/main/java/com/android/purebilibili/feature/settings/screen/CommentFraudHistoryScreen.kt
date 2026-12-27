@@ -32,34 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.android.purebilibili.core.database.entity.CommentFraudRecord
 import com.android.purebilibili.core.theme.*
 import com.android.purebilibili.core.ui.AppAlertDialog
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -71,34 +44,7 @@ import com.android.purebilibili.data.repository.CommentFraudRepository
 import com.android.purebilibili.feature.settings.SettingsIconRole
 import com.android.purebilibili.feature.settings.rememberSettingsSemanticIcon
 import com.android.purebilibili.feature.settings.rememberSettingsVector
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.settings.ui.LocalSettingsTopContentPadding
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.settings.ui.SettingsPageScaffold
 import com.android.purebilibili.feature.settings.ui.settingsScrollContentPadding
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -111,30 +57,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 import com.android.purebilibili.core.ui.AppStatusPillBus
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogActionTone
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -167,54 +90,11 @@ fun CommentFraudHistoryScreen(
     var compatibleExport by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
     var recordToDeleteOnBili by remember { mutableStateOf<CommentFraudRecord?>(null) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var recheckingRpid by remember { mutableStateOf<Long?>(null) }
-
-    // 导入选择器
-    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var recordToDeleteLocally by remember { mutableStateOf<CommentFraudRecord?>(null) }
     var recheckingRpid by remember { mutableStateOf<Long?>(null) }
 
     // 导入选择器
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (uri != null) {
             scope.launch {
                 try {
@@ -281,35 +161,7 @@ fun CommentFraudHistoryScreen(
             bottomContentPadding = bottomPadding,
             scrollHost = com.android.purebilibili.feature.settings.SettingsPageScrollHost.External,
             actions = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppIconButton(onClick = { importLauncher.launch("application/json") }) {
-=======
                 AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppIconButton(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppIcon(rememberSettingsVector(R.drawable.ph_file_arrow_down_24, R.drawable.ms_file_download_24), contentDescription = stringResource(R.string.w8s_cf_import_desc), tint = AppContentColors.primaryText())
                 }
                 AppIconButton(enabled = loadedRecords != null, onClick = {
@@ -324,52 +176,10 @@ fun CommentFraudHistoryScreen(
                 }
             }
         ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            Column(Modifier.fillMaxSize()) {
-                if (archiveMode) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val topInset = LocalSettingsTopContentPadding.current
             Column(Modifier.fillMaxSize()) {
                 if (archiveMode) {
                     Column(Modifier.fillMaxWidth().padding(top = topInset, start = 16.dp, end = 16.dp)) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         AppText(stringResource(R.string.w8s_cf_auto_save_hint), style = MaterialTheme.typography.bodySmall)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -427,27 +237,6 @@ fun CommentFraudHistoryScreen(
                     LazyColumn(
                         state = rememberStatusBarLazyListState(),
                         modifier = Modifier.fillMaxSize(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        contentPadding = settingsScrollContentPadding(extraHorizontal = 16.dp, extraVertical = 12.dp),
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         contentPadding = if (archiveMode) {
                             PaddingValues(
                                 start = 16.dp,
@@ -462,25 +251,6 @@ fun CommentFraudHistoryScreen(
                                 extraBottom = bottomPadding,
                             )
                         },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(records, key = { it.rpid }) { record ->
@@ -489,34 +259,6 @@ fun CommentFraudHistoryScreen(
                                     record = record,
                                     isRechecking = recheckingRpid == record.rpid,
                                     onRecheck = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                        scope.launch {
-                                            recheckingRpid = record.rpid
-                                            val res = CommentFraudRepository.recheckRecord(record)
-                                            recheckingRpid = null
-                                            res.onSuccess { status ->
-                                                AppStatusPillBus.showOrToast(context, context.getString(R.string.w8s_cf_check_done, status))
-                                            }.onFailure {
-                                                AppStatusPillBus.showOrToast(context, context.getString(R.string.w8s_cf_check_failed, it.toUserFriendlyMessage(context.getString(R.string.w8s_cf_try_later))))
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         if (recheckingRpid != null) return@CommentFraudItemCard
                                         scope.launch {
                                             recheckingRpid = record.rpid
@@ -531,25 +273,6 @@ fun CommentFraudHistoryScreen(
                                                 if (recheckingRpid == record.rpid) {
                                                     recheckingRpid = null
                                                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             }
                                         }
                                     },
@@ -563,35 +286,7 @@ fun CommentFraudHistoryScreen(
                                         AppStatusPillBus.showOrToast(context, context.getString(R.string.w8s_cf_copied_link))
                                     },
                                     onDeleteLocal = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                        scope.launch { CommentFraudRepository.deleteLocalRecord(record.rpid) }
-=======
                                         recordToDeleteLocally = record
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                                        recordToDeleteLocally = record
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                        recordToDeleteLocally = record
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                        recordToDeleteLocally = record
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                        recordToDeleteLocally = record
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                        recordToDeleteLocally = record
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                        recordToDeleteLocally = record
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     },
                                     onOpenSource = if (archiveMode && onOpenSource != null) {
                                         commentArchiveSourceUrl(record)?.let { url -> { onOpenSource(url) } }
@@ -614,40 +309,6 @@ fun CommentFraudHistoryScreen(
         AppAlertDialog(
             onDismissRequest = { showExportFormat = false },
             title = { AppText(stringResource(R.string.w8s_cf_export_dialog_title)) },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            text = { AppText(stringResource(R.string.w8s_cf_export_dialog_body)) },
-            confirmButton = {
-                AppTextButton(onClick = {
-                    compatibleExport = false
-                    showExportFormat = false
-                    exportLauncher.launch("BiliPai_comments_${System.currentTimeMillis()}.json")
-                }) { AppText(stringResource(R.string.w8s_cf_export_native)) }
-            },
-            dismissButton = {
-                AppTextButton(onClick = {
-                    compatibleExport = true
-                    showExportFormat = false
-                    exportLauncher.launch("reply_${System.currentTimeMillis()}.json")
-                }) { AppText(stringResource(R.string.w8s_cf_export_piliplus)) }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     AppText(stringResource(R.string.w8s_cf_export_dialog_body))
@@ -673,25 +334,6 @@ fun CommentFraudHistoryScreen(
                 AppDialogAction(onClick = { showExportFormat = false }) {
                     AppText(stringResource(R.string.w8s_action_cancel))
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
         )
     }
@@ -702,71 +344,12 @@ fun CommentFraudHistoryScreen(
             title = { AppText(stringResource(R.string.w8s_cf_clear_title), fontWeight = FontWeight.Bold) },
             text = { AppText(stringResource(R.string.w8s_cf_clear_body)) },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(
-=======
                 AppDialogAction(
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                AppDialogAction(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         scope.launch { CommentFraudRepository.clearAllRecords() }
                         showClearDialog = false
                     },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppContentColors.error())
-                ) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
-            },
-            dismissButton = {
-                AppTextButton(onClick = { showClearDialog = false }) { AppText(stringResource(R.string.w8s_action_cancel)) }
-=======
-                ) { AppText(stringResource(R.string.w8s_cf_clear_confirm), color = AppContentColors.error()) }
-=======
                  tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                 tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_clear_confirm)) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
             dismissButton = {
                 AppDialogAction(onClick = { showClearDialog = false }) { AppText(stringResource(R.string.w8s_action_cancel)) }
@@ -785,48 +368,10 @@ fun CommentFraudHistoryScreen(
                         scope.launch { CommentFraudRepository.deleteLocalRecord(record.rpid) }
                         recordToDeleteLocally = null
                     },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                ) { AppText(stringResource(R.string.w8s_cf_remove_record), color = AppContentColors.error()) }
-            },
-            dismissButton = {
-                AppDialogAction(onClick = { recordToDeleteLocally = null }) { AppText(stringResource(R.string.w8s_action_cancel)) }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                  tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_remove_record)) }
             },
             dismissButton = {
                 AppDialogAction(onClick = { recordToDeleteLocally = null }) { AppText(stringResource(R.string.w8s_action_cancel)) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         )
     }
@@ -837,35 +382,7 @@ fun CommentFraudHistoryScreen(
             title = { AppText(stringResource(R.string.w8s_cf_delete_title), fontWeight = FontWeight.Bold, color = AppContentColors.error()) },
             text = { AppText(stringResource(R.string.w8s_cf_delete_body)) },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(
-=======
                 AppDialogAction(
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                AppDialogAction(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         scope.launch {
                             if (TokenManager.accountIdentity.value.mid != record.uid) {
@@ -881,55 +398,10 @@ fun CommentFraudHistoryScreen(
                         }
                         recordToDeleteOnBili = null
                     },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppContentColors.error())
-                ) { AppText(stringResource(R.string.w8s_cf_delete_permanently)) }
-            },
-            dismissButton = {
-                AppTextButton(onClick = { recordToDeleteOnBili = null }) { AppText(stringResource(R.string.w8s_action_cancel)) }
-=======
-                ) { AppText(stringResource(R.string.w8s_cf_delete_permanently), color = AppContentColors.error()) }
-            },
-            dismissButton = {
-                AppDialogAction(onClick = { recordToDeleteOnBili = null }) { AppText(stringResource(R.string.w8s_action_cancel)) }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                  tone = AppDialogActionTone.DESTRUCTIVE) { AppText(stringResource(R.string.w8s_cf_delete_permanently)) }
             },
             dismissButton = {
                 AppDialogAction(onClick = { recordToDeleteOnBili = null }) { AppText(stringResource(R.string.w8s_action_cancel)) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         )
     }
@@ -1068,27 +540,6 @@ private fun CommentFraudItemCard(
                     }
 
                     record.initial_status?.let {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        val initLabel = CommentFraudRecord.parseStatus(it).name
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val initStatus = CommentFraudRecord.parseStatus(it)
                         val initLabel = stringResource(when (initStatus) {
                             CommentFraudStatus.NORMAL -> R.string.w8s_cf_status_normal
@@ -1098,25 +549,6 @@ private fun CommentFraudItemCard(
                             CommentFraudStatus.UNDER_REVIEW -> R.string.w8s_cf_status_review
                             CommentFraudStatus.UNKNOWN -> R.string.w8s_cf_status_unknown
                         })
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         DetailRow(label = stringResource(R.string.w8s_cf_detail_init_status), value = initLabel)
                     }
 

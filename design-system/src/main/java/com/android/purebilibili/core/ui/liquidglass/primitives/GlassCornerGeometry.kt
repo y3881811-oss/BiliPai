@@ -163,17 +163,6 @@ internal class GlassCornerGeometry(
         val scratch = scratchSlot.exchange(null) ?: SquirclePathScratch()
         try {
             path.moveTo(tl.width, 0f)
-<<<<<<< HEAD
-            path.lineTo(w - tr.width, 0f)
-            path.addCorner(tr, ox = w, oy = 0f, sx = -tr.width, sy = tr.height, horizontalFirst = true, scratch)
-            if (pull != null && pull.depth < 0f) path.addPulledSide(w, pull, pull.halfSpan)
-            path.lineTo(w, h - br.height)
-            path.addCorner(br, ox = w, oy = h, sx = -br.width, sy = -br.height, horizontalFirst = false, scratch)
-            path.lineTo(bl.width, h)
-            path.addCorner(bl, ox = 0f, oy = h, sx = bl.width, sy = -bl.height, horizontalFirst = true, scratch)
-            if (pull != null && pull.depth > 0f) path.addPulledSide(0f, pull, -pull.halfSpan)
-            path.lineTo(0f, tl.height)
-=======
             if (w - tr.width > tl.width) path.lineTo(w - tr.width, 0f)
             path.addCorner(tr, ox = w, oy = 0f, sx = -tr.width, sy = tr.height, horizontalFirst = true, scratch)
             if (pull != null && pull.depth < 0f) path.addPulledSide(w, pull, pull.halfSpan)
@@ -183,7 +172,6 @@ internal class GlassCornerGeometry(
             path.addCorner(bl, ox = 0f, oy = h, sx = bl.width, sy = -bl.height, horizontalFirst = true, scratch)
             if (pull != null && pull.depth > 0f) path.addPulledSide(0f, pull, -pull.halfSpan)
             if (tl.height < h - bl.height) path.lineTo(0f, tl.height)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             path.addCorner(tl, ox = 0f, oy = 0f, sx = tl.width, sy = tl.height, horizontalFirst = false, scratch)
             path.close()
         } finally {

@@ -1,12 +1,5 @@
 package com.android.purebilibili.core.ui.components
 
-<<<<<<< HEAD
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.WindowInsets
-=======
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,7 +18,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.input.pointer.pointerInput
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
@@ -125,16 +117,6 @@ fun AppPlatformNavigationBar(
     defaultWindowInsetsPadding: Boolean = true,
     mode: AppPlatformNavigationBarDisplayMode = AppPlatformNavigationBarDisplayMode.ICON_AND_TEXT,
     content: @Composable RowScope.() -> Unit,
-<<<<<<< HEAD
-) = MiuixNavigationBar(
-    modifier = modifier.focusGroup(),
-    color = color,
-    showDivider = showDivider,
-    defaultWindowInsetsPadding = defaultWindowInsetsPadding,
-    mode = mode.toMiuixDisplayMode(),
-    content = content,
-)
-=======
 ) {
     // Miuix 0.9.5-rc06 的 NavigationBar 在 defaultWindowInsetsPadding = true 时内部硬编码了
     // 24.dp 最低底部留白（NavigationBarMinimumBottomPadding），导致用户关闭系统小横条后
@@ -180,7 +162,6 @@ fun AppPlatformNavigationBar(
         }
     }
 }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 fun RowScope.AppPlatformNavigationBarItem(

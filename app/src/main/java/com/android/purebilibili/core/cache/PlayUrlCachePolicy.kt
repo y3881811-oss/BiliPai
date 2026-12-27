@@ -8,26 +8,11 @@ internal fun resolvePlayUrlCacheExpiresAt(
     urls: List<String>,
     safetyMarginMs: Long = 30_000L
 ): Long {
-<<<<<<< HEAD
-    val deadlineMs = urls.mapNotNull { url ->
-        runCatching {
-            URI(url).rawQuery?.split('&')?.firstNotNullOfOrNull { parameter ->
-                if (parameter.substringBefore('=') != "deadline") return@firstNotNullOfOrNull null
-                parameter.substringAfter('=', "").toLongOrNull()
-                    ?.takeIf { it in 1L..(Long.MAX_VALUE / 1000L) }
-                    ?.times(1000L)
-            }
-        }.getOrNull()
-    }.minOrNull()
-=======
     val deadlineMs = resolvePlayUrlDeadlineMs(urls)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val maxExpiresAtMs = timestampMs + maxAgeMs
     return if (deadlineMs == null) maxExpiresAtMs
     else minOf(maxExpiresAtMs, deadlineMs - safetyMarginMs)
 }
-<<<<<<< HEAD
-=======
 
 /** 签名地址的 deadline 已过：此时的 403 是地址过期，应直接重取 playurl 而不是换线。 */
 internal fun isPlayUrlDeadlineExpired(
@@ -48,4 +33,3 @@ private fun resolvePlayUrlDeadlineMs(urls: List<String>): Long? = urls.mapNotNul
         }
     }.getOrNull()
 }.minOrNull()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

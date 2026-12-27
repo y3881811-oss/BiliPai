@@ -16,38 +16,6 @@ class AppGlassPopupMotionTest {
     private val anchor = Rect(300f, 240f, 360f, 300f)
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun outlineReusesGeometryAcrossMaterialChangesAndInvalidatesWhenBoundsMove() {
-        val cache = PopupSurfaceOutlineCache()
-        val frame = AppGlassPopupFrame(card, 24f, 1f, 1f, 0f)
-        val outline = cache.outline(frame, Offset.Zero, 1f)
-        val materialChanged = frame.copy(
-            contentAlpha = 0.5f, contentBlur = 4f, materialProgress = 0.6f,
-        )
-        assertSame(outline, cache.outline(materialChanged, Offset.Zero, 1f))
-        val moved = materialChanged.copy(rect = card.translate(Offset(10f, 0f)))
-        val movedOutline = cache.outline(moved, Offset.Zero, 1f)
-        assertNotSame(outline, movedOutline)
-        assertEquals(moved.rect.left, (movedOutline as androidx.compose.ui.graphics.Outline.Rounded).roundRect.left)
-        assertEquals(moved.rect.right, movedOutline.roundRect.right)
-    }
-
-    @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun popupReusesGeometryAcrossMaterialChangesAndInvalidatesWhenBoundsMove() {
         val cache = PopupSurfaceOutlineCache()
         val frame = AppGlassPopupFrame(card, 24f, 1f, 1f, 0f)
@@ -64,10 +32,6 @@ class AppGlassPopupMotionTest {
     }
 
     @Test
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun gpuSdfMetaballLensSpecMapsQualityTiersAndSoftShadowCleanly() {
         val frame = AppGlassPopupFrame(
             rect = card,
@@ -94,16 +58,8 @@ class AppGlassPopupMotionTest {
             shouldDrawLens = true,
             qualityTier = com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier.T3_FULL,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         assertEquals(fullSpec.primaryBounds, fullSpec.popupContour?.body)
         assertEquals(fullSpec.sourceBounds, fullSpec.popupContour?.source)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(fullSpec.primaryBounds, fullSpec.popupContour?.body)
-        assertEquals(fullSpec.sourceBounds, fullSpec.popupContour?.source)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(18f, fullSpec.smoothBlendPx, 0.001f)
         assertEquals(12f, fullSpec.refractionHeightPx, 0.001f)
         assertEquals(16f, fullSpec.refractionAmountPx, 0.001f)
@@ -132,22 +88,6 @@ class AppGlassPopupMotionTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun anchoredOpeningStartsAsACapsuleAtTheControl() {
         val frame = AppGlassPopupMotion.opening(0f, card, anchor, 24f)
         assertEquals(anchor.center, frame.rect.center)
@@ -302,18 +242,6 @@ class AppGlassPopupMotionTest {
     fun unionConnectsNearbySurfacesWithoutFillingADistantGap() {
         val frame = AppGlassPopupFrame(Rect(0f, 0f, 60f, 60f), 30f, 1f, 1f, 0f,
             sourceRect = Rect(70f, 0f, 130f, 60f), surfaceBlend = 28f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertTrue(popupSurfaceDistance(65f, 30f, frame) < 0f)
-        assertTrue(popupSurfaceDistance(65f, -30f, frame) > 0f)
-        val separated = frame.copy(sourceRect = Rect(140f, 0f, 200f, 60f))
-        assertTrue(popupSurfaceDistance(100f, 30f, separated) > 0f)
-        val translated = frame.copy(rect = frame.rect.translate(Offset(-200f, -80f)),
-            sourceRect = frame.sourceRect!!.translate(Offset(-200f, -80f)))
-        assertEquals(popupSurfaceDistance(65f, 30f, frame), popupSurfaceDistance(-135f, -50f, translated))
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(frame.popupContour(Offset.Zero).distance(65f, 30f) < 0f)
         assertTrue(frame.popupContour(Offset.Zero).distance(65f, -30f) > 0f)
         val separated = frame.copy(sourceRect = Rect(140f, 0f, 200f, 60f))
@@ -334,10 +262,6 @@ class AppGlassPopupMotionTest {
         assertTrue(single.distance(anchor.center.x, anchor.center.y) > 0f)
         assertEquals(pair.distance(66f, 328f), single.distance(66f, 328f), 0.001f)
         assertEquals(0f, single.distance(card.center.x, card.top), 0.001f)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

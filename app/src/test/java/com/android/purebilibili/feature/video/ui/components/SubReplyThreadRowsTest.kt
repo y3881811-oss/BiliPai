@@ -1,17 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.unit.dp
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.unit.dp
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.unit.dp
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.model.response.ReplyItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -59,14 +48,6 @@ class SubReplyThreadRowsTest {
         assertEquals(listOf(30L, 40L), rows.subList(2, 4).map { row ->
             row.parentSourceIndex?.let { links[it].replyId }
         })
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(listOf(false, false, false, false, false), rows.map { it.hasNextDeepBranchReply() })
     }
 
@@ -97,13 +78,6 @@ class SubReplyThreadRowsTest {
         assertEquals(3, resolveMaxSubReplyThreadIndent(520.dp))
         assertEquals(4, resolveMaxSubReplyThreadIndent(680.dp))
         assertEquals(5, resolveMaxSubReplyThreadIndent(840.dp))
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

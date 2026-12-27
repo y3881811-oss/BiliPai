@@ -12,30 +12,7 @@ internal data class HomeFeedVideoResponse(
     val notice: String? = null,
     val startupFeedKey: HomeStartupFeedKey? = null,
     val succeededSources: Set<HomeFeedSource> = emptySet(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val nextSourceCursors: Map<HomeFeedSource, Int> = emptyMap(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 /** 仅选择视频信息流接口，不持有页面状态、请求协程或账号缓存。 */
@@ -45,30 +22,7 @@ internal suspend fun loadHomeFeedVideos(
     pageToFetch: Int,
     recommendRequestIndex: Int,
     recommendSourceCursors: HomeFeedSourceCursors = HomeFeedSourceCursors(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     columns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    columns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    columns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    columns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    columns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    columns: Int = com.android.purebilibili.data.repository.DEFAULT_HOME_FEED_COLUMNS,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     refreshCount: Int = com.android.purebilibili.core.store.DEFAULT_HOME_REFRESH_COUNT,
     isLoadMore: Boolean,
     isManualRefresh: Boolean,
@@ -78,73 +32,16 @@ internal suspend fun loadHomeFeedVideos(
         return VideoRepository.getHomeFeed(
             idx = recommendRequestIndex,
             refreshCount = com.android.purebilibili.core.store.normalizeHomeRefreshCount(refreshCount),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             columns = columns,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            columns = columns,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            columns = columns,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            columns = columns,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            columns = columns,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            columns = columns,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             flush = resolveHomeFeedFlush(isLoadMore, isManualRefresh),
             hdFeedIndex = pageToFetch - 1,
             sourceCursors = if (isInitialLoad) HomeFeedSourceCursors() else recommendSourceCursors,
             allowPreload = isInitialLoad,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        ).map { HomeFeedVideoResponse(it.videos, it.notice, it.startupFeedKey, it.succeededSources) }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ).map {
             HomeFeedVideoResponse(
                 it.videos, it.notice, it.startupFeedKey, it.succeededSources, it.nextSourceCursors
             )
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val videos = if (category == HomeCategory.POPULAR) {
         when (popularSubCategory) {

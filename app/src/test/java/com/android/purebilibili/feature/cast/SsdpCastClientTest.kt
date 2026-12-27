@@ -1,18 +1,13 @@
 package com.android.purebilibili.feature.cast
 
 import org.junit.Assert.assertEquals
-<<<<<<< HEAD
-=======
 import org.junit.Assert.assertFalse
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SsdpCastClientTest {
-<<<<<<< HEAD
-=======
     @Test
     fun preparedAndPausedSessionsSurviveTransientStops() {
         val monitor = CastTransportMonitor()
@@ -37,7 +32,6 @@ class SsdpCastClientTest {
         assertTrue(empty.ended("NO_MEDIA_PRESENT", false, 1000))
     }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `device URLBase resolves relative control paths`() {

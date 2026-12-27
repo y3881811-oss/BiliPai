@@ -2,36 +2,8 @@ package com.android.purebilibili.navigation3.predictiveback
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
@@ -40,30 +12,7 @@ import top.yukonga.miuix.kmp.nav.transition.NavGesture
 import top.yukonga.miuix.kmp.nav.transition.NavRole
 import top.yukonga.miuix.kmp.nav.transition.NavSettle
 import top.yukonga.miuix.kmp.nav.transition.NavSettlePhase
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import top.yukonga.miuix.kmp.nav.transition.NavSettleSpec
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.nav.transition.NavSwipeEdge
 import top.yukonga.miuix.kmp.nav.transition.NavTransitionScope
 import top.yukonga.miuix.kmp.nav.transition.NavTransitions
@@ -82,14 +31,6 @@ class BiliPaiMiuixNavTransitionTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun coveredPageBlurUsesFineContinuousStepsDownToOnePixelBeforeFading() {
         val mid = resolveMiuixNavCoveredBlurFrame(
             progress = 26.5f / 54f,
@@ -118,13 +59,6 @@ class BiliPaiMiuixNavTransitionTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun blurWrapperPreservesEachStylesSettleTiming() {
         val styles = listOf(
             BiliPaiPredictiveBackAnimationStyle.AOSP to AospNavTransition,
@@ -181,23 +115,6 @@ class BiliPaiMiuixNavTransitionTest {
         }
         assertEquals(0.5f, wrapped.scrimFraction(scope), 0.0001f)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun pagePresetClippingAvoidsAsymmetricLeadingClipOnVerticalLeftAndFadeStyles() {
@@ -233,20 +150,4 @@ class BiliPaiMiuixNavTransitionTest {
         val commit = transition.motion.commit as NavSettleSpec.Tween
         assertEquals(SCALE_COMMIT_DURATION_MILLIS, commit.durationMillis)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

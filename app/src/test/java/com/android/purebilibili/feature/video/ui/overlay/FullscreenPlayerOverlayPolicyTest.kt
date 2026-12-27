@@ -179,8 +179,6 @@ class FullscreenPlayerOverlayPolicyTest {
             )
         )
     }
-<<<<<<< HEAD
-=======
 
     @Test
     fun waitForLandscapeRotation_skipsOnLargeScreenApi36MultiWindowTabletopAndTimeout() {
@@ -245,5 +243,4 @@ class FullscreenPlayerOverlayPolicyTest {
             )
         )
     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

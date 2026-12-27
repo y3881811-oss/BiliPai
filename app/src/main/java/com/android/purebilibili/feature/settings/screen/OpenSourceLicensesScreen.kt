@@ -407,68 +407,15 @@ fun LicenseCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val wallpaperVisible = com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible.current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppSurface(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 8.dp)
             .clip(AppShapes.container(ContainerLevel.Card))
             .clickable(onClick = onClick),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        color = AppSurfaceTokens.cardContainer(),
-        shadowElevation = 1.dp
-=======
         color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
         shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
-        shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
-        shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
-        shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
-        shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        color = com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor(),
-        shadowElevation = if (wallpaperVisible) 0.dp else 1.dp
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Row(
             modifier = Modifier

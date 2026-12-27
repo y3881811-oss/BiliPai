@@ -109,32 +109,10 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 
 // 声明 DataStore 扩展属性
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal val Context.settingsDataStore by preferencesDataStore(name = "settings_prefs")
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal val Context.settingsDataStore by preferencesDataStore(
     name = "settings_prefs",
     produceMigrations = { listOf(LegacyAssistantPreferences) },
 )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 object SettingsManager {
     const val DEFAULT_AUTO_CACHE_CLEAR_THRESHOLD_GB = 5
@@ -193,14 +171,7 @@ object SettingsManager {
     internal val KEY_LIQUID_GLASS_SCENES_DISABLED = intPreferencesKey("liquid_glass_scenes_disabled")
     internal val KEY_HAPTIC_SCENES_DISABLED = intPreferencesKey("haptic_scenes_disabled")
     internal val KEY_HAPTIC_FEEDBACK_ENABLED = booleanPreferencesKey("haptic_feedback_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     internal val KEY_OFFICIAL_VIBRATION_TRACK_ENABLED = booleanPreferencesKey("official_vibration_track_enabled")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_OFFICIAL_VIBRATION_TRACK_ENABLED = booleanPreferencesKey("official_vibration_track_enabled")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_HAPTIC_TEXTURE = stringPreferencesKey("haptic_texture")
     internal val KEY_GLOBAL_TEXT_TAP_COPY_ENABLED =
         booleanPreferencesKey("global_text_tap_copy_enabled")
@@ -242,51 +213,9 @@ object SettingsManager {
         floatPreferencesKey("long_press_speed_hint_scale")
     private val KEY_LONG_PRESS_SPEED_HINT_ALPHA =
         floatPreferencesKey("long_press_speed_hint_alpha")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    private val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
-=======
     internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
         booleanPreferencesKey("two_finger_vertical_speed_enabled")
     internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED =
-        booleanPreferencesKey("two_finger_vertical_speed_enabled")
-    internal val KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED =
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         booleanPreferencesKey("two_finger_horizontal_speed_enabled")
     private val KEY_HI_RES_LONG_PRESS_COMPAT_HINT_SHOWN =
         booleanPreferencesKey("hi_res_long_press_compat_hint_shown")
@@ -301,55 +230,11 @@ object SettingsManager {
     internal val KEY_REMEMBER_LAST_PLAYBACK_SPEED = booleanPreferencesKey("remember_last_playback_speed")
     private val KEY_LAST_PLAYBACK_SPEED = floatPreferencesKey("last_playback_speed")
     internal val KEY_THEME_COLOR_INDEX = intPreferencesKey("theme_color_index")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_APP_FONT_SIZE_PRESET = intPreferencesKey("app_font_size_preset")
-private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
-    private val KEY_APP_FONT_FILE_NAME = stringPreferencesKey("app_font_file_name")
-    private val KEY_APP_FONT_DISPLAY_NAME = stringPreferencesKey("app_font_display_name")
-    private val KEY_APP_UI_SCALE_PRESET = intPreferencesKey("app_ui_scale_preset")
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_APP_FONT_SIZE_PRESET = intPreferencesKey("app_font_size_preset")
 private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     private val KEY_APP_FONT_FILE_NAME = stringPreferencesKey("app_font_file_name")
     private val KEY_APP_FONT_DISPLAY_NAME = stringPreferencesKey("app_font_display_name")
     internal val KEY_APP_UI_SCALE_PRESET = intPreferencesKey("app_ui_scale_preset")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val KEY_APP_DPI_OVERRIDE_PERCENT = intPreferencesKey("app_dpi_override_percent")
     //  [新增] 应用图标 Key (Blue, Red, Green...)
     internal val KEY_APP_ICON = androidx.datastore.preferences.core.stringPreferencesKey("app_icon_key")
@@ -379,89 +264,14 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     //  搜索结果页分类栏顺序（SearchType.value 逗号分隔）
     private val KEY_SEARCH_FILTER_TAB_ORDER = stringPreferencesKey("search_filter_tab_order")
     internal val KEY_DYNAMIC_TAB_VISIBLE_TABS = stringPreferencesKey("dynamic_tab_visible_tabs")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_DYNAMIC_TAB_ORDER = stringPreferencesKey("dynamic_tab_order")
-    private val KEY_LOUDNESS_NORMALIZATION_ENABLED = booleanPreferencesKey("loudness_normalization_enabled")
-    private val KEY_SLEEP_TIMER_FADE_OUT_ENABLED = booleanPreferencesKey("sleep_timer_fade_out_enabled")
-    private val KEY_SLEEP_TIMER_FADE_DURATION_SEC = intPreferencesKey("sleep_timer_fade_duration_sec")
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_DYNAMIC_TAB_ORDER = stringPreferencesKey("dynamic_tab_order")
     internal val KEY_LOUDNESS_NORMALIZATION_ENABLED = booleanPreferencesKey("loudness_normalization_enabled")
     internal val KEY_SLEEP_TIMER_FADE_OUT_ENABLED = booleanPreferencesKey("sleep_timer_fade_out_enabled")
     internal val KEY_SLEEP_TIMER_FADE_DURATION_SEC = intPreferencesKey("sleep_timer_fade_duration_sec")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val KEY_SLEEP_REMINDER_ENABLED = booleanPreferencesKey("sleep_reminder_enabled")
     private val KEY_SLEEP_REMINDER_BEDTIME_MINUTES = intPreferencesKey("sleep_reminder_bedtime_minutes")
     private val KEY_SLEEP_REMINDER_DISMISSED_NIGHT = stringPreferencesKey("sleep_reminder_dismissed_night")
     private val KEY_SETTINGS_RECIPE_GUIDES_ENABLED = booleanPreferencesKey("settings_recipe_guides_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_FOCUS_VIEWING_HIDE_STATS_ENABLED = booleanPreferencesKey("focus_viewing_hide_stats_enabled")
-    private val KEY_AUDIO_SPECTRUM_ENABLED = booleanPreferencesKey("audio_spectrum_enabled")
-    private val KEY_STARTUP_AUTO_PLAY_ENABLED = booleanPreferencesKey("startup_auto_play_enabled")
-    internal val KEY_DYNAMIC_IMAGE_PREVIEW_TEXT_VISIBLE =
-        booleanPreferencesKey("dynamic_image_preview_text_visible")
-    private val KEY_DYNAMIC_DETAIL_IMAGE_LAYOUT = intPreferencesKey("dynamic_detail_image_layout")
-=======
-    internal val KEY_FOCUS_VIEWING_HIDE_STATS_ENABLED = booleanPreferencesKey("focus_viewing_hide_stats_enabled")
-    internal val KEY_AUDIO_SPECTRUM_ENABLED = booleanPreferencesKey("audio_spectrum_enabled")
-    private val KEY_STARTUP_AUTO_PLAY_ENABLED = booleanPreferencesKey("startup_auto_play_enabled")
-    internal val KEY_DYNAMIC_IMAGE_PREVIEW_TEXT_VISIBLE =
-        booleanPreferencesKey("dynamic_image_preview_text_visible")
-    internal val KEY_DYNAMIC_DETAIL_IMAGE_LAYOUT = intPreferencesKey("dynamic_detail_image_layout")
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_FOCUS_VIEWING_HIDE_STATS_ENABLED = booleanPreferencesKey("focus_viewing_hide_stats_enabled")
     internal val KEY_AUDIO_SPECTRUM_ENABLED = booleanPreferencesKey("audio_spectrum_enabled")
     private val KEY_STARTUP_AUTO_PLAY_ENABLED = booleanPreferencesKey("startup_auto_play_enabled")
@@ -469,22 +279,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_DYNAMIC_IMAGE_PREVIEW_TEXT_VISIBLE =
         booleanPreferencesKey("dynamic_image_preview_text_visible")
     internal val KEY_DYNAMIC_DETAIL_IMAGE_LAYOUT = intPreferencesKey("dynamic_detail_image_layout")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_DYNAMIC_TOP_BAR_COLLAPSE_ON_SCROLL =
         booleanPreferencesKey("dynamic_top_bar_collapse_on_scroll")
     private val KEY_DYNAMIC_TOP_ACTIONS_COLLAPSED =
@@ -553,35 +347,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_HOME_SEARCH_LIQUID_GLASS_ENABLED =
         booleanPreferencesKey("home_search_liquid_glass_enabled")
     internal val KEY_BOTTOM_BAR_LIQUID_GLASS_ENABLED = booleanPreferencesKey("bottom_bar_liquid_glass_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
-=======
     internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_BOTTOM_BAR_SEARCH_ENABLED = booleanPreferencesKey("bottom_bar_search_enabled")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // internal 供纯单测校验偏好键的默认值与读写映射，不对外暴露 UI。
     internal val KEY_BOTTOM_BAR_SEARCH_PANEL_ENABLED =
         booleanPreferencesKey("bottom_bar_search_panel_enabled")
@@ -647,50 +413,11 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_CARD_TRANSITION_MOTION_BEZIER_Y1 = floatPreferencesKey("card_transition_motion_bezier_y1")
     internal val KEY_CARD_TRANSITION_MOTION_BEZIER_X2 = floatPreferencesKey("card_transition_motion_bezier_x2")
     internal val KEY_CARD_TRANSITION_MOTION_BEZIER_Y2 = floatPreferencesKey("card_transition_motion_bezier_y2")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_CARD_TRANSITION_MOTION_RETURN_BEZIER = stringPreferencesKey("card_transition_motion_return_bezier")
     internal val KEY_CARD_TRANSITION_MOTION_SPRING_ENABLED = booleanPreferencesKey("card_transition_motion_spring_enabled")
     internal val KEY_CARD_TRANSITION_MOTION_SPRING_DAMPING = floatPreferencesKey("card_transition_motion_spring_damping")
     internal val KEY_CARD_TRANSITION_MOTION_SPRING_STIFFNESS = floatPreferencesKey("card_transition_motion_spring_stiffness")
     internal val KEY_CARD_TRANSITION_MOTION_CUSTOM_DRAFT = stringPreferencesKey("card_transition_motion_custom_draft")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_CARD_TRANSITION_MOTION_BLUR_RHYTHM = stringPreferencesKey("card_transition_motion_blur_rhythm")
     internal val KEY_CARD_TRANSITION_MOTION_LARGE_SCREEN_SCALING = booleanPreferencesKey("card_transition_motion_large_screen_scaling")
     internal val KEY_CARD_TRANSITION_SAVED_PRESETS = stringPreferencesKey("card_transition_saved_presets")
@@ -704,36 +431,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     private val KEY_LIVE_SUPER_CHAT_FLASH_ENABLED =
         booleanPreferencesKey("live_super_chat_flash_enabled")
     private val KEY_LIVE_DANMAKU_ENABLED = booleanPreferencesKey("live_danmaku_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     private val KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU =
         booleanPreferencesKey("live_block_image_only_danmaku")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    private val KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU =
-        booleanPreferencesKey("live_block_image_only_danmaku")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    private val KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU =
-        booleanPreferencesKey("live_block_image_only_danmaku")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    private val KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU =
-        booleanPreferencesKey("live_block_image_only_danmaku")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    private val KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU =
-        booleanPreferencesKey("live_block_image_only_danmaku")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private val KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU =
-        booleanPreferencesKey("live_block_image_only_danmaku")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val KEY_LIVE_AUTO_WEAR_MEDAL = booleanPreferencesKey("live_auto_wear_medal")
     internal val KEY_LIVE_AUTO_MINI_PLAYER_ENABLED = booleanPreferencesKey("live_auto_mini_player_enabled")
     private val KEY_LIVE_SUPER_CHAT_PERSISTENT =
@@ -783,16 +482,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_HOME_WALLPAPER_SCALE_TABLET = floatPreferencesKey("home_wallpaper_scale_tablet")
     internal val KEY_HOME_WALLPAPER_OFFSET_X_TABLET = floatPreferencesKey("home_wallpaper_offset_x_tablet")
     internal val KEY_HOME_WALLPAPER_OFFSET_Y_TABLET = floatPreferencesKey("home_wallpaper_offset_y_tablet")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    internal val KEY_HOME_WALLPAPER_EFFECT_MODE = intPreferencesKey("home_wallpaper_effect_mode")
-    internal val KEY_HOME_WALLPAPER_EFFECT_SCOPE = intPreferencesKey("home_wallpaper_effect_scope")
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_HOME_WALLPAPER_DARK_URI = stringPreferencesKey("home_wallpaper_dark_uri")
     internal val KEY_HOME_WALLPAPER_DARK_SCALE_MOBILE = floatPreferencesKey("home_wallpaper_dark_scale_mobile")
     internal val KEY_HOME_WALLPAPER_DARK_OFFSET_X_MOBILE = floatPreferencesKey("home_wallpaper_dark_offset_x_mobile")
@@ -804,13 +493,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_HOME_WALLPAPER_EFFECT_SCOPE = intPreferencesKey("home_wallpaper_effect_scope")
     internal val KEY_HOME_WALLPAPER_CUSTOM_BLUR_DP = floatPreferencesKey("home_wallpaper_custom_blur_dp")
     internal val KEY_HOME_WALLPAPER_DIM_PERCENT = intPreferencesKey("home_wallpaper_dim_percent")
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_HOME_UP_BADGES_VISIBLE = booleanPreferencesKey("home_up_badges_visible")
     internal val KEY_HOME_REFRESH_TIP_VISIBLE = booleanPreferencesKey("home_refresh_tip_visible")
     internal val KEY_REFRESH_LOCATOR_BUTTON_VISIBLE = booleanPreferencesKey("refresh_locator_button_visible")
@@ -857,51 +539,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         floatPreferencesKey("liquid_glass_chromatic_aberration")
     internal val KEY_LIQUID_GLASS_CONTENT_DISTORTION =
         floatPreferencesKey("liquid_glass_content_distortion")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    private val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
-=======
     internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
         booleanPreferencesKey("progressive_top_blur_enabled")
     internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
-        booleanPreferencesKey("progressive_top_blur_enabled")
-    internal val KEY_PROGRESSIVE_TOP_FADE_ENABLED =
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         booleanPreferencesKey("progressive_top_fade_enabled")
     //  [新增] 底栏自定义 - 顺序和可见性
     internal val KEY_BOTTOM_BAR_ORDER = stringPreferencesKey("bottom_bar_order")  // 逗号分隔的项目顺序
@@ -927,21 +567,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         booleanPreferencesKey("detailed_comment_time_enabled")
     private val KEY_COMMENT_REPLY_PREVIEW_VISIBLE =
         booleanPreferencesKey("comment_reply_preview_visible")
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_COMMENT_HIDE_SEARCH_KEYWORDS =
-        booleanPreferencesKey("comment_hide_search_keywords")
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_COMMENT_HIDE_SEARCH_KEYWORDS =
         booleanPreferencesKey("comment_hide_search_keywords")
     internal val KEY_COMMENT_PICTURE_BADGE_ENABLED =
         booleanPreferencesKey("comment_picture_badge_enabled")
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     /** 偏好的调用方作用域之外落盘专用；进程存续期即作用域生命期。 */
     internal val preferenceWriteScope =
@@ -959,35 +588,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_SUPER_ISLAND_MEDIA_SHARE_ENABLED = booleanPreferencesKey("super_island_media_share_enabled")
     internal val KEY_AUDIO_FOCUS_ENABLED = booleanPreferencesKey("audio_focus_enabled")
     internal val KEY_AUDIO_MODE_AUTO_PIP_ENABLED = booleanPreferencesKey("audio_mode_auto_pip_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
-=======
     internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_AUDIO_NOW_PLAYING_BAR_ENABLED = booleanPreferencesKey("audio_now_playing_bar_enabled")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_AUDIO_NOW_PLAYING_BAR_DELETE_BUTTON = booleanPreferencesKey("audio_now_playing_bar_delete_button")
     private val KEY_AUDIO_NOW_PLAYING_BAR_IMMERSIVE_ENABLED =
         booleanPreferencesKey("audio_now_playing_bar_immersive_enabled")
@@ -1110,15 +711,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             ),
             commonListHeaderCollapseMode = CommonListHeaderCollapseMode.fromValue(
                 preferences[KEY_COMMON_LIST_HEADER_COLLAPSE_MODE]
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    ?: CommonListHeaderCollapseMode.SHOW_AT_TOP_ONLY.value
-=======
                     ?: CommonListHeaderCollapseMode.SHOW_ON_REVERSE_SCROLL.value
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    ?: CommonListHeaderCollapseMode.SHOW_ON_REVERSE_SCROLL.value
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
             isHeaderCollapseEnabled = headerCollapseMode.hasAnyCollapse,
             showPgcTimeline = preferences[KEY_SHOW_PGC_TIMELINE] ?: true,
@@ -1135,31 +728,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                 preferences[KEY_HOME_FEED_CARD_WIDTH_PRESET] ?: HomeFeedCardWidthPreset.AUTO.value
             ),
             homeFeedCardStyle = HomeFeedCardStyle.fromValue(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.CURRENT.value
-=======
                 preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
             singleColumnCardStyle = SingleColumnCardStyle.fromValue(
                 preferences[KEY_SINGLE_COLUMN_CARD_STYLE] ?: SingleColumnCardStyle.HORIZONTAL.value
@@ -1177,31 +746,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             refreshLocatorPositionY = preferences[KEY_REFRESH_LOCATOR_POSITION_Y] ?: 1f,
             homeRefreshUndoVisible = preferences[KEY_HOME_REFRESH_UNDO_VISIBLE] ?: true,
             cardAnimationEnabled = preferences[KEY_CARD_ANIMATION_ENABLED] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: false,
-=======
             cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            cardTransitionEnabled = preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             cardTransitionMethod = CardTransitionMethod.fromStorageValue(preferences[KEY_CARD_TRANSITION_METHOD]),
             cardTransitionMotionConfig = readCardTransitionMotionConfig(preferences),
             cardRemovalDissolveMode = readCardRemovalDissolveMode(preferences),
@@ -1222,40 +767,17 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             homeWallpaperEffectScope = HomeWallpaperEffectScope.fromValue(
                 preferences[KEY_HOME_WALLPAPER_EFFECT_SCOPE] ?: HomeWallpaperEffectScope.DEFAULT.value
             ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             homeWallpaperCustomBlurDp = sanitizeHomeWallpaperCustomBlurDp(
                 preferences[KEY_HOME_WALLPAPER_CUSTOM_BLUR_DP] ?: UNSET_HOME_WALLPAPER_BLUR_DP
             ),
             homeWallpaperDimPercent = sanitizeHomeWallpaperDimPercent(
                 preferences[KEY_HOME_WALLPAPER_DIM_PERCENT] ?: UNSET_HOME_WALLPAPER_DIM_PERCENT
             ),
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             showHomeUpBadges = preferences[KEY_HOME_UP_BADGES_VISIBLE] ?: false,
             showHomeUpAvatars = preferences[KEY_HOME_UP_AVATARS_VISIBLE] ?: false,
             showHomePublishTime = preferences[KEY_HOME_PUBLISH_TIME_VISIBLE] ?: true,
             showFullVideoCardContent = preferences[KEY_FULL_VIDEO_CARD_CONTENT_VISIBLE] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-            videoCardLongPressActionEnabled = preferences[KEY_VIDEO_CARD_LONG_PRESS_ACTION_ENABLED] ?: false,
-=======
             videoCardLongPressActionEnabled = preferences[KEY_VIDEO_CARD_LONG_PRESS_ACTION_ENABLED] ?: true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            videoCardLongPressActionEnabled = preferences[KEY_VIDEO_CARD_LONG_PRESS_ACTION_ENABLED] ?: true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             videoCardOpenUpSpace = preferences[KEY_VIDEO_CARD_OPEN_UP_SPACE] ?: true,
             homeCardDynamicTintEnabled = preferences[KEY_HOME_CARD_DYNAMIC_TINT_ENABLED] ?: false,
             homeCardFixedBlurEnabled = preferences[KEY_HOME_CARD_FIXED_BLUR_ENABLED] ?: false,
@@ -1368,37 +890,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             twoFingerVerticalSpeedEnabled = preferences[KEY_TWO_FINGER_VERTICAL_SPEED_ENABLED] ?: false,
             twoFingerHorizontalSpeedEnabled = preferences[KEY_TWO_FINGER_HORIZONTAL_SPEED_ENABLED] ?: false,
             hiResLongPressCompatHintShown = preferences[KEY_HI_RES_LONG_PRESS_COMPAT_HINT_SHOWN] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            directPortraitStoryEntry = preferences[KEY_AUTO_PORTRAIT_FULLSCREEN] ?: false,
-=======
             videoPageStoryEnabled = preferences[KEY_VIDEO_PAGE_STORY] ?: true,
             directPortraitStoryEntry = isDirectPortraitEntryEnabled(preferences),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            videoPageStoryEnabled = preferences[KEY_VIDEO_PAGE_STORY] ?: true,
-            directPortraitStoryEntry = isDirectPortraitEntryEnabled(preferences),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            videoPageStoryEnabled = preferences[KEY_VIDEO_PAGE_STORY] ?: true,
-            directPortraitStoryEntry = isDirectPortraitEntryEnabled(preferences),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            videoPageStoryEnabled = preferences[KEY_VIDEO_PAGE_STORY] ?: true,
-            directPortraitStoryEntry = isDirectPortraitEntryEnabled(preferences),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            videoPageStoryEnabled = preferences[KEY_VIDEO_PAGE_STORY] ?: true,
-            directPortraitStoryEntry = isDirectPortraitEntryEnabled(preferences),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            videoPageStoryEnabled = preferences[KEY_VIDEO_PAGE_STORY] ?: true,
-            directPortraitStoryEntry = isDirectPortraitEntryEnabled(preferences),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             launchToPortraitFeedOnStartup = preferences[KEY_LAUNCH_TO_PORTRAIT_FEED_ON_STARTUP] ?: false,
             longPressSpeedSlideAdjustEnabled = LongPressSpeedSlideMode.fromStorageValue(
                 raw = preferences[KEY_LONG_PRESS_SPEED_SLIDE_MODE],
@@ -1427,22 +920,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             ),
             pinchZoomSnapAndBadgeEnabled = preferences[KEY_PINCH_ZOOM_SNAP_AND_BADGE_ENABLED] ?: true,
             twoFingerChapterSkipEnabled = preferences[KEY_TWO_FINGER_CHAPTER_SKIP_ENABLED] ?: true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            portraitSwipeDownMinimizeEnabled = preferences[KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED] ?: true
-=======
             portraitSwipeDownMinimizeEnabled = preferences[KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED] ?: true,
             collectionSwipeSwitchEnabled = preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: true
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            portraitSwipeDownMinimizeEnabled = preferences[KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED] ?: true,
-            collectionSwipeSwitchEnabled = preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: true
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            portraitSwipeDownMinimizeEnabled = preferences[KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED] ?: true,
-            collectionSwipeSwitchEnabled = preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: true
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -1501,104 +980,18 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     private const val CACHE_KEY_RESUME_PROMPT_SHOWN = "resume_prompt_shown"
     private const val HI_RES_LONG_PRESS_HINT_CACHE_PREFS = "hi_res_long_press_hint_cache"
     private const val CACHE_KEY_HI_RES_LONG_PRESS_HINT_SHOWN = "hi_res_long_press_hint_shown"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    private const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    private const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
-=======
     internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
     internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
     internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal const val LONG_PRESS_SPEED_LOCK_CACHE_PREFS = "long_press_speed_lock_cache"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED = "long_press_speed_lock_enabled"
-    internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         "long_press_speed_lock_feedback_enabled"
     private const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_HINT_SHOWN = "long_press_speed_lock_hint_shown"
     private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_CLOSE_ENABLED =
         "long_press_speed_hint_close_enabled"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_HIDDEN = "long_press_speed_hint_hidden"
-    private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_SCALE = "long_press_speed_hint_scale"
-    private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_ALPHA = "long_press_speed_hint_alpha"
-    private const val VIDEO_PAGE_STATUS_BAR_CACHE_PREFS = "video_page_status_bar_cache"
-    private const val CACHE_KEY_HIDE_VIDEO_PAGE_STATUS_BAR = "hide_video_page_status_bar"
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal const val CACHE_KEY_LONG_PRESS_SPEED_HINT_HIDDEN = "long_press_speed_hint_hidden"
     private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_SCALE = "long_press_speed_hint_scale"
     private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_ALPHA = "long_press_speed_hint_alpha"
     internal const val VIDEO_PAGE_STATUS_BAR_CACHE_PREFS = "video_page_status_bar_cache"
     internal const val CACHE_KEY_HIDE_VIDEO_PAGE_STATUS_BAR = "hide_video_page_status_bar"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun getClickToPlay(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_CLICK_TO_PLAY] ?: true }.distinctUntilChanged()
@@ -1722,57 +1115,12 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     suspend fun resetWeakNetworkPromptLearning(context: Context) =
         RuntimeStateStore.resetWeakNetworkPromptLearning(context)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE =
-        booleanPreferencesKey("external_playlist_auto_continue")
-    private const val CACHE_KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE = "external_playlist_auto_continue"
-    private val KEY_SPACE_COLLECTION_CONTINUE_TO_UPLOADS =
-        booleanPreferencesKey("space_collection_continue_to_uploads")
-    private const val CACHE_KEY_SPACE_COLLECTION_CONTINUE_TO_UPLOADS =
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE =
         booleanPreferencesKey("external_playlist_auto_continue")
     internal const val CACHE_KEY_EXTERNAL_PLAYLIST_AUTO_CONTINUE = "external_playlist_auto_continue"
     internal val KEY_SPACE_COLLECTION_CONTINUE_TO_UPLOADS =
         booleanPreferencesKey("space_collection_continue_to_uploads")
     internal const val CACHE_KEY_SPACE_COLLECTION_CONTINUE_TO_UPLOADS =
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         "space_collection_continue_to_uploads"
     private const val CACHE_KEY_PLAYBACK_COMPLETION_BEHAVIOR = "playback_completion_behavior"
 
@@ -1893,36 +1241,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             .distinctUntilChanged()
             .onEach { behavior ->
                 // Flow（UI）与 Sync（播完回调）对齐：缓存 + 回写 SP，修复「界面顺序播放、实际单循」.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                rememberPlaybackCompletionBehavior(behavior)
-                healPlaybackCompletionSharedPreferences(context, behavior)
-=======
                 syncPlaybackCompletionCache(context, behavior)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                syncPlaybackCompletionCache(context, behavior)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                syncPlaybackCompletionCache(context, behavior)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                syncPlaybackCompletionCache(context, behavior)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                syncPlaybackCompletionCache(context, behavior)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                syncPlaybackCompletionCache(context, behavior)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                syncPlaybackCompletionCache(context, behavior)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
 
     suspend fun setPlaybackCompletionBehavior(
@@ -1952,50 +1271,11 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         )
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun syncPlaybackCompletionCache(context: Context, behavior: PlaybackCompletionBehavior) {
         rememberPlaybackCompletionBehavior(behavior)
         healPlaybackCompletionSharedPreferences(context, behavior)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun rememberPlaybackCompletionBehavior(behavior: PlaybackCompletionBehavior) {
         playbackCompletionBehaviorMemoryCache = behavior.value
     }
@@ -2170,32 +1450,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     }
 
     fun getInitialAppThemeSettings(context: Context): AppThemeSettings {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        return AppThemeSettings(
-            appLanguage = getAppLanguageSync(context),
-            darkThemeSchedule = getCachedDarkThemeSchedule(context),
-            settingsIconGlyphs = SettingsIconGlyphs.fromStorageValue(
-                context.getSharedPreferences("theme_cache", Context.MODE_PRIVATE)
-                    .getString(KEY_SETTINGS_ICON_GLYPHS.name, null),
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val prefs = context.getSharedPreferences("theme_cache", Context.MODE_PRIVATE)
         val cachedThemeModeRaw = if (prefs.contains("theme_mode")) {
             prefs.getInt("theme_mode", AppThemeMode.FOLLOW_SYSTEM.value)
@@ -2219,25 +1473,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             appListItemStyle = resolveAppListItemStylePreference(prefs.getString("app_list_item_style", null)),
             settingsIconGlyphs = SettingsIconGlyphs.fromStorageValue(
                 prefs.getString(KEY_SETTINGS_ICON_GLYPHS.name, null),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
         )
     }
@@ -2283,31 +1518,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             )
         }.distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun setThemeMode(context: Context, mode: AppThemeMode) {
-        var resolvedDarkThemeStyle = DarkThemeStyle.DEFAULT
-        val success = editSettingsAndCommitPrefs(
-            context, "theme_cache",
-            editSettings = {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setThemeMode(context: Context, mode: AppThemeMode, disableSchedule: Boolean = false) {
         var resolvedDarkThemeStyle = DarkThemeStyle.DEFAULT
         var darkScheduleEnabled = false
@@ -2317,25 +1527,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                 // 设置页手选模式与取消定时一次提交，保留用户配置的起止时间。
                 if (disableSchedule) this[KEY_DARK_SCHEDULE_ENABLED] = false
                 darkScheduleEnabled = this[KEY_DARK_SCHEDULE_ENABLED] == true
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 resolvedDarkThemeStyle = resolveDarkThemeStylePreference(
                     darkThemeStyleValue = this[KEY_DARK_THEME_STYLE],
                     legacyThemeModeValue = this[KEY_THEME_MODE]
@@ -2346,67 +1537,13 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                 this[KEY_THEME_MODE] = mode.value
             },
             editPrefs = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                if (disableSchedule) putBoolean("dark_theme_schedule_enabled", false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 putInt("theme_mode", mode.value)
                 putInt("dark_theme_style", resolvedDarkThemeStyle.value)
             }
         )
         com.android.purebilibili.core.util.Logger.d("SettingsManager", " Theme mode saved: ${mode.value} (${mode.label}), success=$success")
         
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        //  同时应用到 AppCompatDelegate，使当前运行时生效
-        val nightMode = when (mode) {
-            AppThemeMode.FOLLOW_SYSTEM -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
-            AppThemeMode.LIGHT -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
-            AppThemeMode.DARK -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
-        }
-        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(nightMode)
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 定时深色模式生效时由定时策略统一接管 AppCompatDelegate，避免瞬时切来切去。
         if (!darkScheduleEnabled) {
             val nightMode = when (mode) {
@@ -2416,25 +1553,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             }
             androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(nightMode)
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     suspend fun setAppLanguage(context: Context, appLanguage: AppLanguage) {
@@ -2554,46 +1672,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         liquidGlassEnabled: Boolean,
     ) {
         context.settingsDataStore.edit { preferences ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            preferences[KEY_THEME_SELECTION] = uiStyle.name
-            preferences.remove(KEY_UI_PRESET)
-            preferences.remove(KEY_ANDROID_NATIVE_VARIANT)
-            preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] = liquidGlassEnabled
-            if (liquidGlassEnabled) {
-=======
-            val wasLiquidGlassEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
-            val effectiveLiquidGlassEnabled =
-                liquidGlassEnabled && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU
-            preferences[KEY_THEME_SELECTION] = uiStyle.name
-            preferences.remove(KEY_UI_PRESET)
-            preferences.remove(KEY_ANDROID_NATIVE_VARIANT)
-            preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] = effectiveLiquidGlassEnabled
-            if (effectiveLiquidGlassEnabled && !wasLiquidGlassEnabled) {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-                preferences[KEY_BOTTOM_BAR_BLUR_ENABLED] = false
-                preferences[KEY_HEADER_BLUR_ENABLED] = false
-                preferences[KEY_HOME_HEADER_BLUR_MODE] = HomeHeaderBlurMode.ALWAYS_OFF.value
-            }
-        }
-    }
-
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             updateThemePresentation(preferences, uiStyle, liquidGlassEnabled)
         }
     }
@@ -2619,22 +1697,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         updateLiquidGlassEnabled(preferences, enabled)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getThemeSwitchTransitionStyle(
         context: Context,
     ): Flow<com.android.purebilibili.core.theme.ThemeSwitchTransitionStyle> =
@@ -2967,11 +2029,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             .edit().putBoolean("enabled", value).apply()
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getOfficialVibrationTrackEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_OFFICIAL_VIBRATION_TRACK_ENABLED] ?: true }
         .distinctUntilChanged()
@@ -2982,10 +2039,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun isHapticFeedbackEnabledSync(context: Context): Boolean {
         // 优先读取缓存
         return context.getSharedPreferences("haptic_cache", Context.MODE_PRIVATE)
@@ -3513,31 +2566,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     fun getHomeFeedCardStyle(context: Context): Flow<HomeFeedCardStyle> =
         context.settingsDataStore.data.map { preferences ->
             HomeFeedCardStyle.fromValue(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.CURRENT.value
-=======
                 preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                preferences[KEY_HOME_FEED_CARD_STYLE] ?: HomeFeedCardStyle.DEFAULT.value
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }.distinctUntilChanged()
 
@@ -3557,15 +2586,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.data.map { preferences ->
             CommonListHeaderCollapseMode.fromValue(
                 preferences[KEY_COMMON_LIST_HEADER_COLLAPSE_MODE]
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    ?: CommonListHeaderCollapseMode.SHOW_AT_TOP_ONLY.value
-=======
                     ?: CommonListHeaderCollapseMode.SHOW_ON_REVERSE_SCROLL.value
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    ?: CommonListHeaderCollapseMode.SHOW_ON_REVERSE_SCROLL.value
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }.distinctUntilChanged()
 
@@ -3608,45 +2629,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.edit { preferences -> preferences[KEY_CARD_ANIMATION_ENABLED] = value }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // 卡片展开过渡默认关闭，已保存的用户选择保持优先。
-    fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: false }.distinctUntilChanged()
-=======
     // 卡片展开过渡默认开启，已保存的用户选择保持优先。
     fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED }.distinctUntilChanged()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    // 卡片展开过渡默认开启，已保存的用户选择保持优先。
-    fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED }.distinctUntilChanged()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // 卡片展开过渡默认开启，已保存的用户选择保持优先。
-    fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED }.distinctUntilChanged()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // 卡片展开过渡默认开启，已保存的用户选择保持优先。
-    fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED }.distinctUntilChanged()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // 卡片展开过渡默认开启，已保存的用户选择保持优先。
-    fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED }.distinctUntilChanged()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // 卡片展开过渡默认开启，已保存的用户选择保持优先。
-    fun getCardTransitionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] ?: DEFAULT_CARD_TRANSITION_ENABLED }.distinctUntilChanged()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun setCardTransitionEnabled(context: Context, value: Boolean) {
         context.settingsDataStore.edit { preferences -> preferences[KEY_CARD_TRANSITION_ENABLED] = value }
@@ -3680,49 +2665,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             bezierY1 = preferences[KEY_CARD_TRANSITION_MOTION_BEZIER_Y1] ?: defaults.bezierY1,
             bezierX2 = preferences[KEY_CARD_TRANSITION_MOTION_BEZIER_X2] ?: defaults.bezierX2,
             bezierY2 = preferences[KEY_CARD_TRANSITION_MOTION_BEZIER_Y2] ?: defaults.bezierY2,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             returnBezier = preferences[KEY_CARD_TRANSITION_MOTION_RETURN_BEZIER]?.let(CardBezier::parse),
             springEnabled = preferences[KEY_CARD_TRANSITION_MOTION_SPRING_ENABLED] ?: defaults.springEnabled,
             springDamping = preferences[KEY_CARD_TRANSITION_MOTION_SPRING_DAMPING] ?: defaults.springDamping,
             springStiffness = preferences[KEY_CARD_TRANSITION_MOTION_SPRING_STIFFNESS] ?: defaults.springStiffness,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             blurRhythm = blurRhythm,
             largeScreenDurationScalingEnabled = largeScreenScaling,
         ).normalized()
@@ -3732,26 +2678,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         .map(::readCardTransitionMotionConfig)
         .distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun readCardTransitionCustomDraft(preferences: Preferences): CardTransitionMotionConfig? =
         preferences[KEY_CARD_TRANSITION_MOTION_CUSTOM_DRAFT]
             ?.let(CardTransitionPresetCodec::decodeSharePayload)
@@ -3764,25 +2690,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             .map(::readCardTransitionCustomDraft)
             .distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setCardTransitionMotionConfig(context: Context, config: CardTransitionMotionConfig) {
         val safe = config.normalized()
         context.settingsDataStore.edit { preferences ->
@@ -3794,28 +2701,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             preferences[KEY_CARD_TRANSITION_MOTION_BEZIER_Y1] = safe.bezierY1
             preferences[KEY_CARD_TRANSITION_MOTION_BEZIER_X2] = safe.bezierX2
             preferences[KEY_CARD_TRANSITION_MOTION_BEZIER_Y2] = safe.bezierY2
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            preferences[KEY_CARD_TRANSITION_MOTION_BLUR_RHYTHM] = safe.blurRhythm.storageValue
-            preferences[KEY_CARD_TRANSITION_MOTION_LARGE_SCREEN_SCALING] = safe.largeScreenDurationScalingEnabled
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             preferences[KEY_CARD_TRANSITION_MOTION_RETURN_BEZIER] = safe.returnBezier?.css().orEmpty()
             preferences[KEY_CARD_TRANSITION_MOTION_SPRING_ENABLED] = safe.springEnabled
             preferences[KEY_CARD_TRANSITION_MOTION_SPRING_DAMPING] = safe.springDamping
@@ -3835,25 +2720,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.edit { preferences ->
             preferences[KEY_CARD_TRANSITION_MOTION_CUSTOM_DRAFT] =
                 CardTransitionPresetCodec.encodeSharePayload("draft", safe)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -3864,54 +2730,12 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             }
             .distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun saveCardTransitionPreset(context: Context, preset: SavedCardTransitionPreset) {
-        val safeName = CardTransitionPresetCodec.sanitizeName(preset.name)
-        if (safeName.isEmpty()) return
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     enum class CardPresetWrite { SAVED, NAME_CONFLICT, FULL }
 
     suspend fun saveCardTransitionPreset(context: Context, preset: SavedCardTransitionPreset): CardPresetWrite {
         val safeName = CardTransitionPresetCodec.sanitizeName(preset.name)
         if (safeName.isEmpty()) return CardPresetWrite.NAME_CONFLICT
         var result = CardPresetWrite.SAVED
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val normalized = preset.copy(
             id = preset.id.ifBlank { java.util.UUID.randomUUID().toString() },
             name = safeName,
@@ -3919,30 +2743,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         )
         context.settingsDataStore.edit { preferences ->
             val current = CardTransitionPresetCodec.decodeSavedList(preferences[KEY_CARD_TRANSITION_SAVED_PRESETS])
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val updated = (listOf(normalized) + current.filterNot { it.id == normalized.id || it.name == normalized.name })
-                .take(CardTransitionPresetCodec.MAX_SAVED_PRESETS)
-            preferences[KEY_CARD_TRANSITION_SAVED_PRESETS] = CardTransitionPresetCodec.encodeSavedList(updated)
-        }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val others = current.filterNot { it.id == normalized.id }
             result = when {
                 others.any { it.name == normalized.name } -> CardPresetWrite.NAME_CONFLICT
@@ -3955,25 +2755,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             }
         }
         return result
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     suspend fun deleteCardTransitionPreset(context: Context, presetId: String) {
@@ -4050,24 +2831,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private fun liveDanmakuBlockLevelKey(mid: Long) = intPreferencesKey("live_danmaku_block_level_$mid")
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getBlockLiveImageOnlyDanmaku(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
             .map { preferences -> preferences[KEY_BLOCK_LIVE_IMAGE_ONLY_DANMAKU] ?: false }
@@ -4082,22 +2845,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     private fun liveDanmakuBlockLevelKey(mid: Long) = intPreferencesKey("live_danmaku_block_level_$mid")
     private fun liveDanmakuBlockRankKey(mid: Long) = booleanPreferencesKey("live_danmaku_block_rank_$mid")
     private fun liveDanmakuBlockVerifyKey(mid: Long) = booleanPreferencesKey("live_danmaku_block_verify_$mid")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     internal fun getLiveDanmakuBlockLevel(context: Context, mid: Long): Flow<Int?> {
         val key = liveDanmakuBlockLevelKey(mid)
@@ -4110,23 +2857,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.edit { it[liveDanmakuBlockLevelKey(mid)] = level.coerceIn(0, 60) }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun getLiveDanmakuBlockRank(context: Context, mid: Long): Flow<Boolean?> {
         val key = liveDanmakuBlockRankKey(mid)
         return context.settingsDataStore.data
@@ -4149,22 +2879,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.edit { it[liveDanmakuBlockVerifyKey(mid)] = enabled }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getLiveAutoWearMedal(context: Context): Flow<Boolean> =
         context.settingsDataStore.data.map { it[KEY_LIVE_AUTO_WEAR_MEDAL] ?: false }.distinctUntilChanged()
 
@@ -4487,14 +3201,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                     offsetX = preferences[KEY_HOME_WALLPAPER_OFFSET_X_TABLET] ?: 0f,
                     offsetY = preferences[KEY_HOME_WALLPAPER_OFFSET_Y_TABLET] ?: 0f,
                 )),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 darkUri = preferences[KEY_HOME_WALLPAPER_DARK_URI].orEmpty(),
                 darkMobileTransform = sanitizeWallpaperTransform(WallpaperTransform(
                     scale = preferences[KEY_HOME_WALLPAPER_DARK_SCALE_MOBILE] ?: 1f,
@@ -4506,13 +3212,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                     offsetX = preferences[KEY_HOME_WALLPAPER_DARK_OFFSET_X_TABLET] ?: 0f,
                     offsetY = preferences[KEY_HOME_WALLPAPER_DARK_OFFSET_Y_TABLET] ?: 0f,
                 )),
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }.distinctUntilChanged()
 
@@ -4542,14 +3241,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setHomeWallpaperDarkSelection(
         context: Context,
         darkUri: String,
@@ -4586,13 +3277,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getHomeWallpaperEffectMode(context: Context): Flow<HomeWallpaperEffectMode> = context.settingsDataStore.data
         .map { preferences ->
             HomeWallpaperEffectMode.fromValue(
@@ -4600,17 +3284,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             )
         }.distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun setHomeWallpaperEffectMode(context: Context, mode: HomeWallpaperEffectMode) {
-        context.settingsDataStore.edit { preferences ->
-            preferences[KEY_HOME_WALLPAPER_EFFECT_MODE] = mode.value
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setHomeWallpaperEffectMode(
         context: Context,
         mode: HomeWallpaperEffectMode,
@@ -4655,13 +3328,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.edit { preferences ->
             preferences[KEY_HOME_WALLPAPER_CUSTOM_BLUR_DP] = UNSET_HOME_WALLPAPER_BLUR_DP
             preferences[KEY_HOME_WALLPAPER_DIM_PERCENT] = UNSET_HOME_WALLPAPER_DIM_PERCENT
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -4753,15 +3419,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     }
 
     fun getVideoCardLongPressActionEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-<<<<<<< HEAD
-<<<<<<< HEAD
-        .map { preferences -> preferences[KEY_VIDEO_CARD_LONG_PRESS_ACTION_ENABLED] ?: false }.distinctUntilChanged()
-=======
         .map { preferences -> preferences[KEY_VIDEO_CARD_LONG_PRESS_ACTION_ENABLED] ?: true }.distinctUntilChanged()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        .map { preferences -> preferences[KEY_VIDEO_CARD_LONG_PRESS_ACTION_ENABLED] ?: true }.distinctUntilChanged()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun getVideoCardOpenUpSpace(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_VIDEO_CARD_OPEN_UP_SPACE] ?: true }
@@ -4862,49 +3520,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             editSettings = { this[KEY_APP_ICON] = normalizedKey },
             editPrefs = { putString("current_icon", normalizedKey) },
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-=======
         if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
             com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
         }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
-            com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-        }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
-            com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-        }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
-            com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-        }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
-            com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-        }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
-            com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-        }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (!(isAppIconDarkOverrideEnabledSync(context) && isSystemNightMode(context))) {
-            com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(context, normalizedKey)
-        }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         com.android.purebilibili.core.util.Logger.d("SettingsManager", "App icon saved: $iconKey -> $normalizedKey, persisted to prefs: $success")
     }
@@ -4933,49 +3551,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             editSettings = { this[KEY_APP_ICON_DARK_OVERRIDE_ENABLED] = enabled },
             editPrefs = { putBoolean("dark_icon_override_enabled", enabled) },
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         com.android.purebilibili.core.notification.syncMultiProcessAppIconKey(
             context,
             getEffectiveAppIconSync(context),
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun getAppIconDark(context: Context): Flow<String> =
@@ -5902,35 +4481,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context.settingsDataStore.data
             .map { preferences ->
                 preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED]
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    ?: true
-=======
                     ?: false
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    ?: false
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    ?: false
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    ?: false
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    ?: false
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    ?: false
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    ?: false
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             .distinctUntilChanged()
 
@@ -5956,33 +4507,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     suspend fun setAndroidNativeLiquidGlassEnabled(context: Context, value: Boolean) {
         context.settingsDataStore.edit { preferences ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] = value
-            if (value) {
-                preferences[KEY_BOTTOM_BAR_BLUR_ENABLED] = false
-                preferences[KEY_HEADER_BLUR_ENABLED] = false
-                preferences[KEY_HOME_HEADER_BLUR_MODE] = HomeHeaderBlurMode.ALWAYS_OFF.value
-            }
-        }
-    }
-
-    
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             updateLiquidGlassEnabled(preferences, value)
         }
     }
@@ -5996,22 +4520,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getLiquidGlassStyle(context: Context): Flow<LiquidGlassStyle> = context.settingsDataStore.data
         .map { preferences ->
             LiquidGlassStyle.fromValue(
@@ -6630,30 +5138,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     // ========== 📱 竖屏全屏设置 ==========
     
     internal val KEY_PORTRAIT_FULLSCREEN_ENABLED = booleanPreferencesKey("portrait_fullscreen_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     internal val KEY_VIDEO_PAGE_STORY = booleanPreferencesKey("video_page_story_enabled")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_VIDEO_PAGE_STORY = booleanPreferencesKey("video_page_story_enabled")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_VIDEO_PAGE_STORY = booleanPreferencesKey("video_page_story_enabled")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_VIDEO_PAGE_STORY = booleanPreferencesKey("video_page_story_enabled")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_VIDEO_PAGE_STORY = booleanPreferencesKey("video_page_story_enabled")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_VIDEO_PAGE_STORY = booleanPreferencesKey("video_page_story_enabled")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_AUTO_PORTRAIT_FULLSCREEN = booleanPreferencesKey("auto_portrait_fullscreen")
     private val KEY_LAUNCH_TO_PORTRAIT_FEED_ON_STARTUP = booleanPreferencesKey("launch_to_portrait_feed_on_startup")
     private val KEY_PORTRAIT_ONLY_VERTICAL_RECOMMENDATIONS =
@@ -6747,25 +5232,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     }
     
     // --- 竖屏视频自动进入全屏 (默认关闭) ---
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun getAutoPortraitFullscreen(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_AUTO_PORTRAIT_FULLSCREEN] ?: false }.distinctUntilChanged()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getVideoPageStoryEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { it[KEY_VIDEO_PAGE_STORY] ?: true }.distinctUntilChanged()
 
@@ -6778,22 +5244,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     fun getAutoPortraitFullscreen(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map(::isDirectPortraitEntryEnabled).distinctUntilChanged()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun setAutoPortraitFullscreen(context: Context, value: Boolean) {
         context.settingsDataStore.edit { preferences -> preferences[KEY_AUTO_PORTRAIT_FULLSCREEN] = value }
@@ -7225,63 +5675,14 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         val detailedCommentTimeEnabled: Boolean = false,
         val commentReplyPreviewVisible: Boolean = true,
         val commentHideSearchKeywords: Boolean = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         val commentPictureBadgeEnabled: Boolean = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val commentPictureBadgeEnabled: Boolean = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     val DEFAULT_INITIAL_APP_THEME_CONFIG = com.android.purebilibili.core.ui.AppThemeConfig(
         blurIntensity = BlurIntensity.THIN,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        headerBlurEnabled = true,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = true,
-=======
         headerBlurEnabled = false,
         bottomBarBlurEnabled = false,
         progressiveTopBlurEnabled = false,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        headerBlurEnabled = false,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        headerBlurEnabled = false,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        headerBlurEnabled = false,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        headerBlurEnabled = false,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        headerBlurEnabled = false,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        headerBlurEnabled = false,
-        bottomBarBlurEnabled = false,
-        progressiveTopBlurEnabled = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         progressiveTopFadeEnabled = true,
         hapticFeedbackEnabled = true,
         hapticSettings = com.android.purebilibili.core.ui.AppHapticSettings(),
@@ -7295,32 +5696,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         seekPreviewPendulumEnabled = true,
         runtimeVisualGuardEnabled = true,
         nativeMiuixPopupsEnabled = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        liquidGlassEnabled = true,
-        playerGlassEnabled = true,
-        popupGlassEnabled = true,
-        nowPlayingGlassEnabled = true,
-        liquidControlsUseThemeColor = false,
-        liquidSwitchThumbMode = com.android.purebilibili.core.ui.LiquidSwitchThumbMode.THEME,
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         liquidGlassEnabled = false,
         playerGlassEnabled = false,
         popupGlassEnabled = false,
@@ -7328,25 +5703,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         liquidControlsUseThemeColor = false,
         liquidSwitchThumbMode = com.android.purebilibili.core.ui.LiquidSwitchThumbMode.THEME,
         skeletonBreathingEnabled = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     @Volatile
@@ -7359,35 +5715,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     fun getAppThemeConfig(context: Context): Flow<com.android.purebilibili.core.ui.AppThemeConfig> =
         context.settingsDataStore.data
             .map { preferences ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: true
-=======
                 val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                val liquidGlassMasterEnabled = preferences[KEY_ANDROID_NATIVE_LIQUID_GLASS_ENABLED] ?: false
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val liquidGlassScenes = com.android.purebilibili.core.ui.AppLiquidGlassSettings(
                     preferences[KEY_LIQUID_GLASS_SCENES_DISABLED] ?: 0
                 )
@@ -7438,34 +5766,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                     liquidControlsUseThemeColor = preferences[KEY_LIQUID_CONTROLS_USE_THEME_COLOR] ?: false,
                     liquidSwitchThumbMode = thumbMode,
                     focusViewingHideStatsEnabled = preferences[KEY_FOCUS_VIEWING_HIDE_STATS_ENABLED] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    skeletonBreathingEnabled = preferences[SkeletonSettingsStore.breathingKey] ?: false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ).also { lastAppThemeConfig = it }
             }
             .distinctUntilChanged()
@@ -7491,60 +5792,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     /** 单次映射横屏/全屏播放控制层全部 UI 开关，避免 VideoPlayerOverlay 挂载十余个独立 DataStore 订阅。 */
     fun getPlayerOverlaySettings(context: Context): Flow<PlayerOverlaySettings> =
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        context.settingsDataStore.data
-            .map { preferences ->
-                PlayerOverlaySettings(
-                    showFullscreenLockButton = preferences[KEY_SHOW_FULLSCREEN_LOCK_BUTTON] ?: true,
-                    showFullscreenScreenshotButton = preferences[KEY_SHOW_FULLSCREEN_SCREENSHOT_BUTTON] ?: true,
-                    showFullscreenBatteryLevel = preferences[KEY_SHOW_FULLSCREEN_BATTERY_LEVEL] ?: true,
-                    showFullscreenTime = preferences[KEY_SHOW_FULLSCREEN_TIME] ?: true,
-                    showFullscreenActionItems = preferences[KEY_SHOW_FULLSCREEN_ACTION_ITEMS] ?: true,
-                    showOnlineCount = preferences[KEY_SHOW_ONLINE_COUNT] ?: false,
-                    chapterDisplayMode = ChapterDisplayMode.fromValue(
-                        preferences[KEY_CHAPTER_DISPLAY_MODE] ?: ChapterDisplayMode.WITH_CONTROLS.value
-                    ),
-                    chapterBarPosition = ChapterBarPosition.fromValue(
-                        preferences[KEY_CHAPTER_BAR_POSITION] ?: ChapterBarPosition.BOTTOM.value
-                    ),
-                    bottomProgressBehavior = BottomProgressBehavior.fromValue(
-                        preferences[KEY_BOTTOM_PROGRESS_BEHAVIOR] ?: BottomProgressBehavior.ALWAYS_HIDE.value
-                    ),
-                    playerControlVisibility = PlayerControlVisibilitySettings(
-                        showCastButton = preferences[KEY_SHOW_PLAYER_CAST_BUTTON] ?: true,
-                        showFollowButton = preferences[KEY_SHOW_VIDEO_FOLLOW_BUTTON] ?: true,
-                        compactPlayerChrome = preferences[KEY_COMPACT_PLAYER_CHROME] ?: false,
-                    ),
-                    progressPlacement = PlayerProgressPlacement.fromValue(
-                        preferences[KEY_PLAYER_PROGRESS_PLACEMENT] ?: PlayerProgressPlacement.ABOVE_CONTROLS.value
-                    ),
-                    playbackCompletionBehavior = PlaybackCompletionBehavior.fromValue(
-                        preferences[KEY_PLAYBACK_COMPLETION_BEHAVIOR]
-                            ?: PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC.value
-                    ),
-                    immersiveVideoPageStatusBar = preferences[KEY_HIDE_VIDEO_PAGE_STATUS_BAR] ?: false,
-                    progressFineScrubbingEnabled = preferences[KEY_PROGRESS_FINE_SCRUBBING_ENABLED] ?: true,
-                    progressSnapAndOriginCancelEnabled = preferences[KEY_PROGRESS_SNAP_AND_ORIGIN_CANCEL_ENABLED] ?: true,
-                    progressRelativeDragEnabled = preferences[KEY_PROGRESS_RELATIVE_DRAG_ENABLED] ?: false,
-                )
-            }
-            .distinctUntilChanged()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         context.settingsDataStore.data.map(::mapPlayerOverlaySettings).distinctUntilChanged()
 
     internal fun mapPlayerOverlaySettings(preferences: Preferences): PlayerOverlaySettings =
@@ -7581,22 +5828,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             progressSnapAndOriginCancelEnabled = preferences[KEY_PROGRESS_SNAP_AND_ORIGIN_CANCEL_ENABLED] ?: true,
             progressRelativeDragEnabled = preferences[KEY_PROGRESS_RELATIVE_DRAG_ENABLED] ?: false,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     data class PortraitPlayerSettings(
         val longPressSpeed: Float = DEFAULT_LONG_PRESS_SPEED,
@@ -7658,14 +5889,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                     detailedCommentTimeEnabled = preferences[KEY_DETAILED_COMMENT_TIME_ENABLED] ?: false,
                     commentReplyPreviewVisible = preferences[KEY_COMMENT_REPLY_PREVIEW_VISIBLE] ?: true,
                     commentHideSearchKeywords = preferences[KEY_COMMENT_HIDE_SEARCH_KEYWORDS] ?: true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     commentPictureBadgeEnabled = preferences[KEY_COMMENT_PICTURE_BADGE_ENABLED] ?: true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    commentPictureBadgeEnabled = preferences[KEY_COMMENT_PICTURE_BADGE_ENABLED] ?: true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
             .distinctUntilChanged()
@@ -7692,11 +5916,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getCommentPictureBadgeEnabled(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
             .map { preferences -> preferences[KEY_COMMENT_PICTURE_BADGE_ENABLED] ?: true }
@@ -7708,10 +5927,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getCommentSexEnabled(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
             .map { preferences -> preferences[KEY_COMMENT_SEX_ENABLED] ?: false }
@@ -8123,16 +6338,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     }
     
     // --- 小窗模式设置 ---
-<<<<<<< HEAD
-<<<<<<< HEAD
-    internal fun mapPlaybackPreferencesSettings(preferences: Preferences): PlaybackPreferencesSettings =
-        PlaybackPreferencesSettings(
-            miniPlayerMode = MiniPlayerMode.fromValue(preferences[KEY_MINI_PLAYER_MODE] ?: MiniPlayerMode.OFF.value),
-            stopPlaybackOnExit = preferences[KEY_STOP_PLAYBACK_ON_EXIT] ?: false,
-            backgroundPlaybackEnabled = preferences[KEY_BACKGROUND_PLAYBACK_ENABLED] ?: true,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun resolvePlaybackExitPreferences(preferences: Preferences): ResolvedPlaybackExitPreferences =
         resolveStoredPlaybackExitPreferences(
             rawMiniPlayerMode = preferences[KEY_MINI_PLAYER_MODE],
@@ -8155,10 +6360,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             miniPlayerMode = exitPreferences.miniPlayerMode,
             stopPlaybackOnExit = exitPreferences.stopPlaybackOnExit,
             backgroundPlaybackEnabled = exitPreferences.backgroundPlaybackEnabled,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             audioFocusEnabled = preferences[KEY_AUDIO_FOCUS_ENABLED] ?: true,
             audioModeAutoPipEnabled = preferences[KEY_AUDIO_MODE_AUTO_PIP_ENABLED] ?: false,
             audioNowPlayingBarEnabled = preferences[KEY_AUDIO_NOW_PLAYING_BAR_ENABLED] ?: true,
@@ -8169,53 +6370,17 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             loudnessNormalizationEnabled = preferences[KEY_LOUDNESS_NORMALIZATION_ENABLED] ?: false,
             audioSpectrumEnabled = preferences[KEY_AUDIO_SPECTRUM_ENABLED] ?: false,
             startupAutoPlayEnabled = preferences[KEY_STARTUP_AUTO_PLAY_ENABLED] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             wifiQuality = preferences[KEY_WIFI_QUALITY] ?: 80,
             mobileQuality = preferences[KEY_MOBILE_QUALITY] ?: 64,
             autoHighestQualityEnabled = preferences[KEY_AUTO_HIGHEST_QUALITY] ?: false,
             videoCodecPreference = preferences[KEY_VIDEO_CODEC] ?: "hev1",
             videoSecondCodecPreference = preferences[KEY_VIDEO_SECOND_CODEC] ?: "avc1",
-<<<<<<< HEAD
-<<<<<<< HEAD
-            dataSaverMode = DataSaverMode.fromValue(preferences[KEY_DATA_SAVER_MODE] ?: DataSaverMode.MOBILE_ONLY.value),
-            defaultAudioQuality = preferences[com.android.purebilibili.core.store.player.defaultAudioQualityPreferenceKey] ?: com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_LAST,
-            superIslandMediaShareEnabled = preferences[KEY_SUPER_ISLAND_MEDIA_SHARE_ENABLED] ?: true,
-        )
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             dataSaverMode = DataSaverMode.fromValue(preferences[KEY_DATA_SAVER_MODE] ?: DataSaverMode.OFF.value),
             defaultAudioQuality = preferences[com.android.purebilibili.core.store.player.defaultAudioQualityPreferenceKey] ?: com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_LAST,
             superIslandMediaShareEnabled = preferences[KEY_SUPER_ISLAND_MEDIA_SHARE_ENABLED] ?: true,
         )
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     internal fun getPlaybackPreferencesSettings(context: Context): Flow<PlaybackPreferencesSettings> =
         context.settingsDataStore.data
@@ -8255,26 +6420,12 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     /**
      * 离开播放页后停止播放（优先级高于后台播放模式）
-<<<<<<< HEAD
-<<<<<<< HEAD
-     * - true: 离开播放页立即停止，不进入小窗/画中画/后台播放
-     * - false: 按后台播放模式执行（默认）
-     */
-    fun getStopPlaybackOnExit(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_STOP_PLAYBACK_ON_EXIT] ?: false }.distinctUntilChanged()
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
      * - true: 离开播放页立即停止，不进入小窗/画中画/后台播放（默认）
      * - false: 按后台播放模式执行
      */
     fun getStopPlaybackOnExit(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> resolvePlaybackExitPreferences(preferences).stopPlaybackOnExit }
         .distinctUntilChanged()
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun setStopPlaybackOnExit(context: Context, value: Boolean) {
         context.settingsDataStore.edit { preferences ->
@@ -8286,40 +6437,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     }
 
     fun getStopPlaybackOnExitSync(context: Context): Boolean {
-<<<<<<< HEAD
-<<<<<<< HEAD
-        return context.getSharedPreferences("mini_player", Context.MODE_PRIVATE)
-            .getBoolean("stop_playback_on_exit", false)
-    }
-
-    fun getBackgroundPlaybackEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_BACKGROUND_PLAYBACK_ENABLED] ?: true }.distinctUntilChanged()
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun setBackgroundPlaybackEnabled(context: Context, value: Boolean) {
-        context.settingsDataStore.edit { preferences ->
-            preferences[KEY_BACKGROUND_PLAYBACK_ENABLED] = value
-        }
-        context.getSharedPreferences("mini_player", Context.MODE_PRIVATE)
-            .edit().putBoolean("background_playback_enabled", value).apply()
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    fun effectiveBackgroundPlayback(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { it[KEY_STOP_PLAYBACK_ON_EXIT] != true && it[KEY_BACKGROUND_PLAYBACK_ENABLED] != false }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return resolvePlaybackExitPreferencesSync(context).stopPlaybackOnExit
     }
 
@@ -8332,10 +6449,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             val resolved = resolvePlaybackExitPreferences(preferences)
             !resolved.stopPlaybackOnExit && resolved.backgroundPlaybackEnabled
         }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .distinctUntilChanged()
 
     suspend fun setBackgroundPlaybackEnabled(context: Context, value: Boolean) {
@@ -8348,37 +6461,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             .putBoolean("background_playback_enabled", value)
         if (value) editor.putBoolean("stop_playback_on_exit", false)
         editor.apply()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    }
-
-    fun getBackgroundPlaybackEnabledSync(context: Context): Boolean {
-        return context.getSharedPreferences("mini_player", Context.MODE_PRIVATE)
-            .getBoolean("background_playback_enabled", true)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun getBackgroundPlaybackEnabledSync(context: Context): Boolean {
         return resolvePlaybackExitPreferencesSync(context).backgroundPlaybackEnabled
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun getSuperIslandMediaShareEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
@@ -8477,15 +6563,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     fun getSleepReminderConfig(context: Context): Flow<com.android.purebilibili.feature.home.SleepReminderConfig> =
         context.settingsDataStore.data.map { preferences ->
             com.android.purebilibili.feature.home.SleepReminderConfig(
-<<<<<<< HEAD
-<<<<<<< HEAD
-                enabled = preferences[KEY_SLEEP_REMINDER_ENABLED] ?: true,
-=======
                 enabled = preferences[KEY_SLEEP_REMINDER_ENABLED] ?: false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                enabled = preferences[KEY_SLEEP_REMINDER_ENABLED] ?: false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 bedtimeMinutesOfDay = preferences[KEY_SLEEP_REMINDER_BEDTIME_MINUTES] ?: -1,
                 dismissedNightKey = preferences[KEY_SLEEP_REMINDER_DISMISSED_NIGHT].orEmpty(),
             )
@@ -8568,23 +6646,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getListenVideoAutoResume(context: Context): Flow<Boolean> =
         context.settingsDataStore.data.map { preferences ->
             preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false
@@ -8596,22 +6657,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getAudioModeAutoPipEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_AUDIO_MODE_AUTO_PIP_ENABLED] ?: false }.distinctUntilChanged()
 
@@ -8779,49 +6824,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         return mode.supportsSystemPip
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun shouldEnablePipNoDanmakuToggle(mode: MiniPlayerMode): Boolean {
         return mode.supportsSystemPip
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getVideoAiSummaryEntryEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_VIDEO_AI_SUMMARY_ENTRY_ENABLED] ?: true }.distinctUntilChanged()
 
@@ -8908,31 +6914,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     fun getVideoDetailChromeScrollHideEnabled(context: Context): Flow<Boolean> =
         context.settingsDataStore.data.map { preferences ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: false
-=======
             preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }.distinctUntilChanged()
 
     suspend fun setVideoDetailChromeScrollHideEnabled(context: Context, enabled: Boolean) {
@@ -9275,30 +7257,14 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }?.let { localizedString(it, defaultDescription) } ?: defaultDescription
 
     companion object {
-<<<<<<< HEAD
-<<<<<<< HEAD
-            fun fromValue(value: Int): DataSaverMode = entries.find { it.value == value } ?: MOBILE_ONLY
-=======
             fun fromValue(value: Int): DataSaverMode = entries.find { it.value == value } ?: OFF
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            fun fromValue(value: Int): DataSaverMode = entries.find { it.value == value } ?: OFF
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     
     // --- 省流量模式设置 ---
     fun getDataSaverMode(context: Context): Flow<DataSaverMode> = context.settingsDataStore.data
         .map { preferences -> 
-<<<<<<< HEAD
-<<<<<<< HEAD
-            DataSaverMode.fromValue(preferences[KEY_DATA_SAVER_MODE] ?: DataSaverMode.MOBILE_ONLY.value)
-=======
             DataSaverMode.fromValue(preferences[KEY_DATA_SAVER_MODE] ?: DataSaverMode.OFF.value)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            DataSaverMode.fromValue(preferences[KEY_DATA_SAVER_MODE] ?: DataSaverMode.OFF.value)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }.distinctUntilChanged()
 
     suspend fun setDataSaverMode(context: Context, mode: DataSaverMode) {
@@ -9313,15 +7279,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     //  同步读取省流量模式
     fun getDataSaverModeSync(context: Context): DataSaverMode {
         val value = context.getSharedPreferences("data_saver", Context.MODE_PRIVATE)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .getInt("mode", DataSaverMode.MOBILE_ONLY.value)
-=======
             .getInt("mode", DataSaverMode.OFF.value)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .getInt("mode", DataSaverMode.OFF.value)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return DataSaverMode.fromValue(value)
     }
     
@@ -9427,38 +7385,15 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         return context.getSharedPreferences("easter_egg", Context.MODE_PRIVATE)
             .getBoolean("enabled", false)  // 默认关闭
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-
-    // --- 点赞底部提示横条开关（默认开启，关闭后隐藏“已点赞/已取消点赞”底部横条，保留错误提示）---
-=======
 
     // --- 点赞底部提示横条开关（默认关闭，仅失败时提醒；开启后点赞/取消点赞成功时显示提示横条）---
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-
-    // --- 点赞底部提示横条开关（默认关闭，仅失败时提醒；开启后点赞/取消点赞成功时显示提示横条）---
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val KEY_LIKE_FEEDBACK_BANNER_ENABLED = booleanPreferencesKey("like_feedback_banner_enabled")
     @Volatile
     private var likeFeedbackBannerEnabledCache: Boolean? = null
 
     fun getLikeFeedbackBannerEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val enabled = preferences[KEY_LIKE_FEEDBACK_BANNER_ENABLED] ?: true
-=======
             val enabled = preferences[KEY_LIKE_FEEDBACK_BANNER_ENABLED] ?: false
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val enabled = preferences[KEY_LIKE_FEEDBACK_BANNER_ENABLED] ?: false
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             likeFeedbackBannerEnabledCache = enabled
             enabled
         }
@@ -9474,25 +7409,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     fun isLikeFeedbackBannerEnabledSync(context: Context): Boolean {
         likeFeedbackBannerEnabledCache?.let { return it }
         return context.getSharedPreferences("like_feedback_banner", Context.MODE_PRIVATE)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .getBoolean("enabled", true)
-            .also { likeFeedbackBannerEnabledCache = it }
-    }
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
             .getBoolean("enabled", false)
             .also { likeFeedbackBannerEnabledCache = it }
     }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .getBoolean("enabled", false)
-            .also { likeFeedbackBannerEnabledCache = it }
-    }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     // ==========  播放器设置 ==========
     
@@ -9517,15 +7436,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         booleanPreferencesKey("tablet_secondary_danmaku_actions_enabled")
     internal val KEY_AUTO_ENTER_FULLSCREEN = booleanPreferencesKey("auto_enter_fullscreen")
     internal val KEY_AUTO_EXIT_FULLSCREEN = booleanPreferencesKey("auto_exit_fullscreen")
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_AUTO_EXIT_FULLSCREEN_MODE = intPreferencesKey("auto_exit_fullscreen_mode")
-=======
     internal val KEY_AUTO_EXIT_FULLSCREEN_MODE = intPreferencesKey("auto_exit_fullscreen_mode")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_AUTO_EXIT_FULLSCREEN_MODE = intPreferencesKey("auto_exit_fullscreen_mode")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_SHOW_FULLSCREEN_LOCK_BUTTON = booleanPreferencesKey("show_fullscreen_lock_button")
     internal val KEY_SHOW_FULLSCREEN_SCREENSHOT_BUTTON = booleanPreferencesKey("show_fullscreen_screenshot_button")
     private val KEY_APP_GESTURE_SCREENSHOT_ENABLED =
@@ -9563,21 +7474,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         booleanPreferencesKey("two_finger_chapter_skip_enabled")
     internal val KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED =
         booleanPreferencesKey("portrait_swipe_down_minimize_enabled")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     internal val KEY_COLLECTION_SWIPE_SWITCH_ENABLED =
         booleanPreferencesKey("collection_swipe_switch_enabled")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_COLLECTION_SWIPE_SWITCH_ENABLED =
-        booleanPreferencesKey("collection_swipe_switch_enabled")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_COLLECTION_SWIPE_SWITCH_ENABLED =
-        booleanPreferencesKey("collection_swipe_switch_enabled")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val KEY_SHOW_CARD_ONLINE_COUNT = booleanPreferencesKey("show_card_online_count")
     internal val KEY_SHOW_ONLINE_COUNT = booleanPreferencesKey("show_online_count")
     internal val KEY_SHOW_VIDEO_DETAIL_COMMENT_COUNT =
@@ -9618,31 +7516,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     ): PortraitPlayerCollapseMode {
         return rawMode?.let(PortraitPlayerCollapseMode::fromValue)
             ?: legacySwipeHide?.let(PortraitPlayerCollapseMode::fromLegacySwipeHide)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            ?: PortraitPlayerCollapseMode.PAUSED_ONLY
-=======
-            ?: PortraitPlayerCollapseMode.BOTH
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            ?: PortraitPlayerCollapseMode.BOTH
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            ?: PortraitPlayerCollapseMode.BOTH
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            ?: PortraitPlayerCollapseMode.BOTH
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
             ?: PortraitPlayerCollapseMode.PORTRAIT_ALWAYS_LANDSCAPE_PAUSED
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            ?: PortraitPlayerCollapseMode.PORTRAIT_ALWAYS_LANDSCAPE_PAUSED
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     internal fun resolveSwipeHidePlayerEnabledPreference(
@@ -9661,28 +7535,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             )
         }.distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun setPortraitPlayerCollapseMode(
-        context: Context,
-        mode: PortraitPlayerCollapseMode
-    ) {
-        context.settingsDataStore.edit { preferences ->
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setPlayerCollapseRule(
         context: Context,
         isVerticalVideo: Boolean,
@@ -9693,68 +7545,15 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                 preferences[KEY_PORTRAIT_PLAYER_COLLAPSE_MODE],
                 preferences[KEY_SWIPE_HIDE_PLAYER],
             ).withRule(isVerticalVideo, rule)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             preferences[KEY_PORTRAIT_PLAYER_COLLAPSE_MODE] = mode.value
             preferences[KEY_SWIPE_HIDE_PLAYER] = mode != PortraitPlayerCollapseMode.OFF
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // --- 播放器缩小后自动暂停（默认开启） ---
-    fun getPauseOnPlayerCollapseEnabled(context: Context): Flow<Boolean> =
-        context.settingsDataStore.data.map { preferences ->
-            preferences[KEY_PAUSE_ON_PLAYER_COLLAPSE] ?: true
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // --- 播放器缩小后自动暂停（默认关闭） ---
     fun getPauseOnPlayerCollapseEnabled(context: Context): Flow<Boolean> =
         context.settingsDataStore.data.map { preferences ->
             preferences[KEY_PAUSE_ON_PLAYER_COLLAPSE] ?: false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }.distinctUntilChanged()
 
     suspend fun setPauseOnPlayerCollapseEnabled(context: Context, value: Boolean) {
@@ -9826,51 +7625,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    private val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    private val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
-=======
     internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
     internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
     internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_VIDEO_AMBIENT_ENABLED = booleanPreferencesKey("video_ambient_enabled")
-    internal val KEY_VIDEO_AMBIENT_STRENGTH = intPreferencesKey("video_ambient_strength")
-    internal val KEY_VIDEO_AMBIENT_SAVING = booleanPreferencesKey("video_ambient_saving")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     internal fun getVideoAmbientSettings(context: Context): Flow<com.android.purebilibili.feature.video.ambient.AmbientSettings> =
         context.settingsDataStore.data.map { preferences ->
@@ -9924,43 +7681,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     private const val CACHE_KEY_HIDE_GLOBAL_STATUS_BAR = "hide_global_status_bar"
     private const val APP_ORIENTATION_POLICY_CACHE_PREFS = "app_orientation_policy_cache"
     private const val CACHE_KEY_APP_ORIENTATION_POLICY = "app_orientation_policy"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    private const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
-=======
     internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
     internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal const val HORIZONTAL_ADAPTATION_CACHE_PREFS = "horizontal_adaptation_cache"
-    internal const val CACHE_KEY_HORIZONTAL_ADAPTATION = "enabled"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     /**
      * 主线程启动及高频首帧路径通过 `*Sync` 读取的 SharedPreferences 缓存清单。
@@ -10408,14 +8130,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getCollectionSwipeSwitchEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: true }.distinctUntilChanged()
 
@@ -10425,13 +8139,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // Legacy value seeds card visibility until either independent switch is edited.
     fun getShowCardOnlineCount(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_SHOW_CARD_ONLINE_COUNT] ?: preferences[KEY_SHOW_ONLINE_COUNT] ?: false }.distinctUntilChanged()
@@ -10442,23 +8149,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal data class VideoDetailHeaderSettings(
         val showCommentCount: Boolean,
         val showOnlineCount: Boolean,
@@ -10502,22 +8192,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             .readDanmakuEnabled(preferences, DanmakuSettingsScope.PORTRAIT),
     )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getShowOnlineCount(context: Context): Flow<Boolean> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_SHOW_ONLINE_COUNT] ?: false }.distinctUntilChanged()
 
@@ -10856,26 +8530,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         )
         // 用户选择的整栏显隐策略优先；Dock 收缩不能将下滑隐藏改成始终显示。
         return AppNavigationSettings(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            liquidIndicatorDynamicLengthEnabled =
-                preferences[com.android.purebilibili.core.store.navigation.liquidIndicatorDynamicLengthPreferencesKey] ?: true,
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             liquidIndicatorWobbleEnabled =
                 preferences[com.android.purebilibili.core.store.navigation.liquidIndicatorWobblePreferencesKey] ?: true,
             bottomBarVisibilityMode = savedVisibility,
@@ -10948,28 +8602,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         NavigationSettingsStore.setPredictiveBackEnabled(context, enabled)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun setLiquidIndicatorDynamicLengthEnabled(context: Context, enabled: Boolean) {
-        NavigationSettingsStore.setLiquidIndicatorDynamicLengthEnabled(context, enabled)
-    }
-
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setLiquidIndicatorWobbleEnabled(context: Context, enabled: Boolean) {
         NavigationSettingsStore.setLiquidIndicatorWobbleEnabled(context, enabled)
     }
@@ -11003,23 +8635,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     suspend fun setFullScreenSwipeBackEnabled(context: Context, enabled: Boolean) {
         NavigationSettingsStore.setFullScreenSwipeBackEnabled(context, enabled)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun getVideoFreeDragReturnEnabled(context: Context): Flow<Boolean> =
         NavigationSettingsStore.getVideoFreeDragReturnEnabled(context)
@@ -11027,22 +8642,6 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     suspend fun setVideoFreeDragReturnEnabled(context: Context, enabled: Boolean) {
         NavigationSettingsStore.setVideoFreeDragReturnEnabled(context, enabled)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     // ========== [问题12] 视频操作按钮可见性 ==========
     
@@ -11114,35 +8713,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     // ========== [新增] 动态 Feed 布局模式（对齐 BiliPai dynamicsWaterfallFlow） ==========
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
-=======
     internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal val KEY_DYNAMIC_FEED_LAYOUT_MODE = intPreferencesKey("dynamic_feed_layout_mode")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     /**
      *  动态 Feed 布局模式

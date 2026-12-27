@@ -1,36 +1,8 @@
 package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.data.model.response.SearchType
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.data.model.response.SearchUpItem
 import com.android.purebilibili.data.model.response.SearchVideoItem
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.data.model.response.SearchUpItem
-import com.android.purebilibili.data.model.response.SearchVideoItem
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.data.model.response.SearchUpItem
-import com.android.purebilibili.data.model.response.SearchVideoItem
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.data.model.response.SearchUpItem
-import com.android.purebilibili.data.model.response.SearchVideoItem
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.data.model.response.SearchUpItem
-import com.android.purebilibili.data.model.response.SearchVideoItem
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.data.model.response.SearchUpItem
-import com.android.purebilibili.data.model.response.SearchVideoItem
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.model.response.VideoItem
 import com.android.purebilibili.data.repository.shouldApplySearchResult
 import kotlin.test.Test
@@ -275,23 +247,6 @@ class SearchContentStatePolicyTest {
         assertEquals(null, started.loadMoreError)
         assertEquals("blocking error", started.error)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `tag backfill removes blocked videos and nested up videos without reordering`() {
@@ -357,20 +312,4 @@ class SearchContentStatePolicyTest {
         assertEquals(0, filtered.totalCount)
         assertEquals(SearchEmptyStateReason.FILTERED_OUT, filtered.emptyStateReason)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

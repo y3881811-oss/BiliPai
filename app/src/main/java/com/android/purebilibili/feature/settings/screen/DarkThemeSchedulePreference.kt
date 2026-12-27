@@ -26,30 +26,7 @@ import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.feature.settings.DarkThemeSchedule
 import com.android.purebilibili.feature.settings.formatThemeScheduleTime
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** Plain preference UI; persistence is owned by SettingsViewModel. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -145,31 +122,7 @@ internal fun DarkThemeSchedulePreference(
                 }
             },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(
-=======
                 AppDialogAction(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     enabled = valid && (!useWheel || (!hourScrolling && !minuteScrolling)),
                     onClick = {
                         onChange(if (start) schedule.copy(startMinute = selectedMinute)
@@ -179,31 +132,7 @@ internal fun DarkThemeSchedulePreference(
                 ) { AppText(stringResource(R.string.common_confirm)) }
             },
             dismissButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(onClick = { editingStart = null }) {
-=======
                 AppDialogAction(onClick = { editingStart = null }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(onClick = { editingStart = null }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(onClick = { editingStart = null }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(onClick = { editingStart = null }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(onClick = { editingStart = null }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(onClick = { editingStart = null }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_cancel))
                 }
             },

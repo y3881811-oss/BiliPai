@@ -8,35 +8,7 @@
 
 [简体中文](README.md) · [English](README_EN.md)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<img src="https://img.shields.io/badge/Source-0.13.0%20%28664%29-007AFF?style=flat-square" alt="Source 0.13.0 (664)" />
-=======
-<img src="https://img.shields.io/badge/Source-0.13.2%20%28666%29-007AFF?style=flat-square" alt="Source 0.13.2 (666)" />
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-<img src="https://img.shields.io/badge/Source-0.14.4%20%28685%29-007AFF?style=flat-square" alt="Source 0.14.4 (685)" />
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-<img src="https://img.shields.io/badge/Source-0.14.6%20%28687%29-007AFF?style=flat-square" alt="Source 0.14.6 (687)" />
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-<img src="https://img.shields.io/badge/Source-0.14.8%20%28689%29-007AFF?style=flat-square" alt="Source 0.14.8 (689)" />
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-<img src="https://img.shields.io/badge/Source-0.14.9%20%28691%29-007AFF?style=flat-square" alt="Source 0.14.9 (691)" />
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-<img src="https://img.shields.io/badge/Source-0.15.4%20%28697%29-007AFF?style=flat-square" alt="Source 0.15.4 (697)" />
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
 <img src="https://img.shields.io/badge/Source-0.15.5%20%28700%29-007AFF?style=flat-square" alt="Source 0.15.5 (700)" />
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 <img src="https://img.shields.io/badge/Android-8.0%2B-34C759?style=flat-square" alt="Android 8.0+" />
 <img src="https://img.shields.io/badge/License-GPLv3-FF3B30?style=flat-square" alt="GPLv3" />
 
@@ -94,31 +66,6 @@
 内置空降助手、去广告、Anime4K、弹幕增强、夜间护眼、推荐与投屏等插件，并提供多种扩展方式：
 
 - JSON / `.bp` 规则：通过 URL 导入，用于内容过滤与弹幕处理等。
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-- `.bilipai.js` 插件：扩展内容源，支持直播源、影视目录与网页抓取。
-- `.bpskin` 皮肤包：导入背景、颜色与部分动效资源，不执行代码。
-- `.bpplugin` Kotlin 插件包：目前支持包预览与能力授权，尚不执行外部 Dex。
-
-<<<<<<< HEAD
-在插件中心启用“去广告增强”，可在“视频标签屏蔽词”中添加、删除关键词，按视频实际标签过滤首页推荐、搜索结果和详情相关推荐。修改规则后刷新对应列表生效；未配置标签词时不增加标签请求，查询失败或超时时保留未确认命中的视频。
-=======
-在插件中心启用“去广告增强”，可在“视频标签屏蔽词”中添加、删除关键词，按视频实际标签过滤首页推荐、搜索结果和详情相关推荐。修改规则后刷新对应列表生效；未配置标签词时不增加标签请求。标签查询会合并同视频请求并限制并发，遇到失败或限流时退避；查询完成后会自动回填当前首页和相关推荐列表，失败或超时时保留未确认命中的视频。
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-
-导入第三方插件前，请检查来源与权限声明。开发说明见 [插件开发指南](docs/PLUGIN_DEVELOPMENT.md)、[Kotlin 插件 SDK](plugins/sdk/README.md) 与 [JS 插件示例](examples/plugins/README.md)。
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 - `.bpx.js` / `.bpx.json` 外部扩展（BPX v2）：运行于独立进程 QuickJS 隔离沙盒（无登录 Cookie、精确域名白名单、连续异常自动熔断），支持视频详情伴侣、快捷菜单、播放器章节/字幕/弹幕轨道、首页透镜、评论净化、评论输入扩展键盘/表情包、内容管线与光学主题八大挂载槽；支持签名订阅源、本地文件、本地 `.zip` 表情包与粘贴源码/预览链接导入。
 - `.bilipai.js` 插件：在 QuickJS 沙盒中扩展内容源，支持直播源、影视目录与网页抓取。
 - `.bpskin` 皮肤包：导入背景、颜色与部分动效资源，不执行代码。
@@ -126,19 +73,6 @@
 在插件中心启用“去广告增强”，可在“视频标签屏蔽词”中添加、删除关键词，按视频实际标签过滤首页推荐、搜索结果和详情相关推荐。修改规则后刷新对应列表生效；未配置标签词时不增加标签请求。标签查询会合并同视频请求并限制并发，遇到失败或限流时退避；查询完成后会自动回填当前首页和相关推荐列表，失败或超时时保留未确认命中的视频。
 
 导入第三方扩展前，请审查源码与权限声明。官方插件市场与开发者文档已独立托管于 [BiliPai-Plugins](https://github.com/jay3-yy/BiliPai-Plugins)（默认已验签订阅源：`https://jay3-yy.github.io/BiliPai-Plugins/registry.json`）。仓库内说明见 [外部扩展开发指南](docs-site/reference/spec.md)、[官方扩展食谱](plugins/bpx-cookbook/)、[独立社区源模板](plugins/community-registry/README.md) 与 [传统 JS 插件脚手架](plugins/tools/create-plugin.js)。
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 ## 最近更新
 
@@ -200,34 +134,6 @@ Miuix 依赖从 GitHub Packages 获取，需在本机 `~/.gradle/gradle.properti
 
 <div align="center">
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<sub>源码版本 0.13.0（664） · 更新于 2026-12-11 · Made by [YangY](https://x.com/YangY_0x00)</sub>
-=======
-<sub>源码版本 0.13.2（666） · 更新于 2026-12-13 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-<sub>源码版本 0.14.4（685） · 更新于 2026-12-18 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-<sub>源码版本 0.14.6（687） · 更新于 2026-12-19 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-<sub>源码版本 0.14.8（689） · 更新于 2026-12-20 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-<sub>源码版本 0.14.9（691） · 更新于 2026-12-21 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-<sub>源码版本 0.15.4（697） · 更新于 2026-12-25 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
 <sub>源码版本 0.15.5（700） · 更新于 2026-12-26 · Made by [YangY](https://x.com/YangY_0x00)</sub>
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 </div>

@@ -8,30 +8,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Build
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import android.os.SystemClock
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import android.os.SystemClock
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import android.os.SystemClock
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import android.os.SystemClock
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import android.os.SystemClock
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import android.os.SystemClock
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Column
 import com.android.purebilibili.core.ui.AppAlertDialog as AlertDialog
 import com.android.purebilibili.core.ui.components.AppOutlinedTextField as OutlinedTextField
@@ -58,36 +35,8 @@ import com.android.purebilibili.feature.plugin.PlaybackCdnPreference
 import com.android.purebilibili.feature.plugin.applyPlaybackCdnPreference
 import com.android.purebilibili.feature.plugin.buildPlaybackCdnCandidates
 import com.android.purebilibili.feature.plugin.selectPlaybackCdnUrl
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
-import com.android.purebilibili.feature.video.player.MiniPlayerManager
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
-import com.android.purebilibili.feature.video.player.MiniPlayerManager
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
-import com.android.purebilibili.feature.video.player.MiniPlayerManager
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
-import com.android.purebilibili.feature.video.player.MiniPlayerManager
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.audio.player.PlaybackSleepTimer
-import com.android.purebilibili.feature.video.player.MiniPlayerManager
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ui.pager.buildPortraitCachedMediaSourceFactory
 import com.android.purebilibili.feature.web.WebViewScreen
 import kotlinx.coroutines.launch
@@ -249,51 +198,9 @@ fun rememberPiliPlayerMenuSession(
             else kotlinx.coroutines.flow.flowOf(0)
         }.collectAsStateWithLifecycle(initialValue = 0).value
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val savedBackgroundEnabled by remember(context) { SettingsManager.getBackgroundPlaybackEnabled(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { SettingsManager.getBackgroundPlaybackEnabledSync(context) }
-=======
     val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val savedBackgroundEnabled by remember(context) { SettingsManager.effectiveBackgroundPlayback(context) }
-        .collectAsStateWithLifecycle(
-            initialValue = remember(context) { !SettingsManager.getStopPlaybackOnExitSync(context) && SettingsManager.getBackgroundPlaybackEnabledSync(context) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     val backgroundManager = remember(context) { com.android.purebilibili.feature.video.player.MiniPlayerManager.getInstance(context) }
     val backgroundKey = if (player != null && backgroundManager.isPlayerManaged(player) && backgroundManager.isLiveMode) {
@@ -384,36 +291,6 @@ fun rememberPiliPlayerMenuSession(
     var editedVideo by remember(player, bvid, cid, videoUrl) { mutableStateOf(videoUrl) }
     var editedAudio by remember(player, bvid, cid, audioUrl) { mutableStateOf(audioUrl) }
     var showReport by remember(bvid, aid) { mutableStateOf(false) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val sleepTimer = remember(player, context) { player?.let { PiliPlayerSleepTimer.forPlayer(it, context) } }
-    val timerMinutes by remember(sleepTimer) {
-        sleepTimer?.minutes ?: kotlinx.coroutines.flow.MutableStateFlow<Int?>(null)
-    }.collectAsStateWithLifecycle()
-    val waitForCurrentEnd by remember(sleepTimer) {
-        sleepTimer?.waitingForCurrentVideoEnd ?: kotlinx.coroutines.flow.MutableStateFlow(false)
-    }.collectAsStateWithLifecycle()
-    val timerActivity = remember(context) { context.findPiliActivity() }
-    LaunchedEffect(sleepTimer, timerActivity) {
-        sleepTimer?.attachActivity(timerActivity)
-    }
-    SideEffect {
-        exitApp?.let { sleepTimer?.exitApp = it }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val miniPlayerManager = remember(context) { MiniPlayerManager.getInstance(context) }
     val activeLocalSleepTimer by miniPlayerManager.sleepTimer.collectAsStateWithLifecycle()
     val activeSleepTimer = activeLocalSleepTimer?.takeIf { player != null && it.player === player }?.timer
@@ -425,22 +302,6 @@ fun rememberPiliPlayerMenuSession(
     }
     LaunchedEffect(miniPlayerManager, exitApp) {
         exitApp?.let { miniPlayerManager.sleepTimerExitApp = it }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     if (editUrls) {
@@ -543,40 +404,6 @@ fun rememberPiliPlayerMenuSession(
         onDownloadVideo = actions.onDownloadVideo,
         sleepTimerMinutes = timerMinutes,
         onSleepTimerChange = { minutes ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            if (sleepTimer != null) sleepTimer.setTimer(minutes)
-            else AppStatusPillBus.showOrToast(context, context.getString(R.string.w9v_no_active_player))
-        },
-        sleepWaitForCurrentVideoEnd = waitForCurrentEnd,
-        onSleepWaitForCurrentVideoEndChange = { enabled ->
-            if (sleepTimer == null) {
-                AppStatusPillBus.showOrToast(context, context.getString(R.string.w9v_no_active_player))
-            } else if (enabled) {
-                sleepTimer.exitApp = exitApp ?: false
-                sleepTimer.waitForCurrentVideoEnd()
-            } else {
-                sleepTimer.setTimer(null)
-            }
-        },
-        sleepExitApp = exitApp ?: sleepTimer?.exitApp ?: false,
-        onSleepExitAppChange = { value ->
-            sleepTimer?.exitApp = value
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (player != null) {
                 val timer = minutes?.takeIf { it > 0 }?.let {
                     PlaybackSleepTimer.Countdown(it, SystemClock.elapsedRealtime() + it * 60_000L)
@@ -608,22 +435,6 @@ fun rememberPiliPlayerMenuSession(
         sleepExitApp = exitApp ?: miniPlayerManager.sleepTimerExitApp,
         onSleepExitAppChange = { value ->
             miniPlayerManager.sleepTimerExitApp = value
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             scope.launch { PiliPlayerMenuStore.setSleepExitApp(context, value) }
         },
         cdnServiceLabels = cdnLabels,

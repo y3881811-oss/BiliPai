@@ -1,12 +1,5 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-import com.android.purebilibili.app.StatusBarScrollableContent
-import com.android.purebilibili.core.ui.appScrollDrivenBottomHairline
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
-=======
 import android.os.Build
 import com.android.purebilibili.app.StatusBarScrollableContent
 import com.android.purebilibili.core.ui.appScrollDrivenBottomHairline
@@ -25,23 +18,11 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.layout.BoxWithConstraints
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.foundation.layout.BoxWithConstraints
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.layout.BoxWithConstraints
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -57,10 +38,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Sort
-<<<<<<< HEAD
-=======
 import androidx.compose.material.icons.automirrored.outlined.ViewList
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -72,23 +50,12 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-<<<<<<< HEAD
-=======
 import androidx.compose.runtime.rememberCoroutineScope
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-<<<<<<< HEAD
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-=======
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
@@ -109,7 +76,6 @@ import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
 import kotlinx.coroutines.launch
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -142,10 +108,7 @@ const val SUB_REPLY_DETAIL_CLOSE_TAG = "subreply_detail_close"
 const val SUB_REPLY_DETAIL_ROOT_TAG = "subreply_detail_root"
 const val SUB_REPLY_DETAIL_LIST_TAG = "subreply_detail_reply_list"
 const val SUB_REPLY_DETAIL_SECTION_TAG = "subreply_detail_section"
-<<<<<<< HEAD
-=======
 const val SUB_REPLY_DETAIL_STYLE_TOGGLE_TAG = "subreply_detail_style_toggle"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 const val SUB_REPLY_DETAIL_SORT_TAG = "subreply_detail_sort"
 const val SUB_REPLY_DETAIL_CONVERSATION_TAG_PREFIX = "subreply_detail_conversation_"
 const val SUB_REPLY_DETAIL_ITEM_TAG_PREFIX = "subreply_detail_item_"
@@ -618,12 +581,9 @@ internal fun SubReplyDetailContent(
         .collectAsStateWithLifecycle(initialValue = false)
     val threadedRepliesEnabled by remember(context) { SettingsManager.getSubReplyThreadedEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
-<<<<<<< HEAD
-=======
     val styleMorphScope = rememberCoroutineScope()
     val styleMorphState = rememberSubReplyStyleMorphState(targetThreaded = threadedRepliesEnabled)
     val lowBlurBudgetForced = LocalAppLowBlurBudgetForced.current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val avatarPushEnabled = rememberCommentAvatarPushEnabled()
     var wasRefreshing by remember(threadRootId) { mutableStateOf(false) }
     LaunchedEffect(isRefreshing, error) {
@@ -663,11 +623,7 @@ internal fun SubReplyDetailContent(
     val localConversationMode = conversationAnchor != null
     val effectiveConversationMode = isConversationMode || localConversationMode
     val activeConversationId = conversationAnchor?.rpid ?: conversationAnchorId
-<<<<<<< HEAD
-    val showThreadedReplies = threadedRepliesEnabled && rootReply != null && !effectiveConversationMode
-=======
     val showThreadedReplies = styleMorphState.displayedThreaded && rootReply != null && !effectiveConversationMode
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val threadConnectorColor = remember(appearance) { appearance.resolveThreadConnectorColor() }
     var collapsedBranches by remember(threadRootId, rootReply?.oid, targetReplyId) {
         mutableStateOf(emptySet<Long>())
@@ -986,25 +942,9 @@ internal fun SubReplyDetailContent(
                 onRefresh = onRefresh,
                 modifier = Modifier.fillMaxSize(),
             ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                LazyColumn(
-=======
                 BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                     val maxThreadIndent = resolveMaxSubReplyThreadIndent(maxWidth)
                     LazyColumn(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                    val maxThreadIndent = resolveMaxSubReplyThreadIndent(maxWidth)
-                    LazyColumn(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                    val maxThreadIndent = resolveMaxSubReplyThreadIndent(maxWidth)
-                    LazyColumn(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     state = listState,
                     modifier = listModifier
                         .fillMaxSize()
@@ -1093,11 +1033,7 @@ internal fun SubReplyDetailContent(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 AppText(
-<<<<<<< HEAD
-                                    modifier = if (threaded) Modifier.weight(1f) else Modifier,
-=======
                                     modifier = Modifier.weight(1f),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     text = when {
                                         effectiveConversationMode ->
                                             resolveSubReplyConversationSectionTitle(replyCount = visibleReplies.size)
@@ -1109,16 +1045,10 @@ internal fun SubReplyDetailContent(
                                         )
                                     },
                                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-<<<<<<< HEAD
-                                    color = appearance.primaryTextColor
-                                )
-                                if (!threaded) Spacer(modifier = Modifier.weight(1f))
-=======
                                     color = appearance.primaryTextColor,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 if (effectiveConversationMode && rootReply != null) {
                                     AppText(
                                         text = stringResource(R.string.w10v_back_all_replies),
@@ -1138,27 +1068,6 @@ internal fun SubReplyDetailContent(
                                     )
                                 } else if (rootReply != null) {
                                     Row(
-<<<<<<< HEAD
-                                        modifier = Modifier
-                                            .testTag(SUB_REPLY_DETAIL_SORT_TAG)
-                                            .clickable(enabled = !isLoading) { onSortModeChange(sortMode.toggled()) }
-                                            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                                            .padding(horizontal = 6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        AppIcon(
-                                            imageVector = Icons.AutoMirrored.Outlined.Sort,
-                                            contentDescription = stringResource(R.string.w10v_switch_subreply_sort),
-                                            tint = appearance.sortTint,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        AppText(
-                                            text = sortMode.label,
-                                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                                            color = appearance.sortTint
-                                        )
-=======
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                                     ) {
@@ -1196,7 +1105,6 @@ internal fun SubReplyDetailContent(
                                                 color = appearance.sortTint
                                             )
                                         }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 }
                             }
@@ -1214,33 +1122,22 @@ internal fun SubReplyDetailContent(
                     ) { index ->
                         val threadRow = page.threadRows.getOrNull(index)
                         val item = visibleReplies[threadRow?.sourceIndex ?: index]
-<<<<<<< HEAD
-=======
                         val itemMorphModifier = Modifier.subReplyStyleMorphLayer(
                             state = styleMorphState,
                             itemIndex = index,
                             blurEnabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                                 !lowBlurBudgetForced.value,
                         )
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         MaybeDissolvableVideoCard(
                             isDissolving = pageActive && item.rpid in dissolvingIds,
                             onDissolveComplete = { if (pageActive) onDeleteComment?.invoke(item.rpid) },
                             cardId = "subreply_detail_${item.rpid}",
                             // 树状行共享连续的连接线，分支增减时跟随列表布局一次落位。
-<<<<<<< HEAD
-                            modifier = if (threadRow == null) {
-                                videoCommentItemModifier(animatePlacement = true).padding(bottom = 1.dp)
-                            } else {
-                                Modifier
-                            },
-=======
                             modifier = (if (threadRow == null) {
                                 videoCommentItemModifier(animatePlacement = true).padding(bottom = 1.dp)
                             } else {
                                 Modifier
                             }).then(itemMorphModifier),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         ) {
                             val backgroundColor by animateColorAsState(
                                 targetValue = if (item.rpid == highlightedTargetId) {
@@ -1264,18 +1161,7 @@ internal fun SubReplyDetailContent(
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                                 maxIndent = maxThreadIndent,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                maxIndent = maxThreadIndent,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                maxIndent = maxThreadIndent,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             ) { indent ->
                                 val itemMenuBindings = resolveSubReplyDetailRowBindings(
                                     item = item,
@@ -1321,19 +1207,7 @@ internal fun SubReplyDetailContent(
                                     onToggleTopClick = itemMenuBindings.onToggleTopClick,
                                     onAvatarClick = { onAvatarClick?.invoke(it) ?: Unit },
                                     enableAiFeedback = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    threadReplyToName = threadRow?.takeIf { it.depth > MAX_SUB_REPLY_THREAD_INDENT }
-=======
                                     threadReplyToName = threadRow?.takeIf { it.depth > maxThreadIndent }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                    threadReplyToName = threadRow?.takeIf { it.depth > maxThreadIndent }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                    threadReplyToName = threadRow?.takeIf { it.depth > maxThreadIndent }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         ?.parentSourceIndex?.let { visibleReplies[it].member.uname },
                                     threadParentUnavailable = threadRow?.parentUnavailable == true,
                                     onConversationClick = if (shouldRenderSubReplyConversationAction(item, true)) {
@@ -1413,18 +1287,7 @@ internal fun SubReplyDetailContent(
                         }
                     }
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -1464,8 +1327,6 @@ private fun resolveSubReplyDetailRowBindings(
     )
 }
 
-<<<<<<< HEAD
-=======
 private const val SUB_REPLY_STYLE_MORPH_OUT_MS = 85
 private const val SUB_REPLY_STYLE_MORPH_MAX_BLUR_DP = 7.5f
 private const val SUB_REPLY_STYLE_MORPH_EXIT_SHIFT_DP = 4f
@@ -1686,4 +1547,3 @@ private fun SubReplyStyleToggleButton(
     }
 }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

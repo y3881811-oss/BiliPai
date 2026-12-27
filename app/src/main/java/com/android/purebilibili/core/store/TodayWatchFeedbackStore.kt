@@ -201,67 +201,13 @@ object TodayWatchFeedbackStore {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun clear(context: Context) {
-        synchronized(lock) {
-=======
     fun clear(context: Context): Boolean {
         return synchronized(lock) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    fun clear(context: Context): Boolean {
-        return synchronized(lock) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    fun clear(context: Context): Boolean {
-        return synchronized(lock) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    fun clear(context: Context): Boolean {
-        return synchronized(lock) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    fun clear(context: Context): Boolean {
-        return synchronized(lock) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fun clear(context: Context): Boolean {
-        return synchronized(lock) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             context
                 .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .remove(KEY_PAYLOAD)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .apply()
-=======
                 .commit()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .commit()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .commit()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .commit()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .commit()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .commit()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

@@ -11,18 +11,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class UpdateHighlightPolicyTest {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
-=======
-=======
-=======
-=======
     @Test
     fun upgradeFrom697ShowsSupportFirstAndHighlightsFor0155() {
         val upgraded = prepareUpdateHighlights(
@@ -46,7 +34,6 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(700, upgraded.pendingIds, AppThemeSettings()))
     }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun upgradeFrom696ShowsSupportFirstAndChristmasSpecialHighlightsFor0154() {
         val upgraded = prepareUpdateHighlights(
@@ -168,10 +155,6 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(692, upgraded.pendingIds, AppThemeSettings()))
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun upgradeFrom689ShowsSupportFirstAndFeatureHighlightsFor0149() {
         val upgraded = prepareUpdateHighlights(
@@ -196,13 +179,6 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(690, upgraded.pendingIds, AppThemeSettings()))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun upgradeFrom687ShowsSupportFirstAndFeatureHighlightsFor0147() {
         val upgraded = prepareUpdateHighlights(
@@ -224,16 +200,6 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(688, upgraded.pendingIds, AppThemeSettings()))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun upgradeFrom686ShowsSupportFirstAndFeatureHighlightsFor0146() {
         val upgraded = prepareUpdateHighlights(
@@ -276,19 +242,6 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(686, upgraded.pendingIds, AppThemeSettings()))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun upgradeFrom682ShowsSupportFirstAndFeatureHighlightsFor0143() {
         val upgraded = prepareUpdateHighlights(
@@ -409,22 +362,6 @@ class UpdateHighlightPolicyTest {
         assertEquals(entries, resolveAutomaticReleaseHighlights(672, upgraded.pendingIds, AppThemeSettings()))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val feature = updateHighlightCatalog.first { it.id == "cmf_spec_2026" }
 
     @Test
@@ -688,35 +625,7 @@ class UpdateHighlightPolicyTest {
 
     @Test
     fun recentBuildsShowSupportFirstEvenAfterPreviousHighlightsWereRead() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        for (versionCode in listOf(661, 662, 663, 664)) {
-=======
-        for (versionCode in listOf(661, 662, 663, 664, 665)) {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
         for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        for (versionCode in listOf(661, 662, 663, 664, 665, 669)) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val highlights = latestReleaseHighlights(versionCode)
             assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights.first().action)
             assertTrue(highlights.all { it.introducedVersionCode == versionCode })

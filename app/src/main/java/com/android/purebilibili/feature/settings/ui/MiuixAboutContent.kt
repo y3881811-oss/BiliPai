@@ -166,22 +166,8 @@ internal fun miuixAmbientGradientBackground(
     val gradientVisible by remember { derivedStateOf { latestScrollProgress.value() < 1f } }
     val motionEnabled = LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
     val pageActive = rememberVisualWorkActive() && LocalNavEntryContentVisible.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible
-=======
     val containerSettled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
     val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible && containerSettled
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val containerSettled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
-    val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible && containerSettled
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val containerSettled = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
-    val animating = motionAllowed && motionEnabled && pageActive && inViewport && gradientVisible && containerSettled
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(animating) {
         if (!animating) return@LaunchedEffect
         val initialPhase = phase.floatValue
@@ -505,16 +491,8 @@ internal fun AboutCommunitySection(
     onTelegramClick: () -> Unit,
     onTelegramGroupClick: () -> Unit,
     onDisclaimerClick: () -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onTwitterClick: (() -> Unit)? = null,
     onDonateClick: (() -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onTwitterClick: (() -> Unit)? = null,
-    onDonateClick: (() -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
@@ -532,11 +510,6 @@ internal fun AboutCommunitySection(
                 subtitle = stringResource(R.string.w16b_about_tg_group_sub),
                 onClick = onTelegramGroupClick,
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (onTwitterClick != null) {
                 val copy = settingsDestinationCopy(SettingsSearchTarget.TWITTER)
                 AppPreference(
@@ -555,10 +528,6 @@ internal fun AboutCommunitySection(
                     onClick = onDonateClick,
                 )
             }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             AppPreference(
                 icon = rememberSettingsSemanticIcon(SettingsIconRole.DISCLAIMER),
                 title = stringResource(R.string.w16b_about_terms),

@@ -39,28 +39,6 @@ import com.android.purebilibili.core.util.CacheClearTarget
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.purebilibili.core.store.DEFAULT_ANALYTICS_ENABLED
 import com.android.purebilibili.core.store.DEFAULT_CRASH_TRACKING_ENABLED
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.AppSpacingTokens
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.theme.LocalSettingsLiquidGlassEnabled
 import com.android.purebilibili.core.ui.LocalBottomBarVisible
 import com.android.purebilibili.core.ui.animation.LocalAppNavigationEntranceReady
@@ -95,49 +73,10 @@ import com.android.purebilibili.feature.dynamic.resolveDynamicVisibleTabIdsAfter
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.purebilibili.core.util.localizedString
 import com.android.purebilibili.core.ui.AppStatusPillBus
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.privacy.authenticatePrivacyAccess
 import com.android.purebilibili.feature.privacy.PrivacyAuthenticationRequest
 import com.android.purebilibili.feature.privacy.PrivacyAuthenticationReason
 import com.android.purebilibili.feature.privacy.PrivacyAuthenticationResult
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 const val GITHUB_URL = OFFICIAL_GITHUB_URL
 
@@ -326,71 +265,8 @@ fun SettingsScreen(
     }
 
     // Directory Picker - 使用文件系统 API
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val defaultPath = remember { SettingsManager.getDefaultDownloadPath(context) }
-    val downloadFolderPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocumentTree()
-    ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-
-        scope.launch {
-            val message = if (DownloadManager.configureExportDirectory(context, uri)) {
-                R.string.settings_download_folder_set
-            } else {
-                R.string.settings_download_folder_permission_failed
-            }
-            AppStatusPillBus.showOrToast(context, message)
-        }
-    }
-    val imageSaveFolderPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocumentTree()
-    ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-
-        val takeFlags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-        runCatching {
-            context.contentResolver.takePersistableUriPermission(uri, takeFlags)
-        }
-
-        scope.launch {
-            SettingsManager.setImageSaveTreeUri(context, uri.toString())
-        }
-        AppStatusPillBus.showOrToast(context, context.getString(R.string.settings_image_folder_set))
-    }
-=======
     val openDownloadFolder = rememberDownloadFolderPicker()
     val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val openDownloadFolder = rememberDownloadFolderPicker()
-    val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val openDownloadFolder = rememberDownloadFolderPicker()
-    val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val openDownloadFolder = rememberDownloadFolderPicker()
-    val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val openDownloadFolder = rememberDownloadFolderPicker()
-    val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val openDownloadFolder = rememberDownloadFolderPicker()
-    val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val openDownloadFolder = rememberDownloadFolderPicker()
-    val openImageSaveFolder = rememberImageFolderPicker()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // Callbacks
     val onClearCacheAction = {
@@ -413,37 +289,7 @@ fun SettingsScreen(
     val onPrivacyModeChange: (Boolean) -> Unit = { enabled ->
         scope.launch { SettingsManager.setPrivacyModeEnabled(context, enabled) }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val onPrivacyContentAuthenticationChange: (Boolean) -> Unit = { enabled ->
-        scope.launch { SettingsManager.setPrivacyContentAuthenticationEnabled(context, enabled) }
-    }
-=======
     val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val onPrivacyContentAuthenticationChange = rememberPrivacyLockChange()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val onCrashTrackingChange: (Boolean) -> Unit = { enabled ->
         scope.launch {
             SettingsManager.setCrashTrackingEnabled(context, enabled)
@@ -495,33 +341,6 @@ fun SettingsScreen(
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val onExportLogsAction: () -> Unit = { showLogExportDialog = true }
-    val onTelegramClick: () -> Unit = { uriHandler.openUri(OFFICIAL_TELEGRAM_CHANNEL_URL) }
-    val onTelegramGroupClick: () -> Unit = { uriHandler.openUri(OFFICIAL_TELEGRAM_GROUP_URL) }
-    val onTwitterClick: () -> Unit = { uriHandler.openUri("https://x.com/YangY_0x00") }
-    val onGithubClick: () -> Unit = { uriHandler.openUri(OFFICIAL_GITHUB_URL) }
-    val onVerificationClick: () -> Unit = {
-        uriHandler.openUri(
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val openExternalUri: (String) -> Unit = { url ->
         runCatching { uriHandler.openUri(url) }.onFailure {
             AppStatusPillBus.showOrToast(context, it.toUserFriendlyMessage(url))
@@ -534,60 +353,13 @@ fun SettingsScreen(
     val onGithubClick: () -> Unit = { openExternalUri(OFFICIAL_GITHUB_URL) }
     val onVerificationClick: () -> Unit = {
         openExternalUri(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             currentReleaseEvidence?.verificationMetadata?.attestationUrl
                 ?: currentReleaseEvidence?.releaseUrl
                 ?: OFFICIAL_GITHUB_URL
         )
     }
     val onBuildSourceClick: () -> Unit = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        uriHandler.openUri(
-=======
         openExternalUri(
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        openExternalUri(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        openExternalUri(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        openExternalUri(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        openExternalUri(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        openExternalUri(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        openExternalUri(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             buildVerificationState.workflowRunUrl
                 ?: installedBuildProvenance.workflowRunUrl
                     .takeIf { it.isNotBlank() }
@@ -595,35 +367,7 @@ fun SettingsScreen(
         )
     }
     val onBuildFingerprintClick: () -> Unit = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        uriHandler.openUri(
-=======
         openExternalUri(
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        openExternalUri(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        openExternalUri(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        openExternalUri(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        openExternalUri(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        openExternalUri(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        openExternalUri(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             currentReleaseEvidence?.verificationMetadata?.attestationUrl
                 ?: currentReleaseEvidence?.releaseUrl
                 ?: OFFICIAL_GITHUB_URL
@@ -864,50 +608,11 @@ fun SettingsScreen(
     }
 
     if (showPathDialog) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val defaultPath by androidx.compose.runtime.produceState("", context) {
             value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 SettingsManager.getDefaultDownloadPath(context).substringAfterLast("Android/")
             }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val currentExportDisplay = remember(downloadExportTreeUri, customDownloadPath) {
             formatSavedDirectoryDisplayName(downloadExportTreeUri)
                 ?: customDownloadPath?.takeIf { it.isNotBlank() }
@@ -918,35 +623,7 @@ fun SettingsScreen(
             text = {
                 Column {
                     AppText(stringResource(R.string.settings_download_location_default), style = MaterialTheme.typography.labelMedium, color = AppContentColors.secondaryText())
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    AppText(defaultPath.substringAfterLast("Android/"), style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
-=======
                     AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    AppText(defaultPath, style = MaterialTheme.typography.bodySmall, color = AppContentColors.secondaryText())
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     Spacer(modifier = Modifier.height(8.dp))
                     AppText(
                         stringResource(R.string.settings_download_location_export_help),
@@ -975,35 +652,7 @@ fun SettingsScreen(
             confirmButton = {
                 com.android.purebilibili.core.ui.AppDialogAction(onClick = {
                     showPathDialog = false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    downloadFolderPicker.launch(null)
-=======
                     openDownloadFolder()
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    openDownloadFolder()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    openDownloadFolder()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    openDownloadFolder()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    openDownloadFolder()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    openDownloadFolder()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    openDownloadFolder()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }) { AppText(stringResource(R.string.settings_download_location_choose_export)) }
             },
             dismissButton = {
@@ -1054,35 +703,7 @@ fun SettingsScreen(
             confirmButton = {
                 com.android.purebilibili.core.ui.AppDialogAction(onClick = {
                     showImageSavePathDialog = false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    imageSaveFolderPicker.launch(null)
-=======
                     openImageSaveFolder()
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    openImageSaveFolder()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    openImageSaveFolder()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    openImageSaveFolder()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    openImageSaveFolder()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    openImageSaveFolder()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    openImageSaveFolder()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }) { AppText(stringResource(R.string.settings_image_location_choose)) }
             },
             dismissButton = {
@@ -1351,19 +972,6 @@ fun SettingsScreen(
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun shouldMarkCacheClearAnimationComplete(clearSucceeded: Boolean): Boolean = clearSucceeded
@@ -1385,38 +993,6 @@ internal fun resolveCacheClearFailureMessage(
     return error?.message?.takeIf { it.isNotBlank() } ?: fallbackMessage
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-@Composable
-internal fun SettingsCategoryHeader(title: String) {
-    AppText(
-        text = title,
-        color = AppContentColors.secondaryText(),
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.Medium,
-        modifier = Modifier.padding(start = 20.dp, top = 20.dp, bottom = AppSpacingTokens.Small)
-    )
-}
-
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MobileSettingsNavLayout(
@@ -1688,30 +1264,9 @@ private fun MobileSettingsNavLayout(
             onBack = onBack,
             backContentDescription = backLabel,
             bottomContentPadding = bottomInset,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             actions = {
                 if (destination == SettingsNavDestination.Home) SettingsAssistantAction()
             },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            actions = {
-                if (destination == SettingsNavDestination.Home) SettingsAssistantAction()
-            },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            actions = {
-                if (destination == SettingsNavDestination.Home) SettingsAssistantAction()
-            },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            actions = {
-                if (destination == SettingsNavDestination.Home) SettingsAssistantAction()
-            },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             glassSearchHeader = if (pinGlassSearch) {
                 { backdrop -> SettingsHomeSearchEntry(onClick = onSearchOpen, contentBackdrop = backdrop) }
             } else null,
@@ -1776,26 +1331,6 @@ private fun MobileSettingsNavLayout(
         SettingsPage()
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun rememberDownloadFolderPicker(): () -> Unit {
@@ -1868,22 +1403,3 @@ private fun rememberPrivacyLockChange(): (Boolean) -> Unit {
         }
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

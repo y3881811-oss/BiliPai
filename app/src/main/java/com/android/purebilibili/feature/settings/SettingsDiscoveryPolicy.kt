@@ -2,34 +2,7 @@ package com.android.purebilibili.feature.settings
 
 import android.os.Build
 import com.android.purebilibili.R
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.store.PlaybackCompletionBehavior
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.localizedString
 
 enum class AppearanceSceneRecipe(
@@ -248,82 +221,13 @@ internal fun collectCustomizedAppearanceSettings(
     isFollowSystemTheme: Boolean,
     amoledDarkEnabled: Boolean,
     liquidGlassEnabled: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    dynamicColorEnabled: Boolean,
-    focusViewingHideStatsEnabled: Boolean,
-=======
     colorSource: Md3ColorSource,
     focusViewingHideStatsEnabled: Boolean,
     scheduleEnabled: Boolean,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    colorSource: Md3ColorSource,
-    focusViewingHideStatsEnabled: Boolean,
-    scheduleEnabled: Boolean,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    colorSource: Md3ColorSource,
-    focusViewingHideStatsEnabled: Boolean,
-    scheduleEnabled: Boolean,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    colorSource: Md3ColorSource,
-    focusViewingHideStatsEnabled: Boolean,
-    scheduleEnabled: Boolean,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    colorSource: Md3ColorSource,
-    focusViewingHideStatsEnabled: Boolean,
-    scheduleEnabled: Boolean,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    colorSource: Md3ColorSource,
-    focusViewingHideStatsEnabled: Boolean,
-    scheduleEnabled: Boolean,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    colorSource: Md3ColorSource,
-    focusViewingHideStatsEnabled: Boolean,
-    scheduleEnabled: Boolean,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): List<CustomizedSettingSummary> = buildList {
     if (!isDefaultUiStyle) add(CustomizedSettingSummary(localizedString(R.string.appearance_ui_preset_title, "界面风格"), uiStyleLabel, "Material 3"))
     if (!isFollowSystemTheme) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_theme_mode, "深浅主题"), themeModeLabel, localizedString(R.string.w15_ob_follow_sys, "跟随系统")))
     if (amoledDarkEnabled) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_dark_style, "深色模式风格"), localizedString(R.string.w16a_dark_amoled_spaced, "AMOLED 纯黑"), localizedString(R.string.dark_theme_style_default, "普通黑")))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (!liquidGlassEnabled) add(CustomizedSettingSummary(localizedString(R.string.w15_ob_step_glass, "液态玻璃"), localizedString(R.string.w9v_already_off, "已关闭"), localizedString(R.string.notify_enabled, "已开启")))
-    if (!dynamicColorEnabled) add(CustomizedSettingSummary(localizedString(R.string.onboarding_dynamic_color_title, "动态取色"), localizedString(R.string.w9v_already_off, "已关闭"), localizedString(R.string.notify_enabled, "已开启")))
-    if (focusViewingHideStatsEnabled) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_focus_watch, "专注观赏（隐藏互动数字）"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
-}
-
-internal fun collectCustomizedPlaybackSettings(
-    autoPlayEnabled: Boolean,
-    bgPlayEnabled: Boolean,
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (liquidGlassEnabled) add(enabledSetting(localizedString(R.string.w15_ob_step_glass, "液态玻璃")))
     if (scheduleEnabled) add(enabledSetting(localizedString(R.string.appearance_dark_schedule_title, "定时深色模式")))
     if (colorSource != Md3ColorSource.FOLLOW_WALLPAPER) {
@@ -349,69 +253,11 @@ internal fun collectCustomizedPlaybackSettings(
     completion: PlaybackCompletionBehavior,
     stopOnExit: Boolean,
     ambientEnabled: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     loudnessEnabled: Boolean,
     sleepFadeEnabled: Boolean,
     sleepFadeDurationSec: Int,
     longPressSpeedLockEnabled: Boolean,
     twoFingerVerticalSpeedEnabled: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-): List<CustomizedSettingSummary> = buildList {
-    if (autoPlayEnabled) add(CustomizedSettingSummary(localizedString(R.string.w9v_auto_play_next, "自动连播"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
-    if (bgPlayEnabled) add(CustomizedSettingSummary(localizedString(R.string.w12_live_ctrl_bg_play, "后台播放"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
-    if (loudnessEnabled) add(CustomizedSettingSummary(localizedString(R.string.settings_search_topic_loudness, "响度均衡"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
-    if (!sleepFadeEnabled) {
-        add(CustomizedSettingSummary(localizedString(R.string.pb_title_sleep_timer_fade_out_enabled, "定时结束前渐弱淡出"), localizedString(R.string.w9v_already_off, "已关闭"), localizedString(R.string.notify_enabled, "已开启")))
-    } else if (sleepFadeDurationSec != com.android.purebilibili.feature.audio.player.SLEEP_TIMER_FADE_DURATION_DEFAULT_SEC) {
-        add(CustomizedSettingSummary("定时渐弱淡出时长", localizedString(R.string.w16a_sec_spaced_fmt, "${sleepFadeDurationSec} 秒", sleepFadeDurationSec), "12 秒"))
-    }
-    if (longPressSpeedLockEnabled) add(CustomizedSettingSummary(localizedString(R.string.settings_search_topic_speed_lock, "长按锁倍速"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
-    if (twoFingerVerticalSpeedEnabled) add(CustomizedSettingSummary(localizedString(R.string.w10v_two_finger_v_speed, "双指上下调速"), localizedString(R.string.notify_enabled, "已开启"), localizedString(R.string.w9v_already_off, "已关闭")))
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    twoFingerHorizontalSpeedEnabled: Boolean = false,
-): List<CustomizedSettingSummary> = buildList {
-    if (completion != PlaybackCompletionBehavior.STOP_AFTER_CURRENT) {
-        add(CustomizedSettingSummary(
-            localizedString(R.string.pb_title_playback_completion_behavior, "视频播完后"),
-            completion.label, PlaybackCompletionBehavior.STOP_AFTER_CURRENT.label,
-        ))
-    }
-    if (autoPlayEnabled) add(enabledSetting(localizedString(R.string.w9v_auto_play_next, "自动连播")))
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     twoFingerHorizontalSpeedEnabled: Boolean = false,
 ): List<CustomizedSettingSummary> = buildList {
     if (completion != PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC) {
@@ -421,10 +267,6 @@ internal fun collectCustomizedPlaybackSettings(
         ))
     }
     if (!autoPlayEnabled) add(disabledSetting(localizedString(R.string.w9v_auto_play_next, "自动连播")))
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (bgPlayEnabled) add(enabledSetting(localizedString(R.string.w12_live_ctrl_bg_play, "后台播放")))
     if (!stopOnExit) add(disabledSetting(localizedString(R.string.pb_title_stop_playback_on_exit, "离开播放页后停止")))
     if (ambientEnabled) add(enabledSetting(localizedString(R.string.pb_title_video_ambient_settings_enabled, "动态环境光")))
@@ -443,23 +285,4 @@ internal fun collectCustomizedPlaybackSettings(
     if (longPressSpeedLockEnabled) add(enabledSetting(localizedString(R.string.settings_search_topic_speed_lock, "长按锁倍速")))
     if (twoFingerVerticalSpeedEnabled) add(enabledSetting(localizedString(R.string.w10v_two_finger_v_speed, "双指上下调速")))
     if (twoFingerHorizontalSpeedEnabled) add(enabledSetting(localizedString(R.string.w10v_two_finger_h_speed, "双指左右调速")))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

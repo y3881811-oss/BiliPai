@@ -8,25 +8,6 @@ import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.appActionWithFeedback
 import com.android.purebilibili.core.ui.components.AppText
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.animation.Crossfade
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -82,30 +63,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import com.android.purebilibili.feature.video.ui.feedback.VideoActionCountRequests
 import com.android.purebilibili.feature.video.ui.feedback.VideoActionCountText
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.video.ui.feedback.shouldAnimateVideoActionActivation
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.video.ui.feedback.shouldAnimateVideoActionActivation
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.video.ui.feedback.shouldAnimateVideoActionActivation
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.video.ui.feedback.shouldAnimateVideoActionActivation
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.video.ui.feedback.shouldAnimateVideoActionActivation
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.video.ui.feedback.shouldAnimateVideoActionActivation
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 import com.android.purebilibili.feature.video.ui.feedback.rememberVideoTriplePressState
 import com.android.purebilibili.feature.video.ui.feedback.downloadActionAnchor
@@ -139,41 +97,8 @@ internal fun resolveVideoDetailShareActionText(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
 
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
-
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
-
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
-
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
-
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
-
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-internal const val VIDEO_DETAIL_BASE_ACTION_COUNT = 7
-
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveVideoDetailActionRowItemSpacing(actionCount: Int): Dp {
     return if (actionCount >= 6) 0.dp else 2.dp
 }
@@ -235,30 +160,7 @@ fun ActionButtonsRow(
     }
     val haptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.VIDEO_ACTIONS)
     val countRequests = remember(info.bvid) { VideoActionCountRequests() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     var dislikeRequest by remember(info.bvid) { mutableIntStateOf(0) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    var dislikeRequest by remember(info.bvid) { mutableIntStateOf(0) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    var dislikeRequest by remember(info.bvid) { mutableIntStateOf(0) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    var dislikeRequest by remember(info.bvid) { mutableIntStateOf(0) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    var dislikeRequest by remember(info.bvid) { mutableIntStateOf(0) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    var dislikeRequest by remember(info.bvid) { mutableIntStateOf(0) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestOnLikeClick by rememberUpdatedState(onLikeClick)
     val triplePress = rememberVideoTriplePressState(info.bvid, likeStatusKnown) {
         countRequests.requestTriple()
@@ -273,35 +175,7 @@ fun ActionButtonsRow(
     val shareIcon = rememberAppShareIcon()
     val watchLaterIcon = rememberAppWatchLaterIcon()
     val downloadIcon = rememberAppDownloadIcon()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val actionCount = 7 + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
-=======
     val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val actionCount = VIDEO_DETAIL_BASE_ACTION_COUNT + if (showCommentAction) 1 else 0 // like/dislike/coin/fav/share/watchLater/cache[+comment]
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val itemSpacing = resolveVideoDetailActionRowItemSpacing(actionCount)
     val buttonHorizontalPadding = resolveVideoDetailActionButtonHorizontalPadding(actionCount)
 
@@ -322,25 +196,6 @@ fun ActionButtonsRow(
                 contentAlignment = Alignment.Center
             ) {
                 // 点赞状态未确认时不再渲染空图标占位：直接按“未点赞”的默认样式渲染，
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                // 图标/文案使用主题未激活色，状态回填后由 Crossfade 平滑切换。
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // 这样首帧就是一个完整可读的按钮，避免空白→图标 pop-in 造成的闪烁。
                 val hideActionNumbers = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.focusViewingHideStatsEnabled
                 TripleProgressActionButton(
@@ -399,46 +254,12 @@ fun ActionButtonsRow(
                     isActive = isDisliked,
                     activeColor = activeColors.primaryAction,
                     progress = 0f,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    onClick = onDislikeClick,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     countIdentity = info.bvid,
                     countAnimationRequest = dislikeRequest,
                     onClick = {
                         dislikeRequest++
                         onDislikeClick()
                     },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     horizontalPadding = buttonHorizontalPadding
                 )
             }
@@ -651,32 +472,6 @@ private fun TripleProgressActionButton(
         ) {
             val reducedMotion = com.android.purebilibili.core.ui.LocalSystemReduceMotion.current ||
                 !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val popScale = remember { androidx.compose.animation.core.Animatable(1f) }
-            val burstProgress = remember { androidx.compose.animation.core.Animatable(0f) }
-            var hadActiveBaseline by remember { mutableStateOf(false) }
-            var lastActiveState by remember { mutableStateOf(isActive) }
-            LaunchedEffect(isActive, reducedMotion) {
-                val becameActive = hadActiveBaseline && !lastActiveState && isActive
-                hadActiveBaseline = true
-                lastActiveState = isActive
-                if (becameActive && !reducedMotion) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val popScale = remember(countIdentity) { androidx.compose.animation.core.Animatable(1f) }
             val burstProgress = remember(countIdentity) { androidx.compose.animation.core.Animatable(0f) }
             var wasActive by remember(countIdentity) { mutableStateOf(isActive) }
@@ -689,22 +484,6 @@ private fun TripleProgressActionButton(
                 wasActive = isActive
                 consumedRequest = countAnimationRequest
                 if (animateActivation) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     launch {
                         popScale.snapTo(0.84f)
                         popScale.animateTo(
@@ -725,31 +504,7 @@ private fun TripleProgressActionButton(
                         )
                         burstProgress.snapTo(0f)
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                } else if (!isActive) {
-=======
                 } else {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                } else {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                } else {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                } else {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                } else {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                } else {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     popScale.snapTo(1f)
                     burstProgress.snapTo(0f)
                 }
@@ -816,42 +571,6 @@ private fun TripleProgressActionButton(
                     },
             )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            // 图标按主题色渲染；状态回填导致图标变化(如点赞/点踩/收藏)时用 Crossfade 过渡，
-            // 激活瞬间通过 graphicsLayer 叠加弹簧微过冲。
-            Crossfade(
-                targetState = icon,
-                animationSpec = tween(durationMillis = 180, easing = AppMotionEasing.M1Standard),
-                modifier = Modifier.graphicsLayer {
-                    val s = popScale.value
-                    scaleX = s
-                    scaleY = s
-                },
-                label = "videoActionIcon"
-            ) { targetIcon ->
-                AppIcon(
-                    imageVector = targetIcon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 只绘制当前图标，操作反馈由缩放和粒子承担。
             AppIcon(
                 imageVector = icon,
@@ -862,22 +581,6 @@ private fun TripleProgressActionButton(
                     scaleY = popScale.value
                 },
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         Spacer(modifier = Modifier.height(2.dp))
         VideoActionCountText(
@@ -1249,25 +952,12 @@ fun ActionButton(
         modifier = Modifier
             .padding(vertical = 2.dp)
             .width(56.dp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .appElasticPress()
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .heightIn(min = com.android.purebilibili.core.ui.AppChromeSizeTokens.MinimumTouchTarget)
             .appElasticPress()
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 role = androidx.compose.ui.semantics.Role.Button,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) { feedbackClick() }
     ) {
         // Icon container - uses colored background, higher alpha in dark mode

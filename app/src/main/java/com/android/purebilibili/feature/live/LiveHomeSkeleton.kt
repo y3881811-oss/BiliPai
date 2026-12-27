@@ -56,31 +56,7 @@ internal fun LazyGridScope.liveHomeHeaderSkeletonItems(
     color: () -> Color,
 ) {
     if (showFollowSection) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        item(key = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
-=======
         item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        item(key = "live_follow_header_skeleton", contentType = "live_follow_header_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 ContentSkeletonBlock(color, Modifier.weight(1f).height(22.dp))
                 Spacer(Modifier.width(24.dp))
@@ -89,31 +65,7 @@ internal fun LazyGridScope.liveHomeHeaderSkeletonItems(
         }
         liveFollowAvatarsSkeletonItem(metrics, color)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    item(key = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
-=======
     item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    item(key = "live_categories_skeleton", contentType = "live_categories_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             repeat(4) {
                 ContentSkeletonBlock(color, Modifier.weight(1f).height(40.dp))
@@ -127,31 +79,7 @@ internal fun LazyGridScope.liveRoomSkeletonItems(
     metrics: LiveBiliPaiHomeMetrics,
     color: () -> Color,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    items(count, key = { "live_room_skeleton_$it" }) {
-=======
     items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    items(count, key = { "live_room_skeleton_$it" }, contentType = { "live_room_skeleton" }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ContentVideoGridItemSkeleton(
             coverAspectRatio = metrics.coverAspectRatio,
             blockColorProvider = color,
@@ -164,31 +92,7 @@ internal fun LazyGridScope.liveFollowAvatarsSkeletonItem(
     metrics: LiveBiliPaiHomeMetrics,
     color: () -> Color,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    item(key = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
-=======
     item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    item(key = "live_follow_avatars_skeleton", contentType = "live_follow_avatars_skeleton", span = { GridItemSpan(maxLineSpan) }) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val count = ceil(maxWidth.value / metrics.followItemExtentDp).toInt()
             Row(Modifier.clipToBounds()) {

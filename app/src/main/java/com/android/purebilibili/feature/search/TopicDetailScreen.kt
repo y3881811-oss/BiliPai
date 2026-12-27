@@ -1,36 +1,8 @@
 package com.android.purebilibili.feature.search
 
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.components.asyncListItemMotion
-import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.components.asyncListItemMotion
-import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.components.asyncListItemMotion
-import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.components.asyncListItemMotion
-import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.components.asyncListItemMotion
-import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.app.StatusBarScrollableContent
 
@@ -206,44 +178,11 @@ fun TopicDetailScreen(
         ) {
             // 骨架与真实内容共用同一个 LazyColumn 与同一个 contentType：数据到达时
             // LazyList 在原地替换 item（配合 animateItem 交叉淡入），不再整棵子树重建。
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val listMotionPhase = rememberAsyncListMotionPhase(
                 scopeKey = topicId,
                 showSkeleton = showInitialSkeleton,
                 contentAvailable = state.details != null || state.items.isNotEmpty(),
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(
@@ -263,31 +202,7 @@ fun TopicDetailScreen(
                 when {
                     showInitialSkeleton -> {
                         item(key = "topic_header_skeleton") {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            TopicHeaderCardSkeleton(modifier = Modifier.animateItem())
-=======
                             TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            TopicHeaderCardSkeleton(modifier = asyncListItemMotion(listMotionPhase))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                         items(
                             count = TOPIC_DETAIL_SKELETON_ITEM_COUNT,
@@ -295,31 +210,7 @@ fun TopicDetailScreen(
                             contentType = { TOPIC_DYNAMIC_CARD_CONTENT_TYPE }
                         ) { _ ->
                             DynamicFeedSkeletonCard(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                modifier = Modifier.animateItem(),
-=======
                                 modifier = asyncListItemMotion(listMotionPhase),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                modifier = asyncListItemMotion(listMotionPhase),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                modifier = asyncListItemMotion(listMotionPhase),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                modifier = asyncListItemMotion(listMotionPhase),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                modifier = asyncListItemMotion(listMotionPhase),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                modifier = asyncListItemMotion(listMotionPhase),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 blockColor = skeletonBlockColor,
                             )
                         }
@@ -393,31 +284,7 @@ fun TopicDetailScreen(
                             key = { _, item -> item.id_str },
                             contentType = { _, _ -> TOPIC_DYNAMIC_CARD_CONTENT_TYPE }
                         ) { index, item ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            Box(modifier = Modifier.animateItem()) {
-=======
                             Box(modifier = asyncListItemMotion(listMotionPhase)) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            Box(modifier = asyncListItemMotion(listMotionPhase)) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 DynamicCardV2(
                                     item = item,
                                     gifImageLoader = context.imageLoader,
@@ -768,11 +635,7 @@ private fun TopicHeaderCard(
                         ImageRequest.Builder(avatarContext)
                             .data(normalizeSearchImageUrl(creatorFace))
                             .size(144, 144)
-<<<<<<< HEAD
-                            .crossfade(true)
-=======
                             .crossfade(false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .build()
                     }
                     PageAwareAsyncImage(
@@ -782,43 +645,8 @@ private fun TopicHeaderCard(
                             .size(34.dp)
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.surfaceVariant)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            .appActionClickable(enabled = (creator?.uid ?: 0L) > 0L) {
-                                onUserClick(creator?.uid ?: 0L)
-=======
                             .appActionClickable(enabled = creator.uid > 0L) {
                                 onUserClick(creator.uid)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                            .appActionClickable(enabled = creator.uid > 0L) {
-                                onUserClick(creator.uid)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            .appActionClickable(enabled = creator.uid > 0L) {
-                                onUserClick(creator.uid)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            .appActionClickable(enabled = creator.uid > 0L) {
-                                onUserClick(creator.uid)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            .appActionClickable(enabled = creator.uid > 0L) {
-                                onUserClick(creator.uid)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            .appActionClickable(enabled = creator.uid > 0L) {
-                                onUserClick(creator.uid)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            .appActionClickable(enabled = creator.uid > 0L) {
-                                onUserClick(creator.uid)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             },
                         contentScale = ContentScale.Crop
                     )

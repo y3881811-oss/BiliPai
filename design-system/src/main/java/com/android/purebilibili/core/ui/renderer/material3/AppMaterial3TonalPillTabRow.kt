@@ -34,16 +34,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
-<<<<<<< HEAD
-import androidx.compose.ui.semantics.Role
-=======
 import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.CollectionItemInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.semantics
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -57,25 +53,6 @@ import com.android.purebilibili.core.ui.AppInteractionColors
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppExactTouchTargets
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.components.resolveAppTabSlotGeometry
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.resolveElasticTabIndicatorBounds
 
 /**
@@ -123,89 +100,6 @@ fun <T> AppTonalPillTabRow(
         )
     )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val measuredItemWidths: List<Dp> = if (scrollable && fixedItemWidth == null) {
-        val textMeasurer = rememberTextMeasurer()
-        remember(options, textStyle, density, textMeasurer) {
-            options.map { option ->
-                with(density) {
-                    val measurementLabel = option.measurementLabel
-                    val labelForWidth = if (option.fixedMeasurementLabelWidth) {
-                        measurementLabel ?: option.label
-                    } else option.label
-                    val labelWidthPx = textMeasurer.measure(
-                        labelForWidth, style = textStyle, maxLines = 1, softWrap = false,
-                    ).size.width
-                    val measurementWidthPx = measurementLabel
-                        ?.takeIf { it != labelForWidth }
-                        ?.let { candidate ->
-                            textMeasurer.measure(
-                                candidate, style = textStyle, maxLines = 1, softWrap = false,
-                            ).size.width
-                        } ?: 0
-                    // Padding rounds each edge separately. Adding dp first can leave the
-                    // label one pixel short and ellipsize even a two-character title.
-                    val paddingPx = resolveTonalPillTabItemHorizontalPadding().roundToPx()
-                    (maxOf(labelWidthPx, measurementWidthPx) + paddingPx * 2).toDp()
-                }
-            }
-        }
-    } else emptyList()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-    val textMeasurer = rememberTextMeasurer()
-    val measuredItemWidths: List<Dp> = remember(options, textStyle, density, textMeasurer) {
-        options.map { option ->
-            with(density) {
-                val measurementLabel = option.measurementLabel
-                val labelForWidth = if (option.fixedMeasurementLabelWidth) {
-                    measurementLabel ?: option.label
-                } else option.label
-                val labelWidthPx = textMeasurer.measure(
-                    labelForWidth, style = textStyle, maxLines = 1, softWrap = false,
-                ).size.width
-                val measurementWidthPx = measurementLabel
-                    ?.takeIf { it != labelForWidth }
-                    ?.let { candidate ->
-                        textMeasurer.measure(
-                            candidate, style = textStyle, maxLines = 1, softWrap = false,
-                        ).size.width
-                    } ?: 0
-                // Padding rounds each edge separately. Adding dp first can leave the
-                // label one pixel short and ellipsize even a two-character title.
-                val paddingPx = resolveTonalPillTabItemHorizontalPadding().roundToPx()
-                (maxOf(labelWidthPx, measurementWidthPx) + paddingPx * 2).toDp()
-            }
-        }
-    }
-    val requiredItemWidth = measuredItemWidths.maxOrNull() ?: 0.dp
-    val fixedShellItemWidth = fixedItemWidth?.let { maxOf(it, requiredItemWidth) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     val textMeasurer = rememberTextMeasurer()
     val measuredItemSizes: List<androidx.compose.ui.unit.IntSize> = remember(options, textStyle, density, textMeasurer) {
         options.map { option ->
@@ -241,7 +135,6 @@ fun <T> AppTonalPillTabRow(
     }
     val requiredItemWidth = measuredItemWidths.maxOrNull() ?: 0.dp
     val fixedShellItemWidth = fixedItemWidth?.let { maxOf(it, requiredItemWidth) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val animatedPosition = animateFloatAsState(
         targetValue = selectedIndex.toFloat(),
@@ -267,43 +160,10 @@ fun <T> AppTonalPillTabRow(
     AppExactTouchTargets {
         BoxWithConstraints(
             modifier = modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .then(if (fixedItemWidth != null) {
-                    Modifier.width(fixedItemWidth * options.size + containerHorizontalPadding * 2)
-                } else if (scrollable) Modifier.widthIn(max = LocalConfigurationMaxWidth()) else Modifier.fillMaxWidth())
-                .height(height),
-        ) {
-            val geometry = fixedItemWidth?.let {
-                resolveAppTabSlotGeometry(options.size, it, containerHorizontalPadding, maxWidth, scrollable)
-            }
-            val padding = geometry?.horizontalPadding ?: minOf(containerHorizontalPadding, maxWidth / 2)
-            val widths = if (geometry != null) List(options.size) { geometry.itemWidth } else if (scrollable) {
-                measuredItemWidths
-            } else List(options.size) { (maxWidth - padding * 2) / options.size }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                .then(if (fixedShellItemWidth != null) {
-                    Modifier.width(fixedShellItemWidth * options.size + containerHorizontalPadding * 2)
-                } else if (scrollable) Modifier.widthIn(max = LocalConfigurationMaxWidth()) else Modifier.fillMaxWidth())
-                .height(height),
-=======
                 .then(if (fixedShellItemWidth != null) {
                     Modifier.width(fixedShellItemWidth * options.size + containerHorizontalPadding * 2)
                 } else if (scrollable) Modifier.widthIn(max = LocalConfigurationMaxWidth()) else Modifier.fillMaxWidth())
                 .height(effectiveHeight),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ) {
             val layout = resolveTonalPillTabLayout(
                 optionCount = options.size,
@@ -316,67 +176,14 @@ fun <T> AppTonalPillTabRow(
             val effectiveScrollable = layout.scrollable
             val padding = minOf(containerHorizontalPadding, maxWidth / 2)
             val widths = List(options.size) { layout.itemWidth }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val lefts = remember(widths, padding) {
                 var left = padding
                 widths.map { width -> left.also { left += width } }
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val contentWidth = widths.fold(padding * 2) { total, width -> total + width }
-            val viewportWidth = minOf(contentWidth, maxWidth)
-            LaunchedEffect(selectedIndex, widths, viewportWidth, rowScrollState.maxValue, motionEnabled, density, scrollable, centerSelectedTab) {
-                if (scrollable) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val contentWidth = layout.contentWidth
             val viewportWidth = minOf(contentWidth, maxWidth)
             LaunchedEffect(selectedIndex, widths, viewportWidth, rowScrollState.maxValue, motionEnabled, density, effectiveScrollable, centerSelectedTab) {
                 if (effectiveScrollable) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val left = with(density) { lefts[selectedIndex].roundToPx() }
                     val right = left + with(density) { widths[selectedIndex].roundToPx() }
                     val viewport = with(density) { viewportWidth.roundToPx() }
@@ -392,46 +199,16 @@ fun <T> AppTonalPillTabRow(
                 }
             }
             Box(
-<<<<<<< HEAD
-                modifier = Modifier.width(viewportWidth).height(height)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    .horizontalScroll(rowScrollState, enabled = scrollable)
-=======
-                    .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                    .selectableGroup(),
-=======
                 modifier = Modifier.width(viewportWidth).height(effectiveHeight)
                     .horizontalScroll(rowScrollState, enabled = effectiveScrollable)
                     .selectableGroup()
                     .semantics { collectionInfo = CollectionInfo(rowCount = 1, columnCount = options.size) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 Box(
                     modifier = Modifier.tabIndicatorBounds { pillBounds(lefts, widths) }.fillMaxHeight()
                         .clip(pillShape).background(pillColor),
                 )
-<<<<<<< HEAD
-                Row(modifier = Modifier.height(height).padding(horizontal = padding)) {
-=======
                 Row(modifier = Modifier.height(effectiveHeight).padding(horizontal = padding)) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     options.forEachIndexed { index, option ->
                         TonalPillTabItem(
                             label = option.label,
@@ -442,9 +219,6 @@ fun <T> AppTonalPillTabRow(
                             } else unselectedContentColor ?: com.android.purebilibili.core.ui.AppContentColors.secondaryText(),
                             textStyle = textStyle,
                             onClick = { onSelectionChange(option.value) },
-<<<<<<< HEAD
-                            modifier = Modifier.width(widths[index]).fillMaxHeight(),
-=======
                             modifier = Modifier
                                 .width(widths[index])
                                 .fillMaxHeight()
@@ -453,7 +227,6 @@ fun <T> AppTonalPillTabRow(
                                         rowIndex = 0, rowSpan = 1, columnIndex = index, columnSpan = 1,
                                     )
                                 },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                     }
                 }
@@ -462,12 +235,6 @@ fun <T> AppTonalPillTabRow(
     }
 }
 
-<<<<<<< HEAD
-/** LocalConfiguration 屏宽上限,滚动行不允许超出视口。 */
-@Composable
-private fun LocalConfigurationMaxWidth(): Dp =
-    androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
-=======
 /** 窗口可用宽度上限，避免窄分屏下滚动行超出当前窗口。 */
 @Composable
 private fun LocalConfigurationMaxWidth(): Dp {
@@ -479,7 +246,6 @@ private fun LocalConfigurationMaxWidth(): Dp {
         androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp
     }
 }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun TonalPillTabItem(

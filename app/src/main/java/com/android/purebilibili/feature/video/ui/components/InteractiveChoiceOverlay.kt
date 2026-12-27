@@ -7,18 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,14 +37,7 @@ import com.android.purebilibili.core.ui.ContainerLevel
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 @OptIn(ExperimentalLayoutApi::class)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-@OptIn(ExperimentalLayoutApi::class)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 fun InteractiveChoiceOverlay(
     state: InteractiveChoicePanelUiState,
@@ -71,15 +55,7 @@ fun InteractiveChoiceOverlay(
     Box(
         modifier = modifier
             .fillMaxSize()
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .background(Color.Black.copy(alpha = 0.28f))
-=======
             .then(if (isCoordinateMode) Modifier.background(Color.Black.copy(alpha = 0.24f)) else Modifier)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .then(if (isCoordinateMode) Modifier.background(Color.Black.copy(alpha = 0.24f)) else Modifier)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .padding(horizontal = 16.dp, vertical = 20.dp),
         contentAlignment = if (isCoordinateMode) Alignment.Center else Alignment.BottomCenter
     ) {
@@ -112,15 +88,7 @@ fun InteractiveChoiceOverlay(
                             )
                             .width(168.dp),
                         colors = ButtonDefaults.buttonColors(
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-=======
                             containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.88f),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.88f),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                     ) {
@@ -130,55 +98,6 @@ fun InteractiveChoiceOverlay(
                 }
             }
         } else {
-<<<<<<< HEAD
-<<<<<<< HEAD
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
-                            shape = AppShapes.container(ContainerLevel.Card)
-                        )
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AppText(
-                            text = state.title,
-                            modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = AppContentColors.primaryText(),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        val countdown = state.remainingMs
-                        if (countdown != null) {
-                            AppText(
-                                text = "${(countdown / 1000L).coerceAtLeast(0L)}s",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = AppContentColors.error()
-                            )
-                        }
-                        AppTextButton(
-                            onClick = onDismiss,
-                            modifier = Modifier.size(width = 56.dp, height = 32.dp)
-                        ) {
-                            AppText(stringResource(R.string.w10v_close))
-                        }
-                    }
-
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 对齐 PiliPlus 底部居中轻量包裹按钮布局，不遮挡整屏画面。
             Column(
                 modifier = Modifier
@@ -229,43 +148,20 @@ fun InteractiveChoiceOverlay(
                     horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     state.choices.forEach { choice ->
                         val label = if (choice.isDefault) stringResource(R.string.w10v_choice_default_fmt, choice.text) else choice.text
                         AppButton(
                             onClick = { onSelectChoice(choice.edgeId, choice.cid) },
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             shape = RoundedCornerShape(8.dp),
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.86f),
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                         ) {
                             AppText(text = label)
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             }
         }

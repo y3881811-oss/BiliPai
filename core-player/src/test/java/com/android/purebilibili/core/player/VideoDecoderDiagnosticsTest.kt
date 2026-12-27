@@ -35,11 +35,6 @@ class VideoDecoderDiagnosticsTest {
         assertTrue(hardwareWarning.contains("持续掉帧"))
         assertFalse(hardwareWarning.contains("软件解码"))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test fun `decoder initialized under the other preference must be released before the next media load`() {
         assertFalse(VideoDecoderDiagnosticState().decoderPreferenceDiffersFrom(true))
@@ -47,8 +42,4 @@ class VideoDecoderDiagnosticsTest {
         assertTrue(VideoDecoderDiagnosticState(decoderPreferHardware = false).decoderPreferenceDiffersFrom(true))
         assertTrue(VideoDecoderDiagnosticState(decoderPreferHardware = true).decoderPreferenceDiffersFrom(false))
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

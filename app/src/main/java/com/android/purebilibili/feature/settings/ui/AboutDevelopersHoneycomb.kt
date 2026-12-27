@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.settings
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.Build
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedContent
@@ -694,40 +687,14 @@ internal fun AboutDeveloperAvatar(
                 .size(sizePx)
                 .build()
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         val loadingAllowed =
             com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
                 LocalChromeBackdropRecordingAllowed.current
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val loadingAllowed =
-            com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
-                LocalChromeBackdropRecordingAllowed.current
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val loadingAllowed =
-            com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed.current &&
-                LocalChromeBackdropRecordingAllowed.current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         PageAwareAsyncImage(
             model = request,
             contentDescription = stringResource(R.string.w16b_dev_avatar_a11y_fmt, developer.name),
             contentScale = ContentScale.Crop,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             loadingAllowed = loadingAllowed,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            loadingAllowed = loadingAllowed,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            loadingAllowed = loadingAllowed,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             modifier = modifier,
         )
     } ?: developer.avatarResId?.let { avatarResId ->
@@ -1262,21 +1229,6 @@ private fun Modifier.honeycombHudPillSurface(
     backdrop: Backdrop? = null,
 ): Modifier {
     val dark = isAppInDarkTheme()
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (backdrop != null) {
-        return appGlassDrawerSurface(
-            backdrop = backdrop,
-            shape = CircleShape,
-            darkTheme = dark,
-            tuning = LocalLiquidGlassRenderConfig.current.tuning,
-            forceLowBlurBudget = false,
-        ).clip(CircleShape)
-    }
-    val glassActive = LocalAppThemeConfig.current.liquidGlassEnabled && !isLowBlurBudgetForced()
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val glassActive = LocalAppThemeConfig.current.liquidGlassEnabled && !isLowBlurBudgetForced()
     val contour = if (backdrop != null || glassActive) GlassCapsuleShape else CircleShape
     if (backdrop != null) {
@@ -1288,10 +1240,6 @@ private fun Modifier.honeycombHudPillSurface(
             forceLowBlurBudget = false,
         ).clip(contour)
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val fallbackSurface = AppSurfaceTokens.surfaceContainerHigh().copy(
         alpha = if (hazeReady) {
             if (dark) 0.56f else 0.72f
@@ -1308,38 +1256,17 @@ private fun Modifier.honeycombHudPillSurface(
         Modifier.unifiedBlur(
             hazeState = hazeState,
             enabled = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-            shape = CircleShape,
-=======
             shape = contour,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            shape = contour,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             surfaceType = BlurSurfaceType.GENERIC,
         )
     } else {
         Modifier
     }
     return this
-<<<<<<< HEAD
-<<<<<<< HEAD
-        .clip(CircleShape)
-        .then(blurModifier)
-        .background(fallbackSurface)
-        .border(width = 0.8.dp, color = borderColor, shape = CircleShape)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .clip(contour)
         .then(blurModifier)
         .background(fallbackSurface)
         .border(width = 0.8.dp, color = borderColor, shape = contour)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable

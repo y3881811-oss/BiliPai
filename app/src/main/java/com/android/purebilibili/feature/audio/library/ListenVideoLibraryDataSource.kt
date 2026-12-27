@@ -148,69 +148,12 @@ internal class ListenVideoLibraryLoader(
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun loadAlbumPreviewCovers(
-        albums: List<ListenVideoAlbum>
-    ): Map<Long, String> {
-        val coversBySeason = linkedMapOf<Long, String>()
-        albums.asSequence()
-            .filter { it.seasonId > 0L && it.coverUrl.isBlank() }
-            .take(LISTEN_VIDEO_PREVIEW_FOLDER_LIMIT)
-            .forEach { album ->
-                val result = requestAlbumPage(album.seasonId, 1)
-                if (result.isFailure && isFavoriteRiskControlError(result.exceptionOrNull()!!)) {
-                    return coversBySeason
-                }
-                val data = result.getOrNull() ?: return@forEach
-                val cover = data.info?.cover?.trim()?.takeIf(String::isNotEmpty)
-                    ?: data.medias.orEmpty()
-                        .asSequence()
-                        .map { it.cover.trim() }
-                        .firstOrNull(String::isNotEmpty)
-                if (!cover.isNullOrBlank()) {
-                    coversBySeason[album.seasonId] = cover
-                }
-            }
-        return coversBySeason
-    }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun loadAlbumPreviewCover(seasonId: Long, failedUrl: String): Result<String?> =
         requestAlbumPage(seasonId, 1).map { data ->
             (sequenceOf(data.info?.cover.orEmpty()) + data.medias.orEmpty().asSequence().map { it.cover })
                 .map { it.trim() }
                 .firstOrNull { it.isNotEmpty() && it != failedUrl }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun loadPlaylistPreviewCovers(
         folders: List<FavFolder>

@@ -1,27 +1,5 @@
 package com.android.purebilibili.feature.video.ui.overlay
 
-<<<<<<< HEAD
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.IntSize
-import androidx.media3.common.Player
-import com.android.purebilibili.core.store.DanmakuSettingsScope
-import com.android.purebilibili.core.store.DanmakuPanelWidthMode
-import com.android.purebilibili.core.store.PortraitDanmakuDisplayAreaMode
-import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
-import com.android.purebilibili.data.model.response.SponsorProgressMarker
-import com.android.purebilibili.data.model.response.ViewPoint
-import com.android.purebilibili.plugin.sdk.CdnLineDiagnostic
-import com.android.purebilibili.feature.video.playback.audio.AudioQualityOption
-import com.android.purebilibili.feature.video.progress.PbpRidgeSample
-import com.android.purebilibili.plugin.sdk.VideoEnhancementAlgorithm
-import com.android.purebilibili.core.store.player.PlayerSettingsStore
-import com.android.purebilibili.feature.anime4k.Anime4KBypassReason
-import com.android.purebilibili.plugin.sdk.Anime4KPreset
-import com.android.purebilibili.plugin.sdk.DEFAULT_FSR_SHARPNESS
-import com.android.purebilibili.feature.video.playback.session.PendingPlaybackUserAction
-import dev.chrisbanes.haze.HazeState
-=======
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -291,38 +269,25 @@ internal fun rememberPlayerOverlayMediaMetaState(
         )
     }
 }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * Keep the Compose entry point small: the previous 220-parameter API consumed 257 DEX
  * argument registers after wide values and Compose masks, overflowing invoke-range's 255.
-<<<<<<< HEAD
- * These constructors and their default/copy methods remain below that limit.
- */
-=======
  * Cohesive sub-contracts isolate subtitle, playlist, engagement, and media-track boundaries,
  * while live diagnostics stay behind StateFlow handles so HUD ticks do not invalidate controls.
  */
 @Stable
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class VideoPlayerOverlayState(
     val player: Player,
     val title: String,
     val isVisible: Boolean,
     val isFullscreen: Boolean,
     val currentQualityLabel: String,
-<<<<<<< HEAD
-    val qualityLabels: List<String>,
-    val qualityIds: List<Int> = emptyList(),
-    val switchableQualityIds: List<Int> = emptyList(),
-    val isLoggedIn: Boolean = false,
-=======
     val qualityOptions: PlayerQualityOptions,
     val subtitleState: PlayerOverlaySubtitleState = PlayerOverlaySubtitleState(),
     val playlistState: PlayerOverlayPlaylistState = PlayerOverlayPlaylistState(),
     val engagementState: PlayerOverlayEngagementState = PlayerOverlayEngagementState(),
     val mediaMetaState: PlayerOverlayMediaMetaState = PlayerOverlayMediaMetaState(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val landscapeCommentPanelVisible: Boolean = false,
     val landscapeCommentViewportAlreadyReserved: Boolean = false,
     val landscapeCommentPanelOnLeft: Boolean = true,
@@ -331,30 +296,7 @@ data class VideoPlayerOverlayState(
     val cid: Long = 0L,
     val videoOwnerName: String = "",
     val videoOwnerFace: String = "",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val videoOwnerMid: Long = 0L,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val videoOwnerMid: Long = 0L,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val videoOwnerMid: Long = 0L,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val videoOwnerMid: Long = 0L,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val videoOwnerMid: Long = 0L,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val videoOwnerMid: Long = 0L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val videoDuration: Long = 0L,
     val videoTitle: String = "",
     val currentAid: Long = 0L,
@@ -365,19 +307,12 @@ data class VideoPlayerOverlayState(
     val isScreenLocked: Boolean = false,
     val insightMode: PlayerSettingsStore.PlayerInsightMode = PlayerSettingsStore.PlayerInsightMode.OFF,
     val debugInfo: PlaybackDebugInfo = PlaybackDebugInfo(),
-<<<<<<< HEAD
-    val playerViewportSize: IntSize = IntSize.Zero,
-    val viewportWidthDpOverride: Int? = null,
-    val diagnosticEvents: List<String> = emptyList(),
-    val pendingUserAction: PendingPlaybackUserAction? = null,
-=======
     val debugInfoFlow: StateFlow<PlaybackDebugInfo>? = null,
     val playerViewportSize: IntSize = IntSize.Zero,
     val viewportWidthDpOverride: Int? = null,
     val diagnosticEvents: StateFlow<List<String>>? = null,
     val pendingUserAction: PendingPlaybackUserAction? = null,
     val pendingUserActionFlow: StateFlow<PendingPlaybackUserAction?>? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val hasPendingSeekResume: Boolean = false,
     val playerDiagnosticLoggingEnabled: Boolean = true,
     val realResolution: String = "",
@@ -389,10 +324,6 @@ data class VideoPlayerOverlayState(
     val hasRenderedFirstFrame: Boolean = true,
     /** 转场/返回动画期间抑制瞬时 overlay（缓冲圈等），与 section 的门控同语义。 */
     val suppressTransientOverlaysForTransition: Boolean = false,
-<<<<<<< HEAD
-    val isVip: Boolean = false,
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val sponsorContributionAvailable: Boolean = false,
     val danmakuEnabled: Boolean = true,
     val danmakuComposerVisible: Boolean = false,
@@ -432,18 +363,7 @@ data class VideoPlayerOverlayState(
     val portraitDanmakuDisplayAreaMode: PortraitDanmakuDisplayAreaMode =
         PortraitDanmakuDisplayAreaMode.SCREEN_TOP,
     val danmakuSettingsScope: DanmakuSettingsScope = DanmakuSettingsScope.PORTRAIT,
-<<<<<<< HEAD
-    val subtitleControlState: SubtitleControlUiState = SubtitleControlUiState(),
-    val subtitleTracks: List<com.android.purebilibili.feature.video.subtitle.SubtitleTrackMeta> = emptyList(),
-    val acquireNativeSubtitles: Boolean = false,
-    val nativeSubtitleTracksKnown: Boolean = false,
-    val nativeSubtitleAcquisitionActive: Boolean = true,
-    val doubleTapLikeEnabled: Boolean = true,
     val currentAspectRatio: VideoAspectRatio = VideoAspectRatio.FIT,
-    val showDislikeAction: Boolean = true,
-=======
-    val currentAspectRatio: VideoAspectRatio = VideoAspectRatio.FIT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val coverUrl: String = "",
     val videoSharePlayCountText: String = "",
     val sleepTimerMinutes: Int? = null,
@@ -453,41 +373,8 @@ data class VideoPlayerOverlayState(
     val isFlippedVertical: Boolean = false,
     val videoScale: Float = 1f,
     val isAudioOnly: Boolean = false,
-<<<<<<< HEAD
-    val currentCdnIndex: Int = 0,
-    val cdnCount: Int = 1,
-    val cdnLineDiagnostics: List<CdnLineDiagnostic> = emptyList(),
-    val isCdnProbing: Boolean = false,
-    val videoshotData: com.android.purebilibili.data.model.response.VideoshotData? = null,
-    val viewPoints: List<ViewPoint> = emptyList(),
-    val sponsorMarkers: List<SponsorProgressMarker> = emptyList(),
-    val sponsorSegmentInfo: List<SponsorProgressMarker> = emptyList(),
-    val pbpRidgeSamples: List<PbpRidgeSample> = emptyList(),
-    val isVerticalVideo: Boolean = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    val singleVideoFullscreen: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val singleVideoFullscreen: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val singleVideoFullscreen: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val singleVideoFullscreen: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val singleVideoFullscreen: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     val isVerticalVideo: Boolean = false,
     val singleVideoFullscreen: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isSeekScrubbing: Boolean = false,
     val progressDisplayOverridePositionMs: Long? = null,
     val isPlaybackTransitionPending: Boolean = false,
@@ -495,62 +382,18 @@ data class VideoPlayerOverlayState(
     // 竖屏页持有采样快照；原生和玻璃控制层只消费，不重复监听或轮询。
     val progressSource: State<PlayerProgress>? = null,
     val progressSamplingActive: Boolean = true,
-<<<<<<< HEAD
-    val currentCodec: String = "hev1",
-    val availableCodecIds: List<String> = emptyList(),
-    val currentSecondCodec: String = "avc1",
-    val currentAudioQuality: Int = -1,
-    val selectedAudioQuality: Int = -1,
-    val availableAudioQualities: List<AudioQualityOption> = emptyList(),
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val anime4kEnabled: Boolean = false,
     val anime4kAvailable: Boolean = false,
     val anime4kBypassReason: Anime4KBypassReason = Anime4KBypassReason.DISABLED,
     val videoEnhancementAlgorithm: VideoEnhancementAlgorithm = VideoEnhancementAlgorithm.ANIME4K,
     val anime4kPreset: Anime4KPreset = Anime4KPreset.FAST,
     val fsrSharpness: Float = DEFAULT_FSR_SHARPNESS,
-<<<<<<< HEAD
-    val aiAudioInfo: com.android.purebilibili.data.model.response.AiAudioInfo? = null,
-    val currentAudioLang: String? = null,
     val onlineCount: String = "",
-    val currentPlayMode: com.android.purebilibili.feature.video.player.PlayMode = com.android.purebilibili.feature.video.player.PlayMode.SEQUENTIAL,
-=======
-    val onlineCount: String = "",
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val endDrawerVisible: Boolean = false,
     val endDrawerInitialTab: Int = 0,
     val endDrawerReservedWidth: androidx.compose.ui.unit.Dp = 0.dp,
     val endDrawerCloseProgress: androidx.compose.runtime.MutableFloatState? = null,
     val endDrawerReservedWidthProvider: () -> androidx.compose.ui.unit.Dp = { endDrawerReservedWidth },
-<<<<<<< HEAD
-    val relatedVideos: List<com.android.purebilibili.data.model.response.RelatedVideo> = emptyList(),
-    val ugcSeason: com.android.purebilibili.data.model.response.UgcSeason? = null,
-    val aiSummary: com.android.purebilibili.data.model.response.AiSummaryData? = null,
-    val aiSummaryPrompt: com.android.purebilibili.feature.video.viewmodel.AiSummaryPromptState? = null,
-    val isFollowed: Boolean = false,
-    val followStatusKnown: Boolean = false,
-    val isLiked: Boolean = false,
-    val isDisliked: Boolean = false,
-    val likeStatusKnown: Boolean = false,
-    val isCoined: Boolean = false,
-    val isFavorited: Boolean = false,
-    val commentCount: Long? = null,
-    val engagementCountsKnown: Boolean = false,
-    val likeCount: Long = 0L,
-    val favoriteCount: Long = 0L,
-    val totalCoinCount: Long = 0L,
-    val shareCount: Long = 0L,
-    val coinCount: Int = 0,
-    val pages: List<com.android.purebilibili.data.model.response.Page> = emptyList(),
-    val currentPageIndex: Int = 0,
-    val hasExternalPlaylist: Boolean = false,
-    val drawerHazeState: HazeState? = null,
-    val statusBarBackdropHeight: androidx.compose.ui.unit.Dp = 0.dp,
-    val moreMenuRequested: Boolean = false,
-)
-
-=======
     val aiSummary: com.android.purebilibili.data.model.response.AiSummaryData? = null,
     val aiSummaryPrompt: com.android.purebilibili.feature.video.viewmodel.AiSummaryPromptState? = null,
     val drawerHazeState: HazeState? = null,
@@ -630,7 +473,6 @@ internal fun rememberPlayerQualityOptions(
 }
 
 @Stable
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class VideoPlayerOverlayActions(
     // 竖屏分页由画面手势管理显隐，传 null 时覆盖层不启动超时计时。
     val onToggleVisible: (() -> Unit)?,
@@ -705,31 +547,7 @@ data class VideoPlayerOverlayActions(
     val onSwitchCdn: () -> Unit = {},
     val onSwitchCdnTo: (Int) -> Unit = {},
     val onProbeCdnCandidates: () -> Unit = {},
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val onPortraitFullscreen: () -> Unit = {},
-=======
     val onPortraitFullscreen: (() -> Unit)? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val onPortraitFullscreen: (() -> Unit)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val onPortraitFullscreen: (() -> Unit)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val onPortraitFullscreen: (() -> Unit)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val onPortraitFullscreen: (() -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val onPortraitFullscreen: (() -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val onPipClick: () -> Unit = {},
     val onSeekStart: () -> Unit = {},
     val onSeekDragStart: (Long) -> Unit = {},
@@ -771,28 +589,5 @@ data class VideoPlayerOverlayActions(
     val onEnterCleanScreen: (() -> Unit)? = null,
     val onOpenVideoDetails: (() -> Unit)? = null,
     val onOpenAuthorPreview: (() -> Unit)? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )

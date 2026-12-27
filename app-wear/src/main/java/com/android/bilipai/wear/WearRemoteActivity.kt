@@ -4,8 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.rememberScrollState
@@ -16,7 +14,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import kotlinx.coroutines.launch
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,10 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-<<<<<<< HEAD
-import androidx.compose.runtime.DisposableEffect
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,21 +56,6 @@ private data class WearUiState(
 
 class WearRemoteActivity : ComponentActivity() {
 
-<<<<<<< HEAD
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContent {
-            MaterialTheme {
-                WearRemoteScreen(
-                    sendCommand = ::sendCommandToPhone,
-                    registerListener = { listener ->
-                        Wearable.getMessageClient(this).addListener(listener)
-                    },
-                    unregisterListener = { listener ->
-                        Wearable.getMessageClient(this).removeListener(listener)
-                    },
-                )
-=======
     private var state by mutableStateOf(WearUiState())
     private var disconnected by mutableStateOf(false)
     private var requestId = 0L
@@ -93,19 +71,10 @@ class WearRemoteActivity : ComponentActivity() {
                 requestId++
                 disconnected = false
                 state = next
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
 
-<<<<<<< HEAD
-    private fun sendCommandToPhone(command: String) {
-        val payload = command.toByteArray(Charsets.UTF_8)
-        Wearable.getNodeClient(this).connectedNodes.addOnSuccessListener { nodes ->
-            val client = Wearable.getMessageClient(this)
-            nodes.forEach { node ->
-                client.sendMessage(node.id, WEAR_PATH_COMMAND, payload)
-=======
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -178,48 +147,11 @@ class WearRemoteActivity : ComponentActivity() {
                         failures++
                         if (failures == nodes.size && active && id == requestId) showDisconnected()
                     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
 }
 
-<<<<<<< HEAD
-@Composable
-private fun WearRemoteScreen(
-    sendCommand: (String) -> Unit,
-    registerListener: (MessageClient.OnMessageReceivedListener) -> Unit,
-    unregisterListener: (MessageClient.OnMessageReceivedListener) -> Unit,
-) {
-    var uiState by remember { mutableStateOf(WearUiState()) }
-
-    DisposableEffect(Unit) {
-        val listener = MessageClient.OnMessageReceivedListener { event ->
-            if (event.path != WEAR_PATH_STATE) return@OnMessageReceivedListener
-            runCatching {
-                val obj = JSONObject(event.data.toString(Charsets.UTF_8))
-                val locked = obj.optBoolean("locked", false)
-                uiState = WearUiState(
-                    title = obj.optString("title", "").ifBlank { null },
-                    author = obj.optString("author", ""),
-                    playing = obj.optBoolean("playing", false),
-                    speed = obj.optDouble("speed", 1.0).toFloat(),
-                    canPrevious = obj.optBoolean("canPrevious", false),
-                    canNext = obj.optBoolean("canNext", false),
-                    locked = locked,
-                    hasReceivedState = true,
-                )
-            }
-        }
-        registerListener(listener)
-        onDispose { unregisterListener(listener) }
-    }
-
-    LaunchedEffect(Unit) {
-        sendCommand("request_state")
-    }
-
-=======
 private fun parseWearState(data: ByteArray): WearUiState? = try {
     val obj = JSONObject(data.toString(Charsets.UTF_8))
     if (obj.optBoolean("locked", false)) {
@@ -249,14 +181,10 @@ private fun WearRemoteScreen(
     val focus = remember { FocusRequester() }
     val scope = rememberCoroutineScope()
     LaunchedEffect(focus) { focus.requestFocus() }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-<<<<<<< HEAD
-            .padding(horizontal = 14.dp, vertical = 18.dp),
-=======
             .onRotaryScrollEvent { event ->
                 scope.launch { scroll.scrollBy(event.verticalScrollPixels) }
                 true
@@ -265,15 +193,11 @@ private fun WearRemoteScreen(
             .focusable()
             .verticalScroll(scroll)
             .padding(horizontal = 22.dp, vertical = 32.dp),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val displayTitle = uiState.title ?: when {
-<<<<<<< HEAD
-=======
             disconnected -> stringResource(R.string.wear_disconnected)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             !uiState.hasReceivedState -> stringResource(R.string.wear_waiting_phone)
             uiState.locked -> stringResource(R.string.wear_phone_locked)
             else -> stringResource(R.string.wear_nothing_playing)
@@ -296,42 +220,6 @@ private fun WearRemoteScreen(
             )
         }
 
-<<<<<<< HEAD
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            FilledTonalButton(onClick = { sendCommand("seek_backward_15s") }) {
-                Text("-15s")
-            }
-            Button(onClick = { sendCommand("toggle_play") }) {
-                Text(
-                    stringResource(
-                        if (uiState.playing) R.string.wear_action_pause else R.string.wear_action_play
-                    )
-                )
-            }
-            FilledTonalButton(onClick = { sendCommand("seek_forward_15s") }) {
-                Text("+15s")
-            }
-        }
-
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            FilledTonalButton(
-                onClick = { sendCommand("previous_item") },
-                enabled = uiState.canPrevious,
-            ) { Text(stringResource(R.string.wear_action_previous)) }
-            FilledTonalButton(onClick = { sendCommand("cycle_speed") }) {
-                Text("${uiState.speed}x")
-            }
-            FilledTonalButton(
-                onClick = { sendCommand("next_item") },
-                enabled = uiState.canNext,
-            ) { Text(stringResource(R.string.wear_action_next)) }
-=======
         if (disconnected || uiState.locked) {
             Button(onClick = { sendCommand("request_state") }) {
                 Text(stringResource(R.string.wear_retry))
@@ -362,7 +250,6 @@ private fun WearRemoteScreen(
                 ) { Text(stringResource(R.string.wear_action_next)) }
             }
             FilledTonalButton(onClick = { sendCommand("cycle_speed") }) { Text("${uiState.speed}x") }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

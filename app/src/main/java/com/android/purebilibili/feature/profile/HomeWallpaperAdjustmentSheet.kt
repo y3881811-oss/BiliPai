@@ -26,21 +26,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.store.HomeWallpaperEffectMode
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP
 import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP
-import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP
-import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_DIM_PERCENT
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppModalBottomSheet
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
 import com.android.purebilibili.core.ui.components.AppSlider
@@ -63,21 +50,8 @@ internal fun HomeWallpaperAdjustmentSheet(
     initialMobileTransform: WallpaperTransform = WallpaperTransform(),
     initialTabletTransform: WallpaperTransform = WallpaperTransform(),
     effectMode: HomeWallpaperEffectMode = HomeWallpaperEffectMode.ORIGINAL,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
     customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
-    customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
-    customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     saving: Boolean = false,
     saveError: String? = null,
     onDismiss: () -> Unit,
@@ -126,21 +100,8 @@ internal fun HomeWallpaperAdjustmentSheet(
         effectMode = effectMode.takeUnless { it == HomeWallpaperEffectMode.OFF } ?: HomeWallpaperEffectMode.ORIGINAL,
         isDarkTheme = baseColor.luminance() < 0.5f,
         isDataSaverActive = dataSaver,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         customBlurRadiusDp = customBlurRadiusDp,
         customDimPercent = customDimPercent,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        customBlurRadiusDp = customBlurRadiusDp,
-        customDimPercent = customDimPercent,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        customBlurRadiusDp = customBlurRadiusDp,
-        customDimPercent = customDimPercent,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     AppModalBottomSheet(
         onDismissRequest = { if (!saving) onDismiss() },

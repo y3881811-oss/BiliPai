@@ -157,21 +157,12 @@ fun Modifier.jiggleOnDissolve(
 
 // ==================== Particle dissolve effect ====================
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldRunCardDissolveEffect(
     isDissolving: Boolean,
     entryVisible: Boolean,
     visualWorkActive: Boolean,
 ): Boolean = isDissolving && entryVisible && visualWorkActive
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 fun DissolvableVideoCard(
     isDissolving: Boolean,
@@ -203,11 +194,6 @@ fun DissolvableVideoCard(
     val latestOnReflowStarted by rememberUpdatedState(onReflowStarted)
     val latestIsDissolving by rememberUpdatedState(isDissolving)
     val publishGlobalState = shouldPublishGlobalDissolveState(publishGlobalDissolveState)
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val navEntryVisible = top.yukonga.miuix.kmp.nav.core.LocalNavEntryContentVisible.current
     val visualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
     val canRunDissolveEffect = shouldRunCardDissolveEffect(
@@ -215,10 +201,6 @@ fun DissolvableVideoCard(
         entryVisible = navEntryVisible,
         visualWorkActive = visualWorkActive,
     )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun dispatchCompletionOnce() {
         if (!shouldDispatchDissolveCompletion(hasCompletedCurrentDissolve)) return
@@ -271,15 +253,7 @@ fun DissolvableVideoCard(
         }
     )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    LaunchedEffect(isDissolving, cardId) {
-=======
     LaunchedEffect(isDissolving, cardId, canRunDissolveEffect) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    LaunchedEffect(isDissolving, cardId, canRunDissolveEffect) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (!isDissolving) {
             effectView?.dispose()
             effectView = null
@@ -287,11 +261,6 @@ fun DissolvableVideoCard(
             keepContentHidden = false
             return@LaunchedEffect
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (!canRunDissolveEffect) {
             // 页面已被上层路由覆盖（如进入视频详情页/横竖屏切换）或退后台时，
             // 禁止向 Activity Window 挂载粒子层，直接完成收口，避免错位重播。
@@ -301,10 +270,6 @@ fun DissolvableVideoCard(
             dispatchCompletionOnce()
             return@LaunchedEffect
         }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         hasCompletedCurrentDissolve = false
         val window = findWindow(context)
         if (window == null || !isThanosEffectSupported(context)) {

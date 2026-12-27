@@ -1,44 +1,11 @@
 package com.android.purebilibili.core.store
 
 import android.content.Context
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.BuiltinPluginIds
 import com.android.purebilibili.core.plugin.PluginManager
 import com.android.purebilibili.data.repository.watchHistoryAccountScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
@@ -79,24 +46,6 @@ object TodayWatchProfileStore {
         encodeDefaults = true
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun recordWatchProgress(
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val collection = TodayWatchCollection()
 
     internal suspend fun setCollectionEnabled(enabled: Boolean) = withContext(Dispatchers.IO) {
@@ -113,22 +62,6 @@ object TodayWatchProfileStore {
 
     internal fun recordWatchProgress(
         session: TodayWatchSession,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         context: Context,
         mid: Long,
         creatorName: String,
@@ -140,37 +73,8 @@ object TodayWatchProfileStore {
         if (normalizedDelta <= 0L) return
 
         synchronized(lock) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val profiles = loadProfiles(context)
-=======
             if (session != currentSession()) return
             val profiles = loadProfiles(context, session.historyMid)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            if (session != currentSession()) return
-            val profiles = loadProfiles(context, session.historyMid)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            if (session != currentSession()) return
-            val profiles = loadProfiles(context, session.historyMid)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            if (session != currentSession()) return
-            val profiles = loadProfiles(context, session.historyMid)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (session != currentSession()) return
-            val profiles = loadProfiles(context, session.historyMid)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (session != currentSession()) return
-            val profiles = loadProfiles(context, session.historyMid)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .associateBy { it.mid }
                 .toMutableMap()
             val old = profiles[mid]
@@ -190,31 +94,7 @@ object TodayWatchProfileStore {
                 )
                 .take(MAX_CREATORS)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            saveProfiles(context, trimmed)
-=======
             if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (session == currentSession()) saveProfiles(context, session.historyMid, trimmed)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -223,47 +103,11 @@ object TodayWatchProfileStore {
         nowEpochSec: Long = System.currentTimeMillis() / 1000L,
         limit: Int = 20
     ): List<CreatorSignalSnapshot> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val normalizedLimit = limit.coerceIn(1, 60)
-        return synchronized(lock) {
-            loadProfiles(context)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val session = currentSession() ?: return emptyList()
         val normalizedLimit = limit.coerceIn(1, 60)
         return synchronized(lock) {
             if (session != currentSession()) return emptyList()
             loadProfiles(context, session.historyMid)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .map { profile ->
                     val engagementScore =
                         ln(profile.totalWatchSec.toDouble() + 1.0) * 0.92 +
@@ -288,47 +132,10 @@ object TodayWatchProfileStore {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private fun loadProfiles(context: Context): List<TodayWatchCreatorProfile> {
-        val raw = context
-            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getString(KEY_PAYLOAD, null)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun loadProfiles(context: Context, historyMid: Long): List<TodayWatchCreatorProfile> {
         val raw = context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .getString("$KEY_PAYLOAD:$historyMid", null)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .orEmpty()
         if (raw.isBlank()) return emptyList()
         return runCatching {
@@ -338,63 +145,11 @@ object TodayWatchProfileStore {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private fun saveProfiles(context: Context, creators: List<TodayWatchCreatorProfile>) {
-=======
     private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private fun saveProfiles(context: Context, historyMid: Long, creators: List<TodayWatchCreatorProfile>) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val raw = json.encodeToString(TodayWatchProfilePayload(creators = creators))
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .putString(KEY_PAYLOAD, raw)
-            .apply()
-    }
-
-    fun clear(context: Context) {
-        synchronized(lock) {
-            context
-                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .edit()
-                .remove(KEY_PAYLOAD)
-                .apply()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .putString("$KEY_PAYLOAD:$historyMid", raw)
             .apply()
     }
@@ -412,22 +167,6 @@ object TodayWatchProfileStore {
                 .remove("$KEY_PAYLOAD:$historyMid")
                 .remove(KEY_PAYLOAD)
                 .commit()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

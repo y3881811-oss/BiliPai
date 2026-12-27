@@ -77,35 +77,18 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import com.android.purebilibili.R
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppContentWidthTokens
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppContentWidthTokens
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.ImmersiveAppScaffold as AppScaffold
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.AppTopBar
 import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
 import com.android.purebilibili.core.ui.LocalSharedTransitionScope
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.rememberAppBackIcon
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppAdaptiveSplitLayout
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 import com.android.purebilibili.core.util.AppFoldPosture
 import com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo
 import com.android.purebilibili.core.util.LocalWindowSizeClass
 import com.android.purebilibili.core.util.WindowHeightSizeClass
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.responsiveContentWidth
 import com.android.purebilibili.data.repository.ArticleDetailUiModel
 import com.android.purebilibili.data.repository.ArticleRepository
@@ -262,14 +245,7 @@ fun ArticleDetailScreen(
 
 
     // Container entries let the host seek the whole card during predictive back.
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(articleSubReplyState.visible || showShare)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(articleSubReplyState.visible || showShare)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BackHandler(enabled = backHandlerEnabled) {
         onBack(sharedReturnReady)
     }
@@ -699,16 +675,6 @@ private fun ArticleDetailContent(
         isBottomBarVisible = bottomBarVisible,
     )
     val commentState by comments.commentUiState.collectAsStateWithLifecycle()
-<<<<<<< HEAD
-<<<<<<< HEAD
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val splitComments = maxWidth >= 840.dp
-        StatusBarScrollableContent(
-            if (splitComments && (commentEntry || commentJumpToken > 0)) commentListState else listState,
-            enabled = !showOutline && imagePreviewRequest == null && pendingVoteId == null,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val articleWindowSizeClass = LocalWindowSizeClass.current
     val articleAdaptiveInfo = LocalAppWindowAdaptiveInfo.current
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -722,10 +688,6 @@ private fun ArticleDetailContent(
         StatusBarScrollableContent(
             if (splitComments && (commentEntry || commentJumpToken > 0)) commentListState else listState,
             enabled = !articleOverlayActive,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         val commentHeaderIndex = bodyHeaderCount + article.blocks.size + if (collectionId != null) 1 else 0
         LaunchedEffect(commentJumpToken, splitComments) {
@@ -760,17 +722,6 @@ private fun ArticleDetailContent(
                 ) current.nextPage else null
             }.distinctUntilChanged().filterNotNull().collect { comments.loadMoreComments() }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        Row(Modifier.fillMaxSize()) {
-            LazyColumn(
-                modifier = Modifier
-                    .weight(if (splitComments) 0.6f else 1f)
-                    .fillMaxHeight()
-                    .responsiveContentWidth().nestedScroll(bodyScrollConnection),
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         AppAdaptiveSplitLayout(
             useSplitLayout = splitComments,
             primaryRatio = 0.6f,
@@ -781,10 +732,6 @@ private fun ArticleDetailContent(
                     .fillMaxSize()
                     .responsiveContentWidth(maxWidth = AppContentWidthTokens.ReadableArticleMaxWidth)
                     .nestedScroll(bodyScrollConnection),
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 state = listState,
                 contentPadding = PaddingValues(
                     start = 20.dp,
@@ -1064,24 +1011,6 @@ private fun ArticleDetailContent(
                 }
                 if (!splitComments) commentContent()
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-            if (splitComments) {
-                LazyColumn(
-                    state = commentListState,
-                    modifier = Modifier.weight(0.4f).fillMaxHeight().nestedScroll(commentScrollConnection),
-                    contentPadding = PaddingValues(
-                        start = 12.dp, end = 20.dp,
-                        top = paddingValues.calculateTopPadding() + 12.dp,
-                        bottom = stableBottomBarPadding + 24.dp,
-                    ),
-                    content = commentContent,
-                )
-            }
-        }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
             secondaryContent = {
                 LazyColumn(
@@ -1096,10 +1025,6 @@ private fun ArticleDetailContent(
                 )
             },
         )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     pendingVoteId?.let { voteId ->
@@ -1163,11 +1088,6 @@ private fun ArticleSelectableText(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveArticleDetailSplitComments(
     availableWidthDp: Int,
     heightSizeClass: WindowHeightSizeClass = WindowHeightSizeClass.Medium,
@@ -1176,10 +1096,6 @@ internal fun resolveArticleDetailSplitComments(
     heightSizeClass != WindowHeightSizeClass.Compact &&
     !isTabletop
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 专栏正文阅读进度解算：
  * 位于页面顶部时返回 `0f` 隐藏进度线；滚至正文末尾（评论区前）平滑收敛至 `1f`。

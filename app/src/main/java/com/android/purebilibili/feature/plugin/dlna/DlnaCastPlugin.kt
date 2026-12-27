@@ -16,10 +16,6 @@ import com.android.purebilibili.plugin.sdk.PluginCapabilityManifest
 import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.feature.cast.preferSsdpDeviceAdvertisement
 import com.android.purebilibili.feature.cast.hasRawLocalNetworkAccess
-<<<<<<< HEAD
-import com.android.purebilibili.feature.cast.LocalProxyServer
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.cast.SsdpCastClient
 import com.android.purebilibili.feature.cast.SsdpDiscovery
 import com.android.purebilibili.feature.cast.resolveVisibleSsdpDevices
@@ -188,10 +184,6 @@ class DlnaCastPlugin : BuiltinPlugin, CastPluginApi {
         _ssdpProfiles.value = emptyMap()
         ssdpCache = emptyMap()
         SsdpCastClient.clearPlaybackSession()
-<<<<<<< HEAD
-        LocalProxyServer.stopAndClear()
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     override suspend fun cast(
@@ -242,9 +234,5 @@ class DlnaCastPlugin : BuiltinPlugin, CastPluginApi {
         _ssdpProfiles.value = emptyMap()
         ssdpCache = emptyMap()
         SsdpCastClient.clearPlaybackSession()
-<<<<<<< HEAD
-        LocalProxyServer.stopAndClear()
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }

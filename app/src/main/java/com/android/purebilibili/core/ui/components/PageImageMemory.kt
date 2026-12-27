@@ -14,43 +14,10 @@ import androidx.compose.ui.graphics.painter.Painter
 import coil3.BitmapImage
 import coil3.DrawableImage
 import coil3.Image
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.job
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.util.Collections
 import java.util.WeakHashMap
 
@@ -61,23 +28,6 @@ internal class PageImageMemory {
     var generation by mutableLongStateOf(0L)
         private set
     private val slots = mutableSetOf<PageImageSlot>()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val preloads = mutableSetOf<Job>()
 
     // 页面停止提交帧时，不能依赖下一次重组取消正在解码的预取窗口。
@@ -93,22 +43,6 @@ internal class PageImageMemory {
             }
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun register(slot: PageImageSlot) {
         slots.add(slot)
@@ -122,42 +56,9 @@ internal class PageImageMemory {
 
     fun release() {
         released = true
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         val pending = preloads.toList()
         preloads.clear()
         pending.forEach { it.cancel() }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val pending = preloads.toList()
-        preloads.clear()
-        pending.forEach { it.cancel() }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val pending = preloads.toList()
-        preloads.clear()
-        pending.forEach { it.cancel() }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val pending = preloads.toList()
-        preloads.clear()
-        pending.forEach { it.cancel() }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val pending = preloads.toList()
-        preloads.clear()
-        pending.forEach { it.cancel() }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val pending = preloads.toList()
-        preloads.clear()
-        pending.forEach { it.cancel() }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         slots.forEach { it.release() }
         generation++
     }

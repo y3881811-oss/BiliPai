@@ -64,33 +64,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clip
-=======
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.Offset
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.graphics.drawscope.translate
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.graphics.drawscope.translate
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
@@ -277,135 +259,6 @@ fun LoginBackground() {
                 )
         )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        Box(
-            modifier = Modifier
-                // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
-                .offset { IntOffset(x = (-132 + drift.value).dp.roundToPx(), y = (-92).dp.roundToPx()) }
-                .size(300.dp)
-                .blur(100.dp)
-                .background(palette.orbBlue, CircleShape)
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .offset(x = 102.dp, y = 124.dp)
-                .size(320.dp)
-                .blur(115.dp)
-                .background(palette.orbPurple, CircleShape)
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .offset { IntOffset(x = (-76 - drift.value).dp.roundToPx(), y = 180.dp.roundToPx()) }
-                .size(220.dp)
-                .blur(95.dp)
-                .background(palette.orbMint, CircleShape)
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 68.dp, y = (-34).dp)
-                .size(180.dp)
-                .blur(72.dp)
-                .background(palette.accentGlow, CircleShape)
-        )
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-        val lowBlurBudgetForced = com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
-        if (!lowBlurBudgetForced) {
-            Box(
-                modifier = Modifier
-                    // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
-                    .offset { IntOffset(x = (-132 + drift.value).dp.roundToPx(), y = (-92).dp.roundToPx()) }
-                    .size(300.dp)
-                    .blur(100.dp)
-                    .background(palette.orbBlue, CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .offset(x = 102.dp, y = 124.dp)
-                    .size(320.dp)
-                    .blur(115.dp)
-                    .background(palette.orbPurple, CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .offset { IntOffset(x = (-76 - drift.value).dp.roundToPx(), y = 180.dp.roundToPx()) }
-                    .size(220.dp)
-                    .blur(95.dp)
-                    .background(palette.orbMint, CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 68.dp, y = (-34).dp)
-                    .size(180.dp)
-                    .blur(72.dp)
-                    .background(palette.accentGlow, CircleShape)
-            )
-        }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    }
-}
-
-@Composable
-fun GlassCard(
-    modifier: Modifier = Modifier,
-    shape: Shape = AppShapes.container(ContainerLevel.Floating),
-    content: @Composable BoxScope.() -> Unit
-) {
-    val palette = rememberLoginPalette()
-
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .background(palette.panelFill)
-            .border(1.dp, palette.panelStroke, shape)
-    ) {
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            palette.primaryText.copy(alpha = if (com.android.purebilibili.core.ui.isAppInDarkTheme()) 0.05f else 0.35f),
-                            Color.Transparent,
-                        )
-                    )
-                )
-        )
-        content()
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 用单层缓存径向渐变光晕替代 4 个 72-115dp 超大离屏高斯模糊圆，
         // 视觉柔焦近似一致，省去每帧 4 块离屏目标和多 Pass 卷积，低预算下也能保留氛围光。
         Spacer(
@@ -454,10 +307,6 @@ fun GlassCard(
                     }
                 }
         )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

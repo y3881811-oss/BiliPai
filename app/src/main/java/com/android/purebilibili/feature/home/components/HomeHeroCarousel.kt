@@ -2,22 +2,7 @@
 
 package com.android.purebilibili.feature.home.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
 import coil3.request.crossfade
 
@@ -446,30 +431,7 @@ private fun HomeHeroCarouselCard(
         }
         cardCoordsRef.value?.takeIf { it.isAttached }?.videoCardSourceBoundsInRoot()?.let { bounds ->
             CardPositionManager.recordVideoCardPosition(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 clickNs = sourceInteraction.clickTimeNs(),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                clickNs = sourceInteraction.clickTimeNs(),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                clickNs = sourceInteraction.clickTimeNs(),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                clickNs = sourceInteraction.clickTimeNs(),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                clickNs = sourceInteraction.clickTimeNs(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                clickNs = sourceInteraction.clickTimeNs(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 bvid = video.bvid,
                 sourceRoute = sourceRoute,
                 bounds = bounds,
@@ -654,27 +616,8 @@ private fun HomeHeroCarouselCard(
                         .fillMaxSize()
                         .background(HeroCarouselBottomScrimBrush)
                 )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                com.android.purebilibili.core.ui.components.VideoStatusBadges(
-=======
                 FeedVideoStatusBadges(
                     bvid = video.bvid,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                FeedVideoStatusBadges(
-                    bvid = video.bvid,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                FeedVideoStatusBadges(
-                    bvid = video.bvid,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                FeedVideoStatusBadges(
-                    bvid = video.bvid,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     labels = video.statusLabels,
                     modifier = Modifier
                         .align(Alignment.TopEnd)

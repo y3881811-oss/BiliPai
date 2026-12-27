@@ -35,45 +35,9 @@ class LiveBiliPaiVisualPolicyTest {
         assertEquals(90, ios.roomCardDetailsMinHeightDp)
         assertEquals(90, md3.roomCardDetailsMinHeightDp)
         assertEquals(90, miuix.roomCardDetailsMinHeightDp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(30, ios.playerButtonTouchTargetDp)
-        assertEquals(30, md3.playerButtonTouchTargetDp)
-        assertEquals(30, miuix.playerButtonTouchTargetDp)
-=======
         assertEquals(48, ios.playerButtonTouchTargetDp)
         assertEquals(48, md3.playerButtonTouchTargetDp)
         assertEquals(48, miuix.playerButtonTouchTargetDp)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals(48, ios.playerButtonTouchTargetDp)
-        assertEquals(48, md3.playerButtonTouchTargetDp)
-        assertEquals(48, miuix.playerButtonTouchTargetDp)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals(48, ios.playerButtonTouchTargetDp)
-        assertEquals(48, md3.playerButtonTouchTargetDp)
-        assertEquals(48, miuix.playerButtonTouchTargetDp)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals(48, ios.playerButtonTouchTargetDp)
-        assertEquals(48, md3.playerButtonTouchTargetDp)
-        assertEquals(48, miuix.playerButtonTouchTargetDp)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals(48, ios.playerButtonTouchTargetDp)
-        assertEquals(48, md3.playerButtonTouchTargetDp)
-        assertEquals(48, miuix.playerButtonTouchTargetDp)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(48, ios.playerButtonTouchTargetDp)
-        assertEquals(48, md3.playerButtonTouchTargetDp)
-        assertEquals(48, miuix.playerButtonTouchTargetDp)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(30, ios.playerButtonVisualSizeDp)
         assertEquals(30, md3.playerButtonVisualSizeDp)
         assertEquals(30, miuix.playerButtonVisualSizeDp)

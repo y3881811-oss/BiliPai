@@ -33,49 +33,12 @@ internal fun <T> glassDockHorizontalMorphSpring(
     glassEnabled: Boolean,
     style: GlassMotionStyle,
     expanding: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-): SpringSpec<T> = if (!glassEnabled) {
-    bottomBarSearchMorphSpring()
-} else {
-    (if (expanding) GlassMorphSprings.DockExpandX else GlassMorphSprings.DockCollapseX).asComposeSpring()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
 } else {
     (if (expanding) GlassMorphSprings.DockExpandX else GlassMorphSprings.DockCollapseX)
         .asComposeSpring(visibilityThreshold)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /** 液态玻璃底栏垂直轴（播放条上浮/落槽）默认弹簧；收起略慢于水平轴，展开略快于水平轴以形成自然弧线。 */
@@ -83,49 +46,12 @@ internal fun <T> glassDockVerticalMorphSpring(
     glassEnabled: Boolean,
     style: GlassMotionStyle,
     expanding: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-): SpringSpec<T> = if (!glassEnabled) {
-    bottomBarSearchMorphSpring()
-} else {
-    (if (expanding) GlassMorphSprings.DockExpandY else GlassMorphSprings.DockCollapseY).asComposeSpring()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     visibilityThreshold: T? = null,
 ): SpringSpec<T> = if (!glassEnabled) {
     bottomBarSearchMorphSpring(visibilityThreshold)
 } else {
     (if (expanding) GlassMorphSprings.DockExpandY else GlassMorphSprings.DockCollapseY)
         .asComposeSpring(visibilityThreshold)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /** 两行收为一行时先按外壳方向选节奏；同一行内再由搜索框展开方向决定。 */

@@ -109,31 +109,7 @@ private fun SupplementEntryIcon(
             .clickable(onClickLabel = label, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        androidx.compose.material3.Icon(
-=======
         com.android.purebilibili.core.ui.components.AppIcon(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        com.android.purebilibili.core.ui.components.AppIcon(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        com.android.purebilibili.core.ui.components.AppIcon(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        com.android.purebilibili.core.ui.components.AppIcon(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        com.android.purebilibili.core.ui.components.AppIcon(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        com.android.purebilibili.core.ui.components.AppIcon(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             imageVector = icon,
             contentDescription = label,
             tint = AppContentColors.secondaryText(),

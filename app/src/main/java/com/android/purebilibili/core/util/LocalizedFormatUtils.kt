@@ -8,40 +8,6 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal data class LocalizedFormatStrings(
-    val thousandPattern: String,
-    val tenThousandPattern: String,
-    val millionPattern: String,
-    val hundredMillionPattern: String,
-    val billionPattern: String,
-    val progressWatched: String,
-    val progressUnwatched: String,
-    val progressFinished: String,
-    val progressPercentPattern: String,
-    val justNow: String,
-    val minutesAgoPattern: String,
-    val hoursAgoPattern: String,
-    val yesterdayPattern: String,
-    val daysAgoPattern: String,
-    val todayPattern: String,
-)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal interface LocalizedFormatStrings {
     val thousandPattern: String
     val tenThousandPattern: String
@@ -86,22 +52,6 @@ private class CalendarFormats(val locale: Locale) {
     val monthDayTime = DateTimeFormatter.ofPattern("MM-dd HH:mm", locale)
     val yearMonthDayTime = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm", locale)
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * Locale-aware display formatters backed by `strings_format_utils.xml`.
@@ -110,90 +60,20 @@ private class CalendarFormats(val locale: Locale) {
  * existing API/unit-test contracts.
  */
 object LocalizedFormatUtils {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Volatile private var lastFormats: CalendarFormats? = null
 
     private fun calendarFormats(locale: Locale): CalendarFormats =
         lastFormats?.takeIf { it.locale == locale } ?: CalendarFormats(locale).also { lastFormats = it }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val detailedCommentTimeFormatter =
         DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.ROOT)
 
     fun formatStat(context: Context, count: Long): String {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        return formatStat(
-            count = count,
-            locale = resolveLocale(context),
-            strings = fromContext(context),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (count < 1_000L) return count.toString()
         return formatStat(
             count = count,
             locale = resolveLocale(context),
             strings = ResourceFormatStrings(context),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -224,31 +104,7 @@ object LocalizedFormatUtils {
             progress = progress,
             duration = duration,
             locale = resolveLocale(context),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            strings = fromContext(context),
-=======
             strings = ResourceFormatStrings(context),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -280,31 +136,7 @@ object LocalizedFormatUtils {
             nowMs = nowMs,
             zoneId = zoneId,
             locale = resolveLocale(context),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            strings = fromContext(context),
-=======
             strings = ResourceFormatStrings(context),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -328,67 +160,13 @@ object LocalizedFormatUtils {
 
         val elapsedDays = ChronoUnit.DAYS.between(published.toLocalDate(), now.toLocalDate()).coerceAtLeast(0L)
         if (elapsedDays == 1L) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val time = DateTimeFormatter.ofPattern("HH:mm", locale).format(published)
-=======
             val time = calendarFormats(locale).clock.format(published)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val time = calendarFormats(locale).clock.format(published)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val time = calendarFormats(locale).clock.format(published)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val time = calendarFormats(locale).clock.format(published)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val time = calendarFormats(locale).clock.format(published)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val time = calendarFormats(locale).clock.format(published)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return String.format(locale, strings.yesterdayPattern, time)
         }
         if (elapsedDays < 4L) return String.format(locale, strings.daysAgoPattern, elapsedDays)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val pattern = if (published.year == now.year) "MM-dd" else "yyyy-MM-dd"
-        return DateTimeFormatter.ofPattern(pattern, locale).format(published)
-=======
         val formats = calendarFormats(locale)
         return (if (published.year == now.year) formats.monthDay else formats.yearMonthDay).format(published)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val formats = calendarFormats(locale)
-        return (if (published.year == now.year) formats.monthDay else formats.yearMonthDay).format(published)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val formats = calendarFormats(locale)
-        return (if (published.year == now.year) formats.monthDay else formats.yearMonthDay).format(published)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val formats = calendarFormats(locale)
-        return (if (published.year == now.year) formats.monthDay else formats.yearMonthDay).format(published)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val formats = calendarFormats(locale)
-        return (if (published.year == now.year) formats.monthDay else formats.yearMonthDay).format(published)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val formats = calendarFormats(locale)
-        return (if (published.year == now.year) formats.monthDay else formats.yearMonthDay).format(published)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun formatCommentTime(
@@ -404,31 +182,7 @@ object LocalizedFormatUtils {
             nowMs = nowMs,
             zoneId = zoneId,
             locale = resolveLocale(context),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            strings = fromContext(context),
-=======
             strings = ResourceFormatStrings(context),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -466,31 +220,7 @@ object LocalizedFormatUtils {
             nowMs = nowMs,
             zoneId = zoneId,
             locale = resolveLocale(context),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            strings = fromContext(context),
-=======
             strings = ResourceFormatStrings(context),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            strings = ResourceFormatStrings(context),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -505,53 +235,12 @@ object LocalizedFormatUtils {
 
         val viewed = Instant.ofEpochSecond(timestampSeconds).atZone(zoneId)
         val now = Instant.ofEpochMilli(nowMs).atZone(zoneId)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val clock = DateTimeFormatter.ofPattern("HH:mm", locale).format(viewed)
-        return when (viewed.toLocalDate()) {
-            now.toLocalDate() -> String.format(locale, strings.todayPattern, clock)
-            now.toLocalDate().minusDays(1) -> String.format(locale, strings.yesterdayPattern, clock)
-            else -> {
-                val pattern = if (viewed.year == now.year) "MM-dd HH:mm" else "yyyy-MM-dd HH:mm"
-                DateTimeFormatter.ofPattern(pattern, locale).format(viewed)
-            }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val formats = calendarFormats(locale)
         val today = now.toLocalDate()
         return when (viewed.toLocalDate()) {
             today -> String.format(locale, strings.todayPattern, formats.clock.format(viewed))
             today.minusDays(1) -> String.format(locale, strings.yesterdayPattern, formats.clock.format(viewed))
             else -> (if (viewed.year == now.year) formats.monthDayTime else formats.yearMonthDayTime).format(viewed)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -559,40 +248,4 @@ object LocalizedFormatUtils {
         val locales = context.resources.configuration.locales
         return if (!locales.isEmpty) locales[0] else Locale.getDefault()
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    private fun fromContext(context: Context): LocalizedFormatStrings = LocalizedFormatStrings(
-        thousandPattern = context.getString(R.string.fmt_stat_thousand),
-        tenThousandPattern = context.getString(R.string.fmt_stat_ten_thousand),
-        millionPattern = context.getString(R.string.fmt_stat_million),
-        hundredMillionPattern = context.getString(R.string.fmt_stat_hundred_million),
-        billionPattern = context.getString(R.string.fmt_stat_billion),
-        progressWatched = context.getString(R.string.fmt_progress_watched),
-        progressUnwatched = context.getString(R.string.fmt_progress_unwatched),
-        progressFinished = context.getString(R.string.fmt_progress_finished),
-        progressPercentPattern = context.getString(R.string.fmt_progress_percent),
-        justNow = context.getString(R.string.fmt_time_just_now),
-        minutesAgoPattern = context.getString(R.string.fmt_time_minutes_ago),
-        hoursAgoPattern = context.getString(R.string.fmt_time_hours_ago),
-        yesterdayPattern = context.getString(R.string.fmt_time_yesterday),
-        daysAgoPattern = context.getString(R.string.fmt_time_days_ago),
-        todayPattern = context.getString(R.string.fmt_time_today),
-    )
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

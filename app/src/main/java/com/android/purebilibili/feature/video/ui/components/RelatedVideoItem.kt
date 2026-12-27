@@ -1,21 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
@@ -46,38 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.WatchLater
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
-import androidx.compose.material.icons.outlined.QueueMusic
-=======
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 import androidx.compose.material.icons.outlined.SkipNext
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.SkipNext
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.SkipNext
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.SkipNext
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.SkipNext
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.SkipNext
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.outlined.Person
 import com.android.purebilibili.core.ui.components.AppDropdownMenu
 import com.android.purebilibili.core.ui.components.AppDropdownMenuItem
@@ -119,50 +74,10 @@ import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppSpacingTokens
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
-import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
-import com.android.purebilibili.core.ui.videoCardTitleMaxLines
-import com.android.purebilibili.core.ui.videoCardTitleOverflow
-import com.android.purebilibili.core.ui.LocalSharedTransitionScope
-=======
-import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
-import com.android.purebilibili.core.ui.videoCardTitleMaxLines
-import com.android.purebilibili.core.ui.videoCardTitleOverflow
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
-import com.android.purebilibili.core.ui.videoCardTitleMaxLines
-import com.android.purebilibili.core.ui.videoCardTitleOverflow
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-import com.android.purebilibili.core.ui.components.UpBadgeName
-import com.android.purebilibili.core.ui.components.VideoStatusBadges
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
 import com.android.purebilibili.core.ui.videoCardTitleMaxLines
 import com.android.purebilibili.core.ui.videoCardTitleOverflow
 import com.android.purebilibili.core.ui.components.UpBadgeName
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
 import com.android.purebilibili.core.ui.transition.LocalVideoSharedTransitionSpeedSettings
 import com.android.purebilibili.core.ui.transition.LocalVideoTransitionAdaptiveInfo
@@ -197,37 +112,8 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 /**
  * PiliPlus horizontal cards use a 16:10 cover.
  */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO = 16f / 10f
-=======
 internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
     com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
-    com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
-    com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
-    com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
-    com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-internal const val RELATED_VIDEO_CARD_COVER_ASPECT_RATIO =
-    com.android.purebilibili.core.ui.DEFAULT_VIDEO_CARD_COVER_ASPECT_RATIO
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal const val RELATED_VIDEO_GRID_COLUMNS = 1
 
@@ -299,31 +185,7 @@ internal fun rememberRelatedVideoCardLayout(): HomeFeedCardLayout {
     val context = LocalContext.current
     val homeFeedCardStyle by SettingsManager
         .getHomeFeedCardStyle(context)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.CURRENT)
-=======
         .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        .collectAsStateWithLifecycle(initialValue = HomeFeedCardStyle.DEFAULT)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return remember(homeFeedCardStyle) {
         resolveHomeFeedCardLayout(homeFeedCardStyle)
     }
@@ -368,49 +230,6 @@ fun RelatedVideoItem(
     val sourceRoute = resolveRelatedVideoSharedElementSourceRoute(
         LocalVideoCardSharedElementSourceRoute.current
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val sharedTransitionScope = LocalSharedTransitionScope.current
-    val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
-    val sharedTransitionEnabled = LocalSharedTransitionEnabled.current
-    val sharedReady = sharedTransitionEnabled &&
-        sharedTransitionScope != null &&
-        animatedVisibilityScope != null
-    val sharedTransitionSpeedSettings = LocalVideoSharedTransitionSpeedSettings.current
-    val transitionAdaptiveInfo = LocalVideoTransitionAdaptiveInfo.current
-    val sharedTransitionMotionSpec = remember(
-        sourceRoute,
-        sharedTransitionEnabled,
-        sharedTransitionSpeedSettings,
-        transitionAdaptiveInfo,
-    ) {
-        resolveVideoCardSharedTransitionMotionSpec(
-            sourceRoute = sourceRoute,
-            transitionEnabled = sharedTransitionEnabled,
-            speedSettings = sharedTransitionSpeedSettings,
-            adaptiveInfo = transitionAdaptiveInfo,
-        )
-    }
-    val useCardShellSharedBounds = shouldUseVideoCardShellSharedBounds(
-        sourceRoute = sourceRoute,
-        transitionEnabled = sharedReady,
-    )
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val cardCoordinatesRef = remember { object { var value: LayoutCoordinates? = null } }
     val coverCoordinatesRef = remember { object { var value: LayoutCoordinates? = null } }
     val infoCoordinatesRef = remember { object { var value: LayoutCoordinates? = null } }
@@ -422,33 +241,6 @@ fun RelatedVideoItem(
         com.android.purebilibili.core.ui.ContainerLevel.MediaCover,
     )
     val context = LocalContext.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Keep the request stable and skip image crossfade during the Miuix page transition.
-    val stationaryCoverUrl = remember(video.pic) {
-        FormatUtils.resolveVideoCoverUrl(video.pic, useLowQuality = false)
-    }
-    val coverRequest = remember(context, stationaryCoverUrl) {
-        ImageRequest.Builder(context)
-            .data(stationaryCoverUrl)
-            .crossfade(false)
-            .memoryCacheKey(stationaryCoverUrl)
-            .diskCacheKey(stationaryCoverUrl)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // Keep the request stable, skip crossfade during page transition, and align the memory cache key
     // with VideoPlayerSection's resolveVideoSharedCoverCacheKey so opening cover hits RAM immediately.
     val stationaryCoverUrl = remember(video.pic) {
@@ -466,22 +258,6 @@ fun RelatedVideoItem(
             .placeholderMemoryCacheKey(coverCacheKey)
             .memoryCacheKey(coverCacheKey)
             .diskCacheKey(coverCacheKey)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .build()
     }
     val relatedVideoNavigationAllowed = LocalRelatedVideoNavigationAllowed.current
@@ -568,47 +344,10 @@ fun RelatedVideoItem(
             .clip(cardShape)
             .clickable(onClick = triggerRelatedVideoClick)
     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        HorizontalVideoCardFrame(
-            plainHorizontal = true,
-            coverAspectRatio = stackedCoverAspectRatio.takeIf { stacked },
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-        val effectiveCoverAspectRatio = stackedCoverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-        HorizontalVideoCardFrame(
-            plainHorizontal = true,
-            coverAspectRatio = effectiveCoverAspectRatio,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val effectiveCoverAspectRatio = stackedCoverAspectRatio ?: com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
         HorizontalVideoCardFrame(
             plainHorizontal = true,
             coverAspectRatio = effectiveCoverAspectRatio,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             stacked = stacked,
             fillInfoHeight = true,
             coverModifier = Modifier.onPlaced { coordinates ->
@@ -623,57 +362,14 @@ fun RelatedVideoItem(
                     colorFilter = rememberContentImageDimFilter(),
                     model = coverRequest,
                     contentDescription = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    contentScale = ContentScale.Crop,
-=======
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(effectiveCoverAspectRatio),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     alignment = Alignment.Center,
                     modifier = Modifier.fillMaxSize(),
                 )
             },
             coverOverlayContent = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                VideoStatusBadges(
-=======
                 FeedVideoStatusBadges(
                     bvid = video.bvid,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                FeedVideoStatusBadges(
-                    bvid = video.bvid,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                FeedVideoStatusBadges(
-                    bvid = video.bvid,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                FeedVideoStatusBadges(
-                    bvid = video.bvid,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     labels = video.statusLabels,
                     modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.ExtraSmall),
                 )
@@ -856,31 +552,7 @@ internal fun RelatedVideoGridRow(
                         if (video.bvid.isNotBlank()) {
                             AppDropdownMenuItem(
                                 text = { AppText(stringResource(R.string.w10v_play_next_in_queue)) },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistPlay, null) },
-=======
                                 leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                leadingIcon = { AppIcon(Icons.Outlined.SkipNext, null) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 onClick = {
                                     menuVideo = null
                                     val added = com.android.purebilibili.feature.video.player.PlaylistManager.enqueuePlayNext(
@@ -902,31 +574,7 @@ internal fun RelatedVideoGridRow(
                             )
                             AppDropdownMenuItem(
                                 text = { AppText(stringResource(R.string.w10v_add_to_queue)) },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                leadingIcon = { AppIcon(Icons.Outlined.QueueMusic, null) },
-=======
                                 leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                leadingIcon = { AppIcon(Icons.AutoMirrored.Outlined.PlaylistAdd, null) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 onClick = {
                                     menuVideo = null
                                     val added = com.android.purebilibili.feature.video.player.PlaylistManager.enqueueToEnd(

@@ -87,35 +87,6 @@ internal fun resolveSpaceSecondarySwitchChromeSpec(
     selectedId: String,
     @Suppress("UNUSED_PARAMETER") uiStyle: AppUiStyle = AppUiStyle.MIUIX,
 ): SpaceSegmentedTabChromeSpec {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val itemWidthDp = resolveSpaceContributionTabItemWidthDpFromTitles(items.map { it.title })
-    // 页面列表已经提供左右边距，二级标签不再额外缩窄横向滚动视口。
-    val horizontalPaddingDp = 0
-    return SpaceSegmentedTabChromeSpec(
-        selectedIndex = items.indexOfFirst { it.id == selectedId }.coerceAtLeast(0),
-        heightDp = AppChromeSizeTokens.BottomBarMatchedSegmentedControlHeightDp,
-        indicatorHeightDp = AppChromeSizeTokens.BottomBarMatchedSegmentedIndicatorHeightDp,
-        horizontalPaddingDp = horizontalPaddingDp,
-        itemWidthDp = itemWidthDp,
-        scrollable = items.size > 3,
-        liquidGlassEffectsEnabled = true,
-        dragSelectionEnabled = items.size > 1
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return SpaceSegmentedTabChromeSpec(
         selectedIndex = items.indexOfFirst { it.id == selectedId }.coerceAtLeast(0),
         heightDp = AppChromeSizeTokens.MinimumTouchTarget.value.toInt(),
@@ -125,22 +96,6 @@ internal fun resolveSpaceSecondarySwitchChromeSpec(
         scrollable = items.isNotEmpty(),
         liquidGlassEffectsEnabled = false,
         dragSelectionEnabled = false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 

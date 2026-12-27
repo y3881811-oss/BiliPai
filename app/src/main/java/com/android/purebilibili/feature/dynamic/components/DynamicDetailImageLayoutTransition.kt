@@ -271,15 +271,7 @@ internal fun DynamicOpusImageLayoutMorph(
                         .crossfade(false)
                         .build()
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val sourceHidden = isImagePreviewSourceHidden(imageRectState.value, cacheKey)
-=======
                 val sourceHidden = isImagePreviewSourceHidden(sourceKey = cacheKey) { imageRectState.value }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                val sourceHidden = isImagePreviewSourceHidden(sourceKey = cacheKey) { imageRectState.value }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Box(
                     modifier = Modifier
                         .graphicsLayer {

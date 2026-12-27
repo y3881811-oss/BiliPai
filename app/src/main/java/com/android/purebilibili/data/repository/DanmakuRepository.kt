@@ -797,23 +797,6 @@ object DanmakuRepository {
     suspend fun startLiveDanmaku(
         scope: kotlinx.coroutines.CoroutineScope,
         roomId: Long
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): Result<com.android.purebilibili.core.network.socket.LiveDanmakuClient> {
         val account = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
         var opening: com.android.purebilibili.core.network.socket.LiveDanmakuClient? = null
@@ -836,22 +819,6 @@ object DanmakuRepository {
         scope: kotlinx.coroutines.CoroutineScope,
         roomId: Long,
         onOpening: (com.android.purebilibili.core.network.socket.LiveDanmakuClient) -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): Result<com.android.purebilibili.core.network.socket.LiveDanmakuClient> = withContext(Dispatchers.IO) {
         try {
             com.android.purebilibili.core.util.Logger.d("DanmakuRepo", "📡 Getting live danmaku info for room=$roomId...")
@@ -922,41 +889,6 @@ object DanmakuRepository {
             )
 
             if (webSocketUrls.isNotEmpty()) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val client = com.android.purebilibili.core.network.socket.LiveDanmakuClient(scope) // Removed onMessage and onPopularity as they are not defined in the original context
-            
-            // uid 与 token 必须同一账号；账号状态不完整时退回游客 uid=0，避免认证后强制断连
-            val hasSess = !com.android.purebilibili.core.store.TokenManager.sessDataCache.isNullOrEmpty()
-            val uid = if (hasSess) (com.android.purebilibili.core.store.TokenManager.midCache ?: 0L) else 0L
-            com.android.purebilibili.core.util.Logger.d("DanmakuRepo", "🔌 Connecting with UID: $uid")
-            
-            client.connect(webSocketUrls, token, realRoomId, uid)
-            // liveDanmakuClient = client // liveDanmakuClient is not defined in the original context
-            Result.success(client)
-        } else {
-            Result.failure(Exception(localizedString(R.string.w17_live_dm_no_ws, "未找到有效的 WebSocket 地址")))
-        }
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        android.util.Log.e("DanmakuRepo", "❌ Start live danmaku failed: ${e.message}", e)
-        Result.failure(e)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val client = com.android.purebilibili.core.network.socket.LiveDanmakuClient(
                     scope,
                     networkAvailable = {
@@ -982,22 +914,6 @@ object DanmakuRepository {
         } catch (e: Exception) {
             android.util.Log.e("DanmakuRepo", "❌ Start live danmaku failed: ${e.message}", e)
             Result.failure(e)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

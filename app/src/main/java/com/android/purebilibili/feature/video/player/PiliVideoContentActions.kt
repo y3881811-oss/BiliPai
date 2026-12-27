@@ -51,30 +51,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppStatusPillBus
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 data class PiliVideoContentActions(
     val onWatchLater: () -> Unit,
@@ -204,31 +181,7 @@ private fun rememberPiliVideoContentActionsForIdentity(
             title = { AppText(stringResource(R.string.w10b_save_cover)) },
             text = { AppText(stringResource(R.string.w10b_save_cover_confirm)) },
             confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(enabled = !savingCover, onClick = {
-=======
                 AppDialogAction(enabled = !savingCover, onClick = {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(enabled = !savingCover, onClick = {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(enabled = !savingCover, onClick = {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(enabled = !savingCover, onClick = {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(enabled = !savingCover, onClick = {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(enabled = !savingCover, onClick = {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     savingCover = true
                     scope.launch {
                         try {
@@ -245,31 +198,7 @@ private fun rememberPiliVideoContentActionsForIdentity(
                 }) { AppText(stringResource(if (savingCover) R.string.w10b_saving_short else R.string.w10b_save)) }
             },
             dismissButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
-=======
                 AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(enabled = !savingCover, onClick = { coverToSave = null }) { AppText(stringResource(R.string.w10b_cancel)) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         )
     }
@@ -441,46 +370,9 @@ private fun rememberPiliVideoContentActionsForIdentity(
                 scope.launch {
                     try {
                         val targetAid = targetInfo().aid
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        val response = withContext(Dispatchers.IO) { NetworkModule.api.getWatchLaterList() }
-                        require(response.code == 0) { response.message.ifBlank { context.getString(R.string.w10b_watch_later_read_err) } }
-                        val existing = response.data?.list.orEmpty().any { it.aid == targetAid }
-                        val added = ActionRepository.toggleWatchLater(targetAid, !existing).getOrThrow()
-=======
                         val added = ActionRepository.toggleWatchLater(targetAid) {
                             metadata?.aid == targetAid
                         }.getOrThrow()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        val added = ActionRepository.toggleWatchLater(targetAid) {
-                            metadata?.aid == targetAid
-                        }.getOrThrow()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        val added = ActionRepository.toggleWatchLater(targetAid) {
-                            metadata?.aid == targetAid
-                        }.getOrThrow()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        val added = ActionRepository.toggleWatchLater(targetAid) {
-                            metadata?.aid == targetAid
-                        }.getOrThrow()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        val added = ActionRepository.toggleWatchLater(targetAid) {
-                            metadata?.aid == targetAid
-                        }.getOrThrow()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        val added = ActionRepository.toggleWatchLater(targetAid) {
-                            metadata?.aid == targetAid
-                        }.getOrThrow()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         feedback(context.getString(if (added) R.string.w10b_watch_later_added_alt else R.string.w10b_watch_later_removed))
                     } catch (error: Exception) {
                         if (error is CancellationException) throw error

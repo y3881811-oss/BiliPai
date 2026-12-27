@@ -22,48 +22,8 @@ internal class HomeCoverPrefetchLedger(
             size > capacity
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    /**
-     * 该 key 是否已经预取完成。
-     *
-     * `accessOrder = true` 下 `containsKey` 也算一次访问，因此"再查一次"本身就把这条记录推到
-     * 最近使用端——这正是我们要的：越常被窗口命中的封面越不该被淘汰。
-     */
-    fun isPrefetched(cacheKey: String): Boolean = entries.containsKey(cacheKey)
-=======
     /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
     fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
-    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
-    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
-    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
-    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
-    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    /** 通过 get 更新访问顺序，回滚时刚命中的封面不会被当作最旧条目淘汰。 */
-    fun isPrefetched(cacheKey: String): Boolean = entries[cacheKey] != null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     /** 记录一次**成功完成**的预取。失败不记录，这样下次窗口命中时还能重试。 */
     fun recordPrefetched(cacheKey: String) {

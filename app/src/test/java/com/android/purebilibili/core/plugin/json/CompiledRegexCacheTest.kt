@@ -29,20 +29,6 @@ class CompiledRegexCacheTest {
         cache.get("游戏")
         assertEquals(4, compilations)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test fun oversizedPatternIsRejectedWithoutCompiling() {
         var compilations = 0
@@ -66,17 +52,4 @@ class CompiledRegexCacheTest {
         assertEquals(longTitle, RuleRegexBudget.replace(Regex("prefix "), longTitle, ""))
         assertFalse(RuleRegexBudget.containsMatch(Regex("tail$"), "x".repeat(RuleRegexBudget.MAX_INPUT_LENGTH) + "tail"))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

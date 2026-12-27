@@ -1,34 +1,7 @@
 package com.android.purebilibili.feature.settings.webdav
 
 import android.content.Context
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import okhttp3.HttpUrl.Companion.toHttpUrl
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.net.Uri
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.network.buildAppDns
@@ -102,35 +75,7 @@ class WebDavBackupService(private val context: Context) {
 
     suspend fun inspectLocalBackup(uri: Uri): Result<LocalBackupInspectionSession> = withContext(Dispatchers.IO) {
         runCatchingCancelable {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-=======
             val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val bytes = context.contentResolver.openInputStream(uri)?.use { readBytesWithLimit(it) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ?: throw IOException(localizedString(R.string.w16a_wd_err_read_file, "无法读取所选备份文件"))
             val inspection = archiveEngine.inspectArchive(bytes)
             if (inspection.restorableEntryCount <= 0) {
@@ -187,35 +132,7 @@ class WebDavBackupService(private val context: Context) {
 
             val now = System.currentTimeMillis()
             val fileName = buildWebDavBackupFileName(now)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val uploadUrl = "$directoryUrl/$fileName"
-=======
             val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val uploadUrl = webDavSnapshotUrl(config, fileName)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val archiveBytes = archiveEngine.createArchive(scopes = scopes, nowEpochMs = now)
 
             val putRequest = Request.Builder()
@@ -236,28 +153,6 @@ class WebDavBackupService(private val context: Context) {
 
             WebDavBackupEntry(
                 fileName = fileName,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                href = uploadUrl,
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 sizeBytes = archiveBytes.size.toLong(),
                 lastModifiedEpochMs = now,
             )
@@ -299,35 +194,7 @@ class WebDavBackupService(private val context: Context) {
         runCatchingCancelable {
             validateConfig(config)
             val authHeader = Credentials.basic(config.username, config.password)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val deleteUrl = resolveWebDavDownloadUrl(config.baseUrl, entry.href)
-=======
             val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val deleteUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val request = Request.Builder()
                 .url(deleteUrl)
                 .header("Authorization", authHeader)
@@ -355,35 +222,7 @@ class WebDavBackupService(private val context: Context) {
         val toPrune = selectWebDavBackupsToPrune(entries, config.maxRemoteBackups)
         for (oldEntry in toPrune) {
             try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val deleteUrl = resolveWebDavDownloadUrl(config.baseUrl, oldEntry.href)
-=======
                 val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                val deleteUrl = webDavSnapshotUrl(config, oldEntry.fileName)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val request = Request.Builder()
                     .url(deleteUrl)
                     .header("Authorization", authHeader)
@@ -402,35 +241,7 @@ class WebDavBackupService(private val context: Context) {
         entry: WebDavBackupEntry,
         scopes: Set<AppBackupScope>,
     ): AppBackupRestoreReport {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val downloadUrl = resolveWebDavDownloadUrl(config.baseUrl, entry.href)
-=======
         val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val downloadUrl = webDavSnapshotUrl(config, entry.fileName)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val getRequest = Request.Builder()
             .url(downloadUrl)
             .header("Authorization", authHeader)
@@ -441,51 +252,11 @@ class WebDavBackupService(private val context: Context) {
             if (!response.isSuccessful) {
                 throw IOException(localizedString(R.string.w16a_wd_err_dl_fmt, "下载失败: HTTP ${response.code}", response.code))
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            response.body.bytes()
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val contentLength = response.body.contentLength()
             if (contentLength > MAX_BACKUP_ARCHIVE_BYTES) {
                 throw IOException(localizedString(R.string.w8s_cf_backup_too_large, "备份文件过大"))
             }
             response.body.byteStream().use { readBytesWithLimit(it) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
 
         val report = restoreArchiveAndApplySettings(zipBytes, scopes)
@@ -495,26 +266,6 @@ class WebDavBackupService(private val context: Context) {
         return report
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun readBytesWithLimit(
         input: java.io.InputStream,
         maxBytes: Int = MAX_BACKUP_ARCHIVE_BYTES,
@@ -534,25 +285,6 @@ class WebDavBackupService(private val context: Context) {
         return output.toByteArray()
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private suspend fun restoreArchiveAndApplySettings(
         zipBytes: ByteArray,
         scopes: Set<AppBackupScope>,
@@ -592,35 +324,7 @@ class WebDavBackupService(private val context: Context) {
 
         var current = baseUrl
         for (segment in segments) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            current = "$current/$segment"
-=======
             current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            current = current.toHttpUrl().newBuilder().addPathSegment(segment).build().toString()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val action = resolveWebDavDirectoryAction(
                 probeStatus = probeDirectoryDepthZero(current, authHeader)
             )
@@ -670,29 +374,6 @@ class WebDavBackupService(private val context: Context) {
     }
 
     private fun validateConfig(config: WebDavBackupConfig) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (normalizeWebDavBaseUrl(config.baseUrl).isBlank()) {
-            throw IllegalArgumentException(localizedString(R.string.w16a_wd_err_url_empty, "请先填写 WebDAV 服务器地址"))
-        }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val normalizedUrl = normalizeWebDavBaseUrl(config.baseUrl)
         if (normalizedUrl.isBlank()) {
             throw IllegalArgumentException(localizedString(R.string.w16a_wd_err_url_empty, "请先填写 WebDAV 服务器地址"))
@@ -700,25 +381,6 @@ class WebDavBackupService(private val context: Context) {
         if (!validWebDavBaseUrl(normalizedUrl)) {
             throw IllegalArgumentException(localizedString(R.string.webdav_invalid_server_url, "请填写有效的 WebDAV 服务器地址"))
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (config.username.trim().isBlank()) {
             throw IllegalArgumentException(localizedString(R.string.w16a_wd_err_user_empty, "请先填写用户名"))
         }
@@ -734,47 +396,8 @@ class WebDavBackupService(private val context: Context) {
     } catch (error: Throwable) {
         Result.failure(error)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private companion object {
         private const val MAX_BACKUP_ARCHIVE_BYTES = 32 * 1024 * 1024
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

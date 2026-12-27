@@ -1,34 +1,7 @@
 package com.android.purebilibili.feature.video.screen
 
 import android.app.Activity
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import android.app.PictureInPictureParams
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import android.app.PictureInPictureParams
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import android.app.PictureInPictureParams
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import android.app.PictureInPictureParams
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import android.app.PictureInPictureParams
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import android.app.PictureInPictureParams
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import android.app.PictureInPictureParams
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.content.Context
 import android.graphics.Rect
 import android.os.Build
@@ -38,53 +11,11 @@ import android.view.WindowManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -92,79 +23,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.core.view.WindowInsetsControllerCompat
-import androidx.media3.common.Player
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.positionInWindow
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-import com.android.purebilibili.core.util.resolveSafeAndroidPipRational
-import com.android.purebilibili.feature.video.player.MiniPlayerManager
-import com.android.purebilibili.feature.video.player.buildPipPlaybackRemoteActions
-import com.android.purebilibili.feature.video.ui.section.shouldKeepVideoPlaybackAwake
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import kotlinx.coroutines.flow.collect
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.resolveSafeAndroidPipRational
 import com.android.purebilibili.core.util.trySetPictureInPictureParams
 import com.android.purebilibili.feature.video.player.MiniPlayerManager
 import com.android.purebilibili.feature.video.player.buildPipPlaybackRemoteActions
 import com.android.purebilibili.feature.video.ui.section.shouldKeepVideoPlaybackAwake
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun buildVideoPictureInPictureParams(
     context: Context,
@@ -209,25 +77,6 @@ internal fun Modifier.trackVideoDetailPipSourceBounds(
     }
     videoPlayerBounds.value = nextBounds
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 internal fun VideoDetailPipParamsEffect(
@@ -237,53 +86,12 @@ internal fun VideoDetailPipParamsEffect(
     pipModeEnabled: Boolean,
     player: Player?,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var lastPipBounds by remember(player) { mutableStateOf<Rect?>(null) }
-    var lastPipModeEnabled by remember(player) { mutableStateOf<Boolean?>(null) }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val ownerToken = remember { Any() }
     var playbackSignalTick by remember(player) { mutableIntStateOf(0) }
     var lastPipBounds by remember(player) { mutableStateOf<Rect?>(null) }
     var lastPipModeEnabled by remember(player) { mutableStateOf<Boolean?>(null) }
     var lastAutoEnterEnabled by remember(player) { mutableStateOf<Boolean?>(null) }
     var lastVideoSize by remember(player) { mutableStateOf<Pair<Int, Int>?>(null) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var lastPipUpdateElapsedMs by remember(player) { mutableLongStateOf(0L) }
     val latestPlayer by rememberUpdatedState(player)
     val latestPlayerBoundsProvider by rememberUpdatedState(playerBoundsProvider)
@@ -294,54 +102,6 @@ internal fun VideoDetailPipParamsEffect(
             ) == true
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Android gesture navigation can enter PiP before onUserLeaveHint. Keep its
-    // eligibility synchronized with the player, rather than a cached UI state.
-    DisposableEffect(activity, player, pipModeEnabled) {
-        var lastAutoEnterEnabled: Boolean? = null
-        fun updateAutoEnter() {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && supportsPip && activity != null) {
-                val enabled = pipModeEnabled && player?.isPlaying == true &&
-                    MiniPlayerManager.getInstance(context).shouldEnterPip()
-                if (lastAutoEnterEnabled == enabled) return
-                lastAutoEnterEnabled = enabled
-                activity.setPictureInPictureParams(
-                    android.app.PictureInPictureParams.Builder()
-                        .setAutoEnterEnabled(enabled)
-                        .build()
-                )
-            }
-        }
-        val listener = object : Player.Listener {
-            override fun onIsPlayingChanged(isPlaying: Boolean) = updateAutoEnter()
-            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) = updateAutoEnter()
-        }
-        player?.addListener(listener)
-        updateAutoEnter()
-        onDispose {
-            player?.removeListener(listener)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && supportsPip && activity != null) {
-                activity.setPictureInPictureParams(
-                    android.app.PictureInPictureParams.Builder()
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 统一监听播放状态、视频尺寸与视口边界：Activity.setPictureInPictureParams 为整包替换，
     // 禁止用仅含 autoEnterEnabled 的空 Builder 局部写入导致 sourceRectHint/比例/远程控制按钮丢失。
     DisposableEffect(activity, player, pipModeEnabled) {
@@ -360,23 +120,7 @@ internal fun VideoDetailPipParamsEffect(
         player?.addListener(listener)
         if (!pipModeEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && supportsPip && activity != null) {
             lastAutoEnterEnabled = false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            activity.setPictureInPictureParams(
-=======
             activity.trySetPictureInPictureParams(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            activity.trySetPictureInPictureParams(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            activity.trySetPictureInPictureParams(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            activity.trySetPictureInPictureParams(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 buildVideoPictureInPictureParams(
                     context = context,
                     player = player,
@@ -390,35 +134,8 @@ internal fun VideoDetailPipParamsEffect(
             player?.removeListener(listener)
             mini.clearActiveVideoSourceBounds(ownerToken)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && supportsPip && activity != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                activity.setPictureInPictureParams(
-                    PictureInPictureParams.Builder()
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
                 activity.trySetPictureInPictureParams(
                     PictureInPictureParams.Builder()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                activity.trySetPictureInPictureParams(
-                    PictureInPictureParams.Builder()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                activity.trySetPictureInPictureParams(
-                    PictureInPictureParams.Builder()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                activity.trySetPictureInPictureParams(
-                    PictureInPictureParams.Builder()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .setAutoEnterEnabled(false)
                         .build()
                 )
@@ -428,29 +145,6 @@ internal fun VideoDetailPipParamsEffect(
 
     LaunchedEffect(activity, player, pipModeEnabled) {
         if (!pipModeEnabled || !supportsPip || activity == null) return@LaunchedEffect
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        // 布局回调只更新画中画来源区域，详情根组件无需订阅几何变化。
-        snapshotFlow { latestPlayerBoundsProvider() }.collect { bounds ->
-            val modeChanged = lastPipModeEnabled == null || lastPipModeEnabled != pipModeEnabled
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val mini = MiniPlayerManager.getInstance(context)
         // 布局回调只更新画中画来源区域，详情根组件无需订阅几何变化。
         snapshotFlow {
@@ -463,25 +157,6 @@ internal fun VideoDetailPipParamsEffect(
             val modeChanged = lastPipModeEnabled == null || lastPipModeEnabled != pipModeEnabled
             val playbackStateChanged = lastAutoEnterEnabled != autoEnterEnabled || lastVideoSize != currentVideoSize
             val initialBoundsAcquired = lastPipBounds == null && bounds != null && !bounds.isEmpty
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val boundsChanged = hasMeaningfulVideoPlayerBoundsChange(lastPipBounds, bounds)
             val now = android.os.SystemClock.elapsedRealtime()
             if (!shouldApplyPipParamsUpdate(
@@ -489,83 +164,13 @@ internal fun VideoDetailPipParamsEffect(
                     modeChanged = modeChanged,
                     boundsChanged = boundsChanged,
                     elapsedSinceLastUpdateMs = now - lastPipUpdateElapsedMs,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     playbackStateChanged = playbackStateChanged,
                     initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    playbackStateChanged = playbackStateChanged,
-                    initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    playbackStateChanged = playbackStateChanged,
-                    initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    playbackStateChanged = playbackStateChanged,
-                    initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    playbackStateChanged = playbackStateChanged,
-                    initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    playbackStateChanged = playbackStateChanged,
-                    initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    playbackStateChanged = playbackStateChanged,
-                    initialBoundsAcquired = initialBoundsAcquired,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             ) return@collect
 
             lastPipBounds = bounds?.let(::Rect)
             lastPipModeEnabled = pipModeEnabled
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            lastPipUpdateElapsedMs = now
-            val videoWidth = latestPlayer?.videoSize?.width ?: 0
-            val videoHeight = latestPlayer?.videoSize?.height ?: 0
-            val params = android.app.PictureInPictureParams.Builder()
-                .setAspectRatio(resolveSafeAndroidPipRational(videoWidth, videoHeight))
-                .setActions(buildPipPlaybackRemoteActions(context, latestPlayer))
-                .apply {
-                    bounds?.let(::setSourceRectHint)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        setAutoEnterEnabled(
-                            pipModeEnabled && latestPlayer?.isPlaying == true &&
-                                MiniPlayerManager.getInstance(context).shouldEnterPip()
-                        )
-                        setSeamlessResizeEnabled(pipModeEnabled)
-                    }
-                }
-                .build()
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             lastAutoEnterEnabled = autoEnterEnabled
             lastVideoSize = currentVideoSize
             lastPipUpdateElapsedMs = now
@@ -576,30 +181,7 @@ internal fun VideoDetailPipParamsEffect(
                 autoEnterEnabled = autoEnterEnabled,
                 seamlessResizeEnabled = true,
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-            activity.setPictureInPictureParams(params)
-=======
             activity.trySetPictureInPictureParams(params)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            activity.trySetPictureInPictureParams(params)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            activity.trySetPictureInPictureParams(params)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            activity.trySetPictureInPictureParams(params)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }
@@ -634,11 +216,6 @@ internal fun rememberVideoPlaybackKeepAwake(player: Player): Boolean {
     return shouldKeepAwake
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 按 Window 维度以租约（引用计数）协调 FLAG_KEEP_SCREEN_ON。
  * 多个播放页面或覆盖层在转场重叠时各自持有独立 token：
@@ -701,28 +278,10 @@ internal fun WindowKeepScreenOnEffect(
     }
 }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 internal fun VideoDetailKeepScreenOnEffect(
     window: Window?,
     player: Player,
-<<<<<<< HEAD
-<<<<<<< HEAD
-) {
-    val shouldKeepAwake = rememberVideoPlaybackKeepAwake(player)
-    DisposableEffect(window, shouldKeepAwake) {
-        if (shouldKeepAwake) window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        else window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        onDispose {
-            if (shouldKeepAwake) window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-    }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     enabled: Boolean = true,
 ) {
     val shouldKeepAwake = enabled && rememberVideoPlaybackKeepAwake(player)
@@ -730,10 +289,6 @@ internal fun VideoDetailKeepScreenOnEffect(
         window = window,
         keepAwake = shouldKeepAwake,
     )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable

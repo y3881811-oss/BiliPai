@@ -98,11 +98,6 @@ class ZoomableImageScalePolicyTest {
         val unwound = resolveZoomableRubberBandPan(current = stretched, delta = -120f, limit = 100f, maxOverPanPx = 72f)
         assertEquals(60f, unwound, 0.05f)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun doubleTapDragScale_zoomsInDownwardAndOutUpwardWithRubberBandBounds() {
@@ -198,8 +193,4 @@ class ZoomableImageScalePolicyTest {
             ),
         )
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

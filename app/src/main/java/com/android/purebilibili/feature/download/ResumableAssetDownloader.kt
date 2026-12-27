@@ -14,35 +14,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import okhttp3.OkHttpClient
-=======
 import okhttp3.Call
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import okhttp3.Call
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import okhttp3.Call
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import okhttp3.Call
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import okhttp3.Call
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import okhttp3.Call
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import okhttp3.Call
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.io.File
 import java.io.FileOutputStream
 import java.io.EOFException
@@ -70,35 +42,7 @@ internal data class HttpDownloadAssetResult(
 internal class DownloadRangeMismatchException(message: String) : IOException(message)
 
 internal class ResumableAssetDownloader(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val client: OkHttpClient
-=======
     private val client: Call.Factory
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    private val client: Call.Factory
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    private val client: Call.Factory
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    private val client: Call.Factory
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    private val client: Call.Factory
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    private val client: Call.Factory
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private val client: Call.Factory
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     suspend fun download(
         request: HttpDownloadAssetRequest,

@@ -17,30 +17,7 @@ import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 import androidx.compose.ui.res.stringResource
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 const val OFFICIAL_GITHUB_URL = "https://github.com/jay3-yy/BiliPai/"
 /** 官方 Telegram 频道（公告 / 发布） */
@@ -87,31 +64,7 @@ fun ReleaseChannelDisclaimerDialog(
             }
         },
         confirmButton = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppTextButton(onClick = onDismiss) {
-=======
             AppDialogAction(onClick = onDismiss) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            AppDialogAction(onClick = onDismiss) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            AppDialogAction(onClick = onDismiss) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            AppDialogAction(onClick = onDismiss) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            AppDialogAction(onClick = onDismiss) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            AppDialogAction(onClick = onDismiss) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(localizedString(R.string.onboarding_acknowledge, "我已知晓"), maxLines = 1, softWrap = false)
             }
         },

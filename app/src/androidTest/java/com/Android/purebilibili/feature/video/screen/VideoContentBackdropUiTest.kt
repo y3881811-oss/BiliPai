@@ -19,16 +19,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toPixelMap
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.WindowInfo
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.platform.WindowInfo
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -37,16 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.AppThemeConfig
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed
 import com.android.purebilibili.core.ui.LocalVisualWorkAllowed
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed
-import com.android.purebilibili.core.ui.LocalVisualWorkAllowed
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
@@ -62,16 +46,6 @@ class VideoContentBackdropUiTest {
         assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
         val scale = mutableStateOf(1f)
         val recording = mutableStateOf(true)
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val tint = mutableStateOf(Color.Green)
-        val bodyDraws = AtomicInteger()
-        rule.setContent {
-            CompositionLocalProvider(
-                LocalAppThemeConfig provides AppThemeConfig(liquidGlassEnabled = true),
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val focused = mutableStateOf(true)
         val tint = mutableStateOf(Color.Green)
         val bodyDraws = AtomicInteger()
@@ -91,10 +65,6 @@ class VideoContentBackdropUiTest {
                 ),
                 LocalProgressiveBackdropExposed provides true,
                 LocalVisualWorkAllowed provides recording.value,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 LocalChromeBackdropRecordingAllowed provides recording.value,
             ) {
                 val source = requireNotNull(
@@ -126,19 +96,9 @@ class VideoContentBackdropUiTest {
                             Box(
                                 Modifier.align(edge).fillMaxWidth().height(12.dp)
                                     .background(Color.Blue)
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    .drawBackdrop(source.backdrop, shape = { RectangleShape }, effects = {}),
-=======
                                     .then(if (source.canDrawTopChrome) Modifier.drawBackdrop(
                                         source.backdrop, shape = { RectangleShape }, effects = {},
                                     ) else Modifier),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                    .then(if (source.canDrawTopChrome) Modifier.drawBackdrop(
-                                        source.backdrop, shape = { RectangleShape }, effects = {},
-                                    ) else Modifier),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             )
                         }
                     }
@@ -157,37 +117,17 @@ class VideoContentBackdropUiTest {
                 val row = (pixels.height * (0.5f + 0.25f * parentScale)).toInt()
                 assertEquals(Color.Red, pixels[column, row])
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-            if (sampling) {
-                assertEquals(tint.value, pixels[pixels.width / 2, pixels.height / 25])
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 取缩放后顶栏中心，避免读到容器外的透明边缘。
             val headerY = (pixels.height * (0.5f - (0.5f - 6f / 160f) * parentScale)).toInt()
             assertEquals(tint.value, pixels[pixels.width / 2, headerY])
             if (sampling) {
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 assertEquals(tint.value, pixels[pixels.width / 2, pixels.height * 24 / 25])
             }
         }
         checkFrame(1f, true)
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         rule.runOnIdle { focused.value = false }
         checkFrame(1f, true)
         rule.runOnIdle { focused.value = true }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        rule.runOnIdle { focused.value = false }
-        checkFrame(1f, true)
-        rule.runOnIdle { focused.value = true }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         checkFrame(0.8f, false)
         rule.runOnIdle { tint.value = Color.Yellow }
         checkFrame(0.95f, false)

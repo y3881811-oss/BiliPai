@@ -14,28 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.saveable.rememberSaveable
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -68,35 +46,7 @@ internal fun SettingsItemAnchor(
     val density = LocalDensity.current
     var rowSize by remember { mutableStateOf(IntSize.Zero) }
     var highlighted by remember { mutableStateOf(false) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var searchQuery by rememberSaveable(settingId) { mutableStateOf("") }
-=======
     var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    var searchQuery by remember(settingId) { mutableStateOf("") }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(request?.token, settingId) {
         val current = request ?: return@LaunchedEffect
         if (current.settingId != settingId || !SettingsSearchFocusController.claim(current.token)) return@LaunchedEffect
@@ -121,54 +71,12 @@ internal fun SettingsItemAnchor(
                 bringIntoView.bringIntoView()
             }
             highlighted = true
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到${settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()}", settingsItemDirectory.firstOrNull { it.settingId == settingId }?.title.orEmpty()))
-            delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
-        } finally {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             settingsItemById(settingId)?.title?.let { title ->
                 view.announceForAccessibility(localizedString(R.string.w16a_a11y_located_fmt, "已定位到$title", title))
             }
             delay(SettingsSearchHighlightTiming.HOLD_MILLIS)
         } finally {
             searchQuery = ""
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             highlighted = false
             SettingsSearchFocusController.clear(current.token)
         }

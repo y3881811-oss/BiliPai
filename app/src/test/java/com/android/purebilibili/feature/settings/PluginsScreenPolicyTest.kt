@@ -1,29 +1,6 @@
 package com.android.purebilibili.feature.settings
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.plugin.ExternalPluginInstallDecision
 import com.android.purebilibili.plugin.sdk.PluginCapability
-import com.android.purebilibili.plugin.sdk.PluginCapabilityManifest
-import com.android.purebilibili.core.plugin.kotlinpkg.InstalledExternalPluginPackage
-=======
-import com.android.purebilibili.plugin.sdk.PluginCapability
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.plugin.sdk.PluginCapability
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.plugin.sdk.PluginCapability
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.plugin.sdk.PluginCapability
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.plugin.sdk.PluginCapability
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.skin.InstalledUiSkinPackage
 import com.android.purebilibili.core.plugin.skin.UiSkinAssets
 import com.android.purebilibili.core.plugin.skin.UiSkinManifest
@@ -53,43 +30,6 @@ class PluginsScreenPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun externalInstallPreview_preservesManifestTitle() {
-        val manifest = PluginCapabilityManifest(
-            pluginId = "dev.example.cloud",
-            displayName = "云推荐",
-            version = "1.0.0",
-            apiVersion = 1,
-            entryClassName = "dev.example.CloudPlugin",
-            capabilities = setOf(PluginCapability.NETWORK, PluginCapability.LOCAL_HISTORY_READ)
-        )
-        val preview = buildExternalPluginInstallPreview(
-            ExternalPluginInstallDecision.RequiresUserApproval(
-                manifest = manifest,
-                packageSha256 = "abcdef123456",
-                signerTrusted = false,
-                sensitiveCapabilities = setOf(PluginCapability.NETWORK, PluginCapability.LOCAL_HISTORY_READ)
-            )
-        )
-
-        assertEquals("云推荐", preview.title)
-    }
-
-    @Test
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun jsonRulePluginType_mapsToHostCapabilities() {
         assertEquals(
             setOf(PluginCapability.RECOMMENDATION_CANDIDATES),
@@ -101,61 +41,6 @@ class PluginsScreenPolicyTest {
         )
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    @Test
-    fun installedExternalPackageUi_preservesManifestTitle() {
-        val installed = InstalledExternalPluginPackage(
-            manifest = PluginCapabilityManifest(
-                pluginId = "dev.example.cloud",
-                displayName = "云推荐",
-                version = "1.0.0",
-                apiVersion = 1,
-                entryClassName = "dev.example.CloudPlugin",
-                capabilities = setOf(
-                    PluginCapability.RECOMMENDATION_CANDIDATES,
-                    PluginCapability.NETWORK
-                )
-            ),
-            packageSha256 = "abcdef123456",
-            signerSha256 = "trusted",
-            grantedCapabilities = setOf(PluginCapability.RECOMMENDATION_CANDIDATES),
-            packagePath = "/tmp/cloud.bpplugin",
-            installedAtMillis = 1234L,
-            enabled = false
-        )
-
-        val uiModel = buildInstalledExternalPluginUiModels(listOf(installed)).single()
-
-        assertEquals("云推荐", uiModel.title)
-        assertEquals("dev.example.cloud", uiModel.pluginId)
-        assertEquals("abcdef123456", uiModel.packageSha256)
-    }
-
-    @Test
-    fun externalKotlinPluginEntry_isLockedAndMarkedInDevelopment() {
-        val state = resolveExternalKotlinPluginEntryUiState()
-
-        assertFalse(state.enabled)
-        assertEquals("开发中", state.badgeText)
-        assertTrue(state.subtitle.contains("开发中"))
-        assertTrue(state.subtitle.contains("锁定"))
-    }
-
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun uiSkinInstallPreview_preservesManifestTitle() {
         val preview = UiSkinPackagePreview(
@@ -246,20 +131,6 @@ class PluginsScreenPolicyTest {
         assertEquals(listOf(false, false, true, false, false), models.map { it.isVideo })
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun resolveInitialPluginCenterTab_defaultsToBuiltinAndRoutesImportLinksToExternal() {
         assertEquals(PluginCenterTab.BUILTIN, resolveInitialPluginCenterTab(null))
@@ -291,17 +162,4 @@ class PluginsScreenPolicyTest {
         assertTrue(hosted > standalone)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

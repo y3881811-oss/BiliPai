@@ -22,34 +22,7 @@ import com.android.purebilibili.core.ui.transition.LocalVideoCardSourceTrackingE
 import com.android.purebilibili.core.ui.transition.VideoCardSourceInstances
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
 import com.android.purebilibili.core.util.CardPositionManager
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.feature.live.LocalLiveCardContainerOwner
-import com.android.purebilibili.feature.live.LocalLiveCardContainerSources
 import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
-import com.android.purebilibili.feature.settings.SettingsContainerSources
-=======
-import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.live.rememberLiveCardContainerTransition
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
@@ -141,50 +114,11 @@ class SystemWindowCardSourceUiTest {
     private fun verifySourceRegistration(target: BiliPaiNavKey, partiallyClipped: Boolean = false) {
         val enabled = mutableStateOf(false)
         val identity = requireNotNull(resolveSystemWindowCardIdentity(target))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val sources = SettingsContainerSources()
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var clicks = 0
         rule.setContent {
             CompositionLocalProvider(
                 LocalVideoCardSourceTrackingEnabled provides true,
                 LocalVideoCardSharedElementSourceRoute provides "source",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                LocalLiveCardContainerOwner provides BiliPaiNavKey.LiveList,
-                LocalLiveCardContainerSources provides sources,
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 val transition = rememberLiveCardContainerTransition(
                     roomId = 0L, title = "", hostName = "", color = Color.Black,
@@ -193,28 +127,6 @@ class SystemWindowCardSourceUiTest {
                 )
                 Box(Modifier.size(if (partiallyClipped) 80.dp else 120.dp)
                     .clipToBounds()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    .onGloballyPositioned {
-                        sources.hostOrigin = it.boundsInRoot().topLeft
-                        sources.hostSize = it.size
-                    }
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ) {
                     Box(
                         Modifier.requiredSize(120.dp)
@@ -260,31 +172,6 @@ class SystemWindowCardSourceUiTest {
                     assertNull(returnSession.copy(hasCompleteSourcePixels = false)
                         .refreshedForReturn().cardBounds)
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (containerEnabled) {
-                    val captured = requireNotNull(sources.sources[target])
-                    assertEquals(
-                        requireNotNull(anchor?.boundsInRoot(allowPartial = true)).translate(-sources.hostOrigin),
-                        captured.bounds,
-                    )
-                }
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
         rule.runOnIdle { assertEquals(2, clicks) }

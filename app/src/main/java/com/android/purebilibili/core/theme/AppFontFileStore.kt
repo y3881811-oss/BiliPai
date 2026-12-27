@@ -22,22 +22,7 @@ private const val APP_FONT_DIR_NAME = "app_fonts"
 private const val APP_FONT_FILE_PREFIX = "custom_app_font"
 private val APP_FONT_ALLOWED_EXTENSIONS = setOf("ttf", "otf", "ttc")
 private val storedAppFontFamilyCache = ConcurrentHashMap<String, FontFamily>()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 private val storedAppTypefaceCache = ConcurrentHashMap<String, Typeface>()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-private val storedAppTypefaceCache = ConcurrentHashMap<String, Typeface>()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-private val storedAppTypefaceCache = ConcurrentHashMap<String, Typeface>()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-private val storedAppTypefaceCache = ConcurrentHashMap<String, Typeface>()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 data class ImportedAppFontFile(
     val fileName: String,
@@ -81,26 +66,6 @@ internal fun buildStoredAppFontFileName(displayName: String?): String {
     return "$APP_FONT_FILE_PREFIX.${resolveAppFontExtension(displayName)}"
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun buildVersionedStoredAppFontFileName(
     displayName: String?,
     versionToken: Long = System.currentTimeMillis(),
@@ -108,25 +73,6 @@ internal fun buildVersionedStoredAppFontFileName(
     return "${APP_FONT_FILE_PREFIX}_${versionToken}.${resolveAppFontExtension(displayName)}"
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun resolveStoredAppFontFile(context: Context, fileName: String): File? {
     val normalizedName = fileName.substringAfterLast('/').trim()
     if (normalizedName.isBlank()) return null
@@ -174,17 +120,6 @@ fun loadStoredAppFontFamily(context: Context, fileName: String): FontFamily? {
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun loadStoredAppTypeface(
     context: Context,
     fileName: String,
@@ -208,16 +143,6 @@ fun loadStoredAppTypeface(
     }.getOrDefault(base)
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun importAppFontFromUri(
     context: Context,
     uri: Uri,
@@ -225,43 +150,6 @@ fun importAppFontFromUri(
 ): Result<ImportedAppFontFile> {
     return runCatching {
         val displayName = sanitizeAppFontDisplayName(queryDisplayName(context, uri))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val storedFileName = buildStoredAppFontFileName(displayName)
-        val fontDir = File(context.filesDir, APP_FONT_DIR_NAME).apply { mkdirs() }
-        val targetFile = File(fontDir, storedFileName)
-        context.contentResolver.openInputStream(uri).use { input ->
-            requireNotNull(input) { localizedString(R.string.w10b_font_read_err, "无法读取字体文件") }
-            targetFile.outputStream().use { output -> input.copyTo(output) }
-        }
-
-        // 先加载一次，避免把非字体文件保存为全局字体后导致后续启动回退。
-        val typeface = Typeface.createFromFile(targetFile)
-        storedAppFontFamilyCache.remove(storedFileName)
-        val coversCjk = runCatching { glyphProbe.coversCjk(typeface) }.getOrDefault(true)
-        ImportedAppFontFile(
-            fileName = storedFileName,
-            displayName = displayName,
-            coversCjk = coversCjk,
-        )
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val storedFileName = buildVersionedStoredAppFontFileName(displayName)
         val fontDir = File(context.filesDir, APP_FONT_DIR_NAME).apply { mkdirs() }
         val targetFile = File(fontDir, storedFileName)
@@ -278,42 +166,12 @@ fun importAppFontFromUri(
             fontDir.listFiles()?.forEach { existing ->
                 if (existing.name != storedFileName && existing.isFile) {
                     storedAppFontFamilyCache.remove(existing.name)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     storedAppTypefaceCache.remove(existing.name)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    storedAppTypefaceCache.remove(existing.name)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    storedAppTypefaceCache.remove(existing.name)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    storedAppTypefaceCache.remove(existing.name)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     existing.delete()
                 }
             }
             storedAppFontFamilyCache.remove(storedFileName)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             storedAppTypefaceCache.remove(storedFileName)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            storedAppTypefaceCache.remove(storedFileName)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            storedAppTypefaceCache.remove(storedFileName)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            storedAppTypefaceCache.remove(storedFileName)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ImportedAppFontFile(
                 fileName = storedFileName,
                 displayName = displayName,
@@ -323,25 +181,6 @@ fun importAppFontFromUri(
             targetFile.delete()
             throw t
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -349,22 +188,7 @@ fun deleteStoredAppFont(context: Context, fileName: String) {
     val normalizedName = fileName.substringAfterLast('/').trim()
     if (normalizedName.isNotBlank()) {
         storedAppFontFamilyCache.remove(normalizedName)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         storedAppTypefaceCache.remove(normalizedName)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        storedAppTypefaceCache.remove(normalizedName)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        storedAppTypefaceCache.remove(normalizedName)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        storedAppTypefaceCache.remove(normalizedName)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     resolveStoredAppFontFile(context, fileName)?.delete()
 }

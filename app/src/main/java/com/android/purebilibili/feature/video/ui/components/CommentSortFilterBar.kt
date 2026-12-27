@@ -4,118 +4,24 @@ import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.components.AppIcon
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.components.AppSegmentOption
-import com.android.purebilibili.core.ui.components.AppText
-import com.android.purebilibili.core.ui.components.AppTextButton
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 import com.android.purebilibili.core.ui.components.appActionClickable
 import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.components.AppText
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppThemeAdaptiveTabRow
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.Icons
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.material.icons.automirrored.outlined.Sort
-import androidx.compose.material.icons.outlined.Search
-=======
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.rounded.Whatshot
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.rounded.Whatshot
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.rounded.Whatshot
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.rounded.Whatshot
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.rounded.Whatshot
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.rounded.Whatshot
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import com.android.purebilibili.core.ui.components.AppIconButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.semantics.Role
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.ui.semantics.Role
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.semantics.Role
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.semantics.Role
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.semantics.Role
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.semantics.Role
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -279,55 +185,13 @@ fun CommentSortHeader(
                     modifier = Modifier.size(spec.heightDp.dp),
                 ) {
                     AppIcon(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        imageVector = Icons.Outlined.Search,
-=======
                         imageVector = rememberPlatformIcon(Icons.Outlined.Search),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        imageVector = rememberPlatformIcon(Icons.Outlined.Search),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         contentDescription = stringResource(R.string.w10v_search_comments),
                         modifier = Modifier.size(18.dp),
                         tint = AppContentColors.secondaryText(),
                     )
                 }
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            if (uiStyle == AppUiStyle.MIUIX) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (!liquidGlassEnabled) {
                 Row(
                     modifier = Modifier
@@ -360,22 +224,6 @@ fun CommentSortHeader(
                     )
                 }
             } else {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val sortOptions = remember(sortModes) {
                     sortModes.map { AppSegmentOption(it, it.label) }
                 }
@@ -384,32 +232,7 @@ fun CommentSortHeader(
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     AppThemeAdaptiveTabRow(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        // Glass indicator fills the measured slot; native geometry keeps its defaults.
-                        liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
-=======
                         liquidGlassAdaptIndicatorToLabel = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        liquidGlassAdaptIndicatorToLabel = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        liquidGlassAdaptIndicatorToLabel = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        liquidGlassAdaptIndicatorToLabel = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        liquidGlassAdaptIndicatorToLabel = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        liquidGlassAdaptIndicatorToLabel = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         role = com.android.purebilibili.core.ui.components.AppTabRowRole.FILTER,
                         options = sortOptions,
                         selectedValue = sortMode,
@@ -419,70 +242,11 @@ fun CommentSortHeader(
                         indicatorHeight = spec.indicatorHeightDp.dp,
                         labelFontSize = com.android.purebilibili.core.ui.appTabLabelFontSize(),
                         compactMiuixWhenTwoOptions = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        // 排序栏固定为两个槽位，玻璃指示器拖动放大时需要越过轨道边缘绘制。
-                        forceEqualWidth = liquidGlassEnabled,
-=======
                         forceEqualWidth = true,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        forceEqualWidth = true,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        forceEqualWidth = true,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        forceEqualWidth = true,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        forceEqualWidth = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        forceEqualWidth = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         dragSelectionEnabled = true,
                         tapPressRefractionEnabled = false,
                     )
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            } else {
-                AppTextButton(
-                    onClick = {
-                        onSortModeChange(
-                            if (sortMode == CommentSortMode.HOT) CommentSortMode.NEWEST else CommentSortMode.HOT
-                        )
-                    },
-                ) {
-                    AppIcon(
-                        imageVector = Icons.AutoMirrored.Outlined.Sort,
-                        contentDescription = stringResource(R.string.w10v_switch_comment_sort),
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    AppText(text = sortMode.localizedLabel(), style = MaterialTheme.typography.bodyMedium)
-                }
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }

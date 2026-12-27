@@ -20,14 +20,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.semantics.stateDescription
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.semantics.stateDescription
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -284,11 +277,6 @@ internal fun PlayerControlPlayPauseAction(
 }
 
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun PlayerControlMuteAction(
     isMuted: Boolean,
     description: String,
@@ -326,10 +314,6 @@ internal fun PlayerControlMuteAction(
 }
 
 @Composable
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun PlayerControlTextAction(
     text: String,
     onClick: () -> Unit,

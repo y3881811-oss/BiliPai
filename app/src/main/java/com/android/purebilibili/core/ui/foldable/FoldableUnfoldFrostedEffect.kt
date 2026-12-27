@@ -435,10 +435,6 @@ internal fun ProvideFoldableBackdropRecordingGate(
     val paused = motionState?.shouldPauseBackdropState?.value == true
     CompositionLocalProvider(
         com.android.purebilibili.core.ui.blur.LocalFoldableChromeBackdropPaused provides (parentPaused || paused),
-<<<<<<< HEAD
-        content = content,
-    )
-=======
     ) {
         // Re-provide LocalGlassQualityTier below LocalFoldableChromeBackdropPaused so foldable
         // hinge transitions actually degrade downstream glass surfaces to T0_SAFE.
@@ -446,7 +442,6 @@ internal fun ProvideFoldableBackdropRecordingGate(
             content = content,
         )
     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /**

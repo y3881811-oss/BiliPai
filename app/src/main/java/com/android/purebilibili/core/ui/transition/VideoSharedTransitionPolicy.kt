@@ -57,39 +57,6 @@ private val VIDEO_CARD_RETURN_SPATIAL_EASING: Easing =
 
 private val VIDEO_CARD_ELEGANT_ENTER_EASING: Easing =
     CubicBezierEasing(0.22f, 0.14f, 0.18f, 1f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-private val VIDEO_CARD_ELEGANT_RETURN_EASING: Easing =
-    CubicBezierEasing(0.22f, 0.20f, 0.26f, 1f)
-private val VIDEO_CARD_SNAPPY_ENTER_EASING: Easing =
-    CubicBezierEasing(0.18f, 0.78f, 0.24f, 1f)
-private val VIDEO_CARD_SNAPPY_RETURN_EASING: Easing =
-    CubicBezierEasing(0.20f, 0.76f, 0.42f, 1f)
-private val VIDEO_CARD_FLUID_ENTER_EASING: Easing =
-    CubicBezierEasing(0.16f, 0.86f, 0.22f, 1f)
-private val VIDEO_CARD_FLUID_RETURN_EASING: Easing =
-    CubicBezierEasing(0.18f, 0.82f, 0.34f, 1f)
-
-internal fun resolveCardTransitionEnterEasing(config: CardTransitionMotionConfig): Easing {
-    val safe = config.normalized()
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val VIDEO_CARD_SNAPPY_ENTER_EASING: Easing =
     CubicBezierEasing(0.18f, 0.78f, 0.24f, 1f)
 private val VIDEO_CARD_FLUID_ENTER_EASING: Easing =
@@ -98,25 +65,6 @@ private val VIDEO_CARD_FLUID_ENTER_EASING: Easing =
 internal fun resolveCardTransitionEnterEasing(config: CardTransitionMotionConfig): Easing {
     val safe = config.normalized()
     if (safe.springEnabled) return CardSpringEasing(safe)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return when (safe.curve) {
         CardTransitionCurve.STANDARD -> VIDEO_CARD_SPATIAL_EASING
         CardTransitionCurve.ELEGANT -> VIDEO_CARD_ELEGANT_ENTER_EASING
@@ -131,60 +79,11 @@ internal fun resolveCardTransitionEnterEasing(config: CardTransitionMotionConfig
 
 internal fun resolveCardTransitionReturnEasing(config: CardTransitionMotionConfig): Easing {
     val safe = config.normalized()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    return when (safe.curve) {
-        CardTransitionCurve.STANDARD -> VIDEO_CARD_RETURN_SPATIAL_EASING
-        CardTransitionCurve.ELEGANT -> VIDEO_CARD_ELEGANT_RETURN_EASING
-        CardTransitionCurve.SNAPPY -> VIDEO_CARD_SNAPPY_RETURN_EASING
-        CardTransitionCurve.FLUID -> VIDEO_CARD_FLUID_RETURN_EASING
-        CardTransitionCurve.LINEAR -> LinearEasing
-        CardTransitionCurve.CUSTOM_BEZIER -> CubicBezierEasing(
-            safe.bezierX1, safe.bezierY1, safe.bezierX2, safe.bezierY2,
-        )
-    }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (safe.springEnabled) return CardSpringEasing(safe)
     if (safe.returnBezier == null && safe.curve == CardTransitionCurve.STANDARD) return VIDEO_CARD_RETURN_SPATIAL_EASING
     if (safe.returnBezier == null && safe.curve == CardTransitionCurve.LINEAR) return LinearEasing
     val p = safe.returnPoints()
     return CubicBezierEasing(p.x1, p.y1, p.x2, p.y2)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal data class VideoHeroMotionSpec(
@@ -205,31 +104,6 @@ internal data class VideoHeroMotionSpec(
     // 取消恢复与自动返回分开，调落位节奏不改变恢复到详情的手感。
     val cancelSpatialSpec: Easing get() =
         if (reducedMotion) VIDEO_CARD_SPATIAL_EASING else resolveCardTransitionEnterEasing(motionConfig)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val usesExplicitCurveTween: Boolean get() =
-        !reducedMotion && (
-            motionConfig.curve == CardTransitionCurve.LINEAR ||
-                motionConfig.curve == CardTransitionCurve.CUSTOM_BEZIER
-            )
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val usesExplicitEnterCurveTween: Boolean get() =
         !reducedMotion && (
             motionConfig.springEnabled ||
@@ -244,25 +118,6 @@ internal data class VideoHeroMotionSpec(
             )
     val usesExplicitCurveTween: Boolean
         get() = usesExplicitEnterCurveTween || usesExplicitReturnCurveTween
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val predictiveSeekSpec: Easing get() = LinearEasing
     val effectsEasing: Easing get() = LinearEasing // progress is already eased by the owner
     val handoffTimeline get() = VideoCardTransitionVisualTimeline

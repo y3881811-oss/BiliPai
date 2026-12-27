@@ -120,15 +120,7 @@ class SharedPlaybackSession(
             }
         }
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .withVideoDecoderPreference(preferHardware = preferHardware),
-=======
             .withVideoDecoderPreference { preferHardware },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .withVideoDecoderPreference { preferHardware },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
         .setLoadControl(
             androidx.media3.exoplayer.DefaultLoadControl.Builder()
@@ -139,15 +131,7 @@ class SharedPlaybackSession(
         )
         .withDynamicScheduling()
         .build()
-<<<<<<< HEAD
-<<<<<<< HEAD
-        .let { VideoDecoderDiagnostics.attach(it, preferHardware, appContext) }
-=======
         .let { VideoDecoderDiagnostics.attach(it, { preferHardware }, appContext) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        .let { VideoDecoderDiagnostics.attach(it, { preferHardware }, appContext) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .apply {
         setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
         setHandleAudioBecomingNoisy(true)
@@ -398,30 +382,7 @@ class SharedPlaybackSession(
         }
         mutableState.update { it.copy(status = PlaybackStatus.Recovering, recoveryStage = label) }
         if (action == PlayerErrorRecoveryAction.RETRY_NETWORK) kotlinx.coroutines.delay((1000L shl (retries - 1)).coerceAtMost(8000))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (action == PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT) kotlinx.coroutines.delay(350L)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         currentCoroutineContext().ensureActive()
         // A part/quality change, explicit retry or close supersedes this failure, even if
         // the caller did not cancel the recovery coroutine during its backoff.

@@ -35,58 +35,12 @@ internal suspend fun warmHomeCardCoverTint(
     cacheKey: String,
     coverUrl: String,
     settleMillis: Long = HOME_CARD_TINT_WARM_SETTLE_MS,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     isCurrent: () -> Boolean = { true },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isCurrent: () -> Boolean = { true },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isCurrent: () -> Boolean = { true },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isCurrent: () -> Boolean = { true },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isCurrent: () -> Boolean = { true },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isCurrent: () -> Boolean = { true },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Color? {
     if (cacheKey.isBlank() || coverUrl.isBlank()) return null
     return try {
         AppImageLoadPriority.backgroundLocalWork(settleMillis) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             if (!isCurrent()) return@backgroundLocalWork null
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            if (!isCurrent()) return@backgroundLocalWork null
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            if (!isCurrent()) return@backgroundLocalWork null
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            if (!isCurrent()) return@backgroundLocalWork null
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (!isCurrent()) return@backgroundLocalWork null
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (!isCurrent()) return@backgroundLocalWork null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             VideoCardCoverColorStore.extractColor(
                 context = context,
                 cacheKey = cacheKey,

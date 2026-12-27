@@ -16,11 +16,7 @@ fun PortraitCommentSheet(
     commentViewModel: VideoCommentViewModel,
     aid: Long,
     upMid: Long = 0,
-<<<<<<< HEAD
-    expectedReplyCount: Int = 0,
-=======
     expectedReplyCount: Int? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     emoteMap: Map<String, String> = emptyMap(),
     maxTimestampMs: Long? = null,
     onRootCommentClick: (() -> Unit)? = null,
@@ -28,26 +24,7 @@ fun PortraitCommentSheet(
     onUserClick: (Long) -> Unit,
     onOpenBilibiliLink: ((String) -> Unit)? = null,
     preferEndSideSheet: Boolean = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    bpxVideoContextProvider: (() -> com.android.purebilibili.core.plugin.bpx.BpxComposerVideoContext?)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     if (!active) return
 
@@ -78,25 +55,6 @@ fun PortraitCommentSheet(
         onOpenBilibiliLink = onOpenBilibiliLink,
         pullToRefreshFromTopOnly = true,
         preferEndSideSheet = preferEndSideSheet,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         bpxVideoContextProvider = bpxVideoContextProvider,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        bpxVideoContextProvider = bpxVideoContextProvider,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        bpxVideoContextProvider = bpxVideoContextProvider,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        bpxVideoContextProvider = bpxVideoContextProvider,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        bpxVideoContextProvider = bpxVideoContextProvider,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }

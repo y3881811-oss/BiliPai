@@ -145,11 +145,6 @@ fun rememberUiSkinState(context: Context): State<UiSkinState> {
     val selection = remember(context) { UiSkinSettingsStore.observe(context) }
     return selection.collectAsStateWithLifecycle(initialValue = UiSkinState())
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * In-memory inbox for `.bpskin` files opened via system VIEW intents.
@@ -169,7 +164,3 @@ object UiSkinImportInbox {
         }
     }
 }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

@@ -10,15 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.foundation.shape.CircleShape
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -34,36 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppContentColors
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
-import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
-import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
-import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
-import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogActionTone
-import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.ProvideAppTextStyle
 import com.android.purebilibili.core.ui.components.ProvideAppActionContentColor
 import com.android.purebilibili.core.ui.isAppInDarkTheme
@@ -177,75 +141,12 @@ internal fun AppGlassDialogPillAction(
     onClick: () -> Unit,
     isConfirm: Boolean,
     modifier: Modifier = Modifier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     enabled: Boolean = true,
     tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable () -> Unit,
 ) {
     val dark = isAppInDarkTheme()
     val accent = liquidControlThemeColor()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val containerColor = if (isConfirm) {
-        accent.copy(alpha = if (dark) 0.88f else 0.92f)
-    } else {
-        AppGlassTokens.neutralPillFill(dark)
-    }
-    val contentColor = if (isConfirm) {
-        com.android.purebilibili.core.ui.resolveButtonContentColor(
-            containerColor = containerColor,
-            contentColor = Color.White,
-            colorScheme = MaterialTheme.colorScheme,
-        )
-    } else {
-        AppContentColors.primaryText()
-    }
-    val borderColor = if (isConfirm) {
-        Color.White.copy(alpha = if (dark) 0.28f else 0.42f)
-    } else {
-        Color.White.copy(alpha = if (dark) 0.14f else 0.55f)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isDestructive = tone == AppDialogActionTone.DESTRUCTIVE
     val baseContainerColor = when {
         isDestructive -> MaterialTheme.colorScheme.error.copy(alpha = if (dark) 0.88f else 0.92f)
@@ -272,91 +173,21 @@ internal fun AppGlassDialogPillAction(
         !enabled -> Color.White.copy(alpha = if (dark) 0.08f else 0.24f)
         isDestructive || isConfirm -> Color.White.copy(alpha = if (dark) 0.28f else 0.42f)
         else -> Color.White.copy(alpha = if (dark) 0.14f else 0.55f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = AppGlassTokens.DialogActionHeight)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .clip(CircleShape)
-            .background(containerColor)
-            .border(AppGlassTokens.SpecularBorderWidth, borderColor, CircleShape)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .clickable(role = Role.Button, onClick = onClick)
-=======
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .clip(GlassCapsuleShape)
             .background(containerColor)
             .border(AppGlassTokens.SpecularBorderWidth, borderColor, GlassCapsuleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         ProvideAppTextStyle(
             MaterialTheme.typography.labelLarge.copy(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                fontWeight = if (isConfirm) FontWeight.SemiBold else FontWeight.Medium,
-                color = contentColor,
-            )
-        ) {
-            ProvideAppActionContentColor(contentColor, content)
-        }
-    }
-}
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 fontWeight = if (isConfirm || isDestructive) FontWeight.SemiBold else FontWeight.Medium,
                 color = contentColor,
             )
@@ -382,19 +213,3 @@ internal fun resolveGlassDialogActionContentColor(
     val foreground = com.android.purebilibili.core.ui.resolveButtonContentColor(containerColor, preferred, scheme)
     return if (enabled) foreground else foreground.copy(alpha = 0.62f)
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

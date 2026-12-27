@@ -1,10 +1,7 @@
 // 文件路径: feature/dynamic/DynamicViewModel.kt
 package com.android.purebilibili.feature.dynamic
 
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.util.toUserFriendlyMessage
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.comment.CommentPagingSession
 import com.android.purebilibili.feature.comment.CommentPageRequest
 import com.android.purebilibili.feature.dynamic.components.DynamicDisplayMode
@@ -95,36 +92,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -134,30 +103,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import kotlinx.coroutines.flow.receiveAsFlow
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlinx.coroutines.flow.receiveAsFlow
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlinx.coroutines.flow.receiveAsFlow
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlinx.coroutines.flow.receiveAsFlow
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import kotlinx.coroutines.flow.receiveAsFlow
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import kotlinx.coroutines.flow.receiveAsFlow
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -254,75 +200,26 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
     //  [新增] 缓存关注列表
     private var cachedFollowings: List<FollowingUser> = emptyList()
     private var incrementalTimelineRefreshEnabled: Boolean = false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var returnAutoRefreshMinutes: Int = DynamicSettingsStore.DEFAULT_RETURN_AUTO_REFRESH_MINUTES
     private var leftPageAtElapsedMs: Long? = null
     private var returnUpdateCheckJob: Job? = null
     private val _returnAutoRefreshEvents = Channel<Int>(capacity = Channel.CONFLATED)
     val returnAutoRefreshEvents: Flow<Int> = _returnAutoRefreshEvents.receiveAsFlow()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var lastFollowingsLoadMs: Long = 0L
     private var isFollowingsLoading: Boolean = false
     private val _authorSearchLoading = MutableStateFlow(false)
     val authorSearchLoading: StateFlow<Boolean> = _authorSearchLoading.asStateFlow()
-<<<<<<< HEAD
-=======
     private val _timelineWindowScanState = MutableStateFlow(DynamicTimelineWindowScanState())
     internal val timelineWindowScanState: StateFlow<DynamicTimelineWindowScanState> =
         _timelineWindowScanState.asStateFlow()
     private var timelineWindowScanJob: Job? = null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var followingsFullyLoaded: Boolean = false
     private var completeFollowingsLoadRequested: Boolean = false
     private var cacheSaveJob: Job? = null
     private var backgroundTrimJob: Job? = null
     private var followedLiveRefreshJob: Job? = null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     private var followedUsersRebuildJob: Job? = null
     private var followedUsersRebuildVersion: Long = 0L
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    private var followedUsersRebuildJob: Job? = null
-    private var followedUsersRebuildVersion: Long = 0L
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private var followedUsersRebuildJob: Job? = null
-    private var followedUsersRebuildVersion: Long = 0L
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var startupFollowingsHydrationScheduled: Boolean = false
     private var startupLoadsActivated: Boolean = false
     private val pageActivity = MutableStateFlow(false)
@@ -377,59 +274,15 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
     private val _selectedTab = MutableStateFlow(0)
     val selectedTab: StateFlow<Int> = _selectedTab.asStateFlow()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private var sortAnchorUpdateMids: Set<Long> = emptySet()
-    private var dismissedUplistUpdateMids: Set<Long> = emptySet()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private var dismissedUplistSeenDynamicIds: Map<Long, String> = emptyMap()
-    private var upListSortMode: com.android.purebilibili.core.store.home.DynamicUpListSortMode =
-        com.android.purebilibili.core.store.home.DynamicUpListSortMode.UPDATES_FIRST
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
     private var visibleUplistUpdateMids: Set<Long> = emptySet()
     private var sortAnchorUpdateMids: Set<Long> = emptySet()
     private var dismissedUplistUpdateMids: Set<Long> = emptySet()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private var visibleUplistUpdateMids: Set<Long> = emptySet()
-    private var sortAnchorUpdateMids: Set<Long> = emptySet()
-    private var dismissedUplistUpdateMids: Set<Long> = emptySet()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val seenUplistPosts = mutableMapOf<Long, DynamicPostMark>()
     private var uplistUpdatesJob: Job? = null
     private var upListSortMode: com.android.purebilibili.core.store.home.DynamicUpListSortMode =
         com.android.purebilibili.core.store.home.DynamicUpListSortMode.UPDATES_FIRST
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private val upUpdateRedDotVisibleState = MutableStateFlow<Boolean?>(null)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
     private var upListRedDotSink = false
     private val upUpdateRedDotVisibleState = MutableStateFlow<Boolean?>(null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private var upListRedDotSink = false
-    private val upUpdateRedDotVisibleState = MutableStateFlow<Boolean?>(null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private val backgroundMemoryTrimListener =
         object : com.android.purebilibili.core.lifecycle.BackgroundManager.BackgroundStateListener {
@@ -470,44 +323,11 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             }
         }
         viewModelScope.launch {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             DynamicSettingsStore.observeReturnAutoRefreshMinutes(appContext).collect { minutes ->
                 returnAutoRefreshMinutes = minutes
             }
         }
         viewModelScope.launch {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             com.android.purebilibili.core.store.home.DynamicSettingsStore
                 .observeUpListSortMode(appContext)
                 .collect { mode ->
@@ -517,22 +337,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     }
                 }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         viewModelScope.launch {
             DynamicSettingsStore
                 .observeUpListRedDotSink(appContext)
@@ -546,10 +350,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     }
                 }
         }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         viewModelScope.launch {
             DynamicSettingsStore
                 .observeUpUpdateRedDotVisible(appContext)
@@ -558,15 +358,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     upUpdateRedDotVisibleState.value = visible
                     if (changed) {
                         val displayedMids = resolveDisplayedDynamicUplistUpdateMids(
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            updateMids = sortAnchorUpdateMids,
-=======
                             updateMids = visibleUplistUpdateMids,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            updateMids = visibleUplistUpdateMids,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             redDotVisible = visible,
                         ).toImmutableSet()
                         _uiState.update { state ->
@@ -576,22 +368,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     }
                 }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         observeAccountChanges()
     }
 
@@ -627,66 +403,14 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 )
                 cachedLiveRooms = emptyList()
                 cachedFollowings = emptyList()
-<<<<<<< HEAD
-<<<<<<< HEAD
-                sortAnchorUpdateMids = emptySet()
-                dismissedUplistUpdateMids = emptySet()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                dismissedUplistSeenDynamicIds = emptyMap()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
                 visibleUplistUpdateMids = emptySet()
                 sortAnchorUpdateMids = emptySet()
                 dismissedUplistUpdateMids = emptySet()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                visibleUplistUpdateMids = emptySet()
-                sortAnchorUpdateMids = emptySet()
-                dismissedUplistUpdateMids = emptySet()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 seenUplistPosts.clear()
                 uplistUpdatesJob = null
                 returnUpdateCheckJob?.cancel()
                 returnUpdateCheckJob = null
                 leftPageAtElapsedMs = null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                lastFollowingsLoadMs = 0L
-                isFollowingsLoading = false
-                _authorSearchLoading.value = false
-                selfProfileRefreshJob = null
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-                followedUsersRebuildJob = null
-                followedUsersRebuildVersion++
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                followedUsersRebuildJob = null
-                followedUsersRebuildVersion++
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
                 lastFollowingsLoadMs = 0L
                 isFollowingsLoading = false
                 _authorSearchLoading.value = false
@@ -696,7 +420,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 selfProfileRefreshJob = null
                 followedUsersRebuildJob = null
                 followedUsersRebuildVersion++
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 followingsFullyLoaded = false
                 completeFollowingsLoadRequested = false
                 startupFollowingsHydrationScheduled = false
@@ -729,25 +452,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         val wasActive = pageActivity.value
         pageActivity.value = active
         if (active) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            if (!wasActive) requestSelfProfileRefresh()
-            activateStartupLoads()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val departedAt = if (!wasActive) leftPageAtElapsedMs.also { leftPageAtElapsedMs = null } else null
             if (!wasActive) requestSelfProfileRefresh()
             activateStartupLoads()
@@ -813,22 +517,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (_: Exception) {
                 // 返回自动更新检测为尽力而为，网络异常时保留当前列表与浏览位置。
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -929,42 +617,9 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             .toSet()
         _pinnedUserIds.value = pinned
         _hiddenUserIds.value = hidden
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         // 已读标记按账号持久化，重启后据此压掉服务端仍未同步清除的红点。
         seenUplistPosts.clear()
         seenUplistPosts.putAll(decodeDynamicUplistSeenPosts(userPrefs.getStringSet(KEY_UPLIST_SEEN_POSTS, null)))
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        // 已读标记按账号持久化，重启后据此压掉服务端仍未同步清除的红点。
-        seenUplistPosts.clear()
-        seenUplistPosts.putAll(decodeDynamicUplistSeenPosts(userPrefs.getStringSet(KEY_UPLIST_SEEN_POSTS, null)))
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        // 已读标记按账号持久化，重启后据此压掉服务端仍未同步清除的红点。
-        seenUplistPosts.clear()
-        seenUplistPosts.putAll(decodeDynamicUplistSeenPosts(userPrefs.getStringSet(KEY_UPLIST_SEEN_POSTS, null)))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        // 已读标记按账号持久化，重启后据此压掉服务端仍未同步清除的红点。
-        seenUplistPosts.clear()
-        seenUplistPosts.putAll(decodeDynamicUplistSeenPosts(userPrefs.getStringSet(KEY_UPLIST_SEEN_POSTS, null)))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        // 已读标记按账号持久化，重启后据此压掉服务端仍未同步清除的红点。
-        seenUplistPosts.clear()
-        seenUplistPosts.putAll(decodeDynamicUplistSeenPosts(userPrefs.getStringSet(KEY_UPLIST_SEEN_POSTS, null)))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        // 已读标记按账号持久化，重启后据此压掉服务端仍未同步清除的红点。
-        seenUplistPosts.clear()
-        seenUplistPosts.putAll(decodeDynamicUplistSeenPosts(userPrefs.getStringSet(KEY_UPLIST_SEEN_POSTS, null)))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         // 加载显示模式
         val modeName = userPrefs.getString(KEY_DISPLAY_MODE, DynamicDisplayMode.SIDEBAR.name)
@@ -1125,30 +780,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         launchAccount {
             pageActivity.first { it }
             refreshData(showRefreshIndicator = false)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             loadUplistUpdates()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            loadUplistUpdates()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            loadUplistUpdates()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            loadUplistUpdates()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            loadUplistUpdates()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            loadUplistUpdates()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             scheduleStartupFollowingsHydration(startupPlan)
         }
     }
@@ -1181,37 +813,8 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 loadDynamicFeedInternal(
                     refresh = true,
                     showLoading = _uiState.value.timelinePage(requestType).items.isEmpty(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    requestType = requestType
-=======
                     requestType = requestType,
                     advanceUpdateBaseline = showRefreshIndicator,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    requestType = requestType,
-                    advanceUpdateBaseline = showRefreshIndicator,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    requestType = requestType,
-                    advanceUpdateBaseline = showRefreshIndicator,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    requestType = requestType,
-                    advanceUpdateBaseline = showRefreshIndicator,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    requestType = requestType,
-                    advanceUpdateBaseline = showRefreshIndicator,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    requestType = requestType,
-                    advanceUpdateBaseline = showRefreshIndicator,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
         } finally {
@@ -1364,20 +967,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun rebuildFollowedUsers() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val mergedUsers = resolveMergedFollowedUsers(
-            followingUsers = extractUsersFromFollowings(cachedFollowings),
-            liveUsers = extractUsersFromLive(cachedLiveRooms),
-            dynamicUsers = extractUsersFromDynamics(_uiState.value.timelinePage("all").items)
-        )
-        _followedUsers.value = applyUserPreferences(mergedUsers)
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val requestedAccount = activeAccountIdentity
         val rebuildVersion = ++followedUsersRebuildVersion
         val followingsSnapshot = cachedFollowings.toList()
@@ -1412,13 +1001,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 }
             }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private fun applyAuthorUnfollow(authorMid: Long) {
@@ -1720,37 +1302,8 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
     private suspend fun loadDynamicFeedInternal(
         refresh: Boolean,
         showLoading: Boolean = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        requestType: String
-=======
         requestType: String,
         advanceUpdateBaseline: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        requestType: String,
-        advanceUpdateBaseline: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        requestType: String,
-        advanceUpdateBaseline: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        requestType: String,
-        advanceUpdateBaseline: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        requestType: String,
-        advanceUpdateBaseline: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        requestType: String,
-        advanceUpdateBaseline: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         if (!refresh && timelinePagingSessions[requestType] != null) {
             timelinePagingSessions[requestType]?.append()
@@ -1795,45 +1348,12 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     val refreshError = (states?.refresh as? LoadState.Error)?.error
                     val appendError = (states?.append as? LoadState.Error)?.error
                     val hasNewPages = states?.refresh is LoadState.NotLoading && pages.size > appliedPages
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val isFirstRefreshResult = appliedPages == 0 && states?.refresh is LoadState.NotLoading
                     val responseUpdateBaseline = if (isFirstRefreshResult) {
                         pages.firstOrNull()?.page?.updateBaseline.orEmpty()
                     } else {
                         ""
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val newChunks = if (hasNewPages) pages.drop(appliedPages) else emptyList()
                     if (newChunks.isNotEmpty()) {
                         // 新一页动态到手就预热其中的视频卡判定，点击进详情时首帧即正确布局。
@@ -1862,11 +1382,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                             val failure = refreshError ?: appendError
                             if (failure != null) {
                                 resolveDynamicTimelinePageAfterFailure(
-<<<<<<< HEAD
-                                    next, failure.message ?: w11DynStr(R.string.w11_load_failed, "加载失败"), refresh = refreshError != null
-=======
                                     next, failure.toUserFriendlyMessage(w11DynStr(R.string.w11_load_failed, "加载失败")), refresh = refreshError != null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 )
                             } else next.copy(
                                 isLoading = (states?.refresh is LoadState.Loading && showLoading) ||
@@ -1877,23 +1393,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                             )
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (isFirstRefreshResult && responseUpdateBaseline.isNotBlank()) {
                         val currentBaseline = DynamicRepository.currentUpdateBaseline(
                             scope = com.android.purebilibili.data.repository.DynamicFeedScope.DYNAMIC_SCREEN,
@@ -1911,22 +1410,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                             )
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (states?.refresh is LoadState.NotLoading) {
                         appliedPages = pages.size
                         timelinePagingPages[requestType] = pages
@@ -1972,71 +1455,12 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
 
     //  拉取关注 UP 列表未读标记（优先 web-dynamic/v1/portal，失败或空结果时降级到 w_dyn_uplist）
     fun loadUplistUpdates() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        launchAccount {
-=======
         uplistUpdatesJob?.cancel()
         uplistUpdatesJob = launchAccount {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        uplistUpdatesJob?.cancel()
-        uplistUpdatesJob = launchAccount {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        uplistUpdatesJob?.cancel()
-        uplistUpdatesJob = launchAccount {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        uplistUpdatesJob?.cancel()
-        uplistUpdatesJob = launchAccount {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        uplistUpdatesJob?.cancel()
-        uplistUpdatesJob = launchAccount {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        uplistUpdatesJob?.cancel()
-        uplistUpdatesJob = launchAccount {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             pageActivity.first { it }
             try {
                 val csrf = TokenManager.csrfCache
                 if (csrf.isNullOrEmpty()) return@launchAccount
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val serverMids = fetchDynamicUplistUpdateMids() ?: return@launchAccount
-                val latestFeedIds = collectLatestDynamicIdsByMid()
-                val (visibleMids, retainedDismissed) = reconcileDynamicUplistUpdateMids(
-                    serverMids = serverMids,
-                    dismissedMids = dismissedUplistUpdateMids,
-                    dismissedSeenDynamicIds = dismissedUplistSeenDynamicIds,
-                    latestFeedDynamicIdsByMid = latestFeedIds,
-                    selectedUserId = _selectedUserId.value,
-                )
-                dismissedUplistUpdateMids = retainedDismissed
-                dismissedUplistSeenDynamicIds = dismissedUplistSeenDynamicIds.filterKeys { it in retainedDismissed }
-                sortAnchorUpdateMids = visibleMids
-                _uiState.update { it.copy(uplistUpdateMids = visibleMids.toImmutableSet()) }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val updates = fetchDynamicUplistUpdates() ?: return@launchAccount
                 currentCoroutineContext().ensureActive()
                 val (visibleMids, retainedDismissed) = reconcileDynamicUplistUpdateMids(
@@ -2050,14 +1474,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     ?: upUpdateRedDotVisibleState.first { it != null }
                     ?: true
                 dismissedUplistUpdateMids = retainedDismissed
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 visibleUplistUpdateMids = visibleMids
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                visibleUplistUpdateMids = visibleMids
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 sortAnchorUpdateMids = visibleMids
                 _uiState.update {
                     it.copy(
@@ -2067,22 +1484,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                         ).toImmutableSet()
                     )
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 rebuildFollowedUsers()
             } catch (e: CancellationException) {
                 throw e
@@ -2092,45 +1493,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private fun collectLatestDynamicIdsByMid(): Map<Long, String> {
-        val state = _uiState.value
-        val result = LinkedHashMap<Long, String>()
-        (state.userItems + state.items).forEach { item ->
-            val mid = item.modules.module_author?.mid ?: return@forEach
-            val id = item.id_str
-            if (mid > 0L && id.isNotBlank() && mid !in result) {
-                result[mid] = id
-            }
-        }
-        return result
-    }
-
-    private suspend fun fetchDynamicUplistUpdateMids(): Set<Long>? {
-        val portalMids = try {
-            val portal = NetworkModule.dynamicApi.getDynamicAuthorUpdatesPortal()
-            if (portal.code == 0 && portal.data?.upList != null) {
-                portal.data?.upList?.items
-                    ?.filter { it.hasUpdate == true }
-                    ?.mapNotNull { it.mid }
-                    ?.filter { it > 0L }
-                    ?.toSet()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private suspend fun fetchDynamicUplistUpdates(): Map<Long, Boolean>? {
         val portalUpdates = try {
             val portal = NetworkModule.dynamicApi.getDynamicAuthorUpdatesPortal()
@@ -2140,55 +1502,12 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     val updated = item.hasUpdate ?: return@mapNotNull null
                     mid to updated
                 }?.toMap()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } else null
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             null
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (!portalMids.isNullOrEmpty()) return portalMids
-
-        val legacyMids = try {
-            val response = NetworkModule.dynamicApi.getDynamicUplist()
-            if (response.code == 0 && response.data != null) {
-                response.data?.items
-                    ?.filter { it.has_update == 1 }
-                    ?.mapNotNull { it.user_profile?.info?.uid }
-                    ?.filter { it > 0L }
-                    ?.toSet()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (!portalUpdates.isNullOrEmpty()) return portalUpdates
 
         val legacyUpdates = try {
@@ -2199,102 +1518,25 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     if (item.has_update !in 0..1) return@mapNotNull null
                     mid to (item.has_update == 1)
                 }?.toMap()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } else null
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             null
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        return legacyMids ?: portalMids
-=======
         return legacyUpdates ?: portalUpdates
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        return legacyUpdates ?: portalUpdates
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        return legacyUpdates ?: portalUpdates
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        return legacyUpdates ?: portalUpdates
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        return legacyUpdates ?: portalUpdates
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        return legacyUpdates ?: portalUpdates
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     //  加载完 UP 动态后清除该用户红点，并记录最新已读动态 ID 避免下拉刷新复现，同时在发新动态时可重新触发
     fun clearUplistUpdate(mid: Long) {
         if (mid <= 0L) return
         dismissedUplistUpdateMids = dismissedUplistUpdateMids + mid
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        collectLatestDynamicIdsByMid()[mid]?.let { latestId ->
-            dismissedUplistSeenDynamicIds = dismissedUplistSeenDynamicIds + (mid to latestId)
-        }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val latest = _uiState.value.latestDynamicPosts(setOf(mid))[mid]
         val seen = seenUplistPosts[mid]
         if (latest != null && (seen == null || latest.isNewerThan(seen))) {
             seenUplistPosts[mid] = latest
             persistUplistSeenPosts()
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val wasVisible = mid in sortAnchorUpdateMids
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-        sortAnchorUpdateMids = sortAnchorUpdateMids - mid
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         visibleUplistUpdateMids = visibleUplistUpdateMids - mid
         val nextSortAnchors = resolveSortAnchorUpdateMidsAfterClear(
             currentAnchors = sortAnchorUpdateMids,
@@ -2303,40 +1545,12 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         )
         val shouldRebuild = nextSortAnchors != sortAnchorUpdateMids
         sortAnchorUpdateMids = nextSortAnchors
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         _uiState.update { state ->
             if (mid !in state.uplistUpdateMids) state
             else state.copy(uplistUpdateMids = (state.uplistUpdateMids - mid).toImmutableSet())
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    }
-    
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-        // 红点消失后该 UP 不再属于“有更新”分组，必须立刻重排侧栏，
-        // 否则它会停留在原位置，表现为“没红点的排在有红点前面”。
-        if (wasVisible) rebuildFollowedUsers()
-=======
         // 仅开启“消除红点后头像沉底”时立即重排；默认保留当前头像位置，待下次刷新自然回落。
         if (shouldRebuild) rebuildFollowedUsers()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        // 仅开启“消除红点后头像沉底”时立即重排；默认保留当前头像位置，待下次刷新自然回落。
-        if (shouldRebuild) rebuildFollowedUsers()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     
     private fun persistUplistSeenPosts() {
@@ -2345,22 +1559,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             .apply()
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun loadMore(selectedTab: Int = _selectedTab.value) {
         val requestType = resolveDynamicFeedRequestType(selectedTab)
         val page = _uiState.value.timelinePage(requestType)
@@ -2369,8 +1567,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         loadDynamicFeed(refresh = false, requestType = requestType)
     }
 
-<<<<<<< HEAD
-=======
     /**
      * 为「UP 主更新段」按需补齐时间线至目标起始时间 [targetStartSec]（Unix 秒）。
      * 每次最多自动拉取 [maxPagesPerBatch] 页，避免关注量很大时触发无上限分页请求；
@@ -2488,7 +1684,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         _timelineWindowScanState.update { it.copy(isScanning = false) }
     }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun retryDynamicFeed(selectedTab: Int = _selectedTab.value) {
         val uid = resolveDynamicRefreshUserId(selectedTab, _selectedUserId.value)
         if (uid != null) {
@@ -2529,10 +1724,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         userDynamicsJob?.cancel()
         userSelectionJob?.cancel()
         commentFraudCheckJob?.cancel()
-<<<<<<< HEAD
-=======
         timelineWindowScanJob?.cancel()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         super.onCleared()
     }
     
@@ -2724,31 +1916,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
     ) {
         val dynamicId = _selectedDynamic.value?.id_str ?: return
         val target = _selectedCommentTarget.value ?: return
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (replies.isEmpty()) return
-=======
         if (replies.isEmpty() || com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        if (replies.isEmpty() || com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        if (replies.isEmpty() || com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        if (replies.isEmpty() || com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        if (replies.isEmpty() || com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (replies.isEmpty() || com.android.purebilibili.core.lifecycle.BackgroundManager.isInBackground) return
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         commentCache.put(
             dynamicId = dynamicId,
             sortModeApiMode = sortModeApiMode,
@@ -2980,31 +2148,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             try {
                 var effectiveItem = item
                 var targets = resolveDynamicCommentTargets(effectiveItem)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (targets.isEmpty() && effectiveItem.id_str.isNotBlank()) {
-=======
                 if (targets.isEmpty() && effectiveItem.id_str.isNotBlank() && isDynamicCommentSupported(effectiveItem)) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                if (targets.isEmpty() && effectiveItem.id_str.isNotBlank() && isDynamicCommentSupported(effectiveItem)) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                if (targets.isEmpty() && effectiveItem.id_str.isNotBlank() && isDynamicCommentSupported(effectiveItem)) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                if (targets.isEmpty() && effectiveItem.id_str.isNotBlank() && isDynamicCommentSupported(effectiveItem)) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                if (targets.isEmpty() && effectiveItem.id_str.isNotBlank() && isDynamicCommentSupported(effectiveItem)) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                if (targets.isEmpty() && effectiveItem.id_str.isNotBlank() && isDynamicCommentSupported(effectiveItem)) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     com.android.purebilibili.core.util.Logger.d(
                         "DynamicVM",
                         "未获取到评论参数，对齐 PiliPlus 动态详情拉取 basic 补全: dynamicId=${effectiveItem.id_str}"
@@ -3018,23 +2162,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     }
                 }
                 if (targets.isEmpty()) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (!isDynamicCommentSupported(effectiveItem)) {
                         if (requestId == commentLoadRequestId &&
                             _selectedDynamic.value?.id_str == item.id_str
@@ -3053,22 +2180,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                         }
                         return@launchAccount
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     com.android.purebilibili.core.util.Logger.e("DynamicVM", "无法获取评论参数: type=${effectiveItem.type}")
                     if (isRefresh && requestId == commentLoadRequestId &&
                         _selectedDynamic.value?.id_str == item.id_str
@@ -3147,11 +2258,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 if (isRefresh && requestId == commentLoadRequestId &&
                     _selectedDynamic.value?.id_str == item.id_str
                 ) {
-<<<<<<< HEAD
-                    updateCommentUiState { it.copy(refreshError = e.message ?: w11DynStr(R.string.w11_comment_refresh_failed, "评论刷新失败")) }
-=======
                     updateCommentUiState { it.copy(refreshError = e.toUserFriendlyMessage(w11DynStr(R.string.w11_comment_refresh_failed, "评论刷新失败"))) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             } finally {
                 if (requestId == commentLoadRequestId) {
@@ -3236,12 +2343,8 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (error: Exception) {
                 if (isCurrent() && _commentUiState.value.comments.none { it.rpid == rootId }) {
                     updateCommentUiState {
-<<<<<<< HEAD
-                        it.copy(pinnedReplyError = w11DynStr(R.string.w11_locate_comment_failed_fmt, "定位评论加载失败：${error.message ?: "请稍后重试"}", error.message ?: w11DynStr(R.string.w11_please_retry_later, "请稍后重试")))
-=======
                         val reason = error.toUserFriendlyMessage(w11DynStr(R.string.w11_please_retry_later, "请稍后重试"))
                         it.copy(pinnedReplyError = w11DynStr(R.string.w11_locate_comment_failed_fmt, "定位评论加载失败：$reason", reason))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -3338,11 +2441,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 )
                 DynamicCommentCandidateResult(
                     attempt = null,
-<<<<<<< HEAD
-                    failureMessage = error.message
-=======
                     failureMessage = error.toUserFriendlyMessage(w11DynStr(R.string.w11_comment_load_failed_retry, "评论加载失败，请重试"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
         )
@@ -3447,42 +2546,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             ).getOrThrow() },
             onPage = success@ { request, data ->
                 if (!currentRequest()) return@success
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val pageToLoad = request.page
-                    val newReplies = data.replies.orEmpty()
-                    remoteMainReplies = (remoteMainReplies + newReplies).distinctBy { it.rpid }
-                        .filterNot { it.rpid in removedCommentIds || sentCommentReplies.isRootRemoved(it.rpid) }
-                    val mergedReplies = sentCommentReplies.merge(remoteMainReplies)
-                    val totalCount = maxOf(
-                        data.getAllCount(),
-                        _commentUiState.value.totalCount,
-                        mergedReplies.size
-                    )
-                    commentGrpcNextOffset = data.grpcNextOffset.takeIf { it.isNotBlank() }
-                    commentContinuation = data.mainListContinuation
-                    updateCommentUiState {
-                        it.copy(
-                            comments = mergedReplies.toImmutableList(), totalCount = totalCount,
-                            hasMore = !data.cursor.isEnd, nextPage = pageToLoad + 1,
-                        )
-                    }
-                    cacheCurrentComments(mergedReplies)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // 翻页结果留给当前页面，重进时复用首屏及其原始游标。
                 val pageToLoad = request.page
                 val newReplies = data.replies.orEmpty()
@@ -3502,31 +2565,11 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                         hasMore = !data.cursor.isEnd, nextPage = pageToLoad + 1,
                     )
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
             onState = { loading, end, failure ->
                 if (currentRequest()) updateCommentUiState { it.copy(
                     isLoadingMore = loading, hasMore = !end,
-<<<<<<< HEAD
-                    refreshError = failure?.let { error -> error.message ?: w11DynStr(R.string.w11_comment_load_failed_retry, "评论加载失败，请重试") }
-=======
                     refreshError = failure?.let { error -> error.toUserFriendlyMessage(w11DynStr(R.string.w11_comment_load_failed_retry, "评论加载失败，请重试")) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ) }
             }
         )
@@ -3798,11 +2841,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     TokenManager.accountIdentity.value == account) {
                     _subReplyState.update { it.copy(
                         isLoading = loading, isRefreshing = isRefresh && !firstPageApplied && loading, isEnd = end, baseIsEnd = end,
-<<<<<<< HEAD
-                        error = failure?.let { error -> error.message ?: w11DynStr(R.string.w11_subreply_load_failed, "回复加载失败") }
-=======
                         error = failure?.let { error -> error.toUserFriendlyMessage(w11DynStr(R.string.w11_subreply_load_failed, "回复加载失败")) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     ) }
                 }
             }
@@ -3885,11 +2924,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                             it.copy(
                                 users = emptyList(),
                                 isLoading = false,
-<<<<<<< HEAD
-                                errorMessage = error.message ?: w11DynStr(R.string.w11_search_friends_failed, "搜索@好友失败")
-=======
                                 errorMessage = error.toUserFriendlyMessage(w11DynStr(R.string.w11_search_friends_failed, "搜索@好友失败"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             )
                         } else {
                             it
@@ -4005,11 +3040,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: Exception) {
                 if (accountIdentity == activeAccountIdentity && accountIdentity == TokenManager.accountIdentity.value &&
                     subjectSession == commentSubjectSession && _selectedDynamic.value?.id_str == dynamicId
-<<<<<<< HEAD
-                ) onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 ) onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
         job.invokeOnCompletion { _isSendingComment.value = false }
@@ -4099,11 +3130,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                         if (error is kotlinx.coroutines.CancellationException) throw error
                         // Restore the exact reaction, including a previous dislike or a clamped zero count.
                         updateCurrentCommentReaction(rpid, current.action, current.like)
-<<<<<<< HEAD
-                        onResult(false, error.message ?: w11DynStr(R.string.w11_op_failed, "操作失败"))
-=======
                         onResult(false, error.toUserFriendlyMessage(w11DynStr(R.string.w11_op_failed, "操作失败")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     },
                 )
             } finally {
@@ -4154,11 +3181,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                             items = replaceDynamicCommentInList(rollback.items, current).toImmutableList(),
                         )
                     }
-<<<<<<< HEAD
-                    onResult(false, error.message ?: w11DynStr(R.string.w11_dislike_failed, "点踩失败"))
-=======
                     onResult(false, error.toUserFriendlyMessage(w11DynStr(R.string.w11_dislike_failed, "点踩失败")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 },
             )
         }
@@ -4236,11 +3259,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     cacheCurrentComments(_commentUiState.value.comments)
                     onResult(true, w11DynStr(R.string.w11_comment_deleted, "评论已删除"))
                 },
-<<<<<<< HEAD
-                onFailure = { onResult(false, it.message ?: w11DynStr(R.string.w11_delete_failed, "删除失败")) },
-=======
                 onFailure = { onResult(false, it.toUserFriendlyMessage(w11DynStr(R.string.w11_delete_failed, "删除失败"))) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -4289,11 +3308,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     loadComments(dynamicId)
                     onResult(true, if (isCurrentlyTop) w11DynStr(R.string.w11_unpinned, "已取消置顶") else w11DynStr(R.string.w11_pinned, "已置顶"))
                 },
-<<<<<<< HEAD
-                onFailure = { onResult(false, it.message ?: w11DynStr(R.string.w11_pin_failed, "置顶操作失败")) },
-=======
                 onFailure = { onResult(false, it.toUserFriendlyMessage(w11DynStr(R.string.w11_pin_failed, "置顶操作失败"))) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -4364,11 +3379,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 reason = reason,
             ).fold(
                 onSuccess = { onResult(true, w11DynStr(R.string.w11_report_success, "举报成功")) },
-<<<<<<< HEAD
-                onFailure = { onResult(false, it.message ?: w11DynStr(R.string.w11_report_failed, "举报失败")) },
-=======
                 onFailure = { onResult(false, it.toUserFriendlyMessage(w11DynStr(R.string.w11_report_failed, "举报失败"))) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -4448,11 +3459,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } finally {
                 likeRequestGate.release(dynamicId)
             }
@@ -4469,11 +3476,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             val result = ActionRepository.toggleWatchLater(aid = aid, add = true)
             result
                 .onSuccess { onResult(true, w11DynStr(R.string.w11_added_watch_later, "已添加到稍后再看")) }
-<<<<<<< HEAD
-                .onFailure { onResult(false, it.message ?: w11DynStr(R.string.w11_add_failed, "添加失败")) }
-=======
                 .onFailure { onResult(false, it.toUserFriendlyMessage(w11DynStr(R.string.w11_add_failed, "添加失败"))) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -4549,23 +3552,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         alsoComment: Boolean = false,
         richContents: List<com.android.purebilibili.core.network.DynamicRepostContentItem> = emptyList(),
         topic: com.android.purebilibili.data.model.response.DynamicCreateTopic? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        onResult: (Boolean, String) -> Unit,
-    ) {
-        val identity = activeAccountIdentity
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         sourceItem: DynamicItem? = null,
         onResult: (Boolean, String) -> Unit,
     ) {
@@ -4575,19 +3561,6 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         val commentTarget = if (syncComment) {
             resolveRepostCommentTarget(dynamicId, sourceItem, ::findDynamicById)
         } else null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         launchAccount {
             try {
                 if (dynamicId.isBlank()) {
@@ -4624,33 +3597,8 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                         )
                     }
                     var message = w11DynStr(R.string.w11_repost_success, "转发成功")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    if (alsoComment && content.isNotBlank()) {
-                        val commentOk = postSourceDynamicComment(dynamicId, content)
-=======
                     if (syncComment) {
                         val commentOk = commentTarget != null && postSourceDynamicComment(dynamicId, commentTarget, content)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    if (syncComment) {
-                        val commentOk = commentTarget != null && postSourceDynamicComment(dynamicId, commentTarget, content)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    if (syncComment) {
-                        val commentOk = commentTarget != null && postSourceDynamicComment(dynamicId, commentTarget, content)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    if (syncComment) {
-                        val commentOk = commentTarget != null && postSourceDynamicComment(dynamicId, commentTarget, content)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    if (syncComment) {
-                        val commentOk = commentTarget != null && postSourceDynamicComment(dynamicId, commentTarget, content)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         message = if (commentOk) w11DynStr(R.string.w11_repost_with_comment_ok, "转发成功，已同步评论") else w11DynStr(R.string.w11_repost_comment_fail, "转发成功，评论同步失败")
                     }
                     if (identity != TokenManager.accountIdentity.value) return@launchAccount
@@ -4667,53 +3615,18 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
 
     /** 转发时同步在原动态下发一条评论，失败不阻塞转发结果。 */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private suspend fun postSourceDynamicComment(dynamicId: String, message: String): Boolean {
-        return try {
-            val item = findDynamicById(dynamicId) ?: return false
-            val target = resolveDynamicCommentTargets(item).firstOrNull() ?: return false
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private suspend fun postSourceDynamicComment(
         dynamicId: String,
         target: DynamicCommentTarget,
         message: String,
     ): Boolean {
         return try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val subjectSession = commentSubjectSession
             val accountIdentity = activeAccountIdentity
             val response = CommentRepository.addCommentForSubject(
@@ -4771,11 +3684,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     DynamicCreateRepository.publish(context, draft).getOrElse {
                         if (it is CancellationException) throw it
                         if (identity != TokenManager.accountIdentity.value) return@launchAccount
-<<<<<<< HEAD
-                        onResult(false, it.message ?: w11DynStr(R.string.w11_publish_failed, "发布失败"))
-=======
                         onResult(false, it.toUserFriendlyMessage(w11DynStr(R.string.w11_publish_failed, "发布失败")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         return@launchAccount
                     }
                 } else {
@@ -4802,11 +3711,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -4841,11 +3746,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -4998,11 +3899,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -5023,11 +3920,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     },
                     onFailure = {
                         if (it is CancellationException) throw it
-<<<<<<< HEAD
-                        onResult(false, it.message ?: w11DynStr(R.string.w11_edit_failed, "编辑失败"))
-=======
                         onResult(false, it.toUserFriendlyMessage(w11DynStr(R.string.w11_edit_failed, "编辑失败")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     },
                 )
         }
@@ -5064,11 +3957,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -5096,11 +3985,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -5140,11 +4025,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-<<<<<<< HEAD
-                onResult(false, e.message ?: w11DynStr(R.string.w11_network_error, "网络错误"))
-=======
                 onResult(false, e.toUserFriendlyMessage(w11DynStr(R.string.w11_network_error, "网络错误")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
@@ -5166,11 +4047,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 )
             }.getOrElse { error ->
                 if (error is CancellationException) throw error
-<<<<<<< HEAD
-                onResult(false, error.message ?: w11DynStr(R.string.w11_block_failed, "屏蔽失败"))
-=======
                 onResult(false, error.toUserFriendlyMessage(w11DynStr(R.string.w11_block_failed, "屏蔽失败")))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 return@launchAccount
             }
             onResult(result.localChanged, result.message)
@@ -5187,30 +4064,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         private const val KEY_NOT_INTERESTED_DYNAMIC_IDS = "not_interested_dynamic_ids_v1"
         private const val KEY_PINNED_USERS = "dynamic_pinned_users"
         private const val KEY_HIDDEN_USERS = "dynamic_hidden_users"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         private const val KEY_UPLIST_SEEN_POSTS = "dynamic_uplist_seen_posts"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        private const val KEY_UPLIST_SEEN_POSTS = "dynamic_uplist_seen_posts"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        private const val KEY_UPLIST_SEEN_POSTS = "dynamic_uplist_seen_posts"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        private const val KEY_UPLIST_SEEN_POSTS = "dynamic_uplist_seen_posts"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        private const val KEY_UPLIST_SEEN_POSTS = "dynamic_uplist_seen_posts"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        private const val KEY_UPLIST_SEEN_POSTS = "dynamic_uplist_seen_posts"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         private const val KEY_DISPLAY_MODE = "dynamic_display_mode"
         private const val KEY_SELECTED_TAB = "dynamic_selected_tab"
         private const val DYNAMIC_TOP_TAB_COUNT = 4

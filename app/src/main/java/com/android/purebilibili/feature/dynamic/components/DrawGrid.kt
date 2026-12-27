@@ -29,20 +29,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-=======
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onPlaced
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onPlaced
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -72,20 +61,9 @@ fun DrawGridV2(
 
     val context = LocalContext.current
     val defaultImageLoader = context.imageLoader
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Plain map: bounds update while feed cards scroll and must not invalidate the grid.
-    val galleryRects = remember(items) { mutableMapOf<Int, Rect>() }
-=======
     // Plain map of LayoutCoordinates: bounds are resolved lazily on click so scrolling
     // never walks the coordinate tree on every frame.
     val galleryCoords = remember(items) { mutableMapOf<Int, LayoutCoordinates>() }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // Plain map of LayoutCoordinates: bounds are resolved lazily on click so scrolling
-    // never walks the coordinate tree on every frame.
-    val galleryCoords = remember(items) { mutableMapOf<Int, LayoutCoordinates>() }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val totalCount = items.size  //  保存总图片数
     val displayCount = resolveDrawGridDisplayCount(
         totalImages = totalCount,
@@ -135,15 +113,7 @@ fun DrawGridV2(
                 defaultImageLoader = defaultImageLoader,
                 cornerRadius = cornerRadius,
                 scaleMode = resolveDrawGridScaleMode(displayItems.size),
-<<<<<<< HEAD
-<<<<<<< HEAD
-                galleryRects = galleryRects,
-=======
                 galleryCoords = galleryCoords,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                galleryCoords = galleryCoords,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onImageClick = onImageClick,
                 onImagePreviewClick = onImagePreviewClick,
             )
@@ -177,15 +147,7 @@ fun DrawGridV2(
                                 defaultImageLoader = defaultImageLoader,
                                 cornerRadius = cornerRadius,
                                 scaleMode = resolveDrawGridScaleMode(displayItems.size),
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                galleryRects = galleryRects,
-=======
                                 galleryCoords = galleryCoords,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                galleryCoords = galleryCoords,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 onImageClick = onImageClick,
                                 onImagePreviewClick = onImagePreviewClick,
                             )
@@ -213,15 +175,7 @@ private fun DrawGridImage(
     defaultImageLoader: ImageLoader,
     cornerRadius: androidx.compose.ui.unit.Dp,
     scaleMode: DrawGridScaleMode,
-<<<<<<< HEAD
-<<<<<<< HEAD
-    galleryRects: MutableMap<Int, Rect>,
-=======
     galleryCoords: MutableMap<Int, LayoutCoordinates>,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    galleryCoords: MutableMap<Int, LayoutCoordinates>,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onImageClick: (Int, Rect?) -> Unit,
     onImagePreviewClick: ((Int, ImagePreviewSourceAnchor?) -> Unit)?,
 ) {
@@ -237,18 +191,6 @@ private fun DrawGridImage(
         }
     }
     val isGif = imageUrl.endsWith(".gif", ignoreCase = true)
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // boundsInWindow changes on every scroll frame. Keep it outside snapshot state so
-    // measuring a waterfall item never back-writes into composition and reflows the grid.
-    val imageRectRef = remember { object { var value: Rect? = null } }
-    // 预览打开期间隐藏原位卡片，回位落地后恢复。
-    // 优先按图片 URL 身份匹配，几何判定仅作无身份键入口的回退，
-    // 避免 Dialog 窗口/滚动容器坐标差异导致的"原图残留"。
-    val sourceHidden = isImagePreviewSourceHidden(imageRectRef.value, imageUrl)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 仅持有 LayoutCoordinates 引用，点击或校验隐藏时惰性计算 boundsInWindow()，
     // 避免九宫格动态滚动时每帧逐图遍历坐标树。
     val imageCoordsRef = remember { object { var value: LayoutCoordinates? = null } }
@@ -258,66 +200,32 @@ private fun DrawGridImage(
     val sourceHidden = isImagePreviewSourceHidden(sourceKey = imageUrl) {
         imageCoordsRef.value?.takeIf { it.isAttached }?.boundsInWindow()
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     Box(
         modifier = modifier
             .alpha(if (sourceHidden) 0f else 1f)
             .clip(RoundedCornerShape(cornerRadius))
             .background(MaterialTheme.colorScheme.surfaceVariant)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .onGloballyPositioned { coordinates ->
-                imageRectRef.value = coordinates.boundsInWindow()
-                galleryRects[index] = imageRectRef.value!!
-=======
             .onPlaced { coordinates ->
                 imageCoordsRef.value = coordinates
                 galleryCoords[index] = coordinates
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .onPlaced { coordinates ->
-                imageCoordsRef.value = coordinates
-                galleryCoords[index] = coordinates
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             .appActionClickable(
                 interactionSource = null,
                 indication = null,
                 enabled = !sourceHidden,
             ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val rect = imageRectRef.value
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val rect = imageCoordsRef.value?.takeIf { it.isAttached }?.boundsInWindow()
                 val resolvedGalleryRects = buildMap(galleryCoords.size) {
                     galleryCoords.forEach { (idx, coords) ->
                         if (coords.isAttached) put(idx, coords.boundsInWindow())
                     }
                 }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val anchor = rect?.let {
                     ImagePreviewSourceAnchor(
                         rect = it,
                         cornerRadiusDp = cornerRadius.value,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        galleryRects = galleryRects.toMap(),
-=======
                         galleryRects = resolvedGalleryRects,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        galleryRects = resolvedGalleryRects,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         sourceKey = imageUrl,
                     )
                 }

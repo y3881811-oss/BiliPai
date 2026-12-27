@@ -11,31 +11,7 @@ import kotlin.test.assertTrue
 
 class VideoDetailLayoutModePolicyTest {
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun inheritedFullscreenUsesTargetVideoOrientationForAllFourDirectionPairs() {
-=======
     fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fun inheritedFullscreenFollowsTargetVideoForAllFourDirectionPairsInAutoMode() {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         for (sourceVertical in listOf(false, true)) {
             for (targetVertical in listOf(false, true)) {
                 assertEquals(
@@ -1372,31 +1348,7 @@ class VideoDetailLayoutModePolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun phoneEnterOrientationPolicy_autoMode_usesVideoDirection() {
-=======
     fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fun phoneEnterOrientationPolicy_autoMode_followsVideoOrientation() {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(
             ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
             resolvePhoneFullscreenEnterOrientation(

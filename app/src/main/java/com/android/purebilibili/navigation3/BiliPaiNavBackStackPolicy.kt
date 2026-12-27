@@ -1,15 +1,7 @@
 package com.android.purebilibili.navigation3
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.audio.screen.hasAudioNowPlayingConflictingBottomBarDestination
 import com.android.purebilibili.feature.audio.screen.isAudioNowPlayingPlayerDestination
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.audio.screen.hasAudioNowPlayingConflictingBottomBarDestination
-import com.android.purebilibili.feature.audio.screen.isAudioNowPlayingPlayerDestination
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.settings.isSettingsSubtreeRoute
 
 internal fun resolveInitialBiliPaiBackStack(
@@ -98,25 +90,6 @@ internal fun areSameReusableBiliPaiDestination(
 }
 
 /**
-<<<<<<< HEAD
-<<<<<<< HEAD
- * 平板/侧栏切换 Category：同层 replace，避免 Category 叠 Category，或详情页上再叠一层 Category。
- *
- * - 栈内已有目标 Category → 返回已有条目，移除其上的搜索页或详情页，避免重复 contentKey
- * - 栈顶是 SettingsCategory 或其他设置子树详情 → 裁掉设置子树尾段后 push
- * - 栈顶是 Settings 根 / Search / 非设置页 → 普通 push
- */
-internal fun pushOrReplaceSettingsCategoryNavKey(
-    currentStack: List<BiliPaiNavKey>,
-    key: BiliPaiNavKey.SettingsCategory,
-): List<BiliPaiNavKey> {
-    val base = currentStack.ifEmpty { listOf(BiliPaiNavKey.MainHost) }
-    // Category navigation bypasses pushBiliPaiNavKey, so it must enforce the same
-    // uniqueness rule before any replacement/append branch. In particular,
-    // Category -> SettingsSearch -> the same Category must pop back to the existing page.
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 平板/侧栏切换设置根分类（含直跳页与 SettingsCategory）：同层 replace，
  * 避免分类页层层叠栈，或详情页上再叠一层分类页。
  *
@@ -129,10 +102,6 @@ internal fun pushOrReplaceSettingsRootDestinationNavKey(
     key: BiliPaiNavKey,
 ): List<BiliPaiNavKey> {
     val base = currentStack.ifEmpty { listOf(BiliPaiNavKey.MainHost) }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val existingIndex = base.indexOf(key)
     if (existingIndex >= 0) return base.take(existingIndex + 1)
 
@@ -144,22 +113,7 @@ internal fun pushOrReplaceSettingsRootDestinationNavKey(
         top != null &&
         top !is BiliPaiNavKey.Settings &&
         top !is BiliPaiNavKey.SettingsSearch &&
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         top !is BiliPaiNavKey.SettingsAssistant &&
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        top !is BiliPaiNavKey.SettingsAssistant &&
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        top !is BiliPaiNavKey.SettingsAssistant &&
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        top !is BiliPaiNavKey.SettingsAssistant &&
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         isSettingsSubtreeRoute(top.routeBase)
     ) {
         var trimmed = base
@@ -174,11 +128,6 @@ internal fun pushOrReplaceSettingsRootDestinationNavKey(
     return base + key
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 平板/侧栏切换 Category：同层 replace，避免 Category 叠 Category，或详情页上再叠一层 Category。
  */
@@ -187,10 +136,6 @@ internal fun pushOrReplaceSettingsCategoryNavKey(
     key: BiliPaiNavKey.SettingsCategory,
 ): List<BiliPaiNavKey> = pushOrReplaceSettingsRootDestinationNavKey(currentStack, key)
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun popBiliPaiNavKey(
     currentStack: List<BiliPaiNavKey>
 ): List<BiliPaiNavKey> {
@@ -213,11 +158,6 @@ internal fun popBiliPaiNavKeyToRoot(
     if (root != BiliPaiNavKey.MainHost) return currentStack
     return listOf(root)
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 听视频页「一键收起到底部播放条」时的退栈策略：
@@ -242,7 +182,3 @@ internal fun popAudioModeToNowPlayingBackStack(
     }
     return currentStack.take(endExclusive)
 }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

@@ -3,10 +3,6 @@ package com.android.purebilibili.feature.video.ui.overlay
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.key
-<<<<<<< HEAD
-import androidx.compose.runtime.produceState
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.media3.common.Player
 import com.android.purebilibili.core.player.rememberVisiblePlaybackWorkActive
@@ -83,16 +79,6 @@ internal fun rememberVideoPlayerOverlayProgress(
     highFrequencyProgressActive: Boolean,
     onProgress: (PlayerProgress) -> Unit = {},
 ): State<PlayerProgress> {
-<<<<<<< HEAD
-    val currentOnProgress = rememberUpdatedState(onProgress)
-    return key(player, bvid, cid) {
-        produceState(
-            initialValue = PlayerProgress(),
-            player, bvid, cid, videoDuration, controlsVisible, samplingActive,
-            hasPendingSeekResume, highFrequencyProgressActive,
-        ) {
-            if (!samplingActive) return@produceState
-=======
     val snapshot = androidx.compose.runtime.remember(player, bvid, cid) {
         androidx.compose.runtime.mutableStateOf(PlayerProgress())
     }
@@ -125,7 +111,6 @@ internal fun VideoPlayerProgressEffect(
             hasPendingSeekResume, highFrequencyProgressActive,
         ) {
             if (!samplingActive) return@LaunchedEffect
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var lastEmitted: PlayerProgress? = null
             observeVideoPlayerProgress(
                 player = player,
@@ -140,10 +125,6 @@ internal fun VideoPlayerProgressEffect(
             ) { progress ->
                 if (progress != lastEmitted) {
                     lastEmitted = progress
-<<<<<<< HEAD
-                    value = progress
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     currentOnProgress.value(progress)
                 }
             }

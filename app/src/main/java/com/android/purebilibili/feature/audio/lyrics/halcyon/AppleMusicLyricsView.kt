@@ -57,11 +57,7 @@ import kotlin.math.roundToLong
 internal fun AppleMusicLyricsView(
     lyrics: List<HalcyonLyricLine>,
     currentIndex: Int,
-<<<<<<< HEAD
-    currentPositionMs: Long,
-=======
     positionProvider: () -> Long,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isPlaying: Boolean,
     playbackSpeed: Float = 1f,
     isPaused: Boolean = !isPlaying,
@@ -181,14 +177,10 @@ internal fun AppleMusicLyricsView(
 
     val interludes = remember(lyrics) { lyrics.interludes() }
     val initialActiveIndex = currentIndex.coerceIn(0, lyrics.lastIndex)
-<<<<<<< HEAD
-    val initialActiveInterlude = interludes.firstOrNull { it.isActiveAt(currentPositionMs) }
-=======
     val initialPosition = remember(lyrics) { positionProvider() }
     val initialActiveInterlude = remember(interludes, initialPosition) {
         interludes.firstOrNull { it.isActiveAt(initialPosition) }
     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun hasVisibleBackground(index: Int): Boolean {
         val line = lyrics.getOrNull(index) ?: return false
         val presentation = linePresentation?.invoke(index, line)
@@ -228,12 +220,8 @@ internal fun AppleMusicLyricsView(
             deferAutoScroll = false
         }
     }
-<<<<<<< HEAD
-    val renderIsPlaying = isPlaying && pageVisible
-=======
     val visualWorkActive = pageVisible && com.android.purebilibili.core.ui.rememberVisualWorkActive()
     val renderIsPlaying = isPlaying && visualWorkActive
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var keepLinesSharp by remember { mutableStateOf(!isPlaying) }
     LaunchedEffect(userDragging, isPlaying) {
         when {
@@ -245,20 +233,6 @@ internal fun AppleMusicLyricsView(
             }
         }
     }
-<<<<<<< HEAD
-    var smoothPositionMs by remember { mutableLongStateOf(currentPositionMs) }
-    val latestCurrentPositionMs by rememberUpdatedState(currentPositionMs)
-    val latestPlaying by rememberUpdatedState(renderIsPlaying)
-    val latestPlaybackSpeed by rememberUpdatedState(playbackSpeed)
-
-    LaunchedEffect(currentPositionMs, pageVisible, renderIsPlaying) {
-        if (!pageVisible || !renderIsPlaying) {
-            smoothPositionMs = currentPositionMs
-        }
-    }
-
-    LaunchedEffect(currentIndex) {
-=======
     var smoothPositionMs by remember(lyrics) { mutableLongStateOf(initialPosition) }
     val latestPosition by rememberUpdatedState(positionProvider)
     val latestPlaying by rememberUpdatedState(renderIsPlaying)
@@ -271,18 +245,13 @@ internal fun AppleMusicLyricsView(
     }
 
     LaunchedEffect(lyrics, currentIndex) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val line = lyrics.getOrNull(currentIndex) ?: return@LaunchedEffect
         val startMs = line.timeMs
         val endMs = line.endMs
             ?: line.words.maxOfOrNull { it.endMs }
             ?: line.backgroundEndMs
             ?: (startMs + 4_000L)
-<<<<<<< HEAD
-        val sampled = latestCurrentPositionMs
-=======
         val sampled = latestPosition()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         smoothPositionMs = when {
             sampled in startMs until endMs.coerceAtLeast(startMs + 1L) -> sampled
             smoothPositionMs < startMs -> startMs
@@ -292,31 +261,18 @@ internal fun AppleMusicLyricsView(
     // Keep one frame-clock loop for the lifetime of this lyric list. Keying it on the 10 Hz
     // player sample (or word-lift) cancelled interpolation every tick and made the karaoke
     // fill jump like a slideshow.
-<<<<<<< HEAD
-    LaunchedEffect(lyrics, pageVisible, renderIsPlaying) {
-        // A retained/paused lyrics page must not keep a frame-clock coroutine alive. Snap to the
-        // latest sample so reopening starts from the correct line, then let the active playing
-        // page resume the smooth karaoke clock below.
-        if (!pageVisible || !renderIsPlaying) {
-            smoothPositionMs = latestCurrentPositionMs
-=======
     LaunchedEffect(lyrics, pageVisible, renderIsPlaying, reduceMotion) {
         // A retained/paused lyrics page must not keep a frame-clock coroutine alive. Snap to the
         // latest sample so reopening starts from the correct line, then let the active playing
         // page resume the smooth karaoke clock below.
         if (!pageVisible || !renderIsPlaying || reduceMotion) {
             smoothPositionMs = latestPosition()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return@LaunchedEffect
         }
         var lastFrameNs = 0L
         while (true) {
             val frameNs = withFrameNanos { it }
-<<<<<<< HEAD
-            val sampled = latestCurrentPositionMs
-=======
             val sampled = latestPosition()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val playing = latestPlaying
             if (lastFrameNs == 0L) {
                 lastFrameNs = frameNs

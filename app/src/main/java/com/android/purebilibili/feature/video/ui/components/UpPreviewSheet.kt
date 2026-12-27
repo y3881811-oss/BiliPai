@@ -1,21 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.AppSpacingTokens
 import com.android.purebilibili.core.ui.components.rememberFollowActionWithConfirmation
@@ -407,21 +392,11 @@ fun UpPreviewSheet(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-<<<<<<< HEAD
-                    // key 与行分组必须在这里按当前 videos 计算：该 lambda 由 LazyGrid 的派生状态
-=======
                     // key 必须在这里按当前 videos 计算：该 lambda 由 LazyGrid 的派生状态
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     // 执行，可能早于重组读到新的 videos，组合阶段缓存的旧 key 列表会与条目数错位。
                     val videoKeys = videos.mapIndexed { index, item ->
                         resolveIndexedVideoLazyKey(namespace = "up_preview_video", index = index, bvid = item.bvid)
                     }
-<<<<<<< HEAD
-                    val alignedRows = if (alignVideos) {
-                        com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(videos.size, 2)
-                    } else emptyList()
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     item(
                         key = "up_preview_header",
                         span = { GridItemSpan(maxLineSpan) },
@@ -494,26 +469,7 @@ fun UpPreviewSheet(
                                     },
                                 )
                             }
-<<<<<<< HEAD
-                            if (!alignVideos) {
-                                itemsIndexed(videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> "up_preview_video" }) { index, _ -> renderVideo(index, Modifier) }
-                            } else {
-                                alignedRows.forEach { row ->
-                                    item(key = "up_preview_row_${videoKeys[row.first]}", contentType = "up_preview_row", span = { GridItemSpan(maxLineSpan) }) {
-                                        com.android.purebilibili.feature.home.HomeAlignedVideoRow(
-                                            indices = row,
-                                            itemKeys = videoKeys,
-                                            columns = 2,
-                                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                            modifier = Modifier.fillMaxWidth(),
-                                            content = renderVideo,
-                                        )
-                                    }
-                                }
-                            }
-=======
                             itemsIndexed(videos, key = { index, _ -> videoKeys[index] }, contentType = { _, _ -> "up_preview_video" }) { index, _ -> renderVideo(index, Modifier) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }
@@ -694,52 +650,12 @@ private fun UpPreviewVideoCard(
             .clip(AppShapes.container(ContainerLevel.Field))
             .clickable(onClick = onClick)
     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(16f / 10f)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-        val coverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-=======
         // UP 主预览卡固定走完整封面显示样式（16:9 + Fit），不受首页卡片比例设置影响。
         val coverAspectRatio = com.android.purebilibili.feature.home.HOME_FEED_FULL_COVER_ASPECT_RATIO
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        // UP 主预览卡固定走完整封面显示样式（16:9 + Fit），不受首页卡片比例设置影响。
-        val coverAspectRatio = com.android.purebilibili.feature.home.HOME_FEED_FULL_COVER_ASPECT_RATIO
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(coverAspectRatio)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .clip(AppShapes.container(ContainerLevel.Field))
                 .background(colors.coverPlaceholderColor)
         ) {
@@ -747,42 +663,10 @@ private fun UpPreviewVideoCard(
                 model = FormatUtils.fixImageUrl(item.coverUrl),
                 contentDescription = item.title,
                 modifier = Modifier.fillMaxSize(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                contentScale = ContentScale.Crop,
-=======
-                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-            )
-            com.android.purebilibili.core.ui.components.VideoStatusBadges(
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
             )
             FeedVideoStatusBadges(
                 bvid = item.bvid,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 labels = item.statusLabels,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -824,17 +708,10 @@ private fun UpPreviewVideoCard(
             text = item.title,
             color = colors.titleColor,
             style = contentTypography.title,
-<<<<<<< HEAD
-            maxLines = videoCardTitleMaxLines(),
-            overflow = videoCardTitleOverflow(),
-        )
-        if (bottomAligned) Spacer(Modifier.weight(1f))
-=======
             minLines = if (bottomAligned) videoCardTitleMaxLines().coerceIn(1, 2) else 1,
             maxLines = videoCardTitleMaxLines(),
             overflow = videoCardTitleOverflow(),
         )
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (item.createdAtSeconds > 0L) {
             Spacer(Modifier.height(2.dp))
             AppText(

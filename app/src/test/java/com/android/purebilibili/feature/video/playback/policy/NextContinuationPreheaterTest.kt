@@ -185,14 +185,6 @@ class NextContinuationPreheaterTest {
                 suggestion = nextPart,
             )
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(
             shouldPrewarmNextContinuation(
                 prefetchVideoEnabled = true,
@@ -204,12 +196,5 @@ class NextContinuationPreheaterTest {
                 isSlowNetwork = true,
             )
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }

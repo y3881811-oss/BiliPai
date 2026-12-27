@@ -123,42 +123,9 @@ object SponsorBlockRepository {
     internal val linkedVideos = _linkedVideos.asSharedFlow()
     private val client = buildSponsorBlockHttpClient(NetworkModule.okHttpClient)
     private val cooldown = SponsorBlockServerCooldown(android.os.SystemClock::elapsedRealtime)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     private val router = SponsorBlockServerRouter(android.os.SystemClock::elapsedRealtime)
     @Volatile
     private var configuredFallbackServers: List<String> = emptyList()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    private val router = SponsorBlockServerRouter(android.os.SystemClock::elapsedRealtime)
-    @Volatile
-    private var configuredFallbackServers: List<String> = emptyList()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    private val router = SponsorBlockServerRouter(android.os.SystemClock::elapsedRealtime)
-    @Volatile
-    private var configuredFallbackServers: List<String> = emptyList()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    private val router = SponsorBlockServerRouter(android.os.SystemClock::elapsedRealtime)
-    @Volatile
-    private var configuredFallbackServers: List<String> = emptyList()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    private val router = SponsorBlockServerRouter(android.os.SystemClock::elapsedRealtime)
-    @Volatile
-    private var configuredFallbackServers: List<String> = emptyList()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private val router = SponsorBlockServerRouter(android.os.SystemClock::elapsedRealtime)
-    @Volatile
-    private var configuredFallbackServers: List<String> = emptyList()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private suspend fun execute(request: Request): Response =
         cooldown.execute(request) { client.newCall(request).awaitSponsorResponse() }
@@ -190,23 +157,6 @@ object SponsorBlockRepository {
         backupServer = BACKUP_BASE_URL,
         json = json,
         nowMs = android.os.SystemClock::elapsedRealtime,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         router = router,
         fallbackServersProvider = { configuredFallbackServers },
         execute = ::execute,
@@ -215,48 +165,11 @@ object SponsorBlockRepository {
     private val serverCatalog = SponsorBlockServerCatalogClient(
         json = json,
         nowMs = android.os.SystemClock::elapsedRealtime,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         execute = ::execute,
     )
 
     fun clearCache() = segments.clearCache()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-    internal fun syncFallbackServers(servers: List<String>) {
-        configuredFallbackServers = servers
-            .map { it.trimEnd('/') }
-            .filter { it.isNotBlank() }
-            .distinct()
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal val feedBadgeRevision get() = segments.feedRevision
 
     internal fun peekFeedBadge(bvid: String, baseUrl: String): Boolean? =
@@ -277,16 +190,6 @@ object SponsorBlockRepository {
             configuredFallbackServers = normalized
             clearCache()
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     internal fun serverRouterStatus(urls: List<String>): Map<String, SponsorBlockNodeRouterStatus> =
@@ -296,22 +199,6 @@ object SponsorBlockRepository {
         router.reset(baseUrl)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Serializable
     data class SegmentSubmission(
         val segment: List<Float>,
@@ -331,37 +218,8 @@ object SponsorBlockRepository {
 
     data class ServerStatus(
         val reachable: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val message: String
-=======
         val message: String,
         val latencyMs: Long? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val message: String,
-        val latencyMs: Long? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val message: String,
-        val latencyMs: Long? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val message: String,
-        val latencyMs: Long? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val message: String,
-        val latencyMs: Long? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val message: String,
-        val latencyMs: Long? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     data class CommunityUserInfo(
@@ -422,40 +280,6 @@ object SponsorBlockRepository {
         segments.loadPlayback(bvid, cid, categories, baseUrl, includeOtherParts, refreshAfterMigration)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    suspend fun checkServerStatus(baseUrl: String): ServerStatus = withContext(Dispatchers.IO) {
-        try {
-            execute(
-                Request.Builder().url("${baseUrl.trimEnd('/')}/status/uptime").get().build()
-            ).use {
-                if (it.isSuccessful) ServerStatus(true, localizedString(R.string.w17_srv_healthy, "服务正常"))
-                else ServerStatus(false, "HTTP ${it.code}")
-            }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (error: SponsorBlockRequestException) {
-            ServerStatus(false, "HTTP ${error.statusCode}")
-        } catch (error: IOException) {
-            ServerStatus(false, localizedString(R.string.w17_cannot_connect, "无法连接"))
-        }
-    }
-
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun cachedCommunityServerCatalog(): SponsorBlockServerCatalogSnapshot? =
         serverCatalog.cachedSnapshot()
 
@@ -550,22 +374,6 @@ object SponsorBlockRepository {
         Result.failure(lastError ?: IOException("Failed to fetch SponsorBlock wrapped"))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun getCommunityUserInfo(
         baseUrl: String,
         userId: String
@@ -599,81 +407,12 @@ object SponsorBlockRepository {
     }
 
     suspend fun uploadViewedSegment(baseUrl: String, segmentId: String): Result<Unit> = postJson(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        url = "${baseUrl.trimEnd('/')}/viewedVideoSponsorTime",
-=======
         url = "${resolveWritableServer(baseUrl)}/viewedVideoSponsorTime",
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        url = "${resolveWritableServer(baseUrl)}/viewedVideoSponsorTime",
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        url = "${resolveWritableServer(baseUrl)}/viewedVideoSponsorTime",
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        url = "${resolveWritableServer(baseUrl)}/viewedVideoSponsorTime",
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        url = "${resolveWritableServer(baseUrl)}/viewedVideoSponsorTime",
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        url = "${resolveWritableServer(baseUrl)}/viewedVideoSponsorTime",
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         body = "{\"UUID\":${json.encodeToString(segmentId)}}"
     ).map { }
 
     suspend fun getLinkedYouTubeVideo(baseUrl: String, bvid: String, cid: Long): Result<String?> =
         withContext(Dispatchers.IO) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            try {
-                val server = baseUrl.trimEnd('/')
-                val hashed = server == DEFAULT_BASE_URL || server == BACKUP_BASE_URL
-                val url = if (hashed) {
-                    "$server/portVideo/${sponsorBlockVideoHashPrefix(bvid)}".toHttpUrl()
-                } else {
-                    "$server/portVideo".toHttpUrl().newBuilder()
-                        .addQueryParameter("videoID", bvid)
-                        .addQueryParameter("cid", cid.toString())
-                        .build()
-                }
-                val request = Request.Builder().url(url).build()
-                execute(request).use { response ->
-                    val body = response.body.string()
-                    when (response.code) {
-                        200 -> Result.success(
-                            if (hashed) decodeSponsorBlockHashedLink(json, body, bvid, cid)
-                            else readSponsorBlockLinkField(json.parseToJsonElement(body).jsonObject, "ytbID")
-                        )
-                        404 -> Result.success(null)
-                        else -> Result.failure(SponsorBlockRequestException(response.code, body.take(160)))
-                    }
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Result.failure(error)
-            }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val pool = router.resolveCandidatePool(
                 primaryUrl = baseUrl,
                 fallbackUrls = configuredFallbackServers,
@@ -731,22 +470,6 @@ object SponsorBlockRepository {
                 }
             }
             Result.failure(lastError ?: IOException("Failed to fetch linked video"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
 
     suspend fun linkYouTubeVideo(
@@ -757,31 +480,7 @@ object SponsorBlockRepository {
         userId: String,
         durationSeconds: Long,
     ): Result<String> = postJson(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        url = "${baseUrl.trimEnd('/')}/portVideo",
-=======
         url = "${resolveWritableServer(baseUrl)}/portVideo",
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        url = "${resolveWritableServer(baseUrl)}/portVideo",
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        url = "${resolveWritableServer(baseUrl)}/portVideo",
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        url = "${resolveWritableServer(baseUrl)}/portVideo",
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        url = "${resolveWritableServer(baseUrl)}/portVideo",
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        url = "${resolveWritableServer(baseUrl)}/portVideo",
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         body = buildJsonObject {
             put("bvID", bvid)
             put("cid", cid.toString())
@@ -804,31 +503,7 @@ object SponsorBlockRepository {
         videoDurationSeconds: Float,
         segments: List<SegmentSubmission>
     ): Result<List<SponsorSegment>> = postJson(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        url = "${baseUrl.trimEnd('/')}/skipSegments",
-=======
         url = "${resolveWritableServer(baseUrl)}/skipSegments",
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        url = "${resolveWritableServer(baseUrl)}/skipSegments",
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        url = "${resolveWritableServer(baseUrl)}/skipSegments",
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        url = "${resolveWritableServer(baseUrl)}/skipSegments",
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        url = "${resolveWritableServer(baseUrl)}/skipSegments",
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        url = "${resolveWritableServer(baseUrl)}/skipSegments",
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         body = json.encodeToString(SegmentSubmissionRequest(
             videoID = bvid,
             cid = cid.toString(),
@@ -851,24 +526,6 @@ object SponsorBlockRepository {
         category: String? = null,
     ): Result<Unit> {
         val body = buildSponsorBlockVoteBody(userId, segmentId, voteType, category)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        return postJson("${baseUrl.trimEnd('/')}/voteOnSponsorTime", body).map { }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return postJson("${resolveWritableServer(baseUrl)}/voteOnSponsorTime", body).map { }
     }
 
@@ -881,22 +538,6 @@ object SponsorBlockRepository {
             defaultPrimaryUrl = DEFAULT_BASE_URL,
             defaultBackupUrl = BACKUP_BASE_URL,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private suspend fun postJson(url: String, body: String): Result<String> = withContext(Dispatchers.IO) {

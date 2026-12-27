@@ -49,18 +49,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.purebilibili.core.ui.AppScaffold
 import com.android.purebilibili.core.ui.AppTopBar
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.components.AppContentStateAction
 import com.android.purebilibili.core.ui.components.AppEmptyState
 import com.android.purebilibili.core.ui.components.AppErrorState
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.components.AppContentStateAction
-import com.android.purebilibili.core.ui.components.AppEmptyState
-import com.android.purebilibili.core.ui.components.AppErrorState
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppIconButton
 import com.android.purebilibili.core.ui.components.AppNativeTabRow
@@ -443,11 +434,7 @@ private fun SpaceSupporterAvatar(url: String, size: androidx.compose.ui.unit.Dp)
         ImageRequest.Builder(context)
             .data(FormatUtils.buildSizedImageUrl(url, width = 120, height = 120))
             .size(120, 120)
-<<<<<<< HEAD
-            .crossfade(true)
-=======
             .crossfade(false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .build()
     }
     PageAwareAsyncImage(
@@ -467,27 +454,6 @@ private fun SpaceSupporterErrorState(
     message: String,
     onRetry: () -> Unit,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        AppText(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = AppContentColors.secondaryText(),
-        )
-        AppTextButton(onClick = onRetry) {
-            AppText(stringResource(R.string.w14_retry))
-        }
-    }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppErrorState(
         title = message,
         primaryAction = AppContentStateAction(
@@ -496,37 +462,14 @@ private fun SpaceSupporterErrorState(
         ),
         modifier = Modifier.fillMaxSize(),
     )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
 private fun SpaceSupporterEmptyState(text: String) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        AppText(
-            text = text,
-            style = MaterialTheme.typography.bodyMedium,
-            color = AppContentColors.secondaryText(),
-        )
-    }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppEmptyState(
         title = text,
         modifier = Modifier.fillMaxSize(),
     )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private fun resolveSpaceGuardLevelLabel(level: Int): String = when (level) {

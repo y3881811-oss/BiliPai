@@ -14,43 +14,6 @@ import kotlinx.coroutines.sync.withLock
  * returns plain text with `[表情]` tokens.
  */
 internal object DynamicEmoteCatalog {
-<<<<<<< HEAD
-    private val mutex = Mutex()
-
-    @Volatile
-    private var cached: Map<String, String> = emptyMap()
-
-    @Volatile
-    private var cachedPackages: List<EmotePackage> = emptyList()
-
-    @Volatile
-    private var loadedSessionKey: DynamicEmoteCatalogSessionKey? = null
-
-    @Volatile
-    private var fullyLoaded = false
-
-    @Volatile
-    private var lastAttemptMs = 0L
-
-    fun clear() {
-        cached = emptyMap()
-        cachedPackages = emptyList()
-        loadedSessionKey = null
-        fullyLoaded = false
-        lastAttemptMs = 0L
-    }
-
-    fun snapshot(): Map<String, String> = cached.takeIf {
-        loadedSessionKey == currentSessionKey()
-    }.orEmpty()
-
-    fun isFullyLoadedFor(sessionKey: DynamicEmoteCatalogSessionKey): Boolean =
-        fullyLoaded && loadedSessionKey == sessionKey
-
-    fun snapshotPackages(): List<EmotePackage> = cachedPackages.takeIf {
-        loadedSessionKey == currentSessionKey()
-    }.orEmpty()
-=======
     private data class CatalogState(
         val cached: Map<String, String> = emptyMap(),
         val cachedPackages: List<EmotePackage> = emptyList(),
@@ -83,56 +46,16 @@ internal object DynamicEmoteCatalog {
         val current = state
         return current.cachedPackages.takeIf { current.loadedSessionKey == currentSessionKey() }.orEmpty()
     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun currentSessionKey(): DynamicEmoteCatalogSessionKey = DynamicEmoteCatalogSessionKey(
         mid = TokenManager.midCache ?: 0L,
         authenticated = !TokenManager.sessDataCache.isNullOrBlank(),
-<<<<<<< HEAD
-=======
         generation = TokenManager.accountIdentity.value.generation,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     suspend fun ensureLoaded(): Map<String, String> {
         val requestedSessionKey = currentSessionKey()
         val nowMs = System.currentTimeMillis()
-<<<<<<< HEAD
-        if (!shouldReloadDynamicEmoteCatalog(
-                requestedSessionKey = requestedSessionKey,
-                loadedSessionKey = loadedSessionKey,
-                fullyLoaded = fullyLoaded,
-                lastAttemptMs = lastAttemptMs,
-                nowMs = nowMs,
-            )
-        ) {
-            return cached
-        }
-        return mutex.withLock {
-            val lockedNowMs = System.currentTimeMillis()
-            if (!shouldReloadDynamicEmoteCatalog(
-                    requestedSessionKey = requestedSessionKey,
-                    loadedSessionKey = loadedSessionKey,
-                    fullyLoaded = fullyLoaded,
-                    lastAttemptMs = lastAttemptMs,
-                    nowMs = lockedNowMs,
-                )
-            ) {
-                return@withLock cached
-            }
-            if (loadedSessionKey != requestedSessionKey) {
-                cached = emptyMap()
-                cachedPackages = emptyList()
-                fullyLoaded = false
-            }
-            val loadResult = loadEmoteUrlMap()
-            cached = loadResult.entries
-            cachedPackages = loadResult.packages
-            fullyLoaded = loadResult.complete
-            loadedSessionKey = requestedSessionKey
-            lastAttemptMs = lockedNowMs
-            cached
-=======
         val initial = state
         if (!shouldReloadDynamicEmoteCatalog(
                 requestedSessionKey = requestedSessionKey,
@@ -172,7 +95,6 @@ internal object DynamicEmoteCatalog {
             if (requestedSessionKey == currentSessionKey() && catalog.compareAndSet(current, next)) {
                 loadResult.entries
             } else emptyMap()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
@@ -181,11 +103,7 @@ internal object DynamicEmoteCatalog {
         return snapshotPackages()
     }
 
-<<<<<<< HEAD
-    private suspend fun loadEmoteUrlMap(): DynamicEmoteCatalogLoadResult {
-=======
     private suspend fun loadEmoteUrlMap(isCurrent: () -> Boolean): DynamicEmoteCatalogLoadResult? {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val result = linkedMapOf<String, String>()
         val packages = linkedMapOf<Long, EmotePackage>()
         // Seed a few common shortcodes so first paint is not empty if the panel request fails.
@@ -193,10 +111,7 @@ internal object DynamicEmoteCatalog {
             "https://i0.hdslb.com/bfs/emote/6f8743c3c13009f4705307b2750e32f5068225e3.png"
         var completedBusinessCount = 0
         listOf("dynamic", "reply").forEach { business ->
-<<<<<<< HEAD
-=======
             if (!isCurrent()) return null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             runCatching {
                 fetchPackages(business).forEach { pkg ->
                     // dynamic 业务先加载；重复包 id 以 dynamic 为准，reply 只补缺。
@@ -240,10 +155,7 @@ internal object DynamicEmoteCatalog {
 internal data class DynamicEmoteCatalogSessionKey(
     val mid: Long,
     val authenticated: Boolean,
-<<<<<<< HEAD
-=======
     val generation: Long = 0L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 private data class DynamicEmoteCatalogLoadResult(

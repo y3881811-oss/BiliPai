@@ -1,61 +1,15 @@
 package com.android.purebilibili.feature.video.ui.gesture
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.res.colorResource
-import com.android.purebilibili.R
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import android.os.Build
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import android.os.Build
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import android.os.Build
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import android.os.Build
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 import androidx.compose.ui.res.colorResource
 import com.android.purebilibili.R
 import android.os.Build
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.SystemClock
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -70,22 +24,6 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlinx.coroutines.delay
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -94,53 +32,12 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.material.icons.Icons
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.foundation.Canvas
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-import androidx.compose.material.icons.outlined.ArrowDownward
-=======
 import androidx.compose.material.icons.outlined.ArrowDownward
 import androidx.compose.material.icons.outlined.ArrowUpward
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowUpward
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.material.icons.outlined.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowUpward
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.WindowInsets
@@ -162,30 +59,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.layout.Spacer
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.foundation.layout.Spacer
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.foundation.layout.Spacer
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.foundation.layout.Spacer
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.foundation.layout.Spacer
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.layout.Spacer
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -203,28 +77,6 @@ import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.runtime.key
 import com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion
 import androidx.compose.runtime.Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.DisposableEffect
@@ -240,47 +92,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.BlurEffect
@@ -290,168 +107,35 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.drawscope.Stroke
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.text.font.FontWeight
-=======
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.motion.AppMotionEasing
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.motion.AppMotionEasing
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.motion.AppMotionEasing
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.motion.AppMotionEasing
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.motion.AppMotionEasing
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
 import com.android.purebilibili.core.ui.rememberAppPlayerChromeProfile
 import com.android.purebilibili.core.util.HapticType
 import com.android.purebilibili.core.util.rememberHapticFeedback
 import com.android.purebilibili.feature.video.ui.components.AnimatedGesturePercentText
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.feature.video.ui.components.shouldTriggerGesturePercentHaptic
-import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
-=======
 import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
 import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
-import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
-import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
-import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
-import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
-import com.android.purebilibili.feature.video.ui.section.playerBackdropRecordingAllowed
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ui.section.resolveVideoGestureMotionSpec
 import kotlin.math.roundToInt
 import top.yukonga.miuix.kmp.basic.Slider
 import top.yukonga.miuix.kmp.basic.SliderDefaults
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.blur.Backdrop
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.feature.video.ui.overlay.playerControlGlassSurface
-import com.android.purebilibili.feature.home.components.resolveBottomBarDarkTheme
-=======
 import com.android.purebilibili.core.ui.popup.gestureGlassPopupSurface
 import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.popup.gestureGlassPopupSurface
-import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.popup.gestureGlassPopupSurface
-import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.popup.gestureGlassPopupSurface
-import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.popup.gestureGlassPopupSurface
-import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.popup.gestureGlassPopupSurface
-import com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 
 /**
@@ -473,26 +157,6 @@ fun BoxScope.GestureLevelOverlayHost(
     glassTopInset: androidx.compose.ui.unit.Dp = 16.dp,
     glassApplyTopSystemInsets: Boolean = true,
     glassTopSystemInsets: WindowInsets? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    glassContentColorOverride: Color? = null,
-) {
-    val kind = resolveGestureLevelKind(mode) ?: return
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     gestureGlassVisible: MutableState<Boolean>? = null,
 ) {
     val latestPercent = rememberUpdatedState(percent)
@@ -555,54 +219,10 @@ fun BoxScope.GestureLevelOverlayHost(
         derivedStateOf { (effectivePercentState.value * 100f).roundToInt().coerceIn(0, 100) }
     }
     val quantizedPercent = percentInt / 100f
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val glass = glassEnabled && com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
     val playerChromeProfile = rememberAppPlayerChromeProfile()
     val style = rememberGestureLevelOverlayStyle(playerChromeProfile.tabPresentation)
     val motionSpec = remember { resolveVideoGestureMotionSpec() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val reduceMotion = rememberSystemReduceMotion()
-    val brightnessColor = colorResource(R.color.player_brightness_accent)
-    val colorScheme = MaterialTheme.colorScheme
-    val glassDarkTheme = resolveBottomBarDarkTheme(colorScheme.background)
-    val glassContentColor = glassContentColorOverride ?: colorScheme.onSurface
-    val miuixColorScheme = MiuixTheme.colorScheme
-    val spec = remember(style, kind, percent, colorScheme, miuixColorScheme, brightnessColor) {
-        resolveGestureLevelOverlaySpec(
-            style = style,
-            kind = kind,
-            percent = percent,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val reduceMotion = rememberSystemReduceMotion() ||
         (glass && !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current)
     val brightnessColor = colorResource(R.color.player_brightness_accent)
@@ -613,61 +233,12 @@ fun BoxScope.GestureLevelOverlayHost(
             style = style,
             kind = kind,
             percent = quantizedPercent,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             brightnessColor = brightnessColor,
             colorScheme = colorScheme,
             miuixContainerColor = miuixColorScheme.surfaceContainerHigh,
             miuixContentColor = miuixColorScheme.onSurface
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val progress by animateFloatAsState(
-        targetValue = percent.coerceIn(0f, 1f),
-        animationSpec = tween(motionSpec.levelProgressDurationMillis),
-        label = "gesture-level-progress"
-    )
-    val icon = resolveGestureLevelIcon(style = style, kind = kind, percent = percent)
-    val percentInt = (percent.coerceIn(0f, 1f) * 100f).roundToInt().coerceIn(0, 100)
-    GestureLevelStepHaptics(
-        style = style,
-        kind = kind,
-        percent = percentInt,
-        active = visible
-    )
-
-    AnimatedVisibility(
-        visible = visible,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val icon = resolveGestureLevelIcon(style = style, kind = kind, percent = quantizedPercent)
     if (glass) {
         if (activeVisible) GlassGestureLevelHaptics(kind, progressProvider = { effectivePercentState.value })
@@ -696,22 +267,6 @@ fun BoxScope.GestureLevelOverlayHost(
 
     AnimatedVisibility(
         visibleState = visibility,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = modifier
             .align(if (glass) Alignment.TopCenter else spec.alignment)
             .then(
@@ -727,24 +282,6 @@ fun BoxScope.GestureLevelOverlayHost(
                 }
             )
             .zIndex(40f),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        enter = if (style == GestureLevelOverlayStyle.Md3) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         enter = if (glass) {
             if (reduceMotion) {
                 fadeIn(animationSpec = tween(120))
@@ -756,22 +293,6 @@ fun BoxScope.GestureLevelOverlayHost(
                     )
             }
         } else if (style == GestureLevelOverlayStyle.Md3) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             fadeIn(animationSpec = tween(motionSpec.levelOverlayEnterFadeDurationMillis))
         } else fadeIn(animationSpec = tween(motionSpec.levelOverlayEnterFadeDurationMillis)) +
             scaleIn(
@@ -784,29 +305,6 @@ fun BoxScope.GestureLevelOverlayHost(
             ),
         exit = if (glass) {
             if (reduceMotion) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                fadeOut(animationSpec = tween(motionSpec.levelOverlayExitDurationMillis))
-            } else {
-                slideOutVertically(
-                    targetOffsetY = { -it },
-                    animationSpec = tween(motionSpec.levelOverlayExitDurationMillis)
-                ) + fadeOut(animationSpec = tween(motionSpec.levelOverlayExitDurationMillis))
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 fadeOut(animationSpec = tween(140))
             } else {
                 fadeOut(animationSpec = tween(220, easing = AppMotionEasing.EmphasizedExit)) +
@@ -814,22 +312,6 @@ fun BoxScope.GestureLevelOverlayHost(
                         targetOffsetY = { -it / 2 },
                         animationSpec = tween(220, easing = AppMotionEasing.EmphasizedExit)
                     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         } else if (style == GestureLevelOverlayStyle.Md3) {
             fadeOut(animationSpec = tween(motionSpec.levelOverlayExitDurationMillis))
@@ -844,76 +326,6 @@ fun BoxScope.GestureLevelOverlayHost(
             )
     ) {
         if (glass) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val glassGestureLabel = localizedGestureLevelLabel(kind)
-            Row(
-                modifier = Modifier
-                    .width(if (compact) 240.dp else 360.dp)
-                    .heightIn(min = 44.dp)
-                    .then(if (glassBackdrop == null) {
-                        Modifier.background(Color.Black.copy(alpha = 0.32f), RoundedCornerShape(50))
-                    } else Modifier.playerControlGlassSurface(
-                        glassBackdrop,
-                        darkTheme = glassDarkTheme,
-                    ))
-                    // Feedback taps must not toggle the player controls underneath.
-                    .pointerInput(Unit) { detectTapGestures(onTap = {}) }
-                    .padding(horizontal = 14.dp, vertical = 6.dp)
-                    .semantics(mergeDescendants = true) {
-                        contentDescription = glassGestureLabel
-                        stateDescription = "$percentInt%"
-                    },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                if (kind == GestureLevelKind.Volume) {
-                    com.android.purebilibili.core.ui.components.AppMorphingMuteIcon(
-                        isMuted = percent < 0.01f,
-                        contentDescription = null,
-                        tint = glassContentColor,
-                        modifier = Modifier.size(20.dp),
-                    )
-                } else {
-                    AppIcon(imageVector = icon, contentDescription = null, tint = glassContentColor, modifier = Modifier.size(20.dp))
-                }
-                GlassGestureLevelRail(
-                    fillColor = spec.fillColor,
-                    contentColor = glassContentColor,
-                    progress = { percent.coerceIn(0f, 1f) },
-                    compact = compact,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(if (compact) 16.dp else 24.dp)
-                        .semantics {
-                            contentDescription = glassGestureLabel
-                            stateDescription = "$percentInt%"
-                        },
-                )
-                AppText(
-                    text = "$percentInt",
-                    color = glassContentColor,
-                    fontWeight = FontWeight.SemiBold,
-                    textAlign = TextAlign.End,
-                    maxLines = 1,
-                    modifier = Modifier.width(28.dp),
-                )
-            }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val sample = playerBackdropRecordingAllowed()
             DisposableEffect(gestureGlassVisible, sample) {
                 gestureGlassVisible?.value = sample
@@ -927,83 +339,15 @@ fun BoxScope.GestureLevelOverlayHost(
                 reduceMotion = reduceMotion,
                 glassBackdrop = if (sample) glassBackdrop else null,
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } else when (style) {
             GestureLevelOverlayStyle.Md3 -> Md3GestureLevelIndicator(
                 spec = spec,
                 icon = icon,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                progress = { percent.coerceIn(0f, 1f) },
-=======
                 progress = { effectivePercentState.value },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                progress = { effectivePercentState.value },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                progress = { effectivePercentState.value },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                progress = { effectivePercentState.value },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                progress = { effectivePercentState.value },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                progress = { effectivePercentState.value },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 percent = percentInt,
                 modifier = Modifier.fillMaxSize(),
                 compact = compact,
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            GestureLevelOverlayStyle.Ios -> IosGestureLevelCapsule(
-                spec = spec,
-                icon = icon,
-                progress = progress,
-                percent = percentInt,
-                isVolumeMuted = if (kind == GestureLevelKind.Volume) percent < 0.01f else null,
-            )
-            GestureLevelOverlayStyle.Miuix -> MiuixGestureLevelSlider(
-                spec = spec,
-                icon = icon,
-                progress = percent.coerceIn(0f, 1f),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             GestureLevelOverlayStyle.Ios -> {
                 val iosProgress by animateFloatAsState(
                     targetValue = quantizedPercent,
@@ -1022,22 +366,6 @@ fun BoxScope.GestureLevelOverlayHost(
                 spec = spec,
                 icon = icon,
                 progress = quantizedPercent,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 modifier = Modifier
                     .windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top))
                     .padding(horizontal = 16.dp)
@@ -1048,50 +376,6 @@ fun BoxScope.GestureLevelOverlayHost(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-/** Read-only feedback keeps full contrast, without disabled slider colors or value tweening. */
-@Composable
-private fun GlassGestureLevelRail(
-    fillColor: Color,
-    contentColor: Color,
-    progress: () -> Float,
-    compact: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    Canvas(modifier = modifier) {
-        val scale = if (compact) 2f / 3f else 1f
-        // Keep rounded ends inside the rail even at 0/100%, with room for glass optics.
-        val edgeInset = (3.dp * scale).toPx().coerceAtMost(minOf(size.width, size.height) / 2f)
-        val thumbWidth = (36.dp * scale).toPx().coerceAtMost((size.width - edgeInset * 2f).coerceAtLeast(0f))
-        val thumbHeight = (24.dp * scale).toPx().coerceAtMost((size.height - edgeInset * 2f).coerceAtLeast(0f))
-        val centerY = size.height / 2f
-        val start = Offset(edgeInset + thumbWidth / 2f, centerY)
-        val end = Offset(size.width - edgeInset - thumbWidth / 2f, centerY)
-        val thumbCenter = start + (end - start) * progress().coerceIn(0f, 1f)
-        val trackHeight = (4.dp * scale).toPx()
-        drawLine(contentColor.copy(alpha = 0.28f), start, end, trackHeight, StrokeCap.Round)
-        drawLine(fillColor, start, thumbCenter, trackHeight, StrokeCap.Round)
-        drawRoundRect(
-            color = Color.White.copy(alpha = 0.92f),
-            topLeft = Offset(thumbCenter.x - thumbWidth / 2f, centerY - thumbHeight / 2f),
-            size = Size(thumbWidth, thumbHeight),
-            cornerRadius = CornerRadius(thumbHeight / 2f),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val GLASS_GESTURE_LINGER_MS = 280L
 internal const val GLASS_TICK_RULER_HALF_SPAN = 0.23f
 private const val GLASS_DIGIT_ROLL_DURATION_MS = 95
@@ -1206,15 +490,7 @@ private fun BoxScope.GlassGestureBackground(
     contentColor: Color,
     reduceMotion: Boolean,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val shape = remember { RoundedCornerShape(50) }
-=======
     val shape = GlassCapsuleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val shape = GlassCapsuleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 采样就绪前显示可读底色，仅交接材质，数字和图标不跟着闪烁。
     val reveal = animateFloatAsState(
         targetValue = if (backdrop != null) 1f else 0f,
@@ -1890,22 +1166,6 @@ private fun GlassGestureLevelTickRuler(
             end = bottom,
             strokeWidth = centerStrokePx,
             cap = StrokeCap.Round,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 }
@@ -1981,15 +1241,7 @@ private fun Md3GesturePercentText(
                 },
                 label = "md3-gesture-percent-roll"
             ) { value ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val blur by transition.animateFloat(
-=======
                 val blurState = transition.animateFloat(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                val blurState = transition.animateFloat(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     transitionSpec = { tween(120) },
                     label = "md3-gesture-percent-blur"
                 ) { state -> if (state == EnterExitState.Visible) 0f else 1.5f }
@@ -1997,12 +1249,6 @@ private fun Md3GesturePercentText(
                     text = value.toString(),
                     color = color,
                     style = textStyle,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    modifier = Modifier.blur(blur.dp, BlurredEdgeTreatment.Unbounded),
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.graphicsLayer {
                         val blurDp = blurState.value
                         renderEffect = if (blurDp > 0.05f) {
@@ -2012,10 +1258,6 @@ private fun Md3GesturePercentText(
                             null
                         }
                     },
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     maxLines = 1,
                     tapToCopyEnabled = false
                 )
@@ -2229,23 +1471,6 @@ private fun GestureLevelIconSlot(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 private fun GlassGestureLevelHaptics(
     kind: GestureLevelKind,
@@ -2266,22 +1491,6 @@ private fun GlassGestureLevelHaptics(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Theme-independent step feedback: 5% ticks, rate limited, with a latched limit signal. */
 @Composable
 private fun GestureLevelStepHaptics(
@@ -2380,30 +1589,7 @@ fun BoxScope.SwipeToFullscreenHint(
     progressProvider: () -> Float,
     isFullscreen: Boolean,
     modifier: Modifier = Modifier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     isMinimize: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isMinimize: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isMinimize: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isMinimize: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isMinimize: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isMinimize: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     AnimatedVisibility(
         visible = visible,
@@ -2432,71 +1618,16 @@ fun BoxScope.SwipeToFullscreenHint(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             AppIcon(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                imageVector = if (isFullscreen) {
-                    Icons.Rounded.FullscreenExit
-                } else {
-                    Icons.Rounded.Fullscreen
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 imageVector = when {
                     isMinimize -> Icons.Outlined.ArrowDownward
                     isFullscreen -> Icons.Rounded.FullscreenExit
                     else -> Icons.Rounded.Fullscreen
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 },
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(16.dp),
             )
             AppText(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                text = stringResource(if (isFullscreen) R.string.w9v_gesture_release_exit_fs else R.string.w9v_gesture_release_enter_fs),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = stringResource(
                     when {
                         isMinimize -> R.string.w9v_gesture_release_minimize
@@ -2504,22 +1635,6 @@ fun BoxScope.SwipeToFullscreenHint(
                         else -> R.string.w9v_gesture_release_enter_fs
                     }
                 ),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 color = Color.White,
                 fontSize = 12.sp,
                 maxLines = 1,
@@ -2527,14 +1642,6 @@ fun BoxScope.SwipeToFullscreenHint(
         }
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 横屏全屏中部上下滑动切换合集/分P的跟手提示胶囊。
@@ -2746,10 +1853,3 @@ fun BoxScope.SwipeSwitchEpisodePreviewSheet(
         }
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

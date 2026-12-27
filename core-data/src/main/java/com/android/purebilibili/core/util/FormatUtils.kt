@@ -74,37 +74,8 @@ object FormatUtils {
         url: String?,
         width: Int,
         height: Int? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        format: String = "webp"
-=======
         format: String = "webp",
         crop: Boolean = false
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        format: String = "webp",
-        crop: Boolean = false
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        format: String = "webp",
-        crop: Boolean = false
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        format: String = "webp",
-        crop: Boolean = false
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        format: String = "webp",
-        crop: Boolean = false
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        format: String = "webp",
-        crop: Boolean = false
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): String {
         val normalized = normalizeImageUrl(url)
         if (width <= 0 || (height != null && height <= 0) ||
@@ -112,37 +83,8 @@ object FormatUtils {
             '@' in normalized.substringAfterLast('/')
         ) return normalized
         val heightSuffix = height?.let { "_${it}h" }.orEmpty()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        return "$normalized@${width}w$heightSuffix.$format"
-=======
         val cropSuffix = if (crop && height != null) "_1c" else ""
         return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val cropSuffix = if (crop && height != null) "_1c" else ""
-        return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val cropSuffix = if (crop && height != null) "_1c" else ""
-        return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val cropSuffix = if (crop && height != null) "_1c" else ""
-        return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val cropSuffix = if (crop && height != null) "_1c" else ""
-        return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val cropSuffix = if (crop && height != null) "_1c" else ""
-        return "$normalized@${width}w$heightSuffix$cropSuffix.$format"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun normalizeImageUrl(url: String?): String {

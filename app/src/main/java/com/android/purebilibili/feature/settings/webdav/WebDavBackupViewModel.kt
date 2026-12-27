@@ -29,26 +29,6 @@ data class WebDavBackupUiState(
     val restoreRequiresRestart: Boolean = false,
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun WebDavBackupConfig.sameRemote(other: WebDavBackupConfig): Boolean =
     baseUrl == other.baseUrl && remoteDir == other.remoteDir &&
         username == other.username && password == other.password
@@ -56,25 +36,6 @@ internal fun WebDavBackupConfig.sameRemote(other: WebDavBackupConfig): Boolean =
 internal fun WebDavBackupUiState.withConfig(next: WebDavBackupConfig): WebDavBackupUiState =
     copy(config = next, remoteBackups = if (config.sameRemote(next)) remoteBackups else emptyList())
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 class WebDavBackupViewModel(application: Application) : AndroidViewModel(application) {
 
     private val appContext = application.applicationContext
@@ -86,77 +47,15 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
     init {
         viewModelScope.launch {
             WebDavBackupStore.getConfig(appContext).collectLatest { config ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                WebDavAutoBackupScheduler.sync(appContext, config)
-                _uiState.update { it.copy(config = config) }
-=======
                 _uiState.update { it.withConfig(config) }
                 WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                _uiState.update { it.withConfig(config) }
-                WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                _uiState.update { it.withConfig(config) }
-                WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                _uiState.update { it.withConfig(config) }
-                WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                _uiState.update { it.withConfig(config) }
-                WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                _uiState.update { it.withConfig(config) }
-                WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                _uiState.update { it.withConfig(config) }
-                WebDavAutoBackupScheduler.sync(appContext, config)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
 
     fun toggleScope(scope: AppBackupScope) {
         _uiState.update { current ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             if (current.isBusy) return@update current
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            if (current.isBusy) return@update current
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            if (current.isBusy) return@update current
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            if (current.isBusy) return@update current
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            if (current.isBusy) return@update current
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (current.isBusy) return@update current
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (current.isBusy) return@update current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val next = if (scope in current.selectedScopes) {
                 if (current.selectedScopes.size <= 1) current.selectedScopes else current.selectedScopes - scope
             } else {
@@ -315,34 +214,7 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
             service.listBackups(config).fold(
                 onSuccess = { list ->
                     _uiState.update {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                         if (!it.config.sameRemote(config)) return@update it
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                        if (!it.config.sameRemote(config)) return@update it
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        if (!it.config.sameRemote(config)) return@update it
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        if (!it.config.sameRemote(config)) return@update it
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        if (!it.config.sameRemote(config)) return@update it
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        if (!it.config.sameRemote(config)) return@update it
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        if (!it.config.sameRemote(config)) return@update it
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         it.copy(
                             remoteBackups = list,
                             statusMessage = if (list.isEmpty()) "远端暂无备份" else localizedString(R.string.w16a_wd_vm_list_fmt, "已读取 ${list.size} 条云端备份", list.size),
@@ -370,29 +242,6 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
             service.backupNow(config, scopes).fold(
                 onSuccess = { entry ->
                     _uiState.update { current ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        val merged = (current.remoteBackups + entry)
-                            .distinctBy { it.fileName }
-                            .sortedByDescending { it.lastModifiedEpochMs }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (!current.config.sameRemote(config)) return@update current
                         val sorted = (listOf(entry) + current.remoteBackups)
                             .distinctBy { it.fileName }
@@ -402,25 +251,6 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
                         } else {
                             sorted
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         current.copy(
                             remoteBackups = merged,
                             statusMessage = localizedString(R.string.w16a_wd_vm_uploaded_fmt, "云端备份完成：${entry.fileName}（${formatBackupSize(entry.sizeBytes)}）", entry.fileName, formatBackupSize(entry.sizeBytes)),
@@ -468,51 +298,10 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
     }
 
     fun restoreRemoteBackup(entry: WebDavBackupEntry) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val config = _uiState.value.config
-        val scopes = _uiState.value.selectedScopes
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val state = _uiState.value
         if (entry !in state.remoteBackups) return
         val config = state.config
         val scopes = state.selectedScopes
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         runAction(localizedString(R.string.w16a_wd_vm_rest_name_fmt, "正在恢复 ${entry.fileName}…", entry.fileName)) {
             service.restoreEntry(config, entry, scopes).fold(
                 onSuccess = { report ->
@@ -537,97 +326,16 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
     }
 
     fun deleteRemoteBackup(entry: WebDavBackupEntry) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val config = _uiState.value.config
-=======
         val state = _uiState.value
         if (entry !in state.remoteBackups) return
         val config = state.config
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        val state = _uiState.value
-        if (entry !in state.remoteBackups) return
-        val config = state.config
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val state = _uiState.value
-        if (entry !in state.remoteBackups) return
-        val config = state.config
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val state = _uiState.value
-        if (entry !in state.remoteBackups) return
-        val config = state.config
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val state = _uiState.value
-        if (entry !in state.remoteBackups) return
-        val config = state.config
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val state = _uiState.value
-        if (entry !in state.remoteBackups) return
-        val config = state.config
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val state = _uiState.value
-        if (entry !in state.remoteBackups) return
-        val config = state.config
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         runAction(localizedString(R.string.w16a_wd_vm_del_name_fmt, "正在删除 ${entry.fileName}…", entry.fileName)) {
             service.deleteBackup(config, entry).fold(
                 onSuccess = {
                     _uiState.update { current ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        current.copy(
-                            remoteBackups = current.remoteBackups.filterNot { it.fileName == entry.fileName },
-=======
                         if (!current.config.sameRemote(config)) return@update current
                         current.copy(
                             remoteBackups = current.remoteBackups - entry,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                        if (!current.config.sameRemote(config)) return@update current
-                        current.copy(
-                            remoteBackups = current.remoteBackups - entry,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        if (!current.config.sameRemote(config)) return@update current
-                        current.copy(
-                            remoteBackups = current.remoteBackups - entry,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        if (!current.config.sameRemote(config)) return@update current
-                        current.copy(
-                            remoteBackups = current.remoteBackups - entry,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        if (!current.config.sameRemote(config)) return@update current
-                        current.copy(
-                            remoteBackups = current.remoteBackups - entry,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        if (!current.config.sameRemote(config)) return@update current
-                        current.copy(
-                            remoteBackups = current.remoteBackups - entry,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        if (!current.config.sameRemote(config)) return@update current
-                        current.copy(
-                            remoteBackups = current.remoteBackups - entry,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             statusMessage = localizedString(R.string.w16a_wd_vm_deleted_fmt, "已删除云端备份：${entry.fileName}", entry.fileName),
                             restoreRequiresRestart = false,
                         )
@@ -647,34 +355,7 @@ class WebDavBackupViewModel(application: Application) : AndroidViewModel(applica
     }
 
     private fun runAction(loadingMessage: String, action: suspend () -> Unit) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         if (_uiState.value.isBusy) return
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        if (_uiState.value.isBusy) return
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        if (_uiState.value.isBusy) return
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        if (_uiState.value.isBusy) return
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        if (_uiState.value.isBusy) return
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        if (_uiState.value.isBusy) return
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (_uiState.value.isBusy) return
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         viewModelScope.launch {
             _uiState.update {
                 it.copy(

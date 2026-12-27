@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,15 +31,7 @@ internal fun DanmakuSettingsPanelFrame(
     content: @Composable () -> Unit,
 ) {
     val glassSurface = LocalPlayerGlassSettingsSurface.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val shape = RoundedCornerShape(12.dp)
-=======
     val shape = RoundedCornerShape(12.dp).withGlassCorners(glassSurface)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val shape = RoundedCornerShape(12.dp).withGlassCorners(glassSurface)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val backdrop = LocalDanmakuPanelBlurBackdrop.current
         ?.takeIf { LocalChromeBackdropRecordingAllowed.current }
     val blurModifier = if (backdrop != null) {

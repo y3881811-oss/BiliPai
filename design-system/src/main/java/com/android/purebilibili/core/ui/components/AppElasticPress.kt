@@ -12,13 +12,6 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
@@ -27,23 +20,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.compositionLocalOf
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.Alignment
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.Alignment
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import android.os.Build
@@ -67,31 +49,6 @@ import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-import kotlinx.coroutines.Job
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -99,19 +56,10 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 
 private object ElasticPressMarker : Modifier.Element
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 弹性按压/拖拽激活态使用的默认 zIndex，高于同级静止控件（0f）。 */
 const val APP_ELASTIC_ACTIVE_Z_INDEX = 1f
 
@@ -185,10 +133,6 @@ fun AppElasticElevationHost(
     }
 }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** A moving capsule can suppress duplicate deformation on its child click targets. */
 val LocalElasticPressEnabled = compositionLocalOf { true }
 
@@ -204,14 +148,7 @@ class AppElasticPressState internal constructor(
     internal val position = Animatable(Offset.Zero, Offset.VectorConverter, Offset.VisibilityThreshold)
     internal var startPosition by mutableStateOf(Offset.Zero)
     internal var gestureSize = Size.Zero
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     internal var isElevated by mutableStateOf(false)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    internal var isElevated by mutableStateOf(false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val highlight = AppPressHighlight()
 
     /** Call inside a glass renderer's surface layer so lighting shares its transform. */
@@ -303,30 +240,7 @@ fun Modifier.appElasticPress(
     highlightShape: Shape = RoundedCornerShape(50),
     /** 大面积弹窗可只保留形变；控件自身仍使用局部光照。 */
     highlightEnabled: Boolean = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     immediatePress: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    immediatePress: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    immediatePress: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    immediatePress: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    immediatePress: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    immediatePress: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** Only true while a caller-owned gesture has consumed the movement. */
     allowConsumedDrag: () -> Boolean = { false },
     /** 退出接管几何时冻结当前反馈，避免再叠加一次松手回弹。 */
@@ -339,34 +253,12 @@ fun Modifier.appElasticPress(
         ) return@composed this
         val elasticState = state ?: rememberAppElasticPressState(visualSize)
         val effectiveDragEnabled = dragEnabled && LocalAppThemeConfig.current.globalDragFeedbackEnabled
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         val elevationScope = LocalAppElasticElevationScope.current
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val elevationScope = LocalAppElasticElevationScope.current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val press = elasticState.press
         val position = elasticState.position
         val scope = rememberCoroutineScope()
         var pressJob by remember { mutableStateOf<Job?>(null) }
         var positionJob by remember { mutableStateOf<Job?>(null) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-        fun release() {
-            pressJob?.cancel()
-            positionJob?.cancel()
-            if (freezeFeedback()) return
-            pressJob = scope.launch {
-                press.animateTo(0f, appPressHighlightPressSpec())
-            }
-            positionJob = scope.launch {
-                position.animateTo(elasticState.startPosition, appPressHighlightPositionSpec())
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var releaseJob by remember { mutableStateOf<Job?>(null) }
         val scopeEntered = remember { BooleanArray(1) }
 
@@ -403,83 +295,25 @@ fun Modifier.appElasticPress(
                     }
                 }
                 setElevated(false)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
 
         this
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .pointerInput(elasticState, effectiveDragEnabled) {
-=======
-            .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .appElasticDeferredZIndex {
                 if (elasticState.isElevated) APP_ELASTIC_ACTIVE_Z_INDEX else 0f
             }
             .pointerInput(elasticState, effectiveDragEnabled, immediatePress) {
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // Pointer-down starts feedback; Final-pass observation gives native business
                 // gestures first refusal. Multi-touch cancels feedback instead of changing fingers.
                 awaitEachGesture {
                     val down = awaitFirstDown(false, PointerEventPass.Initial)
                     if (freezeFeedback()) return@awaitEachGesture
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    pressJob?.cancel()
-                    positionJob?.cancel()
-                    elasticState.gestureSize = Size(size.width.toFloat(), size.height.toFloat())
-                    elasticState.startPosition = down.position
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    pressJob = scope.launch {
-                        press.animateTo(1f, appPressHighlightPressSpec())
-                    }
-                    positionJob = scope.launch { position.snapTo(down.position) }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     releaseJob?.cancel()
                     pressJob?.cancel()
                     positionJob?.cancel()
                     setElevated(true)
                     elasticState.gestureSize = Size(size.width.toFloat(), size.height.toFloat())
                     elasticState.startPosition = down.position
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     // 快速抬手可能早于弹簧首帧，先让触点可见，再继续原有形变。
                     val start = if (immediatePress) CoroutineStart.UNDISPATCHED else CoroutineStart.DEFAULT
                     pressJob = scope.launch(start = start) {
@@ -489,22 +323,6 @@ fun Modifier.appElasticPress(
                     positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
                         position.snapTo(down.position)
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val pointerId = down.id
                     try {
                         while (true) {
@@ -517,43 +335,9 @@ fun Modifier.appElasticPress(
                                 if (change.isConsumed && !allowConsumedDrag()) break
                                 if (effectiveDragEnabled) {
                                     positionJob?.cancel()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    positionJob = scope.launch { position.snapTo(change.position) }
-=======
                                     positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
                                         position.snapTo(change.position)
                                     }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                                        position.snapTo(change.position)
-                                    }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                                        position.snapTo(change.position)
-                                    }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                                        position.snapTo(change.position)
-                                    }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                                        position.snapTo(change.position)
-                                    }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                    positionJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                                        position.snapTo(change.position)
-                                    }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 }
                             }
                         }

@@ -2,13 +2,6 @@ package com.android.purebilibili.feature.video.danmaku
 
 import android.graphics.Matrix
 import android.graphics.Path
-<<<<<<< HEAD
-<<<<<<< HEAD
-import android.graphics.RectF
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.core.graphics.PathParser
 import com.android.purebilibili.danmaku.engine.DanmakuMaskFrame
 import com.caverock.androidsvg.SVG
@@ -230,33 +223,12 @@ internal object WebMaskParser {
             if (combined.isEmpty) combined.set(element)
             else if (!combined.op(element, Path.Op.UNION)) return null
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        // B 站 .webmask SVG 按 Web CSS mask-image 语义生成：实心黑底=显示弹幕，镂空=人物遮挡区。
-        // 引擎使用 PorterDuff.Mode.DST_OUT（实心=挖空弹幕），需用有效画面外接框减去 SVG 路径还原人物遮挡区。
-        val maskBounds = RectF()
-        @Suppress("DEPRECATION")
-        combined.computeBounds(maskBounds, true)
-        val left = maskBounds.left.coerceIn(0f, geometry.width.toFloat())
-        val top = maskBounds.top.coerceIn(0f, geometry.height.toFloat())
-        val right = maskBounds.right.coerceIn(left, geometry.width.toFloat())
-        val bottom = maskBounds.bottom.coerceIn(top, geometry.height.toFloat())
-        if (right <= left || bottom <= top) return null
-        val viewportRectPath = Path().apply {
-            addRect(left, top, right, bottom, Path.Direction.CW)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (combined.isEmpty) return null
         // B 站 .webmask SVG 按 Web CSS mask-image 语义生成：实心黑底=显示弹幕，镂空=人物遮挡区。
         // 引擎使用 PorterDuff.Mode.DST_OUT（实心=挖空弹幕），需用完整画布减去 SVG 路径还原人物遮挡区，
         // 避免人物完全贴边时 computeBounds 收缩漏掉边缘遮挡区。
         val viewportRectPath = Path().apply {
             addRect(0f, 0f, geometry.width.toFloat(), geometry.height.toFloat(), Path.Direction.CW)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         val occlusionPath = Path()
         if (!occlusionPath.op(viewportRectPath, combined, Path.Op.DIFFERENCE) || occlusionPath.isEmpty) {

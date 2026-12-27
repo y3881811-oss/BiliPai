@@ -35,31 +35,6 @@ class PortraitCollectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun seasonEpisodes_areNotInjectedIntoPortraitRecommendations() {
-        val info = ViewInfo(
-            bvid = "BV_EP1",
-            aid = 11L,
-            cid = 100L,
-            title = "EP1",
-            ugc_season = UgcSeason(
-                id = 9L,
-                title = "Season",
-                cover = "https://cover",
-                sections = listOf(
-                    UgcSection(
-                        episodes = listOf(
-                            UgcEpisode(bvid = "BV_EP1", cid = 100L, title = "一"),
-                            UgcEpisode(bvid = "BV_EP2", cid = 200L, title = "二"),
-                            UgcEpisode(bvid = "BV_EP3", cid = 300L, title = "三")
-                        )
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun seasonEpisodes_areInjectedBidirectionallyAroundCurrentEpisode() {
         val season = UgcSeason(
             id = 9L,
@@ -71,29 +46,10 @@ class PortraitCollectionPolicyTest {
                         UgcEpisode(bvid = "BV_EP1", cid = 100L, title = "一"),
                         UgcEpisode(bvid = "BV_EP2", cid = 200L, title = "二"),
                         UgcEpisode(bvid = "BV_EP3", cid = 300L, title = "三")
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 )
             )
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-        val followUps = resolvePortraitCollectionFollowUps(info)
-
-        assertTrue(followUps.isEmpty())
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val info = ViewInfo(
             bvid = "BV_EP2",
             aid = 12L,
@@ -289,13 +245,6 @@ class PortraitCollectionPolicyTest {
                 resolvePortraitPagePlaybackIdentity(it)?.let { id -> "${id.bvid}#${id.cid}" }
             }
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

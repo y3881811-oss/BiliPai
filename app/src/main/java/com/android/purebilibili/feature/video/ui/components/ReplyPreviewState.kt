@@ -147,31 +147,7 @@ internal fun rememberReplyPreviewState(
     }
     val projectedSeed = item.replies.orEmpty()
     val displayReplies = if (enabled && replies.size > projectedSeed.size) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val rules by ContentFilterRules.current.collectAsStateWithLifecycle()
-=======
         val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val rules by ContentFilterRules.commentSnapshots.collectAsStateWithLifecycle(initialValue = null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 原有预览已由页面投影，补拉的回复按当前规则处理后才进入展示列表。
         val snapshot = rules
         val root = remember(item, replies) { item.copy(replies = replies) }
@@ -186,22 +162,7 @@ internal fun rememberReplyPreviewState(
                         upMid = upMid,
                         currentMid = account.mid ?: 0L,
                         foldDetectedReplies = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                         foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        foldAiReplies = snapshot.aiReplyDisplayMode == com.android.purebilibili.core.store.AiReplyDisplayMode.FOLD,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         recordHits = true,
                     )
                     replies.mapNotNull { reply ->

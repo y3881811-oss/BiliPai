@@ -23,30 +23,7 @@ import com.android.purebilibili.danmaku.engine.shouldForceDanmakuRefreshSwitch
 import com.android.purebilibili.danmaku.engine.stabilizeVideoFrameRateHz
 import com.android.purebilibili.feature.video.danmaku.rememberDanmakuRefreshPreference
 import com.android.purebilibili.feature.video.danmaku.rememberEffectiveUserDisplayModeId
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.video.danmaku.rememberPlaybackDisplayMode
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.danmaku.resolveDanmakuTargetFrameRateHz
 
 /**
@@ -61,28 +38,6 @@ internal fun VideoSurfaceFrameRateEffect(
 ) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || surfaceView == null || !active) return
     val host = surfaceView
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val refreshPreference = rememberDanmakuRefreshPreference()
-    val effectiveUserLock = rememberEffectiveUserDisplayModeId()
-    val thermalTier by DeviceThermalBudgetState.tierFlow.collectAsStateWithLifecycle()
-
-    DisposableEffect(player, host, refreshPreference, effectiveUserLock, thermalTier) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val refreshPreference = rememberDanmakuRefreshPreference() ?: return
     val displayMode = rememberPlaybackDisplayMode(host)
     val sustainedJank = refreshPreference == com.android.purebilibili.danmaku.engine.DanmakuRefreshPreference.AUTO &&
@@ -91,22 +46,6 @@ internal fun VideoSurfaceFrameRateEffect(
     val thermalTier by DeviceThermalBudgetState.tierFlow.collectAsStateWithLifecycle()
 
     DisposableEffect(player, host, refreshPreference, effectiveUserLock, thermalTier, displayMode, sustainedJank) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val holder = host.holder
         var appliedRate: Float? = null
         var appliedCompatibility = -1
@@ -123,30 +62,7 @@ internal fun VideoSurfaceFrameRateEffect(
                 thermalTier = thermalTier,
                 pinnedDisplayRefreshRateHz = pinnedRefreshRateHz,
                 preference = refreshPreference,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 sustainedJank = sustainedJank,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                sustainedJank = sustainedJank,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                sustainedJank = sustainedJank,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                sustainedJank = sustainedJank,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                sustainedJank = sustainedJank,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                sustainedJank = sustainedJank,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
             val compatibility = processedSurfaceFrameRateCompatibility(
                 rate = rate,

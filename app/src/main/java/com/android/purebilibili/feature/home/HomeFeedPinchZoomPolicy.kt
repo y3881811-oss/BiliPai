@@ -1,17 +1,6 @@
 package com.android.purebilibili.feature.home
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import android.os.Build
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import android.os.Build
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import android.os.Build
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -32,18 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.runtime.DisposableEffect
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -52,19 +30,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.geometry.isSpecified
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
@@ -77,13 +42,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.android.purebilibili.core.theme.AppUiStyle
@@ -92,17 +50,6 @@ import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.AppSurfaceTokens
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.blur.LocalAppGlassContainer
-import com.android.purebilibili.core.ui.components.AppSurface
-import com.android.purebilibili.core.ui.components.AppText
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.LocalSystemReduceMotion
 import com.android.purebilibili.core.ui.blur.LocalAppGlassContainer
 import com.android.purebilibili.core.ui.components.AppSurface
@@ -111,13 +58,6 @@ import com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced
 import com.android.purebilibili.core.ui.transition.BlurRenderEffectCache
 import com.android.purebilibili.core.ui.transition.NavigationBlurBlendRegistry
 import com.android.purebilibili.core.ui.transition.NavigationBlurBlendReleaseHandle
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.home.components.LocalLiquidGlassRenderConfig
 import com.android.purebilibili.feature.home.components.biliPaiFloatingDockShell
 import com.android.purebilibili.feature.home.components.refreshOverlayGlassEnabled
@@ -139,18 +79,6 @@ internal const val PINCH_ACTIVATION_THRESHOLD = 0.05f
 
 /** 手势结束后视口/中心点弹性归位的弹簧曲线（略欠阻尼，保留一点物理回弹感）。 */
 private val PINCH_SETTLE_SPRING = spring<Float>(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    dampingRatio = 0.72f,
-    stiffness = Spring.StiffnessMedium,
-)
-
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     dampingRatio = 0.76f,
     stiffness = Spring.StiffnessMedium,
 )
@@ -317,13 +245,6 @@ private class PinchZoomTransitionLayers(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 根据屏幕尺寸档位与内容宽度解析双指捏合允许调节的网格列数上下限。
  */
@@ -403,21 +324,6 @@ internal fun calculatePinchVisualScale(
 }
 
 /**
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
- * 首页/网格双指缩放调整列数修饰符（流体过渡动画版）。
- *
- * 特性：
- * 1. 单指操作 (上下滚动、水平划切 Tab、点击卡片) 100% 放行，零干扰；
- * 2. 连续物理微缩放：手势操作中整个网格跟随双指距离实时缩放（Direct Manipulation），在 GPU 硬件图层中呈现 120Hz 视口流动感；
- * 3. 跨档平滑换接：越过阈值跨越列数瞬间，触发刻度震动，缩放比例通过 Spring 弹簧曲线快速归位，与卡片重排布局无缝交接；
- * 4. 抬手弹性回正：手指离屏瞬间，视口由弹簧物理惯性弹性吸附回正（1.0f），无任何突兀跳变。
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 首页/网格双指缩放调整列数修饰符（无缝双缓冲快照 + 光学模糊脉冲版）。
  *
  * 特性：
@@ -425,13 +331,6 @@ internal fun calculatePinchVisualScale(
  * 2. 平时零离屏层与零 RenderEffect 开销；手势激活后启用双缓冲硬件图层实时 120Hz 跟随；
  * 3. 跨档瞬间零阻塞交换旧网格快照，旧层顺势缩放失焦淡出、新层带聚焦模糊脉冲弹簧落位；
  * 4. 低版本系统、低模糊预算与减少动态效果自动降级；空闲与退后台即时归还离屏图层。
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 @Composable
 internal fun Modifier.homeFeedPinchZoom(
@@ -447,34 +346,6 @@ internal fun Modifier.homeFeedPinchZoom(
     val boundsState = rememberUpdatedState(bounds)
     val onColumnsChangeState = rememberUpdatedState(onColumnsChange)
     val onGestureEndState = rememberUpdatedState(onGestureEnd)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    // 仅在 graphicsLayer 阶段读取，拖拽期间直接赋值避免每帧新建协程；
-    // 换档补偿与松手回弹各自持有 Job，二次捏合时立即打断避免动画竞争。
-    var liveScale by remember { mutableFloatStateOf(1.0f) }
-    var stepKickScale by remember { mutableFloatStateOf(1.0f) }
-    var centroidX by remember { mutableFloatStateOf(0.5f) }
-    var centroidY by remember { mutableFloatStateOf(0.5f) }
-    var settleJob by remember { mutableStateOf<Job?>(null) }
-    var stepKickJob by remember { mutableStateOf<Job?>(null) }
-    val coroutineScope = rememberCoroutineScope()
-
-    return this
-        .graphicsLayer {
-            val effectiveScale = (liveScale * stepKickScale).coerceIn(0.75f, 1.35f)
-            scaleX = effectiveScale
-            scaleY = effectiveScale
-            transformOrigin = TransformOrigin(
-                pivotFractionX = centroidX,
-                pivotFractionY = centroidY,
-            )
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val reduceMotionState = rememberUpdatedState(LocalSystemReduceMotion.current)
     val blurAllowedState = rememberUpdatedState(
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
@@ -584,13 +455,6 @@ internal fun Modifier.homeFeedPinchZoom(
                     }
                 }
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         .pointerInput(enabled) {
             awaitEachGesture {
@@ -607,31 +471,12 @@ internal fun Modifier.homeFeedPinchZoom(
                         val zoomChange = event.calculateZoom()
                         cumulativeZoom *= zoomChange
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        // 检查是否越过轻微抖动门槛
-                        if (!isPinchActive && abs(cumulativeZoom - 1.0f) > PINCH_ACTIVATION_THRESHOLD) {
-                            isPinchActive = true
-                            committedColumns = currentColumnsState.value
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (!isPinchActive && abs(cumulativeZoom - 1.0f) > PINCH_ACTIVATION_THRESHOLD) {
                             isPinchActive = true
                             pinchActive = true
                             settling = false
                             committedColumns = currentColumnsState.value
                             settleToken += 1L
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             settleJob?.cancel()
                             settleJob = null
                             val initialCentroid = event.calculateCentroid(useCurrent = true)
@@ -642,16 +487,6 @@ internal fun Modifier.homeFeedPinchZoom(
                         }
 
                         if (isPinchActive) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            // 消费所有多指事件，阻止子级 LazyGrid 或外层 Pager 接收到滑动/点击
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             event.changes.forEach { it.consume() }
 
                             val visualScale = calculatePinchVisualScale(
@@ -660,41 +495,16 @@ internal fun Modifier.homeFeedPinchZoom(
                                 bounds = boundsState.value,
                             )
                             liveScale = visualScale
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             anticipationBlurDp = resolvePinchAnticipationBlurDp(
                                 cumulativeZoom = cumulativeZoom,
                                 currentColumns = committedColumns,
                                 bounds = boundsState.value,
                                 blurAllowed = blurAllowedState.value,
                             )
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val centroid = event.calculateCentroid(useCurrent = true)
                             if (centroid.isSpecified && size.width > 0 && size.height > 0) {
                                 val targetX = (centroid.x / size.width).coerceIn(0f, 1f)
                                 val targetY = (centroid.y / size.height).coerceIn(0f, 1f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                // 低通平滑双指中心，避免手指微漂导致网格画面晃动
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 centroidX += (targetX - centroidX) * 0.25f
                                 centroidY += (targetY - centroidY) * 0.25f
                             }
@@ -708,30 +518,6 @@ internal fun Modifier.homeFeedPinchZoom(
 
                             if (nextColumns != committedColumns) {
                                 val expandedCards = nextColumns < committedColumns
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                committedColumns = nextColumns
-                                onColumnsChangeState.value(nextColumns)
-                                // 换档后以轻微反向缩放补偿卡片尺寸突变，再通过弹簧平滑归 1.0
-                                liveScale = 1.0f
-                                stepKickJob?.cancel()
-                                stepKickJob = coroutineScope.launch {
-                                    val kickStart = if (expandedCards) 0.92f else 1.08f
-                                    stepKickScale = kickStart
-                                    Animatable(kickStart).animateTo(
-                                        targetValue = 1.0f,
-                                        animationSpec = spring(
-                                            dampingRatio = 0.78f,
-                                            stiffness = Spring.StiffnessMedium,
-                                        ),
-                                    ) {
-                                        stepKickScale = value
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 val currentFrameScale = if (crossfadeActive) {
                                     val activeFrame = resolvePinchCrossfadeFrame(
                                         progress = crossfadeProgress,
@@ -787,53 +573,16 @@ internal fun Modifier.homeFeedPinchZoom(
                                                 }
                                             }
                                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 }
                             }
                         }
                     } else if (isPinchActive) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        // 当处于双指缩放中途某一指先抬起时，继续消费剩余手指事件，
-                        // 直至全部手指完全离开屏幕，防止单指残留导致列表剧烈滑动
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         event.changes.forEach { it.consume() }
                     }
                 } while (event.changes.any { it.pressed })
 
                 if (isPinchActive) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    onGestureEndState.value(committedColumns)
-                    // 手指完全离屏：单次进度弹簧并行归位缩放与锚点，避免视觉突跳
-                    settleJob?.cancel()
-                    val startScale = liveScale
-                    val startCx = centroidX
-                    val startCy = centroidY
-                    settleJob = coroutineScope.launch {
-                        Animatable(0f).animateTo(1f, PINCH_SETTLE_SPRING) {
-                            liveScale = startScale + (1.0f - startScale) * value
-                            centroidX = startCx + (0.5f - startCx) * value
-                            centroidY = startCy + (0.5f - startCy) * value
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     pinchActive = false
                     onGestureEndState.value(committedColumns)
                     settleToken += 1L
@@ -865,13 +614,6 @@ internal fun Modifier.homeFeedPinchZoom(
                                     layers.releaseAll()
                                 }
                             }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }

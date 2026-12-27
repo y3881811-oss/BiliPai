@@ -22,49 +22,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.android.purebilibili.feature.settings.warmSettingsSearchCatalog
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -124,22 +85,12 @@ fun SettingsSearchScreen(
         bottomBarLabelMode = 0,
         isTablet = windowSizeClass.isTablet,
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val contentBottomPadding = maxOf(bottomInset, LocalBottomBarContentPadding.current)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val liveContentBottomPadding = maxOf(bottomInset, LocalBottomBarContentPadding.current)
     val contentBottomPadding = com.android.purebilibili.core.ui.rememberStickyBottomBarContentPadding(
         autoHideEnabled = true,
         liveBottomPadding = liveContentBottomPadding,
         isBottomBarVisible = bottomBarVisible,
     )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val pinGlassSearch = useSettingsSearchContentBackdrop()
     val searchHeader: @Composable (Backdrop?) -> Unit = { backdrop ->
@@ -177,67 +128,7 @@ fun SettingsSearchScreen(
         val foldableUnfoldEffectSupported = com.android.purebilibili.core.ui.foldable.rememberFoldableUnfoldEffectSupported(
             adaptiveInfo = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val context = LocalContext.current
-        val localeSignature = LocalConfiguration.current.locales.toLanguageTags()
-        val localizedAliasesBySettingId = remember(context, localeSignature) {
-            buildMap<String, List<String>> {
-                com.android.purebilibili.feature.settings.settingsSearchEntryIds.forEach { settingId ->
-                    val terms = buildList {
-                        com.android.purebilibili.feature.settings.settingsSearchResultTitleResource(settingId)
-                            ?.let { add(context.getString(it)) }
-                        com.android.purebilibili.feature.settings.settingsSearchResultSummaryResource(settingId)
-                            ?.let { add(context.getString(it)) }
-                        com.android.purebilibili.feature.settings.settingItemTitleOrNull(settingId, context)
-                            ?.let { add(it) }
-                    }.distinct()
-                    if (terms.isNotEmpty()) put(settingId, terms)
-                }
-            }
-        }
-        LaunchedEffect(localeSignature, foldableUnfoldEffectSupported, localizedAliasesBySettingId) {
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                com.android.purebilibili.feature.settings.warmSettingsSearchCatalog(
-                    includeFoldableUnfoldSettings = foldableUnfoldEffectSupported,
-                    localizedAliasesBySettingId = localizedAliasesBySettingId,
-                )
-            }
-        }
-        val searchResults = remember(searchQuery, foldableUnfoldEffectSupported, localizedAliasesBySettingId) {
-            resolveSettingsSearchResults(
-                query = searchQuery,
-                maxResults = Int.MAX_VALUE,
-                includeFoldableUnfoldSettings = foldableUnfoldEffectSupported,
-                localizedAliasesBySettingId = localizedAliasesBySettingId,
-            )
-        }
-=======
         val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val searchResults = rememberSettingsSearchResults(searchQuery, foldableUnfoldEffectSupported)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         AppLazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
@@ -249,35 +140,7 @@ fun SettingsSearchScreen(
         ) {
             when {
                 searchQuery.isBlank() -> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    item(key = "hidden_gems") {
-=======
                     item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    item(key = "hidden_gems", contentType = "hidden_gems") {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 com.android.purebilibili.feature.settings.SettingsHiddenGemsSpotlightCard(
@@ -289,35 +152,7 @@ fun SettingsSearchScreen(
                             }
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    item(key = "quick_topics") {
-=======
                     item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    item(key = "quick_topics", contentType = "quick_topics") {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 SettingsSearchQuickTopicsSection(
@@ -329,35 +164,7 @@ fun SettingsSearchScreen(
                             }
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    item(key = "history") {
-=======
                     item(key = "history", contentType = "history") {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    item(key = "history", contentType = "history") {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    item(key = "history", contentType = "history") {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    item(key = "history", contentType = "history") {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    item(key = "history", contentType = "history") {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    item(key = "history", contentType = "history") {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    item(key = "history", contentType = "history") {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         EntranceGroup(startWhen = rootEntranceStartWhen) {
                             SettingsRootCategoryEntranceSection {
                                 SettingsSearchHistorySection(
@@ -373,50 +180,10 @@ fun SettingsSearchScreen(
                         }
                     }
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                searchResults.isEmpty() -> item(key = "empty") {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 searchResults == null -> item(key = "searching", contentType = "searching") {
                     DelayedSearchProgress()
                 }
                 searchResults.isEmpty() -> item(key = "empty", contentType = "empty") {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     SettingsSearchEmptyState(
                         onClearQuery = { searchInput.clearText() },
                         modifier = Modifier.fillMaxWidth(),
@@ -435,31 +202,9 @@ fun SettingsSearchScreen(
                         onClick = {
                             viewModel.recordSearchQuery(searchQuery)
                             keyboard?.hide()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            if (result.settingId == PROCESS_MEMORY_SETTING_ID) {
-=======
                             if (result.settingId == PROCESS_MEMORY_SETTING_ID ||
                                 result.settingId == com.android.purebilibili.feature.settings.SETTINGS_ASSISTANT_SETTING_ID
                             ) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            if (result.settingId == PROCESS_MEMORY_SETTING_ID ||
-                                result.settingId == com.android.purebilibili.feature.settings.SETTINGS_ASSISTANT_SETTING_ID
-                            ) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            if (result.settingId == PROCESS_MEMORY_SETTING_ID ||
-                                result.settingId == com.android.purebilibili.feature.settings.SETTINGS_ASSISTANT_SETTING_ID
-                            ) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            if (result.settingId == PROCESS_MEMORY_SETTING_ID ||
-                                result.settingId == com.android.purebilibili.feature.settings.SETTINGS_ASSISTANT_SETTING_ID
-                            ) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 SettingsSearchFocusController.clear()
                             } else {
                                 SettingsSearchFocusController.submit(
@@ -478,26 +223,6 @@ fun SettingsSearchScreen(
         }
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun DelayedSearchProgress() {
@@ -516,33 +241,11 @@ private fun DelayedSearchProgress() {
 }
 
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-private fun rememberSettingsSearchResults(query: String, foldable: Boolean): List<SettingsSearchResult>? {
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun rememberSettingsSearchResults(
     query: String,
     foldable: Boolean,
     maxResults: Int = Int.MAX_VALUE,
 ): List<SettingsSearchResult>? {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales.toLanguageTags()
     val aliases = remember(context, locale, foldable) {
@@ -558,35 +261,10 @@ internal fun rememberSettingsSearchResults(
     val terms = aliases.value ?: return null
     if (query.isBlank()) return emptyList()
     // 新查询开始时不保留上一条可点击的搜索结果。
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val results = remember(query, aliases) { mutableStateOf<List<SettingsSearchResult>?>(null) }
-    LaunchedEffect(results) {
-        results.value = withContext(Dispatchers.Default) {
-            resolveSettingsSearchResults(query, Int.MAX_VALUE, foldable, terms)
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val results = remember(query, aliases, maxResults) { mutableStateOf<List<SettingsSearchResult>?>(null) }
     LaunchedEffect(results) {
         results.value = withContext(Dispatchers.Default) {
             resolveSettingsSearchResults(query, maxResults, foldable, terms)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     return results.value
@@ -606,22 +284,3 @@ private fun buildSettingsAliases(context: android.content.Context): Map<String, 
             if (terms.isNotEmpty()) put(settingId, terms)
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

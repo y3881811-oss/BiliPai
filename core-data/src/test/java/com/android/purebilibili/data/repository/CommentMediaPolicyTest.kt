@@ -90,11 +90,6 @@ class CommentMediaPolicyTest {
         assertEquals(3, resolveCommentPictureGridColumns(5))
         assertEquals(3, resolveCommentPictureGridColumns(COMMENT_PICTURE_MAX_COUNT))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `top right icon url respects setting toggle and normalizes scheme`() {
@@ -115,8 +110,4 @@ class CommentMediaPolicyTest {
             resolveCommentPictureTopRightIconUrl(ReplyPicture(topRightIcon = "  "), showBadge = true),
         )
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

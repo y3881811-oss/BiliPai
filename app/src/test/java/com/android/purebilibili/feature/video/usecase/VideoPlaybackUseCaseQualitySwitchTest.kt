@@ -495,30 +495,7 @@ class VideoPlaybackUseCaseQualitySwitchTest {
             result?.availableAudioQualities?.map { it.preferenceId }
         )
         assertEquals(hiResAudio, result?.cachedDash?.flac?.audio)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(setOf(30280, AUDIO_QUALITY_HI_RES), result?.cachedDashAudios?.map { it.id }?.toSet())
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -563,30 +540,7 @@ class VideoPlaybackUseCaseQualitySwitchTest {
         )
 
         assertEquals(standardAudio.getValidUrl(), result?.audioUrl)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         assertEquals(listOf(standardAudio), result?.cachedDashAudios)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(listOf(standardAudio), result?.cachedDashAudios)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(listOf(30280), result?.adaptiveDashSource?.audioTracks?.map { it.id })
         assertEquals(30280, result?.selectedAudioQuality)
         assertEquals(AudioFallbackReason.REQUESTED_UNAVAILABLE, result?.audioFallbackReason)

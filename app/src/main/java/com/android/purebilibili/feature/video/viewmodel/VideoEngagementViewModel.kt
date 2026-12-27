@@ -13,12 +13,9 @@ import com.android.purebilibili.feature.video.ui.feedback.canSubmitVideoFollowAc
 import com.android.purebilibili.feature.video.ui.feedback.canSubmitVideoTripleAction
 import com.android.purebilibili.feature.video.usecase.TripleActionResult
 import com.android.purebilibili.feature.video.usecase.VideoInteractionUseCase
-<<<<<<< HEAD
-=======
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableSet
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -36,12 +33,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 
-<<<<<<< HEAD
-private class VideoEngagementAccountScope(private val value: Any) {
-=======
 @androidx.compose.runtime.Immutable
 class VideoEngagementAccountScope internal constructor(private val value: Any) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun matches(session: Any): Boolean = value == session
     override fun equals(other: Any?): Boolean = other is VideoEngagementAccountScope && value == other.value
     override fun hashCode(): Int = value.hashCode()
@@ -50,11 +43,7 @@ class VideoEngagementAccountScope internal constructor(private val value: Any) {
 
 internal fun videoEngagementAccountScope(
     session: Any = com.android.purebilibili.data.repository.ActionRepository.interactionSession(),
-<<<<<<< HEAD
-): Any = VideoEngagementAccountScope(session)
-=======
 ): VideoEngagementAccountScope = VideoEngagementAccountScope(session)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun matchesVideoEngagementAccount(
     marker: Any,
@@ -101,10 +90,7 @@ internal fun VideoEngagementUiState.authoritativeSnapshot(): VideoEngagementAuth
 
 enum class VideoActionIndicator { DISLIKE, SHARE, COIN }
 
-<<<<<<< HEAD
-=======
 @androidx.compose.runtime.Immutable
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class VideoEngagementUiState(
     val subject: VideoSubjectSnapshot? = null,
     val isLoggedIn: Boolean = false,
@@ -115,11 +101,7 @@ data class VideoEngagementUiState(
     val likeStatusKnown: Boolean = false,
     val followStatusKnown: Boolean = false,
     val relationshipStatusKnown: Boolean = false,
-<<<<<<< HEAD
-    val accountSession: Any = videoEngagementAccountScope(),
-=======
     val accountSession: VideoEngagementAccountScope = videoEngagementAccountScope(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isFollowSubmitting: Boolean = false,
     val isTripleSubmitting: Boolean = false,
     val isDisliked: Boolean = false,
@@ -129,11 +111,7 @@ data class VideoEngagementUiState(
     val favoriteCount: Int = 0,
     val isInWatchLater: Boolean = false,
     val isRepost: Boolean = false,
-<<<<<<< HEAD
-    val followingMids: Set<Long> = emptySet(),
-=======
     val followingMids: ImmutableSet<Long> = persistentSetOf(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val userCoinBalance: Double? = null,
     val coinDialogVisible: Boolean = false,
     val likeBurstVisible: Boolean = false,
@@ -334,11 +312,7 @@ class VideoEngagementViewModel(
             favoriteCount = seed.favoriteCount,
             isInWatchLater = seed.isInWatchLater,
             isRepost = seed.isRepost,
-<<<<<<< HEAD
-            followingMids = seed.followingMids
-=======
             followingMids = seed.followingMids.toImmutableSet()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         handoffSnapshots[subject.bvid to subject.aid]?.let { applyAuthoritativeSnapshot(it) }
     }
@@ -367,11 +341,7 @@ class VideoEngagementViewModel(
                 isInWatchLater = if (VideoEngagementField.WATCH_LATER in locallyModifiedFields) current.isInWatchLater else seed.isInWatchLater,
                 isRepost = seed.isRepost,
                 followingMids = if (VideoEngagementField.FOLLOWING_MIDS in locallyModifiedFields ||
-<<<<<<< HEAD
-                    (current.followStatusKnown && !seed.followStatusKnown)) current.followingMids else seed.followingMids
-=======
                     (current.followStatusKnown && !seed.followStatusKnown)) current.followingMids else seed.followingMids.toImmutableSet()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -428,11 +398,7 @@ class VideoEngagementViewModel(
                 isFollowing = if (currentSameOwner) source.isFollowing else target.isFollowing,
                 followStatusKnown = if (currentSameOwner) source.followStatusKnown else target.followStatusKnown,
                 followingMids = if (currentSameOwner) {
-<<<<<<< HEAD
-                    (target.followingMids - owner.ownerMid) + if (source.isFollowing) setOf(owner.ownerMid) else emptySet()
-=======
                     ((target.followingMids - owner.ownerMid) + if (source.isFollowing) setOf(owner.ownerMid) else emptySet()).toImmutableSet()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 } else target.followingMids,
             )
         }
@@ -524,11 +490,7 @@ class VideoEngagementViewModel(
                             current.copy(
                                 isFollowing = following,
                                 followStatusKnown = true,
-<<<<<<< HEAD
-                                followingMids = if (following) current.followingMids + targetMid else current.followingMids - targetMid,
-=======
                                 followingMids = (if (following) current.followingMids + targetMid else current.followingMids - targetMid).toImmutableSet(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             )
                         }
                     }
@@ -554,19 +516,11 @@ class VideoEngagementViewModel(
                                 current.copy(
                                     isFollowing = if (isOwner) following else current.isFollowing,
                                     followStatusKnown = current.followStatusKnown || isOwner,
-<<<<<<< HEAD
-                                    followingMids = if (following) {
-                                        current.followingMids + targetMid
-                                    } else {
-                                        current.followingMids - targetMid
-                                    }
-=======
                                     followingMids = (if (following) {
                                         current.followingMids + targetMid
                                     } else {
                                         current.followingMids - targetMid
                                     }).toImmutableSet()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 )
                             }
                             if (following) _events.send(VideoEngagementEvent.OpenFollowGroups(targetMid))
@@ -645,27 +599,7 @@ class VideoEngagementViewModel(
                             )
                         }
                         onResult?.invoke(liked)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        val easterEggEnabled = appContext?.let(SettingsManager::isEasterEggEnabledSync) == true
-                        val message = when {
-                            liked && easterEggEnabled -> EasterEggs.getLikeMessage()
-                            liked -> w10bStr(com.android.purebilibili.R.string.w10b_liked, "已点赞")
-                            else -> w10bStr(com.android.purebilibili.R.string.w10b_unliked, "已取消点赞")
-                        }
-                        emitMessage(message, isLikeFeedback = true)
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-                        if (appContext?.let(SettingsManager::isLikeFeedbackBannerEnabledSync) != false) {
-=======
                         if (appContext?.let(SettingsManager::isLikeFeedbackBannerEnabledSync) == true) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        if (appContext?.let(SettingsManager::isLikeFeedbackBannerEnabledSync) == true) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val easterEggEnabled = appContext?.let(SettingsManager::isEasterEggEnabledSync) == true
                             val message = when {
                                 liked && easterEggEnabled -> EasterEggs.getLikeMessage()
@@ -674,16 +608,6 @@ class VideoEngagementViewModel(
                             }
                             emitMessage(message, isLikeFeedback = true)
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                     .onFailure {
                         it.rethrowCancellation()

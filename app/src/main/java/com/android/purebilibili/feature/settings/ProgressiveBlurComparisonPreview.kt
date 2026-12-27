@@ -29,30 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.layout.onVisibilityChanged
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.ui.layout.onVisibilityChanged
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.layout.onVisibilityChanged
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.layout.onVisibilityChanged
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.layout.onVisibilityChanged
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.layout.onVisibilityChanged
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -84,47 +61,10 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
     advancedSettings: LiquidGlassAdvancedSettings,
     modifier: Modifier = Modifier,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var open by rememberSaveable { mutableStateOf(false) }
-    val description = stringResource(R.string.preview_blur_compare_title)
-    AppIconButton(
-        onClick = { open = true },
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var comparisonVisible by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.preview_blur_compare_title)
     AppIconButton(
         onClick = { comparisonVisible = true },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = modifier
             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .semantics { contentDescription = description },
@@ -136,110 +76,22 @@ internal fun ProgressiveBlurComparisonPreviewEntry(
             modifier = Modifier.size(20.dp),
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (open) {
-        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { open = false })
-=======
     if (comparisonVisible) {
         ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    if (comparisonVisible) {
-        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    if (comparisonVisible) {
-        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    if (comparisonVisible) {
-        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    if (comparisonVisible) {
-        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    if (comparisonVisible) {
-        ProgressiveBlurComparisonDialog(advancedSettings, onDismiss = { comparisonVisible = false })
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-private fun ProgressiveBlurComparisonDialog(
-=======
 internal fun ProgressiveBlurComparisonDialog(
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-internal fun ProgressiveBlurComparisonDialog(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-internal fun ProgressiveBlurComparisonDialog(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-internal fun ProgressiveBlurComparisonDialog(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-internal fun ProgressiveBlurComparisonDialog(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-internal fun ProgressiveBlurComparisonDialog(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     advancedSettings: LiquidGlassAdvancedSettings,
     onDismiss: () -> Unit,
 ) {
     val scrollPosition = remember { mutableFloatStateOf(0.35f) }
     val positionProvider = remember { { scrollPosition.floatValue } }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val tuning = remember(advancedSettings) { resolveLiquidGlassTuning(0.5f, advancedSettings) }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var strength by rememberSaveable { mutableFloatStateOf(0.5f) }
     val tuning = remember(advancedSettings, strength) {
         resolveLiquidGlassTuning(0.5f, advancedSettings.copy(progressiveBlurRadius = strength))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val gradient = remember(tuning) {
         ProgressiveBlur.Top.copy(
             startFraction = tuning.progressiveBlurStartFraction,
@@ -260,23 +112,6 @@ internal fun ProgressiveBlurComparisonDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 AppText(stringResource(R.string.preview_blur_compare_summary), color = AppContentColors.secondaryText())
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val strengthLabel = stringResource(R.string.blur_sample_strength)
                 AppText(strengthLabel, style = MaterialTheme.typography.labelMedium)
                 AppSegmentedControl(
@@ -288,50 +123,10 @@ internal fun ProgressiveBlurComparisonDialog(
                     modifier = Modifier.fillMaxWidth().semantics { contentDescription = strengthLabel },
                 )
                 val radius = tuning.progressiveBlurRadius
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     if (maxWidth >= 480.dp) {
                         val panelWidth = (maxWidth - 12.dp) / 2
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            ProgressiveBlurComparisonPanel(false, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.width(panelWidth))
-                            ProgressiveBlurComparisonPanel(true, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.width(panelWidth))
-                        }
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            ProgressiveBlurComparisonPanel(false, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.fillMaxWidth())
-                            ProgressiveBlurComparisonPanel(true, tuning.progressiveBlurRadius, gradient, positionProvider, Modifier.fillMaxWidth())
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             ProgressiveBlurComparisonPanel(false, radius, gradient, positionProvider, Modifier.width(panelWidth))
                             ProgressiveBlurComparisonPanel(true, radius, gradient, positionProvider, Modifier.width(panelWidth))
                         }
@@ -339,22 +134,6 @@ internal fun ProgressiveBlurComparisonDialog(
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             ProgressiveBlurComparisonPanel(false, radius, gradient, positionProvider, Modifier.fillMaxWidth())
                             ProgressiveBlurComparisonPanel(true, radius, gradient, positionProvider, Modifier.fillMaxWidth())
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }
@@ -389,53 +168,10 @@ private fun ProgressiveBlurComparisonPanel(
     progress: () -> Float,
     modifier: Modifier = Modifier,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val source = if (!official) rememberChromeBackdropSource() else null
-    val supported = if (official) isOfficialProgressiveBlurSupported() else Build.VERSION.SDK_INT >= 33
-    val platformVersionTooLow = official && (Build.VERSION.SDK_INT < 36 ||
-        Build.VERSION.SDK_INT_FULL < OFFICIAL_BACKDROP_MIN_FULL_SDK)
-    val effect = when {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val supported = if (official) isOfficialProgressiveBlurSupported() else Build.VERSION.SDK_INT >= 33
     val platformVersionTooLow = official && (Build.VERSION.SDK_INT < 36 ||
         Build.VERSION.SDK_INT_FULL < OFFICIAL_BACKDROP_MIN_FULL_SDK)
     var visible by remember { mutableStateOf(true) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val active = visible && com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
-        com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current &&
-        !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
-    val source = if (!official && supported && active && radius > 0.001f) rememberChromeBackdropSource() else null
-    val effect = when {
-        !active -> null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val active = visible && com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed.current &&
         !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     val source = if (!official && supported && active && radius > 0.001f) {
@@ -443,10 +179,6 @@ private fun ProgressiveBlurComparisonPanel(
     } else null
     val effect = when {
         !active -> null
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         !supported -> null
         radius <= 0.001f -> Modifier
         official -> rememberOfficialProgressiveTopBlur(RectangleShape, radius, gradient)
@@ -467,30 +199,7 @@ private fun ProgressiveBlurComparisonPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(174.dp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .onVisibilityChanged(minFractionVisible = 0f) { visible = it }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .clip(RoundedCornerShape(16.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .semantics { contentDescription = label },
@@ -502,15 +211,7 @@ private fun ProgressiveBlurComparisonPanel(
                     accent = accent,
                     modifier = Modifier.fillMaxSize().then(source?.modifier ?: Modifier),
                 )
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (source == null || source.isReady) {
-=======
                 if (source == null || source.canDrawTopChrome) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                if (source == null || source.canDrawTopChrome) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -526,31 +227,7 @@ private fun ProgressiveBlurComparisonPanel(
                 )
             } else {
                 AppText(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    if (platformVersionTooLow) {
-=======
                     if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    if (!active) stringResource(R.string.settings_preview_paused) else if (platformVersionTooLow) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val currentApi = if (Build.VERSION.SDK_INT >= 36) {
                             val full = Build.VERSION.SDK_INT_FULL
                             "${full / 100_000}.${full % 100_000}"

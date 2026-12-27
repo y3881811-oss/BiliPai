@@ -6,27 +6,6 @@ import androidx.compose.runtime.Composition
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.snapshots.Snapshot
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.dp
-import com.android.purebilibili.feature.video.policy.VideoDetailScrollUpdate
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -36,22 +15,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPostScroll
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -63,23 +26,6 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class VideoDetailInlineCollapseMotionTest {
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun reversalAndDetachedTabCannotPauseOrMoveTheNewPlayer() = runTest {
         val state = InlinePortraitPlayerCollapseState()
         val commands = mutableListOf<Boolean>()
@@ -158,22 +104,6 @@ class VideoDetailInlineCollapseMotionTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun dragUpdatesViewportImmediatelyWithoutWaitingForAnimationFrame() = runTest {
         withMotion { state, motion, _ ->
             state.updateOffset(-120f)
@@ -202,75 +132,15 @@ class VideoDetailInlineCollapseMotionTest {
             assertTrue(motion.viewportHeight.value > 60.dp)
             assertTrue(motion.viewportHeight.value < 300.dp)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            state.consumeScroll(VideoDetailScrollUpdate(nextOffsetPx = -48f, consumedDeltaPx = -48f))
-            assertEquals(252.dp, motion.viewportHeight.value)
-            assertEquals(0.2f, motion.progress.value, 0.001f)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val before = motion.viewportHeight.value.value
             val update = reduceVideoDetailPreScroll(state.dragStartOffset(), -8f, -240f, true, false)
             assertEquals(-8f, state.consumeScroll(update), 0.001f)
             assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Snapshot.sendApplyNotifications()
             runCurrent()
             clock.sendFrame(400_000_000L)
             runCurrent()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            assertEquals(252.dp, motion.viewportHeight.value)
-=======
             assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            assertEquals(before - 8f, motion.viewportHeight.value.value, 0.001f)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 

@@ -1,48 +1,8 @@
 package com.android.purebilibili.feature.download
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.network.buildAppDns
-=======
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.core.network.buildAppDns
 import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import com.android.purebilibili.core.store.NetworkProxyStore
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.AccountSessionIdentity
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TokenManager
@@ -128,42 +88,8 @@ object DownloadManager {
     private val client by lazy {
         OkHttpClient.Builder()
             .dns(buildAppDns())
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .protocols(com.android.purebilibili.core.network.NetworkModule.resolveSharedNetworkProtocols())
-=======
             .proxySelector(NetworkModule.buildAppProxySelector())
             .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            .proxySelector(NetworkModule.buildAppProxySelector())
-            .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .proxySelector(NetworkModule.buildAppProxySelector())
-            .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .proxySelector(NetworkModule.buildAppProxySelector())
-            .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .proxySelector(NetworkModule.buildAppProxySelector())
-            .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            .proxySelector(NetworkModule.buildAppProxySelector())
-            .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .proxySelector(NetworkModule.buildAppProxySelector())
-            .protocols(NetworkModule.resolveSharedNetworkProtocols())
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .followRedirects(true)
             .addNetworkInterceptor { chain ->
                 val request = chain.request()
@@ -171,29 +97,6 @@ object DownloadManager {
                 chain.proceed(if (acceptsAccountCookie) request else request.newBuilder().removeHeader("Cookie").build())
             }
             .build()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .also { com.android.purebilibili.core.network.NetworkModule.registerIdleConnectionPool(it.connectionPool) }
-    }
-    private val assetDownloader by lazy { ResumableAssetDownloader(client) }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .also { NetworkModule.registerIdleConnectionPool(it.connectionPool) }
     }
 
@@ -210,25 +113,6 @@ object DownloadManager {
     private val assetDownloader = ResumableAssetDownloader(
         okhttp3.Call.Factory { request -> downloadMediaClient().newCall(request) }
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     private val initializationMutex = Mutex()
     private val initializationReady = CompletableDeferred<Unit>()
@@ -1513,57 +1397,9 @@ object DownloadManager {
             .header("Referer", "https://www.bilibili.com")
             .build()
         
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val response = client.newCall(request).execute()
-        if (!response.isSuccessful) {
-            throw Exception("HTTP ${response.code}")
-        }
-        
-        response.body.byteStream().use { input ->
-            FileOutputStream(file).use { output ->
-                input.copyTo(output)
-            }
-=======
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
             FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("HTTP ${response.code}")
-            FileOutputStream(file).use { output -> response.body.byteStream().copyTo(output) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     

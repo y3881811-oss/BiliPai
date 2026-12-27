@@ -30,39 +30,9 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.window.layout.WindowMetrics
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import kotlin.math.abs
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import kotlin.math.abs
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlin.math.abs
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlin.math.abs
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlin.math.abs
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
 import com.android.purebilibili.core.ui.AppContentWidthTokens
 import androidx.window.layout.WindowMetrics
 import kotlin.math.abs
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppContentWidthTokens
-import androidx.window.layout.WindowMetrics
-import kotlin.math.abs
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.math.min
 
 /**
@@ -473,26 +443,6 @@ private fun Context.hasPrecisePointer(): Boolean {
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveScaledWindowSizeClasses(
     densityMultiplier: Float,
     metricsWidthDp: Float,
@@ -508,25 +458,6 @@ internal fun resolveScaledWindowSizeClasses(
         resolveWindowHeightSizeClass((metricsHeightDp / safeMultiplier).dp)
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 📏 计算当前窗口尺寸类型
  */
@@ -538,103 +469,21 @@ fun calculateWindowSizeClass(
     adaptiveWindowSizeClass: androidx.window.core.layout.WindowSizeClass,
 ): WindowSizeClass {
     val configuration = LocalConfiguration.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val widthDp = (configuration.screenWidthDp / densityMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / densityMultiplier).dp
-=======
-    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
-    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
-    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
-    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
-    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
-    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
-    val widthDp = (configuration.screenWidthDp / safeMultiplier).dp
-    val heightDp = (configuration.screenHeightDp / safeMultiplier).dp
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     val safeMultiplier = densityMultiplier.takeIf { it.isFinite() && it > 0f } ?: 1f
     val (widthDp, heightDp) = resolveWindowDimensions(
         metrics.widthDp, metrics.heightDp, configuration.screenWidthDp, configuration.screenHeightDp, safeMultiplier,
     )
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val currentDisplayMaximumMetrics = maximumMetrics ?: metrics
     val deviceWidthSizeClass = resolveStableDeviceWidthSizeClass(
         min(currentDisplayMaximumMetrics.widthDp, currentDisplayMaximumMetrics.heightDp).toInt()
     )
     
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val widthSizeClass = resolveWindowWidthSizeClass(adaptiveWindowSizeClass)
-    val heightSizeClass = resolveWindowHeightSizeClass(adaptiveWindowSizeClass)
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val (widthSizeClass, heightSizeClass) = resolveScaledWindowSizeClasses(
         densityMultiplier = safeMultiplier,
         metricsWidthDp = metrics.widthDp,
         metricsHeightDp = metrics.heightDp,
         adaptiveWindowSizeClass = adaptiveWindowSizeClass,
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     return remember(widthDp, heightDp, widthSizeClass, heightSizeClass, deviceWidthSizeClass) {
         WindowSizeClass(
@@ -651,15 +500,7 @@ fun calculateWindowSizeClass(
  * 📐 单列信息流（列表/会话/搜索结果）在大屏上的内容上限。
  * 各列表页通过 [responsiveContentWidth] 套用，避免平板横屏整行拉伸。
  */
-<<<<<<< HEAD
-<<<<<<< HEAD
-fun resolveSingleColumnFeedMaxWidth(): Dp = 840.dp
-=======
 fun resolveSingleColumnFeedMaxWidth(): Dp = AppContentWidthTokens.SingleColumnFeedMaxWidth
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-fun resolveSingleColumnFeedMaxWidth(): Dp = AppContentWidthTokens.SingleColumnFeedMaxWidth
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 📐 响应式值选择器
@@ -843,15 +684,7 @@ internal fun TextUnit.scaledIfSpecified(scale: Float): TextUnit {
  * @param centerContent 是否居中显示
  */
 fun Modifier.responsiveContentWidth(
-<<<<<<< HEAD
-<<<<<<< HEAD
-    maxWidth: Dp = 800.dp,
-=======
     maxWidth: Dp = AppContentWidthTokens.SingleColumnFeedMaxWidth,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    maxWidth: Dp = AppContentWidthTokens.SingleColumnFeedMaxWidth,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     centerContent: Boolean = true
 ): Modifier {
     val alignment = if (centerContent) {
@@ -949,8 +782,6 @@ fun rememberImageGridColumns(imageCount: Int): Int {
         }
     }
 }
-<<<<<<< HEAD
-=======
 
 /** Numeric dimensions and breakpoint decisions must use the same window and display scale. */
 internal fun resolveWindowDimensions(
@@ -965,4 +796,3 @@ internal fun resolveWindowDimensions(
     val h = if (valid) height else fallbackHeight.toFloat()
     return (w / densityMultiplier).dp to (h / densityMultiplier).dp
 }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

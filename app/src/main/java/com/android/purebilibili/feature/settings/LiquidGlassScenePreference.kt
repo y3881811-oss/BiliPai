@@ -61,50 +61,10 @@ internal val LIQUID_GLASS_SCENES_TITLE: String get() = localizedString(R.string.
 
 /** 场景偏好独立保存，关闭总开关不会清空选择。 */
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal fun LiquidGlassScenePreference(enabled: Boolean) {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun LiquidGlassScenePreference(
     enabled: Boolean,
     supported: Boolean = true,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val context = LocalContext.current
     val settings by remember(context) { SettingsManager.getLiquidGlassScenes(context) }
         .collectAsStateWithLifecycle(initialValue = AppLiquidGlassSettings())
@@ -122,31 +82,6 @@ internal fun LiquidGlassScenePreference(
         AppPreference(
             icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_GLASS_SCENES),
             title = LIQUID_GLASS_SCENES_TITLE,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            subtitle = if (enabled) stringResource(R.string.w16b_lg_scenes_sub_on) else stringResource(R.string.w16b_lg_scenes_sub_off),
-            value = countLabel.takeUnless { glassAvailable },
-            showChevron = !glassAvailable,
-            onClick = { expanded = true },
-            trailingContent = if (glassAvailable) {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             subtitle = when {
                 !supported -> stringResource(R.string.appearance_liquid_glass_unsupported)
                 enabled -> stringResource(R.string.w16b_lg_scenes_sub_on)
@@ -158,25 +93,6 @@ internal fun LiquidGlassScenePreference(
             textColor = AppContentColors.primaryText().copy(alpha = if (supported) 1f else 0.45f),
             iconTint = AppContentColors.secondaryText().copy(alpha = if (supported) 1f else 0.45f),
             trailingContent = if (glassAvailable && supported) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 {
                     Row(
                         modifier = Modifier.appGlassMenuSource(popupSource, onOpen = { expanded = true }),
@@ -270,13 +186,6 @@ private fun LiquidGlassSceneList(
     onSceneChanged: (AppLiquidGlassScene, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    Column(modifier.fillMaxWidth()) {
-        AppLiquidGlassScene.entries.forEachIndexed { index, scene ->
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val uiSkinState = com.android.purebilibili.core.plugin.skin.LocalUiSkinState.current
     val skinRestrictions = remember(uiSkinState) {
         com.android.purebilibili.core.plugin.skin.resolveUiSkinSettingRestrictions(uiSkinState)
@@ -284,21 +193,10 @@ private fun LiquidGlassSceneList(
     Column(modifier.fillMaxWidth()) {
         AppLiquidGlassScene.entries.forEachIndexed { index, scene ->
             val restrictedBySkin = skinRestrictions.isGlassSceneRestricted(scene)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             SettingsItemAnchor(scene.settingId) {
                 AppSwitchPreference(
                     icon = rememberSettingsSemanticIcon(scene.iconRole),
                     title = scene.localizedTitle(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    subtitle = scene.localizedDescription(),
-                    checked = settings.isEnabled(scene),
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     subtitle = if (restrictedBySkin) {
                         "已由皮肤「${skinRestrictions.activeSkinName.orEmpty()}」接管，停用皮肤后自动恢复"
                     } else {
@@ -306,10 +204,6 @@ private fun LiquidGlassSceneList(
                     },
                     checked = if (restrictedBySkin) false else settings.isEnabled(scene),
                     enabled = !restrictedBySkin,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onCheckedChange = { onSceneChanged(scene, it) },
                 )
             }

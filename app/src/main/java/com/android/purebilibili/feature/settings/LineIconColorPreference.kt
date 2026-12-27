@@ -90,43 +90,8 @@ private fun LineIconColorEditor(
 ) {
     val followThemeLabel = stringResource(R.string.w16b_follow_theme)
     val customLabel = stringResource(R.string.w15_custom)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var selection by rememberSaveable {
-        mutableStateOf(if (initialColor == null) followThemeLabel else customLabel)
-=======
     var useCustomColor by rememberSaveable {
         mutableStateOf(initialColor != null)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    var useCustomColor by rememberSaveable {
-        mutableStateOf(initialColor != null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    var useCustomColor by rememberSaveable {
-        mutableStateOf(initialColor != null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    var useCustomColor by rememberSaveable {
-        mutableStateOf(initialColor != null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    var useCustomColor by rememberSaveable {
-        mutableStateOf(initialColor != null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    var useCustomColor by rememberSaveable {
-        mutableStateOf(initialColor != null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    var useCustomColor by rememberSaveable {
-        mutableStateOf(initialColor != null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val initialHsv = remember(initialColor) {
         FloatArray(3).also {
@@ -140,43 +105,8 @@ private fun LineIconColorEditor(
         mutableStateOf(formatMd3CustomColorHex(Color(initialColor ?: ThemeColors.first().toArgb())))
     }
     val color = Color.hsv(hue, saturation, brightness)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val valid = selection != customLabel || isValidMd3CustomColorHex(hex)
-    val previewTint = if (selection == followThemeLabel) MaterialTheme.colorScheme.onSurfaceVariant else color
-=======
     val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
     val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
-    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
-    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
-    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
-    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
-    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val valid = !useCustomColor || isValidMd3CustomColorHex(hex)
-    val previewTint = if (!useCustomColor) MaterialTheme.colorScheme.onSurfaceVariant else color
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.85f).dp
     AppModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -215,34 +145,6 @@ private fun LineIconColorEditor(
                 SettingsSingleChoicePreference(
                     title = stringResource(R.string.w16b_color_selection),
                     icon = rememberSettingsSemanticIcon(SettingsIconRole.LINE_ICON_COLOR),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    options = listOf(followThemeLabel, customLabel).map { AppSegmentOption(it, it) },
-                    selectedValue = selection,
-                    onSelectionChange = { value ->
-                        selection = value
-                        hex = formatMd3CustomColorHex(color)
-                    },
-                )
-                if (selection == customLabel) {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     options = listOf(
                         AppSegmentOption(false, followThemeLabel),
                         AppSegmentOption(true, customLabel),
@@ -254,25 +156,6 @@ private fun LineIconColorEditor(
                     },
                 )
                 if (useCustomColor) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     ThemeColorSelectionControls(
                         hue = hue,
                         saturation = saturation,
@@ -285,54 +168,11 @@ private fun LineIconColorEditor(
                             hex = formatMd3CustomColorHex(Color.hsv(h, s, v))
                         },
                         onHexChange = { input ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            hex = input
-                            if (isValidMd3CustomColorHex(input)) {
-                                val hsv = FloatArray(3)
-                                android.graphics.Color.colorToHSV(parseMd3CustomColorHex(input).toArgb(), hsv)
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val normalized = input.trim().uppercase().take(7)
                             hex = normalized
                             if (isValidMd3CustomColorHex(normalized)) {
                                 val hsv = FloatArray(3)
                                 android.graphics.Color.colorToHSV(parseMd3CustomColorHex(normalized).toArgb(), hsv)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 // 灰色不覆盖色相，黑色不覆盖饱和度，保留后续拖动选色的位置。
                                 if (hsv[1] > 0f) hue = hsv[0]
                                 if (hsv[2] > 0f) saturation = hsv[1]
@@ -354,35 +194,7 @@ private fun LineIconColorEditor(
                     AppText(localizedString(R.string.w11_cancel, "取消"), tapToCopyEnabled = false)
                 }
                 AppButton(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    onClick = { onSave(if (selection == localizedString(R.string.w16b_follow_theme, "跟随主题")) null else color.toArgb()) },
-=======
                     onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    onClick = { onSave(if (!useCustomColor) null else color.toArgb()) },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     enabled = valid,
                     modifier = Modifier.weight(1f),
                 ) { AppText(stringResource(R.string.w11_save), tapToCopyEnabled = false) }

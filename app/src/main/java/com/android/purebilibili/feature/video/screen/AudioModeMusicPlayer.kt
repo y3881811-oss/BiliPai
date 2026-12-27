@@ -70,14 +70,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.isActive
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import kotlinx.coroutines.launch
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import kotlinx.coroutines.launch
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 
@@ -89,11 +82,6 @@ private data class AudioPlaybackSnapshot(
     val playbackSpeed: Float = 1f
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun minimizeAudioModeToBottomBar(
     context: android.content.Context,
     scope: kotlinx.coroutines.CoroutineScope,
@@ -124,10 +112,6 @@ private fun minimizeAudioModeToBottomBar(
     onMinimize()
 }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveAudioModeTrackTitle(
     videoTitle: String,
     currentCid: Long,
@@ -309,43 +293,9 @@ internal fun buildAudioModeDisplayQueue(
                 stableId = "video:${item.bvid}:${item.cid}:$occurrence",
                 title = item.title,
                 artist = item.owner,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                coverUrl = FormatUtils.fixImageUrl(item.cover),
-=======
                 coverUrl = FormatUtils.fixImageUrl(
                     if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
                 ),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                coverUrl = FormatUtils.fixImageUrl(
-                    if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
-                ),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                coverUrl = FormatUtils.fixImageUrl(
-                    if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
-                ),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                coverUrl = FormatUtils.fixImageUrl(
-                    if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
-                ),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                coverUrl = FormatUtils.fixImageUrl(
-                    if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
-                ),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                coverUrl = FormatUtils.fixImageUrl(
-                    if (item.bvid == info.bvid) item.cover.ifBlank { info.pic } else item.cover
-                ),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 badgeText = matchedPageNumber?.let { "P$it" },
             )
             entries += AudioModeDisplayQueueEntry(
@@ -377,14 +327,7 @@ internal fun AudioModeMusicPlayer(
     successState: VideoPlaybackUiState.Success?,
     player: Player?,
     onBack: () -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onMinimizeToBar: (() -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onMinimizeToBar: (() -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onVideoModeClick: (String, Long) -> Unit,
     isInPipMode: Boolean,
     showPipButton: Boolean,
@@ -439,13 +382,6 @@ internal fun AudioModeMusicPlayer(
     val showFavoriteFolderDialog by viewModel.favoriteFolderDialogVisible.collectAsStateWithLifecycle()
     val engagementState by engagementViewModel.uiState.collectAsStateWithLifecycle()
     val sleepTimerMiniManager = remember(context) { MiniPlayerManager.getInstance(context) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val sleepTimerFinishedEvent by sleepTimerMiniManager.sleepTimerFinishedEvent.collectAsStateWithLifecycle()
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val nearbyHandoff = com.android.purebilibili.feature.nearby.LocalNearbyHandoff.current
     val nearbyAudioQualityId = successState.selectedAudioQuality.takeIf { it > 0 } ?: 0
     val nearbyAudioQualityLabel = remember(
@@ -802,18 +738,9 @@ internal fun AudioModeMusicPlayer(
         playbackPositionIdentity = "${info.bvid}:${info.cid}",
         customizeMoreMenu = true,
         onBack = onBack,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         onMinimize = onMinimizeToBar?.let { minimize ->
             { minimizeAudioModeToBottomBar(context, historyScope, sleepTimerMiniManager, info, displayTitle, playback.durationMs.takeIf { it > 0L } ?: metadataDurationMs, minimize) }
         },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        onMinimize = onMinimizeToBar?.let { minimize ->
-            { minimizeAudioModeToBottomBar(context, historyScope, sleepTimerMiniManager, info, displayTitle, playback.durationMs.takeIf { it > 0L } ?: metadataDurationMs, minimize) }
-        },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onPlayPause = { player?.handleAudioModePlayPause() },
         onSeek = { positionMs ->
             player?.seekTo(positionMs)
@@ -1075,11 +1002,7 @@ internal fun AudioModeMusicPlayer(
             commentViewModel.init(
                 aid = info.aid,
                 upMid = info.owner.mid,
-<<<<<<< HEAD
-                expectedReplyCount = info.stat.reply
-=======
                 expectedReplyCount = info.stat.knownReplyCount
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -1103,11 +1026,7 @@ internal fun AudioModeMusicPlayer(
                 commentViewModel = commentViewModel,
                 aid = info.aid,
                 upMid = info.owner.mid,
-<<<<<<< HEAD
-                expectedReplyCount = info.stat.reply,
-=======
                 expectedReplyCount = info.stat.knownReplyCount,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onUserClick = onUserClick,
                 onOpenBilibiliLink = onOpenBilibiliLink,
                 onTimestampClick = { timestampMs -> player?.seekTo(timestampMs) }
@@ -1166,29 +1085,6 @@ internal fun AudioModeMusicPlayer(
             }
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    androidx.compose.foundation.layout.Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = androidx.compose.ui.Alignment.BottomCenter,
-    ) {
-        com.android.purebilibili.feature.video.ui.components.SleepTimerGoodnightOverlay(
-            event = sleepTimerFinishedEvent,
-            onExtend15Minutes = { sleepTimerMiniManager.extendAfterSleepTimer() },
-            onDismiss = {
-                sleepTimerFinishedEvent?.let { sleepTimerMiniManager.consumeSleepTimerFinishedEvent(it.id) }
-            },
-            extendLabel = stringResource(R.string.w10v_extend_15m),
-            modifier = Modifier
-                .navigationBarsPadding()
-                .padding(bottom = 20.dp),
-        )
-    }
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable

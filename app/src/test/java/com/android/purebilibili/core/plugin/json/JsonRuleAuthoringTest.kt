@@ -34,20 +34,6 @@ class JsonRuleAuthoringTest {
         assertFailsWith<IllegalArgumentException> {
             JsonPluginManager.parsePluginSource(source.replace("owner.name", "owner.nickname"))
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val oversizedRegex = "a".repeat(RuleRegexBudget.MAX_PATTERN_LENGTH + 1)
         assertFailsWith<IllegalArgumentException> {
             JsonPluginManager.parsePluginSource(source.replace("纪录片$", oversizedRegex))
@@ -66,19 +52,6 @@ class JsonRuleAuthoringTest {
         assertFailsWith<IllegalArgumentException> {
             JsonPluginManager.parsePluginSource("""{"id":"many","name":"过多","type":"danmaku","rules":[$tooManyRules]}""")
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val plugin = JsonPluginManager.parsePluginSource(source)
         assertFails { previewJsonRules(plugin, """[{"content":"弹幕不是视频样例"}]""") }
     }

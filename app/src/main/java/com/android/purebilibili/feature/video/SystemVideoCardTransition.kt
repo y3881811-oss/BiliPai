@@ -131,31 +131,7 @@ internal object SystemVideoCardTransition {
                 ) return@Runnable
                 motionPhase = phase
                 neighborMotion?.invoke(phase)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (phase == SystemWindowMotionPhase.RETURNED) sourceAnchor.requestReturnLanding()
-=======
                 // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                // 系统窗口转场自身已完成连续落位，不在结束回调后追加二次补回弹。
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (phase.returning) onReturn?.invoke(phase)
             }
             if (Looper.myLooper() == Looper.getMainLooper()) deliver.run()
@@ -321,44 +297,6 @@ internal object SystemVideoCardTransition {
             val captureBounds = anchor.bounds(windowCoordinates = true) ?: return rejected("source_bounds_unavailable")
             captureWindowRegion(activity, captureBounds) ?: return rejected("source_pixels_unavailable")
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val windowRequest = if (request.initialRoute.isNotBlank()) {
-            request
-        } else {
-            val directPortraitEntryEnabled = runCatching {
-                com.android.purebilibili.core.store.SettingsManager
-                    .getAutoPortraitFullscreen(activity)
-                    .first()
-            }.getOrDefault(false)
-            request.forSystemCardTransition(
-                isVerticalVideo = request.initialVertical ||
-                    com.android.purebilibili.data.repository.VideoRepository.getCachedVerticalFlag(request.bvid) == true,
-                directPortraitEntryEnabled = directPortraitEntryEnabled,
-            )
-        }
-        // 像素准备期间可能已换卡或离开窗口，不为过期请求创建系统转场配置。
-        if (!isCurrent() || !CardPositionManager.isActiveVideoCardPixelOwner(owner)) return rejected("request_expired_after_pixels")
-        // 胶囊图层只录制横条自身。合成像素期间若整条仅移动，提交时使用最新位置；
-        // 尺寸仍由下方校验，窗口截图也仍绑定原始截图矩形。
-        val bounds = if (isNowPlayingBar && layer != null) {
-            anchor.bounds(windowCoordinates, allowPartial = true) ?: return rejected("source_bounds_unavailable")
-        } else capturedBounds
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val vertical = request.initialVertical || (request.initialRoute.isBlank() &&
             com.android.purebilibili.data.repository.VideoRepository.getCachedVerticalFlag(request.bvid) == true)
         val windowRequest = if (!vertical || request.initialRoute.isNotBlank() || request.startAudio ||
@@ -377,22 +315,6 @@ internal object SystemVideoCardTransition {
         val bounds = anchor.bounds(windowCoordinates, allowPartial = layer != null)
             ?: return rejected("source_bounds_unavailable")
         if (layer == null && bounds != capturedBounds) return rejected("source_moved_after_capture")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (kotlin.math.abs(thumbnail.width - bounds.width()) > 1 ||
             kotlin.math.abs(thumbnail.height - bounds.height()) > 1) return rejected(
                 "source_size_mismatch bitmap=${thumbnail.width}x${thumbnail.height} bounds=$bounds")

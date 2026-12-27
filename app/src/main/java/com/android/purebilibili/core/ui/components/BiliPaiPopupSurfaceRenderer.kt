@@ -1,13 +1,6 @@
 package com.android.purebilibili.core.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppSurface
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.border
@@ -56,20 +49,9 @@ object BiliPaiPopupSurfaceRenderer : AppPopupSurfaceRenderer {
                     dark, androidx.compose.material3.MaterialTheme.colorScheme)
             else -> glassBase.copy(alpha = if (lowBudget) 0.96f else if (dark) 0.63f else 0.70f)
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val glassModifier = if (glass) feedback.border(0.7.dp,
-            (if (dark) Color.White else Color.Black).copy(alpha = if (dark) 0.14f else 0.1f), shape) else Modifier
-=======
         val contour = shape.withGlassCorners(glass)
         val glassModifier = if (glass) feedback.border(0.7.dp,
             (if (dark) Color.White else Color.Black).copy(alpha = if (dark) 0.14f else 0.1f), contour) else Modifier
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val contour = shape.withGlassCorners(glass)
-        val glassModifier = if (glass) feedback.border(0.7.dp,
-            (if (dark) Color.White else Color.Black).copy(alpha = if (dark) 0.14f else 0.1f), contour) else Modifier
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 玻璃底色叠任意背景时次要文字按最差背景校正对比，仅玻璃路径生效。
         val contentSlot: @Composable () -> Unit = if (glass) {
             { com.android.purebilibili.core.ui.ProvideAppGlassPopupContentColors(surfaceColor) { content() } }
@@ -86,15 +68,7 @@ object BiliPaiPopupSurfaceRenderer : AppPopupSurfaceRenderer {
         }
         AppSurface(
             modifier = modifier.then(glassModifier),
-<<<<<<< HEAD
-<<<<<<< HEAD
-            shape = shape,
-=======
             shape = contour,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            shape = contour,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             color = surfaceColor,
             contentColor = contentColor,
             tonalElevation = tonalElevation,

@@ -50,11 +50,8 @@ internal class LiveNavTransitionScope(
 
     override val gesture: NavGesture? get() = presentation.gesture
 
-<<<<<<< HEAD
-=======
     override val isGestureActive: Boolean get() = presentation.gestureActive
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // gestureActive deliberately uses a derived Boolean: gesture is replaced on every pointer
     // event, but consumers reading this from composition only need the start/end boundaries.
     override val isRunning: Boolean

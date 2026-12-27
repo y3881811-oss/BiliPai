@@ -28,26 +28,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.shape.CircleShape
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.foundation.shape.CircleShape
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.foundation.shape.CircleShape
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.foundation.shape.CircleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.shape.CircleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -56,31 +37,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -179,33 +137,8 @@ fun GlobalScreenshotPromptOverlay(
                         .padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    // 缩略图 + 顶部品牌水印示意条
-                    Column(
-=======
                     // 缩略图 + 顶部灵动岛胶囊水印示意
                     Box(
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    // 缩略图 + 顶部灵动岛胶囊水印示意
-                    Box(
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    // 缩略图 + 顶部灵动岛胶囊水印示意
-                    Box(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    // 缩略图 + 顶部灵动岛胶囊水印示意
-                    Box(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    // 缩略图 + 顶部灵动岛胶囊水印示意
-                    Box(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         modifier = Modifier
                             .width(48.dp)
                             .height(68.dp)
@@ -213,25 +146,6 @@ fun GlobalScreenshotPromptOverlay(
                             .border(0.75.dp, outlineColor, RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.surface),
                     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(14.dp)
-                                .background(MaterialTheme.colorScheme.surfaceContainerLowest),
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         Image(
                             bitmap = imageBitmap,
                             contentDescription = stringResource(R.string.w15_scr_preview_cd),
@@ -257,19 +171,6 @@ fun GlobalScreenshotPromptOverlay(
                                     shape = CircleShape,
                                 )
                                 .padding(horizontal = 4.dp),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             horizontalArrangement = Arrangement.Center,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -278,27 +179,7 @@ fun GlobalScreenshotPromptOverlay(
                                     bitmap = appIconImageBitmap,
                                     contentDescription = null,
                                     modifier = Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                        .size(9.dp)
-=======
                                         .size(7.dp)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                        .size(7.dp)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                        .size(7.dp)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                        .size(7.dp)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                        .size(7.dp)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         .clip(RoundedCornerShape(2.dp)),
                                 )
                                 Spacer(modifier = Modifier.width(2.dp))
@@ -306,36 +187,6 @@ fun GlobalScreenshotPromptOverlay(
                             AppText(
                                 text = "BiliPai",
                                 style = MaterialTheme.typography.labelSmall.copy(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    fontSize = 7.sp,
-                                    lineHeight = 9.sp,
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                            )
-                        }
-                        Image(
-                            bitmap = imageBitmap,
-                            contentDescription = stringResource(R.string.w15_scr_preview_cd),
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f),
-                        )
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     fontSize = 6.sp,
                                     lineHeight = 7.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -344,19 +195,6 @@ fun GlobalScreenshotPromptOverlay(
                                 maxLines = 1,
                             )
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
 
                     Spacer(modifier = Modifier.width(12.dp))

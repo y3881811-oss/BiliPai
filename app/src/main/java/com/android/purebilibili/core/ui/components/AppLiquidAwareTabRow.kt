@@ -2,30 +2,7 @@ package com.android.purebilibili.core.ui.components
 
 import com.android.purebilibili.core.ui.motion.AppMotionEasing
 import com.android.purebilibili.core.util.LocalWindowSizeClass
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.background
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.foundation.background
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.foundation.background
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.foundation.background
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.foundation.background
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.background
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -341,31 +318,7 @@ fun <T> AppLiquidAwareTabRow(
     val requestedMinSlotWidth = resolveHomeTopDockMinimumSlotWidth(
         shellHeight = height,
         contentMinWidth = resolvedMinTabWidth,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        liquidGlassEnabled = liquidGlassEnabled && com.android.purebilibili.core.ui.animation.LocalLiquidIndicatorDynamicLengthEnabled.current,
-=======
         liquidGlassEnabled = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        liquidGlassEnabled = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        liquidGlassEnabled = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        liquidGlassEnabled = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        liquidGlassEnabled = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        liquidGlassEnabled = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val preferredSlotHorizontalPadding = if (liquidGlassEnabled) {
         liquidGlassLabelHorizontalPadding ?: resolveLiquidGlassTabSlotHorizontalPadding(options.size)

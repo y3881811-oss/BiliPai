@@ -7,11 +7,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-<<<<<<< HEAD
-        classpath("com.android.tools:r8:9.5.28")
-=======
         classpath("com.android.tools:r8:9.6.3")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -26,33 +22,9 @@ plugins {
 
     // 2. Kotlin 插件（AGP 9+ 内置 Kotlin，无需 org.jetbrains.kotlin.android）
     // Compose 编译器插件
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
-    // 序列化插件
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21" apply false
-=======
     id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
     // 序列化插件
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
-    // 序列化插件
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
-    // 序列化插件
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
-    // 序列化插件
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 3. Firebase 相关插件
     id("com.google.gms.google-services") version "4.4.2" apply false

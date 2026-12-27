@@ -1,12 +1,9 @@
 package com.android.purebilibili.feature.video.screen
 
-<<<<<<< HEAD
-=======
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import com.android.purebilibili.feature.video.viewmodel.CommentSubjectKey
 import com.android.purebilibili.feature.video.viewmodel.resolveReplyCount
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ambient.PlayerAmbientLayout
 import com.android.purebilibili.core.ui.foldable.FoldableHingePaneSide
 import com.android.purebilibili.core.ui.foldable.foldableHingePaneParallax
@@ -48,71 +45,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.core.ui.AppSurfaceTokens
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
-import com.android.purebilibili.core.ui.LocalSharedTransitionScope
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
 import com.android.purebilibili.core.ui.transition.LocalVideoSharedTransitionSpeedSettings
@@ -148,30 +88,7 @@ import com.android.purebilibili.R
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun LargeScreenVideoLayout(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     scroll: TabletDetailScroll,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    scroll: TabletDetailScroll,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    scroll: TabletDetailScroll,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    scroll: TabletDetailScroll,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    scroll: TabletDetailScroll,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    scroll: TabletDetailScroll,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     windowWidthDp: Float,
     windowHeightDp: Float,
     playerState: VideoPlayerState,
@@ -221,61 +138,12 @@ internal fun LargeScreenVideoLayout(
     onPlayModeClick: () -> Unit = {},
     forceCoverOnlyOnReturn: Boolean = false,
     predictiveBackCancelRecoveryGeneration: Int = 0,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    liveSurfaceCardTransitionEnabled: Boolean = true,
-=======
     liveSurfaceCardTransitionEnabled: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    liveSurfaceCardTransitionEnabled: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    liveSurfaceCardTransitionEnabled: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    liveSurfaceCardTransitionEnabled: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    liveSurfaceCardTransitionEnabled: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    liveSurfaceCardTransitionEnabled: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isPlayerSurfaceReady: Boolean = true,
     primaryContentReady: Boolean = true,
     commentsContentReady: Boolean = true,
     relatedContentReady: Boolean = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    videoAiSummaryEntryEnabled: Boolean = true,
-    videoNoteEnabled: Boolean = true,
-=======
     headerSettings: SettingsManager.VideoDetailHeaderSettings?,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    headerSettings: SettingsManager.VideoDetailHeaderSettings?,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     videoNoteDefaultCollapsed: Boolean = true,
     modifier: Modifier = Modifier,
     playerContent: (@Composable (Modifier) -> Unit)? = null,
@@ -293,49 +161,9 @@ internal fun LargeScreenVideoLayout(
     } else Modifier
         val danmakuChrome = rememberTabletDanmakuChromeState(danmakuManager)
         val context = LocalContext.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val secondaryDefaultTab by SettingsManager
-            .getTabletSecondaryDefaultTab(context)
-            .collectAsStateWithLifecycle(initialValue = TabletSecondaryDefaultTab.RELATED)
-=======
-        val (secondaryDefaultTab, secondaryDanmakuActionsEnabled) = rememberTabletPanePreferences()
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
         val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
             ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
         val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
-            ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
-        val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
-            ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
-        val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
-            ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
-        val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
-            ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
-        val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val secondaryDefaultTab = headerSettings?.secondaryDefaultTab
-            ?: com.android.purebilibili.core.store.TabletSecondaryDefaultTab.RELATED
-        val secondaryDanmakuActionsEnabled = headerSettings?.secondaryDanmakuActions ?: true
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 竖屏舞台（Split）里简介在侧栏 tab 中，互动操作固定在画面右缘的竖向 dock；
         // 评论按钮把侧栏 pager 切到评论 tab，分享复用详情页的分享面板。
         var requestedSideTabName by rememberSaveable(bvid) { mutableStateOf<String?>(null) }
@@ -350,31 +178,7 @@ internal fun LargeScreenVideoLayout(
         // 舞台 dock 的播放页 backdrop 出口：VideoPlayerSection 采样门控变化时写回，
         // dock 玻璃路径据此采样真实折射并随控制条显隐。
         val stageBackdropOutlet = remember { PlayerPageBackdropOutlet() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val liquidGlassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
-=======
         val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val playerGlassEnabled = LocalAppThemeConfig.current.playerGlassEnabled
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         CompositionLocalProvider(LocalStagePageBackdropOutlet provides stageBackdropOutlet) {
         val commentWidthPreset by rememberTabletCommentPanelWidthPreset(context)
         val metrics = remember(windowWidthDp, windowHeightDp, isVerticalVideo, commentWidthPreset) {
@@ -387,33 +191,7 @@ internal fun LargeScreenVideoLayout(
             )
         }
         val companionPane = LocalVideoCompanionPane.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val theaterModePreferred by SettingsManager
-            .getTabletTheaterModeEnabled(context)
-            .collectAsStateWithLifecycle(initialValue = false)
-=======
         val theaterModePreferred = headerSettings?.tabletTheaterMode == true
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val theaterModePreferred = headerSettings?.tabletTheaterMode == true
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val theaterModePreferred = headerSettings?.tabletTheaterMode == true
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val theaterModePreferred = headerSettings?.tabletTheaterMode == true
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val theaterModePreferred = headerSettings?.tabletTheaterMode == true
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val theaterModePreferred = headerSettings?.tabletTheaterMode == true
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val theaterScope = rememberCoroutineScope()
         var theaterSideCurtainOpen by rememberSaveable(bvid) { mutableStateOf(false) }
         val canUseTheater = !companionPane && resolveLargeScreenTheaterAvailable(
@@ -466,85 +244,14 @@ internal fun LargeScreenVideoLayout(
             theaterController?.toggle()
         }
         val effectiveBackAction: () -> Unit = if (isTheaterMode) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            {
-                theaterController?.toggle()
-                Unit
-            }
-=======
             { theaterController?.toggle() }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            { theaterController?.toggle() }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            { theaterController?.toggle() }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            { theaterController?.toggle() }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            { theaterController?.toggle() }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            { theaterController?.toggle() }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            { theaterController?.toggle() }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } else {
             onBack
         }
         val applySideStatusBarPadding =
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare
-=======
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
-                metrics.mode != LargeScreenVideoLayoutMode.Phone
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-        val detailRelatedVisible = rememberDetailRelatedVisibility().isVisible()
-=======
             metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
                 metrics.mode != LargeScreenVideoLayoutMode.Phone
         val detailRelatedVisible = headerSettings?.showRelatedVideos == true
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
-                metrics.mode != LargeScreenVideoLayoutMode.Phone
-        val detailRelatedVisible = headerSettings?.showRelatedVideos == true
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
-                metrics.mode != LargeScreenVideoLayoutMode.Phone
-        val detailRelatedVisible = headerSettings?.showRelatedVideos == true
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
-                metrics.mode != LargeScreenVideoLayoutMode.Phone
-        val detailRelatedVisible = headerSettings?.showRelatedVideos == true
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
-                metrics.mode != LargeScreenVideoLayoutMode.Phone
-        val detailRelatedVisible = headerSettings?.showRelatedVideos == true
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            metrics.mode != LargeScreenVideoLayoutMode.AlmostSquare &&
-                metrics.mode != LargeScreenVideoLayoutMode.Phone
-        val detailRelatedVisible = headerSettings?.showRelatedVideos == true
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val showRelatedInIntro = resolveShowRelatedInIntro(metrics.mode) && detailRelatedVisible
         val includeRelatedTab = resolveIncludeRelatedTabInSecondary(metrics.mode) && detailRelatedVisible
         val relatedTabFirst = includeRelatedTab && resolveRelatedTabFirstInSecondary(
@@ -606,31 +313,7 @@ internal fun LargeScreenVideoLayout(
             VideoDetailSkeletonHandoff(
                 identity = bvid,
                 ready = success != null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                entryContentReady = primaryContentReady,
-=======
                 entryContentReady = headerSettings != null && primaryContentReady,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                entryContentReady = headerSettings != null && primaryContentReady,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                entryContentReady = headerSettings != null && primaryContentReady,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                entryContentReady = headerSettings != null && primaryContentReady,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                entryContentReady = headerSettings != null && primaryContentReady,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                entryContentReady = headerSettings != null && primaryContentReady,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 loading = success == null && uiState is VideoPlaybackUiState.Loading,
                 modifier = modifier.videoDetailTransitionChrome(transitionChromeAlphaProvider),
                 skeleton = {
@@ -639,31 +322,7 @@ internal fun LargeScreenVideoLayout(
                     )
                 },
             ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (success != null) {
-=======
                 if (success != null && headerSettings != null) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                if (success != null && headerSettings != null) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                if (success != null && headerSettings != null) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                if (success != null && headerSettings != null) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                if (success != null && headerSettings != null) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                if (success != null && headerSettings != null) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     TabletVideoInfoPane(
                         currentPositionMsProvider = { playerState.player.currentPosition },
                         success = success,
@@ -681,32 +340,7 @@ internal fun LargeScreenVideoLayout(
                             success.info.owner.mid.takeIf { it > 0L }?.let(onUpClick)
                         },
                         onUpClick = onUpClick,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        videoAiSummaryEntryEnabled = videoAiSummaryEntryEnabled,
-                        videoNoteEnabled = videoNoteEnabled,
-=======
                         headerSettings = headerSettings,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        headerSettings = headerSettings,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        headerSettings = headerSettings,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        headerSettings = headerSettings,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        headerSettings = headerSettings,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        headerSettings = headerSettings,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         videoNoteDefaultCollapsed = videoNoteDefaultCollapsed,
                         modifier = Modifier.fillMaxSize(),
                         showRelatedVideos = showRelatedInIntro,
@@ -721,145 +355,29 @@ internal fun LargeScreenVideoLayout(
                 }
             }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val side: @Composable (Boolean) -> Unit = { includeIntro ->
-=======
         val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val side: @Composable (Boolean, StackedPlayer?) -> Unit = { includeIntro, stacked ->
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Box(Modifier.fillMaxSize().videoDetailTransitionChrome(transitionChromeAlphaProvider)) {
                 VideoDetailSkeletonHandoff(
                     identity = bvid,
                     ready = success != null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    entryContentReady = sideContentReady,
-=======
                     entryContentReady = headerSettings != null && sideContentReady,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    entryContentReady = headerSettings != null && sideContentReady,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    entryContentReady = headerSettings != null && sideContentReady,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    entryContentReady = headerSettings != null && sideContentReady,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    entryContentReady = headerSettings != null && sideContentReady,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    entryContentReady = headerSettings != null && sideContentReady,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     loading = success == null && uiState is VideoPlaybackUiState.Loading,
                     modifier = Modifier.fillMaxSize(),
                     skeleton = {
                         com.android.purebilibili.feature.video.ui.components.VideoDetailSecondaryPaneSkeleton(
                             showComments = !relatedTabFirst || !includeRelatedTab,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                             showDanmakuActions = secondaryDanmakuActionsEnabled,
                             applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
-                            applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
-                            applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
-                            applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
-                            applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
-                            applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
-                            applyStatusBarPadding = applySideStatusBarPadding,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             modifier = Modifier.fillMaxSize(),
                             showIntro = includeIntro,
                         )
                     },
                 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    if (success != null) {
-                        TabletSecondaryContent(
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (success != null && headerSettings != null) {
                         TabletSecondaryContent(
                             headerSettings = headerSettings,
                             sharedComments = scroll.comments,
                             playerScroll = stacked?.connection,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             success = success,
                             commentStateHandle = commentStateHandle,
                             subReplyStateHandle = subReplyStateHandle,
@@ -881,34 +399,7 @@ internal fun LargeScreenVideoLayout(
                             requestedTabName = requestedSideTabName,
                             onRequestedTabConsumed = { requestedSideTabName = null },
                             danmakuEnabled = danmakuChrome.enabled,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                             showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            showDanmakuActions = secondaryDanmakuActionsEnabled,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             onDanmakuSendClick = playbackActions.showDanmakuSendDialog,
                             onDanmakuToggle = danmakuChrome.onToggle,
                             introContent = if (includeIntro) {
@@ -1013,31 +504,7 @@ internal fun LargeScreenVideoLayout(
                             .fillMaxHeight()
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        side(false)
-=======
                         side(false, null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        side(false, null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        side(false, null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        side(false, null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        side(false, null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        side(false, null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -1079,31 +546,7 @@ internal fun LargeScreenVideoLayout(
                             .fillMaxHeight()
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        side(false)
-=======
                         side(false, null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        side(false, null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        side(false, null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        side(false, null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        side(false, null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        side(false, null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -1131,31 +574,7 @@ internal fun LargeScreenVideoLayout(
                             ) {
                                 // Row 嵌套作用域内必须显式限定顶层重载，避免误解析到 RowScope 扩展版本。
                                 androidx.compose.animation.AnimatedVisibility(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    visible = !liquidGlassEnabled || stageBackdropOutlet.visible,
-=======
                                     visible = !playerGlassEnabled || stageBackdropOutlet.visible,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                    visible = !playerGlassEnabled || stageBackdropOutlet.visible,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                    visible = !playerGlassEnabled || stageBackdropOutlet.visible,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                    visible = !playerGlassEnabled || stageBackdropOutlet.visible,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                    visible = !playerGlassEnabled || stageBackdropOutlet.visible,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                    visible = !playerGlassEnabled || stageBackdropOutlet.visible,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     enter = fadeIn(animationSpec = tween(PLAYER_GLASS_VISIBILITY_DURATION_MS)),
                                     exit = fadeOut(animationSpec = tween(PLAYER_GLASS_VISIBILITY_DURATION_MS)),
                                     modifier = Modifier
@@ -1163,31 +582,7 @@ internal fun LargeScreenVideoLayout(
                                         .videoDetailTransitionChrome(transitionChromeAlphaProvider),
                                 ) {
                                     PlayerControlsBackdropHost(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                        enabled = true,
-=======
                                         enabled = playerGlassEnabled,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                        enabled = playerGlassEnabled,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                        enabled = playerGlassEnabled,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                        enabled = playerGlassEnabled,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                        enabled = playerGlassEnabled,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                        enabled = playerGlassEnabled,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         modifier = Modifier.padding(end = 8.dp),
                                     ) {
                                         PortraitEngagementRail(
@@ -1197,14 +592,10 @@ internal fun LargeScreenVideoLayout(
                                     isFavorited = engagementState.isFavorited,
                                     likeCount = engagementState.likeCount
                                         .takeIf { engagementState.likeStatusKnown }?.toLong(),
-<<<<<<< HEAD
-                                    commentCount = success.info.stat.reply.toLong(),
-=======
                                     commentCount = commentStateHandle.value.resolveReplyCount(
                                         subject = CommentSubjectKey(success.info.aid),
                                         detailCount = success.info.stat.knownReplyCount,
                                     )?.toLong(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     coinCount = success.info.stat.coin.toLong(),
                                     shareCount = success.info.stat.share.toLong(),
                                     favoriteCount = engagementState.favoriteCount
@@ -1263,59 +654,11 @@ internal fun LargeScreenVideoLayout(
                             )
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        side(true)
-=======
                         side(true, null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        side(true, null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        side(true, null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        side(true, null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        side(true, null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        side(true, null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
             LargeScreenVideoLayoutMode.AlmostSquare -> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                Column(modifier = Modifier.fillMaxSize()) {
-                    player(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(metrics.playerHeightDp.dp)
-                            .zIndex(1f)
-                            .then(playerBackdropModifier),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val stacked = rememberStackedPlayer(
                     scroll, metrics, windowWidthDp, windowHeightDp, playerState.player,
                     usesTallPlayerCollapseRule(
@@ -1327,22 +670,6 @@ internal fun LargeScreenVideoLayout(
                     StackedPlayerViewport(
                         stacked, scroll, playerState.player, effectiveBackAction, onHomeClick,
                         playerBackdropModifier, player,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                     AppHorizontalDivider(
                         modifier = Modifier
@@ -1374,31 +701,7 @@ internal fun LargeScreenVideoLayout(
                                     liquidGlassEnabled = foldableLiquidGlass,
                                 ),
                         ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            intro(Modifier.fillMaxSize())
-=======
                             intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            intro(Modifier.fillMaxSize().nestedScroll(stacked.connection))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                         AppVerticalDivider(
                             modifier = Modifier.fillMaxHeight()
@@ -1421,31 +724,7 @@ internal fun LargeScreenVideoLayout(
                                 )
                                 .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                         ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            side(false)
-=======
                             side(false, stacked)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                            side(false, stacked)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            side(false, stacked)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            side(false, stacked)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            side(false, stacked)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            side(false, stacked)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }
@@ -1500,31 +779,7 @@ internal fun LargeScreenVideoLayout(
                             )
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        side(!metrics.introBelowPlayer)
-=======
                         side(!metrics.introBelowPlayer, null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        side(!metrics.introBelowPlayer, null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        side(!metrics.introBelowPlayer, null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        side(!metrics.introBelowPlayer, null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        side(!metrics.introBelowPlayer, null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        side(!metrics.introBelowPlayer, null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -1544,31 +799,7 @@ internal fun LargeScreenVideoLayout(
                             .weight(1f)
                             .videoDetailTransitionSurface(sidePaneSurfaceColor, transitionChromeAlphaProvider),
                     ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        side(true)
-=======
                         side(true, null)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        side(true, null)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        side(true, null)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        side(true, null)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        side(true, null)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        side(true, null)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -1620,95 +851,9 @@ private fun LargeScreenPlayerHost(
     onPlayModeClick: () -> Unit,
     viewportWidthDpOverride: Int? = null,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val sharedTransitionScope = LocalSharedTransitionScope.current
-    val animatedVisibilityScope = LocalAnimatedVisibilityScope.current
-    val sourceRoute = LocalVideoCardSharedElementSourceRoute.current
-    val sharedCoverShape = remember(sourceRoute) {
-        RoundedCornerShape(resolveVideoSharedTransitionSourceCornerDp(sourceRoute).dp)
-    }
-    val sharedTransitionSpeedSettings = LocalVideoSharedTransitionSpeedSettings.current
-    val transitionAdaptiveInfo = LocalVideoTransitionAdaptiveInfo.current
-    val sharedTransitionMotionSpec = remember(
-        sourceRoute,
-        transitionEnabled,
-        sharedTransitionSpeedSettings,
-        transitionAdaptiveInfo,
-    ) {
-        resolveVideoCardSharedTransitionMotionSpec(
-            sourceRoute = sourceRoute,
-            transitionEnabled = transitionEnabled,
-            speedSettings = sharedTransitionSpeedSettings,
-            adaptiveInfo = transitionAdaptiveInfo,
-        )
-    }
-    val playerContainerModifier = if (
-        allowCoverSharedBounds &&
-        transitionEnabled &&
-        sharedTransitionScope != null &&
-        animatedVisibilityScope != null &&
-        !forceCoverOnlyOnReturn
-    ) {
-        with(sharedTransitionScope) {
-            modifier.sharedBounds(
-                sharedContentState = rememberSharedContentState(
-                    key = videoCoverSharedElementKey(bvid),
-                ),
-                animatedVisibilityScope = animatedVisibilityScope,
-                boundsTransform = { initialBounds, targetBounds ->
-                    if (sharedTransitionMotionSpec.enabled) {
-                        videoSharedElementBoundsTransformSpec(
-                            motion = sharedTransitionMotionSpec,
-                            initialBounds = initialBounds,
-                            targetBounds = targetBounds,
-                            durationMillis = sharedTransitionMotionSpec.durationMillis,
-                        )
-                    } else {
-                        AppMotionTokens.spatialSpec()
-                    }
-                },
-                clipInOverlayDuringTransition = OverlayClip(sharedCoverShape),
-            )
-        }
-    } else {
-        modifier
-    }
-    PlayerAmbientLayout(playerModifier = playerContainerModifier) {
-=======
     // 路线 A：大屏视频布局由 SettingsSharedContainerTransition / CompanionPaneMotion 接管，
     // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 sharedBounds。
     PlayerAmbientLayout(playerModifier = modifier) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    // 路线 A：大屏视频布局由 SettingsSharedContainerTransition / CompanionPaneMotion 接管，
-    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 sharedBounds。
-    PlayerAmbientLayout(playerModifier = modifier) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // 路线 A：大屏视频布局由 SettingsSharedContainerTransition / CompanionPaneMotion 接管，
-    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 sharedBounds。
-    PlayerAmbientLayout(playerModifier = modifier) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // 路线 A：大屏视频布局由 SettingsSharedContainerTransition / CompanionPaneMotion 接管，
-    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 sharedBounds。
-    PlayerAmbientLayout(playerModifier = modifier) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // 路线 A：大屏视频布局由 SettingsSharedContainerTransition / CompanionPaneMotion 接管，
-    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 sharedBounds。
-    PlayerAmbientLayout(playerModifier = modifier) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // 路线 A：大屏视频布局由 SettingsSharedContainerTransition / CompanionPaneMotion 接管，
-    // 不再订阅空置的 SharedTransitionScope / AnimatedVisibilityScope，也不再挂载未生效的 sharedBounds。
-    PlayerAmbientLayout(playerModifier = modifier) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (playerContent != null) {
             playerContent(Modifier.fillMaxSize())
         } else {
@@ -1742,24 +887,15 @@ private fun LargeScreenPlayerHost(
                     bvid = bvid,
                     coverUrl = coverUrl,
                     cdnCount = (uiState as? VideoPlaybackUiState.Success)?.cdnCount ?: 1,
-<<<<<<< HEAD
-                    cdnLineDiagnostics = (uiState as? VideoPlaybackUiState.Success)
-                        ?.cdnLineDiagnostics.orEmpty(),
-=======
                     cdnLineDiagnostics = remember((uiState as? VideoPlaybackUiState.Success)?.cdnLineDiagnostics) {
                         (uiState as? VideoPlaybackUiState.Success)?.cdnLineDiagnostics?.toImmutableList()
                             ?: persistentListOf()
                     },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     isCdnProbing = (uiState as? VideoPlaybackUiState.Success)?.isCdnProbing ?: false,
                     isAudioOnly = false,
                     sleepTimerMinutes = sleepTimerMinutes,
                     videoshotData = (uiState as? VideoPlaybackUiState.Success)?.videoshotData,
-<<<<<<< HEAD
-                    viewPoints = viewPoints,
-=======
                     viewPoints = remember(viewPoints) { viewPoints.toImmutableList() },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     pbpProgressData = pbpProgressData,
                     isVerticalVideo = isVerticalVideo,
                     isPortraitFullscreen = isPortraitFullscreen,
@@ -1772,34 +908,7 @@ private fun LargeScreenPlayerHost(
                 actions = VideoPlayerSectionActions(
                     resolveNextWatch = playbackActions.resolveNextWatch,
                     playNextWatch = playbackActions.playNextWatch,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     playbackEnds = playbackActions.playbackEnds,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    playbackEnds = playbackActions.playbackEnds,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    playbackEnds = playbackActions.playbackEnds,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    playbackEnds = playbackActions.playbackEnds,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    playbackEnds = playbackActions.playbackEnds,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    playbackEnds = playbackActions.playbackEnds,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    playbackEnds = playbackActions.playbackEnds,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onSavePostcardToNote = playbackActions.openVideoNoteWithPostcard,
                     onToggleFullscreen = onToggleFullscreen,
                     onQualityChange = playbackActions.changeQuality,

@@ -6,19 +6,9 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.remember
-=======
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.drawBehind
@@ -106,33 +96,15 @@ internal fun PushingReplyMemberAvatar(
     val avatarOffset: Density.() -> IntOffset = {
         commentAvatarPushPlacement(listState, itemKey, 10.dp, 1.dp, contentHeightPxProvider, allowNeighborContact)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 只在跨越 0 <-> 非 0 边界的那一帧翻转，避免 drawWithContent 每帧重复扫描 visibleItemsInfo。
     val pushedFromHeader = if (hideWhenAtHeader) {
         remember(itemKey) { mutableStateOf(false) }
     } else null
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ReplyMemberAvatar(
         member = member,
         placeholderColor = placeholderColor,
         lightweightMode = lightweightMode,
         modifier = modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .offset(avatarOffset)
-            .drawWithContent {
-                if (!hideWhenAtHeader || avatarOffset().y != 0) drawContent()
-            },
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .offset {
                 val resolved = avatarOffset()
                 if (pushedFromHeader != null) {
@@ -150,10 +122,6 @@ internal fun PushingReplyMemberAvatar(
                     }
                 } else Modifier
             ),
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onClick = {
             // 头像已经离开作者栏时，普通导航保留这次点击，避免只缩回静止的文字。
             if (avatarOffset(density).y == 0) onClickAtHeader() else onClick()
@@ -182,36 +150,6 @@ internal fun Density.commentAvatarPushPlacement(
     allowNeighborContact: Boolean,
 ): IntOffset {
     val layout = listState.layoutInfo
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val item = layout.visibleItemsInfo.firstOrNull { it.key == itemKey }
-    val offset = if (item == null || layout.reverseLayout) {
-        0
-    } else {
-        val nextComment = if (allowNeighborContact) {
-            layout.visibleItemsInfo.firstOrNull {
-                it.index == item.index + 1 && isCommentAvatarItemKey(it.key)
-            }
-        } else null
-        resolveCommentAvatarPushOffset(
-            nextAvatarTopPx = nextComment?.let { it.offset + topInset.roundToPx() },
-            avatarDiameterPx = NAGRAM_CHAT_AVATAR_SIZE_DP.dp.roundToPx(),
-            itemOffsetPx = item.offset,
-            // A root comment may share its lazy item with a section title. Its avatar
-            // must leave with the comment rather than drift into that title.
-            itemHeightPx = item.size,
-            contentHeightPx = contentHeightPxProvider?.invoke(),
-            topInsetPx = topInset.roundToPx(),
-            bottomInsetPx = bottomInset.roundToPx(),
-            // Respect the existing top content inset below floating chrome.
-            viewportTopPx = layout.viewportStartOffset + layout.beforeContentPadding,
-            minimumSlotPx = 48.dp.roundToPx(),
-            imageBottomOffsetPx = 44.dp.roundToPx(),
-        )
-    }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (layout.reverseLayout) return IntOffset.Zero
     val visibleItems = layout.visibleItemsInfo
     var itemIndexInVisible = -1
@@ -255,10 +193,6 @@ internal fun Density.commentAvatarPushPlacement(
         minimumSlotPx = 48.dp.roundToPx(),
         imageBottomOffsetPx = 44.dp.roundToPx(),
     )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return IntOffset(0, offset)
 }
 

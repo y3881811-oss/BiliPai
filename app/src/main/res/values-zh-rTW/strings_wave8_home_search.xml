@@ -80,31 +80,7 @@
     <string name="w8h_sleep_reminder_settings_on_fmt">已開啟 · 每日 %1$s 起提醒</string>
     <string name="w8h_sleep_reminder_settings_dismissed_suffix">（今晚已暫關閉）</string>
     <string name="w8h_sleep_reminder_preview_action">預覽首頁浮條</string>
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <string name="w8h_sleep_reminder_preview_hint">白天也可預覽深夜提醒浮條效果，點擊或橫滑即可關閉</string>
-=======
     <string name="w8h_sleep_reminder_preview_hint">上滑或點擊即可關閉預覽，倒數結束後自動隱藏</string>
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    <string name="w8h_sleep_reminder_preview_hint">上滑或點擊即可關閉預覽，倒數結束後自動隱藏</string>
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    <string name="w8h_sleep_reminder_preview_hint">上滑或點擊即可關閉預覽，倒數結束後自動隱藏</string>
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    <string name="w8h_sleep_reminder_preview_hint">上滑或點擊即可關閉預覽，倒數結束後自動隱藏</string>
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    <string name="w8h_sleep_reminder_preview_hint">上滑或點擊即可關閉預覽，倒數結束後自動隱藏</string>
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    <string name="w8h_sleep_reminder_preview_hint">上滑或點擊即可關閉預覽，倒數結束後自動隱藏</string>
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w8h_sleep_reminder_light_mode_sub">目前為淺色模式 · 建議切換深色護眼</string>
     <string name="w8h_sleep_reminder_switch_dark">切換深色</string>
     <string name="w8h_sleep_reminder_switched_dark_toast">已切換至深色模式</string>

@@ -87,37 +87,8 @@ internal fun PersonalMediaCardFrame(
     stackedSupportingContentAtBottom: Boolean = false,
 ) {
     val fontScale = LocalDensity.current.fontScale
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale).dp
-=======
-    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
     val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
     val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val resolvedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
-    val minimumHeight = resolvePersonalMediaCardMinHeightDp(fontScale, resolvedCoverAspectRatio).dp
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val cardShape = AppShapes.container(ContainerLevel.Card)
     val cardSurface = wallpaperMediaCardSurface(AppSurfaceTokens.cardContainer(), cardShape)
 
@@ -138,31 +109,7 @@ internal fun PersonalMediaCardFrame(
     ) {
         Box {
             if (stacked) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val stackedCoverAspectRatio = coverAspectRatio ?: com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
-=======
                 val stackedCoverAspectRatio = resolvedCoverAspectRatio
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                val stackedCoverAspectRatio = resolvedCoverAspectRatio
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                val stackedCoverAspectRatio = resolvedCoverAspectRatio
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                val stackedCoverAspectRatio = resolvedCoverAspectRatio
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                val stackedCoverAspectRatio = resolvedCoverAspectRatio
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                val stackedCoverAspectRatio = resolvedCoverAspectRatio
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Column(
                     modifier = if (stackedSupportingContentAtBottom) Modifier.fillMaxHeight() else Modifier,
                 ) {
@@ -300,34 +247,6 @@ internal fun PersonalMediaCardSkeleton(
     stacked: Boolean = false,
     horizontalCoverMaxWidthDp: Float? = null,
 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
-        respectComponentMotion = false,
-    )
-    val color = blockColor ?: rememberContentSkeletonBlockColor(rememberContentSkeletonPulseState(animated = animationGate.active))
-    val cardShape = AppShapes.container(ContainerLevel.Card)
-
-    AppSurface(
-        modifier = modifier.then(animationGate.modifier)
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val gateModifier: Modifier
     val color: () -> Color
     if (blockColor != null) {
@@ -344,25 +263,6 @@ internal fun PersonalMediaCardSkeleton(
 
     AppSurface(
         modifier = modifier.then(gateModifier)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .fillMaxWidth(),
         shape = cardShape,
         color = AppSurfaceTokens.cardContainer(),

@@ -13,16 +13,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import io.mockk.mockk
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Test
 import kotlin.test.assertEquals
 
@@ -45,69 +35,25 @@ class LiveContentFilterProjectionTest {
         val snapshots = MutableStateFlow(ContentFilterSnapshot())
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val ui = raw.filteredLiveContent(
-                context = applicationContextForTest(),
-                scope = scope,
-                snapshots = snapshots,
-            )
-=======
-            val ui = raw.filteredLiveContent(scope, snapshots)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-            suspend fun waitFor(vararg ids: Long): LiveListUiState = withTimeout(5000L) {
-                ui.first { state ->
-                    state.contentItems.map { it.roomId } == ids.toList() &&
-                        state.followItems.map { it.roomId } == ids.toList()
-                }
-            }
-
-            waitFor(1L, 2L)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val ui = raw.filteredLiveContent(scope, snapshots)
             suspend fun waitForContent(ids: List<Long>): LiveListUiState = withTimeout(5000L) {
                 ui.first { state -> state.contentItems.map { it.roomId } == ids }
             }
 
             waitForContent(listOf(1L, 2L))
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             snapshots.value = ContentFilterSnapshot(
                 liveBlocks = LiveBlockRules(upNames = setOf("宝贝")),
             )
             // 插件未启用时，直播标题/主播名名单不生效。
-<<<<<<< HEAD
-<<<<<<< HEAD
-            assertEquals(original, waitFor(1L, 2L).contentItems)
-=======
             assertEquals(original, waitForContent(listOf(1L, 2L)).contentItems)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            assertEquals(original, waitForContent(listOf(1L, 2L)).contentItems)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
             snapshots.value = ContentFilterSnapshot(
                 keywordFilteringEnabled = true,
                 liveBlocks = LiveBlockRules(upNames = setOf("宝贝")),
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-            waitFor(2L)
-=======
             val filteredState = waitForContent(listOf(2L))
             // 关注列表整体豁免，不因主播名规则被清空。
             assertEquals(original, filteredState.followItems)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val filteredState = waitForContent(listOf(2L))
-            // 关注列表整体豁免，不因主播名规则被清空。
-            assertEquals(original, filteredState.followItems)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val hit = ContentFilterHistory.snapshot(FilteredContentKind.LIVE).first { it.id == target.roomId.toString() }
             assertEquals(ContentFilterReason.LIVE_UP_NAME, hit.reason)
             assertEquals("宝贝", hit.matchedRule)
@@ -117,15 +63,6 @@ class LiveContentFilterProjectionTest {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private fun applicationContextForTest(): android.content.Context = mockk()
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun liveAreaBlocksFilterMatchingRoomsAndRecordHistory() = runBlocking {
         val original = listOf(target, control)
@@ -136,23 +73,6 @@ class LiveContentFilterProjectionTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         try {
             val ui = raw.filteredLiveContent(scope, snapshots)
-<<<<<<< HEAD
-<<<<<<< HEAD
-            suspend fun waitFor(vararg ids: Long): LiveListUiState = withTimeout(5000L) {
-                ui.first { state ->
-                    state.contentItems.map { it.roomId } == ids.toList() &&
-                        state.followItems.map { it.roomId } == ids.toList()
-                }
-            }
-
-            waitFor(1L, 2L)
-            snapshots.value = ContentFilterSnapshot(
-                liveBlocks = LiveBlockRules(areas = setOf("游戏")),
-            )
-            assertEquals(original, waitFor(1L, 2L).contentItems)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             suspend fun waitForContent(ids: List<Long>): LiveListUiState = withTimeout(5000L) {
                 ui.first { state -> state.contentItems.map { it.roomId } == ids }
             }
@@ -162,28 +82,14 @@ class LiveContentFilterProjectionTest {
                 liveBlocks = LiveBlockRules(areas = setOf("游戏")),
             )
             assertEquals(original, waitForContent(listOf(1L, 2L)).contentItems)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
             snapshots.value = ContentFilterSnapshot(
                 keywordFilteringEnabled = true,
                 liveBlocks = LiveBlockRules(areas = setOf("游戏")),
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-            waitFor(2L)
-=======
             val areaFilteredState = waitForContent(listOf(2L))
             // 分区规则同样不作用于关注列表。
             assertEquals(original, areaFilteredState.followItems)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val areaFilteredState = waitForContent(listOf(2L))
-            // 分区规则同样不作用于关注列表。
-            assertEquals(original, areaFilteredState.followItems)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val hit = ContentFilterHistory.snapshot(FilteredContentKind.LIVE).first { it.id == target.roomId.toString() }
             assertEquals(ContentFilterReason.LIVE_AREA, hit.reason)
             assertEquals("游戏", hit.matchedRule)
@@ -193,12 +99,6 @@ class LiveContentFilterProjectionTest {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun followedLiveRoomsAreExemptFromLiveBlockRules() = runBlocking {
         val original = listOf(target, control)
@@ -326,9 +226,6 @@ class LiveContentFilterProjectionTest {
         )
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     @Test
     fun liveAreaBlocksMatchParentAreaAndRespectRecommendOnlyOnAreaTabs() = runBlocking {
         val virtualRoom = target.copy(roomId = 10L, areaName = "虚拟日常", parentAreaName = "虚拟主播")
@@ -374,5 +271,4 @@ class LiveContentFilterProjectionTest {
         }
     }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

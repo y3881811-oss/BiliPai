@@ -86,82 +86,16 @@ fun stabilizeVideoFrameRateHz(previousHz: Float, nextHz: Float): Float {
 /** 普通播放的刷新率下限。再低就会让滚动弹幕发糊。 */
 const val DANMAKU_REFRESH_FLOOR_HZ = 60f
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-/** 播放时刷新率。自动和流畅使用当前分辨率的最高档；省电固定 60Hz。 */
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** IDLE releases the display request without stopping the renderer or its next wake-up. */
 enum class DanmakuRenderLoad { IDLE, ACTIVE, SPARSE }
 
 /** 播放时刷新率。自动依据负载和弹幕密度调整，流畅优先最高档，省电限制在 60fps。 */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 enum class DanmakuRefreshPreference {
     AUTO,
     POWER_SAVING,
     SMOOTH,
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-/**
- * 弹幕播放期间的刷新率，不超过屏幕档位。
- * 自动和流畅都停在当前分辨率的最高档，避免把 120Hz 面板锁进 60Hz 模式后无法再升上去。
- * 省电停在 60Hz。热档和暂停由调用方另行压低。
- */
-fun resolveDanmakuPlaybackRefreshRateHz(
-    pinnedDisplayRefreshRateHz: Float,
-    preference: DanmakuRefreshPreference = DanmakuRefreshPreference.AUTO,
-): Float {
-    if (!pinnedDisplayRefreshRateHz.isFinite() || pinnedDisplayRefreshRateHz <= 1f) return 0f
-    val floor = minOf(pinnedDisplayRefreshRateHz, DANMAKU_REFRESH_FLOOR_HZ)
-    return when (preference) {
-        DanmakuRefreshPreference.POWER_SAVING -> floor
-        DanmakuRefreshPreference.AUTO,
-        DanmakuRefreshPreference.SMOOTH -> pinnedDisplayRefreshRateHz
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 只在当前分辨率有匹配档位时选 90Hz，避免要求面板合成不存在的模式。 */
 fun resolveDanmakuPlaybackRefreshRateHz(
     pinnedDisplayRefreshRateHz: Float,
@@ -181,22 +115,6 @@ fun resolveDanmakuPlaybackRefreshRateHz(
             sparseDanmaku && supports90Hz -> minOf(peak, 90f)
             else -> peak
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

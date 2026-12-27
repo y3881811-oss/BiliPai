@@ -1,11 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
-=======
 import androidx.compose.animation.core.Animatable
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -28,14 +23,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-<<<<<<< HEAD
-import androidx.compose.runtime.setValue
-=======
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.collectLatest
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -61,25 +52,11 @@ internal fun EpisodeSelectionSheet(
     if (inlinePanel) {
         val visible = remember { MutableTransitionState(false).apply { targetState = true } }
         val backState = rememberNavigationEventState(NavigationEventInfo.None)
-<<<<<<< HEAD
-        val backTransition = backState.transitionState as? NavigationEventTransitionState.InProgress
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val motionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
             !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
         val gestureEnabled = motionEnabled &&
             com.android.purebilibili.core.ui.LocalPredictiveBackGestureEnabled.current
         var committedProgress by remember { mutableFloatStateOf(0f) }
-<<<<<<< HEAD
-        val backProgress = animateFloatAsState(
-            targetValue = if (!gestureEnabled) 0f else if (!visible.targetState) committedProgress else
-                backTransition?.takeIf {
-                    it.direction == NavigationEventTransitionState.TRANSITIONING_BACK
-                }?.latestEvent?.progress?.coerceIn(0f, 1f) ?: 0f,
-            animationSpec = if (backTransition != null || !gestureEnabled) snap() else tween(180),
-            label = "inlineEpisodeSelectionBack",
-        )
-=======
         val latestGestureEnabled = rememberUpdatedState(gestureEnabled)
         val backProgress = remember(backState) { Animatable(0f) }
         LaunchedEffect(backState) {
@@ -107,7 +84,6 @@ internal fun EpisodeSelectionSheet(
                 }
             }
         }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val requestDismiss = {
             if (visible.targetState) {
                 committedProgress = backProgress.value
@@ -150,20 +126,6 @@ internal fun EpisodeSelectionSheet(
     var sheetVisible by remember { mutableStateOf(true) }
     val backState = rememberNavigationEventState(NavigationEventInfo.None)
     var committedBackProgress by remember { mutableFloatStateOf(0f) }
-<<<<<<< HEAD
-    val backTransition = backState.transitionState as? NavigationEventTransitionState.InProgress
-    val motionEnabled = com.android.purebilibili.core.ui.LocalPredictiveBackGestureEnabled.current &&
-        com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
-        !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
-    val backProgress = animateFloatAsState(
-        targetValue = if (!motionEnabled) 0f else if (!sheetVisible) committedBackProgress else
-            backTransition?.takeIf {
-                it.direction == NavigationEventTransitionState.TRANSITIONING_BACK
-            }?.latestEvent?.progress?.coerceIn(0f, 1f) ?: 0f,
-        animationSpec = if (backTransition != null || !motionEnabled) snap() else tween(180),
-        label = "episodeSelectionPredictiveBack",
-    )
-=======
     val motionEnabled = com.android.purebilibili.core.ui.LocalPredictiveBackGestureEnabled.current &&
         com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
         !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
@@ -194,7 +156,6 @@ internal fun EpisodeSelectionSheet(
             }
         }
     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val requestDismiss: () -> Unit = {
         committedBackProgress = backProgress.value
         sheetVisible = false

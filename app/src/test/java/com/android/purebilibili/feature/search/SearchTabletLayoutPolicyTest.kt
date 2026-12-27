@@ -81,11 +81,6 @@ class SearchTabletLayoutPolicyTest {
     fun splitLayout_threshold_isExpanded_only() {
         assertEquals(false, shouldUseSearchSplitLayout(widthDp = 720))
         assertEquals(true, shouldUseSearchSplitLayout(widthDp = 1024))
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(
             false,
             shouldUseSearchSplitLayout(
@@ -101,10 +96,6 @@ class SearchTabletLayoutPolicyTest {
                 isTabletop = true,
             ),
         )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

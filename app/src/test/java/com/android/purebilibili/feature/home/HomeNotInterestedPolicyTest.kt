@@ -242,11 +242,6 @@ class HomeNotInterestedPolicyTest {
         assertTrue(action.keywords.isEmpty())
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun `restoreVideoAfterNotInterestedUndo reinserts at original index without duplicating`() {
         val v1 = VideoItem(bvid = "BV1", title = "A")
@@ -275,8 +270,4 @@ class HomeNotInterestedPolicyTest {
         assertEquals(listOf("BV1", "BV3"), clamped.map { it.bvid })
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

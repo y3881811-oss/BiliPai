@@ -71,38 +71,9 @@ internal fun PlayerControlProgressBar(
     verticalHeightScale: Float = 1f,
     horizontalSeekOnly: Boolean = false,
     chapterBar: (@Composable BoxScope.() -> Unit)? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    fineScrubBottomOffsetDp: Dp = 0.dp,
-    onFineScrubbingChanged: (Boolean) -> Unit = {},
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    fineScrubBottomOffsetDp: Dp = 0.dp,
-    onFineScrubbingChanged: (Boolean) -> Unit = {},
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    fineScrubBottomOffsetDp: Dp = 0.dp,
-    onFineScrubbingChanged: (Boolean) -> Unit = {},
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    fineScrubBottomOffsetDp: Dp = 0.dp,
-    onFineScrubbingChanged: (Boolean) -> Unit = {},
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
     fineScrubBottomOffsetDp: Dp = 0.dp,
     onFineScrubbingChanged: (Boolean) -> Unit = {},
     videoAspectRatio: Float? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fineScrubBottomOffsetDp: Dp = 0.dp,
-    onFineScrubbingChanged: (Boolean) -> Unit = {},
-    videoAspectRatio: Float? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val duration by remember(progressProvider) {
         derivedStateOf { progressProvider().duration }
@@ -144,38 +115,9 @@ internal fun PlayerControlProgressBar(
         verticalHeightScale = verticalHeightScale,
         horizontalSeekOnly = horizontalSeekOnly,
         chapterBar = chapterBar,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
-        onFineScrubbingChanged = onFineScrubbingChanged,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
-        onFineScrubbingChanged = onFineScrubbingChanged,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
-        onFineScrubbingChanged = onFineScrubbingChanged,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
-        onFineScrubbingChanged = onFineScrubbingChanged,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
         fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
         onFineScrubbingChanged = onFineScrubbingChanged,
         videoAspectRatio = videoAspectRatio,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        fineScrubBottomOffsetDp = fineScrubBottomOffsetDp,
-        onFineScrubbingChanged = onFineScrubbingChanged,
-        videoAspectRatio = videoAspectRatio,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 

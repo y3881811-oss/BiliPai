@@ -8,33 +8,6 @@ data class PrivacyNavigationTarget(
 )
 
 enum class PrivacyAuthenticationReason(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val title: String,
-    val subtitle: String
-) {
-    OPEN_PRIVACY_CONTENT(
-        title = localizedString(R.string.w15_priv_title, "解锁隐私内容"),
-        subtitle = localizedString(R.string.w15_priv_sub, "使用指纹、人脸或锁屏密码继续")
-    )
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val titleRes: Int,
     private val defaultTitle: String,
     private val subtitleRes: Int,
@@ -55,25 +28,6 @@ enum class PrivacyAuthenticationReason(
 
     val title: String get() = localizedString(titleRes, defaultTitle)
     val subtitle: String get() = localizedString(subtitleRes, defaultSubtitle)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 data class PrivacyAuthenticationRequest(

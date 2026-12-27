@@ -41,8 +41,6 @@ class MusicPlayerVisualPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-=======
     fun `lyrics blur disables under low blur budget or reduce motion`() {
         assertTrue(resolveMusicLyricsBlurEnabled(33, effectsEnabled = true, reduceMotion = false, lowBlurBudgetForced = false))
         assertFalse(resolveMusicLyricsBlurEnabled(33, effectsEnabled = true, reduceMotion = false, lowBlurBudgetForced = true))
@@ -50,7 +48,6 @@ class MusicPlayerVisualPolicyTest {
     }
 
     @Test
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `play mode segmented indices round trip`() {
         PlayMode.entries.forEach { mode ->
             assertEquals(mode, resolveMusicPlayMode(resolveMusicPlayModeIndex(mode)))

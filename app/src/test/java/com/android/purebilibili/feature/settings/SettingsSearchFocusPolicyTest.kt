@@ -17,44 +17,6 @@ class SettingsSearchFocusPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun homeSearchCanReachCardAndRefreshRowsAfterTheGridOptions() {
-        assertEquals(2, resolveSettingsSectionFocusIndex(
-            homeSettingsScrollItemKeys, "appearance.home_duration_style", "home_list_title"
-        ))
-        assertEquals(3, resolveSettingsSectionFocusIndex(
-            homeSettingsScrollItemKeys, ContentDisplaySetting.KEEP_RECOMMEND, "home_list_title"
-        ))
-        assertEquals(0, resolveSettingsSectionFocusIndex(
-            homeSettingsScrollItemKeys, null, "home_list_title"
-        ))
-    }
-
-    @Test
-    fun animationSearchFindsPreviewAndRespectsAdvancedOnlyPageContents() {
-        val normal = animationSettingsScrollItemKeys(advancedOnly = false)
-        val advanced = animationSettingsScrollItemKeys(advancedOnly = true)
-        assertEquals(2, resolveSettingsSectionFocusIndex(normal, "glass.popup_motion_style", "animation_glass"))
-        assertEquals(2, resolveSettingsSectionFocusIndex(advanced, "glass.progressive_blur_radius", "animation_glass"))
-        assertEquals(3, resolveSettingsSectionFocusIndex(normal, PROGRESSIVE_BLUR_RENDERER_SETTING_ID, "animation_glass"))
-        assertEquals(4, resolveSettingsSectionFocusIndex(normal, "animation.bottom_bar_blur_enabled", "animation_glass"))
-        assertNull(resolveSettingsSectionFocusIndex(advanced, "animation.bottom_bar_blur_enabled", "animation_glass"))
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun searchResolvesDetailsAndTheirLocalPositions() {
         fun check(id: String, detail: SettingsDetail, index: Int = 0) {
             assertEquals(detail, settingsDetailFor(settingsFocusKey(id, "")), id)
@@ -65,27 +27,12 @@ class SettingsSearchFocusPolicyTest {
         check("appearance.grid_column_count", SettingsDetail.Layout)
         check("glass.popup_motion_style", SettingsDetail.Glass, 1)
         check("glass.progressive_blur_radius", SettingsDetail.Glass, 1)
-<<<<<<< HEAD
-<<<<<<< HEAD
-        check(PROGRESSIVE_BLUR_RENDERER_SETTING_ID, SettingsDetail.Blur)
-=======
         check("animation.progressive_top_blur_enabled", SettingsDetail.Blur)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        check("animation.progressive_top_blur_enabled", SettingsDetail.Blur)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         check("animation.bottom_bar_blur_enabled", SettingsDetail.Blur, 1)
         check("animation.predictive_back_enabled", SettingsDetail.Return)
         check("animation.card_transition_enabled", SettingsDetail.Transition, 1)
         check(HAPTIC_TEXTURE_SETTING_ID, SettingsDetail.Touch)
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         check(OFFICIAL_VIBRATION_TRACK_SETTING_ID, SettingsDetail.Touch)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        check(OFFICIAL_VIBRATION_TRACK_SETTING_ID, SettingsDetail.Touch)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         check("appearance.app_orientation_policy", SettingsDetail.Display)
         check(SETTINGS_ICON_GLYPHS_SETTING_ID, SettingsDetail.Controls)
         assertNull(resolveSettingsSectionFocusIndex(SettingsDetail.Glass.keys, "animation.bottom_bar_blur_enabled", "animation_glass"))
@@ -98,22 +45,6 @@ class SettingsSearchFocusPolicyTest {
             assertNull(settingsDetailFor(settingsFocusKey(id, "")), id)
         }
         assertEquals(SettingsDetail.Colors, settingsDetailFor(settingsFocusKey(null, "appearance.dark_theme_schedule")))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

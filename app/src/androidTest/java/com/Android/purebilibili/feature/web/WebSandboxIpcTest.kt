@@ -33,31 +33,8 @@ class WebSandboxIpcTest {
                 extensionId = "bpx-ipc-test",
                 allowedDomains = emptySet(),
                 storageDirPath = storage.absolutePath,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 allowStorage = false,
                 slot = "detail.companion",
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                allowStorage = false,
-                slot = "detail.companion",
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                allowStorage = false,
-                slot = "detail.companion",
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                allowStorage = false,
-                slot = "detail.companion",
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                allowStorage = false,
-                slot = "detail.companion",
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 script = script,
                 entryFunction = "open",
                 arg1Json = "{}",

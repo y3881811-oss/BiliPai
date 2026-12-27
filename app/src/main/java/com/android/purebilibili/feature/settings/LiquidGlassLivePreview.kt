@@ -1,15 +1,7 @@
 package com.android.purebilibili.feature.settings
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.AppContentColors
 
@@ -80,15 +72,7 @@ import com.android.purebilibili.core.store.LiquidGlassAdvancedSettings
 import com.android.purebilibili.core.store.LiquidGlassMode
 import com.android.purebilibili.core.store.LiquidGlassReadabilityMode
 import com.android.purebilibili.core.store.resolveLiquidGlassAdvancedPreset
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed
-=======
 import com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppSlider
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.components.AppTextButton
@@ -827,23 +811,6 @@ private enum class LiquidGlassPreviewArtwork(
 }
 
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun GlassSamplePreview(adjustable: Boolean) {
     val home = rememberSettingsHomeConfiguration()
     val navigation = rememberSettingsNavigationConfiguration()
@@ -865,16 +832,7 @@ internal fun GlassSamplePreview(adjustable: Boolean) {
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val allowed = com.android.purebilibili.core.ui.rememberVisualWorkActive() &&
-        LocalChromeBackdropRecordingAllowed.current &&
-=======
     val allowed = LocalProgressiveBackdropExposed.current &&
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val allowed = LocalProgressiveBackdropExposed.current &&
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     if (allowed) {
         LiquidGlassHomeSample(
@@ -893,22 +851,6 @@ internal fun GlassSamplePreview(adjustable: Boolean) {
 }
 
 @Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun LiquidGlassHomeSample(
     progress: Float,
     previewImageUri: String?,
@@ -922,33 +864,15 @@ private fun LiquidGlassHomeSample(
     // 调整控件仍在视口时，预览图可以已经滚出同一个列表项。
     var previewInViewport by remember { mutableStateOf(true) }
     val backdropSource = rememberChromeBackdropSource(
-<<<<<<< HEAD
-<<<<<<< HEAD
-        recordingEnabled = previewInViewport && LocalChromeBackdropRecordingAllowed.current,
-=======
         progressiveTopBlur = true,
         recordingEnabled = previewInViewport && LocalProgressiveBackdropExposed.current &&
             !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        progressiveTopBlur = true,
-        recordingEnabled = previewInViewport && LocalProgressiveBackdropExposed.current &&
-            !com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val backdrop = backdropSource.backdrop
     val tuning = remember(progress, advancedSettings, readabilityMode) {
         resolveLiquidGlassTuning(progress, advancedSettings, readabilityMode)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val sampleShape = RoundedCornerShape(24.dp)
-=======
     val sampleShape = RoundedCornerShape(24.dp).withGlassCorners()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val sampleShape = RoundedCornerShape(24.dp).withGlassCorners()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val glassColor = MaterialTheme.colorScheme.surfaceContainer
     val contentColor = AppContentColors.primaryText()
     val adaptiveReadabilityEnabled = readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
@@ -1077,18 +1001,7 @@ private fun LiquidGlassHomeSample(
                 .biliPaiProgressiveTopBlur(
                     backdrop = backdrop,
                     enabled = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     shape = androidx.compose.ui.graphics.RectangleShape,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    shape = androidx.compose.ui.graphics.RectangleShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    shape = androidx.compose.ui.graphics.RectangleShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     blurRadiusDp = tuning.progressiveBlurRadius,
                     gradient = ProgressiveBlur.Top.copy(
                         startFraction = tuning.progressiveBlurStartFraction,
@@ -1112,15 +1025,7 @@ private fun LiquidGlassHomeSample(
                     backdrop = backdrop,
                     containerColor = glassColor,
                     pressProgress = 0f,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    shape = CircleShape,
-=======
                     shape = GlassCapsuleShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    shape = GlassCapsuleShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     drawLens = true,
                     lensIntensity = resolveFloatingDockGeometryScale(
                         previewSearchHeight.value
@@ -1206,15 +1111,7 @@ private fun LiquidGlassHomeSample(
                             backdrop = backdrop,
                             containerColor = glassColor,
                             pressProgress = 0f,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            shape = CircleShape,
-=======
                             shape = GlassCapsuleShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            shape = GlassCapsuleShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             liquidGlassTuning = tuning,
                         )
                         .padding(horizontal = 12.dp),

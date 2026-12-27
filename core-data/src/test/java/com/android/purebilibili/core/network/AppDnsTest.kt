@@ -1,27 +1,7 @@
 package com.android.purebilibili.core.network
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import java.net.InetAddress
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicInteger
-=======
-import okhttp3.Dns
-=======
 import okhttp3.Dns
 import okio.ByteString.Companion.encodeUtf8
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import okhttp3.Dns
-import okio.ByteString.Companion.encodeUtf8
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import okhttp3.Dns
-import okio.ByteString.Companion.encodeUtf8
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.io.IOException
 import java.net.InetAddress
 import java.net.UnknownHostException
@@ -29,16 +9,6 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.test.Test
@@ -49,32 +19,11 @@ import kotlin.test.assertTrue
 
 class AppDnsTest {
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @kotlin.test.BeforeTest
     fun setUp() {
         CoreNetworkRuntime.config = CoreNetworkConfig(log = { _, _, _, _ -> })
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun `network switch isolates in-flight lookup and drops stale cache write-back`() {
         var now = 1_000L
@@ -172,17 +121,6 @@ class AppDnsTest {
         assertFalse(tracker.onLinkPropertiesChanged("net-cell-2", plain))
         assertTrue(tracker.onLinkPropertiesChanged("net-cell-2", privateDns))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `switching app dns falls back on metadata dns failure and resets after network generation changes`() {
@@ -301,15 +239,6 @@ class AppDnsTest {
         assertEquals(2, fallbackCalls.get())
         assertEquals(1, resolved.size)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `optional metadata timeout completes with received ip ignores late failure and trips current generation`() {
@@ -670,11 +599,4 @@ class AppDnsTest {
             strictRecords,
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -230,84 +230,15 @@ object TokenManager {
                     }
 
                     val sp = appContext.getSharedPreferences(SP_NAME, Context.MODE_PRIVATE)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    //  数据同步：如果 DataStore 有值但 SP 没值 (或值不同)，同步写入 SP (从 V1 迁移到 V2)
-                    if (sessDataCache != null && sessDataCache != sp.getString(SP_KEY_SESS, null)) {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val storedSpSess = sp.getString(SP_KEY_SESS, null)?.let(SessionStorageCipher::decrypt)
                     val storedSpBuvid = sp.getString(SP_KEY_BUVID, null)?.let(SessionStorageCipher::decrypt)
                     // 数据同步：仅当 DataStore 明文与 SP 解密后值不一致时才加密写回，避免每次发射重复加密写盘。
                     if (sessDataCache != null && sessDataCache != storedSpSess) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         sessDataCache?.let(SessionStorageCipher::encrypt)?.let { encrypted ->
                             sp.edit().putString(SP_KEY_SESS, encrypted).apply()
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    if (buvid3Cache != null && buvid3Cache != sp.getString(SP_KEY_BUVID, null)) {
-=======
                     if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    if (buvid3Cache != null && buvid3Cache != storedSpBuvid) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         buvid3Cache?.let(SessionStorageCipher::encrypt)?.let { encrypted ->
                             sp.edit().putString(SP_KEY_BUVID, encrypted).apply()
                         }
@@ -598,34 +529,7 @@ object TokenManager {
                 .remove(SP_KEY_MID)
                 .remove(SP_KEY_ACCESS_TOKEN)
                 .remove(SP_KEY_REFRESH_TOKEN)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .remove(SP_KEY_ACCESS_TOKEN_PLATFORM)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .apply()
 
             // 清除 DataStore

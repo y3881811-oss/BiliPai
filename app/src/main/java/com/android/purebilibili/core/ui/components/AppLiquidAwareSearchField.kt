@@ -1,13 +1,6 @@
 package com.android.purebilibili.core.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -82,21 +75,9 @@ fun AppLiquidAwareSearchField(
         val outline = com.android.purebilibili.core.ui.AppContentColors.primaryText()
         Box(
             modifier = modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .clip(CircleShape)
-                .background(outline.copy(alpha = 0.06f))
-                .border(1.dp, outline.copy(alpha = 0.14f), CircleShape),
-=======
                 .clip(GlassCapsuleShape)
                 .background(outline.copy(alpha = 0.06f))
                 .border(1.dp, outline.copy(alpha = 0.14f), GlassCapsuleShape),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .clip(GlassCapsuleShape)
-                .background(outline.copy(alpha = 0.06f))
-                .border(1.dp, outline.copy(alpha = 0.14f), GlassCapsuleShape),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ) {
             CompactLiquidSearchInput(
                 query = query, onQueryChange = onQueryChange, placeholder = placeholder,

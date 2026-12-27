@@ -10,25 +10,6 @@ class SplashExitAnimationSpecTest {
     fun usesExpectedDefaultAnimationSpecValues() {
         assertEquals(300L, splashExitDurationMs())
         assertEquals(220f, splashExitTranslateYDp(), 0.001f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(1.12f, splashExitScaleEnd(), 0.001f)
-        assertEquals(24f, splashExitBlurRadiusEnd(), 0.001f)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(splashExitBlurRadiusPx(112) * 2, splashExitBlurRadiusPx(224), 0.001f)
     }
 
@@ -44,22 +25,6 @@ class SplashExitAnimationSpecTest {
         assertTrue(splashExitIconAlpha(0.5f) * splashExitBackgroundAlpha(0.5f) > 0.4f)
         assertTrue(splashFlightDistance(0.5f) < 0.5f)
         assertEquals(1f, splashFlightDistance(1f), 0.001f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

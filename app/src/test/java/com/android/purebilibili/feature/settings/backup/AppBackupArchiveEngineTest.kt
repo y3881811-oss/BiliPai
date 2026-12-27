@@ -3,22 +3,7 @@ package com.android.purebilibili.feature.settings.backup
 import androidx.datastore.preferences.core.PreferencesFileSerializer
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.preferencesOf
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.datastore.preferences.core.stringPreferencesKey
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.datastore.preferences.core.stringPreferencesKey
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.datastore.preferences.core.stringPreferencesKey
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.datastore.preferences.core.stringPreferencesKey
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.js.BiliPaiJsModule
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginInstallStore
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginManifest
@@ -27,22 +12,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
 import java.time.ZoneOffset
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import java.util.zip.ZipInputStream
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import java.util.zip.ZipInputStream
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import java.util.zip.ZipInputStream
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import java.util.zip.ZipInputStream
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlin.test.Test
@@ -54,17 +24,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class AppBackupArchiveEngineTest {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val label = stringPreferencesKey("label")
     private val legacyKey = stringPreferencesKey("settings_ai_api_key")
 
@@ -82,16 +41,6 @@ class AppBackupArchiveEngineTest {
         return prefs[label]
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `round trip archives and restores settings plugins and personal keepsakes`() = runTest {
@@ -102,23 +51,7 @@ class AppBackupArchiveEngineTest {
             val srcPrefs = File(srcRoot, "shared_prefs").apply { mkdirs() }
             File(srcFiles, "datastore/settings_prefs.preferences_pb").apply {
                 parentFile?.mkdirs()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                writeText("settings-pb-v2")
-=======
                 writeBytes(settingsBytes("settings-pb-v2"))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                writeBytes(settingsBytes("settings-pb-v2"))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                writeBytes(settingsBytes("settings-pb-v2"))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                writeBytes(settingsBytes("settings-pb-v2"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             File(srcFiles, "settings-profiles/custom.json").apply {
                 parentFile?.mkdirs()
@@ -135,33 +68,12 @@ class AppBackupArchiveEngineTest {
             val srcEngine = AppBackupArchiveEngine(srcFiles, srcPrefs, "7.0.0")
             val archiveBytes = srcEngine.createArchive(nowEpochMs = 1_767_225_600_000L)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ZipInputStream(archiveBytes.inputStream()).use { zip ->
                 val entry = generateSequence { zip.nextEntry }.first { it.name == "datastore/settings_prefs.preferences_pb" }
                 val exported = PreferencesFileSerializer.readFrom(zip.readBytes().inputStream())
                 assertNull(exported[legacyKey], entry.name)
                 assertEquals("settings-pb-v2", exported[label])
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val dstFiles = File(dstRoot, "files").apply { mkdirs() }
             val dstPrefs = File(dstRoot, "shared_prefs").apply { mkdirs() }
             val dstEngine = AppBackupArchiveEngine(dstFiles, dstPrefs, "7.0.0")
@@ -174,23 +86,7 @@ class AppBackupArchiveEngineTest {
 
             val report = dstEngine.restoreArchive(archiveBytes)
             assertEquals(4, report.restoredCount)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            assertEquals("settings-pb-v2", File(dstFiles, "datastore/settings_prefs.preferences_pb").readText())
-=======
             assertEquals("settings-pb-v2", restoredLabel(dstFiles))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            assertEquals("settings-pb-v2", restoredLabel(dstFiles))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            assertEquals("settings-pb-v2", restoredLabel(dstFiles))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            assertEquals("settings-pb-v2", restoredLabel(dstFiles))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertEquals("""{"name":"custom"}""", File(dstFiles, "settings-profiles/custom.json").readText())
             assertEquals("""{"id":"demo"}""", File(dstFiles, "json_plugins/demo.json").readText())
             assertTrue(File(dstPrefs, "completion_keepsakes.xml").readText().contains("records_1"))
@@ -210,23 +106,7 @@ class AppBackupArchiveEngineTest {
             val srcPrefs = File(srcRoot, "shared_prefs").apply { mkdirs() }
             File(srcFiles, "datastore/settings_prefs.preferences_pb").apply {
                 parentFile?.mkdirs()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                writeText("new-settings")
-=======
                 writeBytes(settingsBytes("new-settings"))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                writeBytes(settingsBytes("new-settings"))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                writeBytes(settingsBytes("new-settings"))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                writeBytes(settingsBytes("new-settings"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             File(srcPrefs, "completion_keepsakes.xml").writeText("new-keepsakes")
 
@@ -266,23 +146,7 @@ class AppBackupArchiveEngineTest {
         val legacyZip = ByteArrayOutputStream().apply {
             ZipOutputStream(this).use { zip ->
                 zip.putNextEntry(ZipEntry("datastore/settings_prefs.preferences_pb"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                zip.write("legacy-pb".toByteArray())
-=======
                 zip.write(settingsBytes("legacy-pb"))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                zip.write(settingsBytes("legacy-pb"))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                zip.write(settingsBytes("legacy-pb"))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                zip.write(settingsBytes("legacy-pb"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 zip.closeEntry()
                 zip.putNextEntry(ZipEntry("../evil.txt"))
                 zip.write("nope".toByteArray())
@@ -302,23 +166,7 @@ class AppBackupArchiveEngineTest {
 
             val report = engine.restoreArchive(legacyZip)
             assertEquals(1, report.restoredCount)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            assertEquals("legacy-pb", File(dstFiles, "datastore/settings_prefs.preferences_pb").readText())
-=======
             assertEquals("legacy-pb", restoredLabel(dstFiles))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            assertEquals("legacy-pb", restoredLabel(dstFiles))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            assertEquals("legacy-pb", restoredLabel(dstFiles))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            assertEquals("legacy-pb", restoredLabel(dstFiles))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertFalse(File(dstRoot, "evil.txt").exists())
         } finally {
             dstRoot.deleteRecursively()
@@ -338,23 +186,7 @@ class AppBackupArchiveEngineTest {
             File(target, "json_plugins").writeText("blocks creating the plugin directory")
             File(source, "datastore/settings_prefs.preferences_pb").apply {
                 parentFile?.mkdirs()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                writeText("new settings")
-=======
                 writeBytes(settingsBytes("new settings"))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                writeBytes(settingsBytes("new settings"))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                writeBytes(settingsBytes("new settings"))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                writeBytes(settingsBytes("new settings"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             File(source, "json_plugins/demo.json").apply {
                 parentFile?.mkdirs()
@@ -438,35 +270,6 @@ class AppBackupArchiveEngineTest {
             val source = File(root, "source")
             val target = File(root, "target")
             val extensions = File(source, "bpx_extensions").apply { mkdirs() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            File(extensions, "demo.bpx.js").writeText("demo script")
-            File(extensions, "demo.meta.json").writeText(
-                """{
-                    "manifest":{"id":"demo","name":"Demo","author":{"name":"BiliPai"}},
-                    "format":"js","sha256":"demo","sourceFileName":"demo.bpx.js","installedAtMs":1,
-                    "settingValues":{"preset":"compact"}
-                }""".trimIndent(),
-            )
-
-            val archive = AppBackupArchiveEngine(source, File(root, "source-prefs"), "7.0.0")
-                .createArchive(setOf(AppBackupScope.PLUGINS))
-            val report = AppBackupArchiveEngine(target, File(root, "target-prefs"), "7.0.0").restoreArchive(archive)
-            assertEquals(2, report.restoredCount)
-            assertEquals("demo script", File(target, "bpx_extensions/demo.bpx.js").readText())
-            assertEquals(File(extensions, "demo.meta.json").readText(), File(target, "bpx_extensions/demo.meta.json").readText())
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val script = """
                 globalThis.BPX = {manifest: {bpxVersion:2, id:"demo.plugin", name:"Demo",
                 author:{name:"BiliPai"}, mounts:[{slot:"action.menu",entry:"run"}],
@@ -492,19 +295,6 @@ class AppBackupArchiveEngineTest {
             assertFalse(restored.enabled)
             assertEquals(mapOf("preset" to "compact"), restored.settingValues)
             assertNull(restored.signerFingerprint)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } finally {
             root.deleteRecursively()
         }

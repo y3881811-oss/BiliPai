@@ -192,27 +192,7 @@ fun resolveBiliPaiJsMediaStreams(item: BiliPaiJsMediaItem): List<BiliPaiJsMediaS
 }
 
 fun validateBiliPaiJsPluginManifest(manifest: BiliPaiJsPluginManifest): String? {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (!pluginIdRegex.matches(manifest.id)) {
-=======
     if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    if (manifest.id == "." || manifest.id == ".." || !pluginIdRegex.matches(manifest.id)) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return localizedString(R.string.w17_js_bad_id, "JS 插件 ID 格式无效，仅支持字母数字/._-")
     }
     if (manifest.title.isBlank()) {

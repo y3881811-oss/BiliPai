@@ -44,31 +44,7 @@ class HomeSettingsStoreParityTest {
         assertEquals(HomeCardBadgeEffectMode.OFF, result.homeCardBadgeEffectMode)
         assertEquals(HomeCardInfoGlassMode.OFF, result.homeCardInfoGlassMode)
         assertEquals(HomeWallpaperEffectMode.OFF, result.homeWallpaperEffectMode)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(HomeWallpaperEffectScope.GLOBAL, result.homeWallpaperEffectScope)
-=======
         assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(HomeWallpaperEffectScope.BROWSING, result.homeWallpaperEffectScope)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(result.showHomeUpBadges)
         assertFalse(result.showHomeUpAvatars)
         assertTrue(result.showHomePublishTime)

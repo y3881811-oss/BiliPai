@@ -157,43 +157,8 @@ android {
         targetSdk = 37
         // 版本名按发行计划确定；versionCode 每次发布单调 +1
         // 规范：docs/wiki/VERSIONING.md · 更新日志：CHANGELOG.md
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        versionCode = 664
-        versionName = "0.13.0"
-=======
-        versionCode = 666
-        versionName = "0.13.2"
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        versionCode = 685
-        versionName = "0.14.4"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        versionCode = 687
-        versionName = "0.14.6"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        versionCode = 689
-        versionName = "0.14.8"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        versionCode = 691
-        versionName = "0.14.9"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        versionCode = 697
-        versionName = "0.15.4"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
         versionCode = 700
         versionName = "0.15.5"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -318,17 +283,6 @@ android {
             // 各依赖自带的 maven 元数据不需要打进 APK（pinyin4j 相关曾因此报 duplicate entry）
             excludes += "META-INF/maven/**"
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         jniLibs {
             // Keep only the ONNX Runtime Java API in the APK; native .so files are downloaded on demand.
             excludes += listOf(
@@ -336,16 +290,6 @@ android {
                 "**/libonnxruntime4j_jni.so",
             )
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     
     // 🚀 启用 JUnit 5
@@ -513,40 +457,16 @@ dependencies {
     implementation("gsai.sdk:sharedview-kit:1.0.0.6@aar")
     lintChecks(project(":ci-lint"))
     implementation(project(":brand-motion"))
-<<<<<<< HEAD
-    val material3Version = "1.5.0-alpha29"
-    val material3AdaptiveVersion = "1.3.0"
-    val media3Version = "1.11.1"
-    val lifecycleVersion = "2.11.0"
-    val roomVersion = "2.8.4"
-    val hazeVersion = "2.0.1"
-=======
     val material3AdaptiveVersion = "1.3.0"
     val media3Version = "1.11.2"
     val lifecycleVersion = "2.11.0"
     val roomVersion = "2.8.4"
     val hazeVersion = "2.3.0"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     implementation(project(":settings-core"))
     implementation(project(":network-core"))
     implementation(project(":core-data"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     implementation(project(":core-player"))
     implementation(project(":plugin-sdk"))
     implementation(project(":design-system"))
@@ -557,13 +477,7 @@ dependencies {
     baselineProfile(project(":baselineprofile"))
 
     // --- 1. Compose UI ---
-<<<<<<< HEAD
-    // Material3 1.5.0-alpha25 is built against Compose 1.12.0-beta01. Use the
-    // matching beta BOM so Compose groups are intentionally aligned instead of
-    // being upgraded transitively past the stable BOM's 1.11.4 constraints.
-=======
     // Stable Compose BOM 2026.12.00 aligns Compose 1.13.1 and Material 3 1.5.0 stable.
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     implementation(platform(libs.androidx.compose.bom))
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.appcompat:appcompat:1.7.1")  // 🚀 For AppCompatDelegate night mode
@@ -578,11 +492,7 @@ dependencies {
         debugImplementation("androidx.compose.runtime:runtime-tracing")
     }
     implementation("androidx.compose.ui:ui-tooling-preview")
-<<<<<<< HEAD
-    implementation("androidx.compose.material3:material3:$material3Version")
-=======
     implementation("androidx.compose.material3:material3")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     implementation("androidx.compose.material3.adaptive:adaptive:$material3AdaptiveVersion")
     implementation("androidx.compose.material3.adaptive:adaptive-layout:$material3AdaptiveVersion")
     implementation("androidx.compose.material3.adaptive:adaptive-navigation3:$material3AdaptiveVersion")
@@ -597,14 +507,8 @@ dependencies {
     // 图标扩展库 (全屏、设置图标等)
     implementation(project(":material-icons"))
     implementation("androidx.compose.animation:animation")
-<<<<<<< HEAD
-    // Compose UI 1.12 requires AndroidClipboard for native text selection/paste.
-    // rc14's wrapper only implements Clipboard and crashes in RSS/video note editors (#744).
-    implementation("com.mohamedrejeb.richeditor:richeditor-compose:1.0.0-cmp-1.12.0-beta03")
-=======
     // Compose UI 1.12+ requires AndroidClipboard for native text selection/paste (#744).
     implementation("com.mohamedrejeb.richeditor:richeditor-compose:1.3.0")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // --- 2. Network (网络请求) ---
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
@@ -617,26 +521,15 @@ dependencies {
     implementation("org.brotli:dec:0.1.2")
 
     // --- 3. Image (图片加载) ---
-<<<<<<< HEAD
-    implementation("io.coil-kt.coil3:coil-compose:3.6.3")
-    implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.3")
-    implementation("io.coil-kt.coil3:coil-network-cache-control:3.6.3")
-    implementation("io.coil-kt.coil3:coil-gif:3.6.3")  // 🔥 GIF 动图支持
-=======
     implementation("io.coil-kt.coil3:coil-compose:3.7.0")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
     implementation("io.coil-kt.coil3:coil-network-cache-control:3.7.0")
     implementation("io.coil-kt.coil3:coil-gif:3.7.0")  // 🔥 GIF 动图支持
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     implementation("com.caverock:androidsvg-aar:1.4")
     
     // --- 3.1 Palette (颜色提取 - 动态取色) ---
     implementation("androidx.palette:palette-ktx:1.0.0")
-<<<<<<< HEAD
-    implementation("com.materialkolor:material-kolor-material3:6.0.0-beta01")
-=======
     implementation("com.materialkolor:material-kolor-material3:6.1.0")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     implementation("com.github.skydoves:colorpicker-compose:1.1.4")
     
     // --- 3.2 Lottie (动画效果) ---
@@ -666,31 +559,8 @@ dependencies {
     // Offline article extraction; no WebView or website JavaScript execution.
     implementation("net.dankito.readability4j:readability4j:1.0.8")
     implementation("org.jsoup:jsoup:1.23.2")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
     implementation("io.github.dokar3:quickjs-kt:1.1.3")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
-    implementation("io.github.dokar3:quickjs-kt:1.1.3")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
-    implementation("io.github.dokar3:quickjs-kt:1.1.3")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
-    implementation("io.github.dokar3:quickjs-kt:1.1.3")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
-    implementation("io.github.dokar3:quickjs-kt:1.1.3")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     // --- 4. Player (视频播放器 Media3) ---
     implementation("androidx.media3:media3-exoplayer:$media3Version")
@@ -750,11 +620,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.11.2")
     // --- 8.2 Google Cast (CAF) ---
     implementation("com.google.android.gms:play-services-cast-framework:22.3.1")
-<<<<<<< HEAD
-    implementation("androidx.mediarouter:mediarouter:1.8.1")
-=======
     implementation("androidx.mediarouter:mediarouter:1.9.1")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // --- 8.2.1 Wear OS 腕上伴生遥控通信 ---
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
@@ -821,20 +687,6 @@ dependencies {
     androidTestImplementation("androidx.window:window-testing:1.5.1")
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 configurations.configureEach {
     if (name.contains("UnitTest", ignoreCase = true)) {
         resolutionStrategy.dependencySubstitution {
@@ -845,19 +697,6 @@ configurations.configureEach {
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 tasks.register("assembleFast") {
     group = "build"
     description = "Assembles the fast local development variant (debug)."

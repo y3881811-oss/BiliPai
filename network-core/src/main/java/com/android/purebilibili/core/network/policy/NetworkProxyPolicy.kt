@@ -87,38 +87,6 @@ fun selectAppHttpProxies(
     systemProxies: List<Proxy>,
     host: String? = null,
 ): List<Proxy> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val custom = resolveAppHttpProxyOrNull(settings)
-    if (custom == null) return resolveDirectProxies(systemProxies)
-    val useProxy = when (settings.routeMode) {
-        ProxyRouteMode.GLOBAL -> true
-        ProxyRouteMode.SPLIT -> matchesProxyDomain(settings.proxiedDomains, host)
-    }
-    if (!useProxy) return resolveDirectProxies(systemProxies)
-    return if (settings.routeMode == ProxyRouteMode.SPLIT) {
-        listOf(custom, Proxy.NO_PROXY)
-    } else {
-        listOf(custom)
-    }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (!shouldUseAppHttpProxy(settings, host)) return resolveDirectProxies(systemProxies)
     return configuredProxyRoutes(settings)
 }
@@ -126,25 +94,6 @@ fun selectAppHttpProxies(
 private fun configuredProxyRoutes(settings: AppHttpProxySettings): List<Proxy> {
     val custom = checkNotNull(resolveAppHttpProxyOrNull(settings))
     return if (settings.routeMode == ProxyRouteMode.SPLIT) listOf(custom, Proxy.NO_PROXY) else listOf(custom)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /**
@@ -157,50 +106,6 @@ fun selectPlaybackHttpProxies(
     settings: AppHttpProxySettings,
     host: String?,
 ): List<Proxy> {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val custom = resolveAppHttpProxyOrNull(settings) ?: return listOf(Proxy.NO_PROXY)
-    return when (settings.routeMode) {
-        ProxyRouteMode.SPLIT -> {
-            if (matchesProxyDomain(settings.proxiedDomains, host)) {
-                listOf(custom, Proxy.NO_PROXY)
-            } else {
-                listOf(Proxy.NO_PROXY)
-            }
-        }
-        ProxyRouteMode.GLOBAL -> {
-            if (settings.proxyMediaEnabled) listOf(custom) else listOf(Proxy.NO_PROXY)
-        }
-    }
-}
-
-fun shouldUseAppHttpProxy(
-    settings: AppHttpProxySettings,
-    host: String?,
-): Boolean = selectAppHttpProxies(settings, listOf(Proxy.NO_PROXY), host).firstOrNull() != Proxy.NO_PROXY
-
-fun shouldUsePlaybackProxy(
-    settings: AppHttpProxySettings,
-    host: String?,
-): Boolean = selectPlaybackHttpProxies(settings, host).firstOrNull() != Proxy.NO_PROXY
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return if (shouldUsePlaybackProxy(settings, host)) configuredProxyRoutes(settings) else listOf(Proxy.NO_PROXY)
 }
 
@@ -212,25 +117,6 @@ fun shouldUseAppHttpProxy(settings: AppHttpProxySettings, host: String?): Boolea
 fun shouldUsePlaybackProxy(settings: AppHttpProxySettings, host: String?): Boolean =
     (settings.routeMode != ProxyRouteMode.GLOBAL || settings.proxyMediaEnabled) &&
         shouldUseAppHttpProxy(settings, host)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 fun formatAppHttpProxyEndpoint(settings: AppHttpProxySettings): String {
     val host = settings.host.trim()

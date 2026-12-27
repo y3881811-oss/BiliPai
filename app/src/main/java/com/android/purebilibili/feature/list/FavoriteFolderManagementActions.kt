@@ -16,30 +16,7 @@ internal fun FavoriteFolderOverviewMenu(
     canSelect: Boolean,
     canRandomBrowse: Boolean = false,
     onRandomBrowse: (() -> Unit)? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onChooseWatchLater: (() -> Unit)? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    onChooseWatchLater: (() -> Unit)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    onChooseWatchLater: (() -> Unit)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    onChooseWatchLater: (() -> Unit)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    onChooseWatchLater: (() -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onChooseWatchLater: (() -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onCreate: () -> Unit,
     onSelect: () -> Unit,
     content: @Composable () -> Unit,
@@ -50,42 +27,9 @@ internal fun FavoriteFolderOverviewMenu(
             if (onRandomBrowse != null) {
                 add(AppWindowAction(label = stringResource(R.string.w13_random_browse_all), enabled = canRandomBrowse, onClick = onRandomBrowse))
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             if (onChooseWatchLater != null) {
                 add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
             }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            if (onChooseWatchLater != null) {
-                add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
-            }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            if (onChooseWatchLater != null) {
-                add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
-            }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            if (onChooseWatchLater != null) {
-                add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
-            }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (onChooseWatchLater != null) {
-                add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
-            }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (onChooseWatchLater != null) {
-                add(AppWindowAction(label = "稍后再看保存位置", onClick = onChooseWatchLater))
-            }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             add(AppWindowAction(label = stringResource(R.string.w13_new_folder), onClick = onCreate))
             add(AppWindowAction(label = stringResource(R.string.w13_multi_select_manage), enabled = canSelect, onClick = onSelect))
         }),

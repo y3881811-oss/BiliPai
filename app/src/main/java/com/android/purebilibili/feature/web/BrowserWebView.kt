@@ -10,38 +10,8 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 
 internal const val MOBILE_USER_AGENT =
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Version/4.0 Chrome/124.0.0.0 Mobile Safari/537.36"
-=======
     "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
         "Chrome/124.0.0.0 Mobile Safari/537.36"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/124.0.0.0 Mobile Safari/537.36"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/124.0.0.0 Mobile Safari/537.36"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/124.0.0.0 Mobile Safari/537.36"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/124.0.0.0 Mobile Safari/537.36"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
-        "Chrome/124.0.0.0 Mobile Safari/537.36"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** WebView 从原生主题的 isLightTheme 读取 prefers-color-scheme，必须与应用选择保持一致。 */
 internal fun browserThemeContext(context: Context, darkTheme: Boolean): Context =

@@ -64,30 +64,7 @@ internal fun resolveGlobalPhosphorDrawableRes(
     "PlayCircleOutline" -> R.drawable.ph_play_circle_24
     "Pause" -> if (filled) R.drawable.ph_pause_fill_24 else R.drawable.ph_pause_24
     "StopCircle" -> R.drawable.ph_stop_circle_24
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     "SkipPrevious" -> R.drawable.ph_skip_back_24
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    "SkipPrevious" -> R.drawable.ph_skip_back_24
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    "SkipPrevious" -> R.drawable.ph_skip_back_24
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    "SkipPrevious" -> R.drawable.ph_skip_back_24
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    "SkipPrevious" -> R.drawable.ph_skip_back_24
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    "SkipPrevious" -> R.drawable.ph_skip_back_24
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     "SkipNext" -> R.drawable.ph_skip_forward_24
     "Shuffle" -> R.drawable.ph_shuffle_24
     "VolumeUp" -> R.drawable.ph_speaker_high_24
@@ -96,31 +73,7 @@ internal fun resolveGlobalPhosphorDrawableRes(
     "MicOff" -> R.drawable.ph_microphone_slash_24
     "MusicNote" -> R.drawable.ph_music_note_24
     "LibraryMusic" -> if (filled) R.drawable.ph_music_notes_fill_24 else R.drawable.ph_music_notes_24
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "PlaylistPlay", "QueueMusic" -> R.drawable.ph_playlist_24
-=======
     "QueueMusic" -> R.drawable.ph_playlist_24
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    "QueueMusic" -> R.drawable.ph_playlist_24
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    "QueueMusic" -> R.drawable.ph_playlist_24
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    "QueueMusic" -> R.drawable.ph_playlist_24
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    "QueueMusic" -> R.drawable.ph_playlist_24
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    "QueueMusic" -> R.drawable.ph_playlist_24
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     "Cast" -> R.drawable.ph_screencast_24
     "LiveTv", "Tv" -> if (filled) R.drawable.ph_broadcast_fill_24 else R.drawable.ph_broadcast_24
     "PictureInPicture", "PictureInPictureAlt" -> R.drawable.ph_picture_in_picture_24

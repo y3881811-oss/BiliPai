@@ -1082,35 +1082,7 @@ object CommentRepository {
      * 获取表情包映射
      */
     suspend fun getEmoteMap(): Map<String, String> = withContext(Dispatchers.IO) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val map = mutableMapOf<String, String>()
-        // 默认表情
-        map["[doge]"] = "http://i0.hdslb.com/bfs/emote/6f8743c3c13009f4705307b2750e32f5068225e3.png"
-        map["[笑哭]"] = "http://i0.hdslb.com/bfs/emote/500b63b2f293309a909403a746566fdd6104d498.png"
-        map["[妙啊]"] = "http://i0.hdslb.com/bfs/emote/03c39c8eb009f63568971032b49c716259c72441.png"
-=======
         val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val map = DEFAULT_COMMENT_EMOTES.toMutableMap()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         getEmotePackages().getOrNull()?.forEach { pkg ->
             pkg.emote?.forEach { emote -> map[emote.text] = emote.url }
         }

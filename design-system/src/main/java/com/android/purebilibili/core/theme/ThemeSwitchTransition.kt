@@ -297,45 +297,9 @@ fun ThemeSwitchSnapshotHost(
 
             val bitmap = snapshotBitmap
             if (bitmap != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val progress = revealProgress.value
-                val style = activeStyle
-                Canvas(modifier = Modifier.fillMaxSize()) {
-=======
                 val style = activeStyle
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val progress = revealProgress.value
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                val style = activeStyle
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val progress = revealProgress.value
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                val style = activeStyle
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val progress = revealProgress.value
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                val style = activeStyle
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val progress = revealProgress.value
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                val style = activeStyle
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val progress = revealProgress.value
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                val style = activeStyle
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    val progress = revealProgress.value
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val dstSize = IntSize(
                         size.width.roundToInt().coerceAtLeast(1),
                         size.height.roundToInt().coerceAtLeast(1),

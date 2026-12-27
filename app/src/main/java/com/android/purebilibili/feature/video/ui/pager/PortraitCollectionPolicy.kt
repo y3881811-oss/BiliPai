@@ -1,22 +1,5 @@
 package com.android.purebilibili.feature.video.ui.pager
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.data.model.response.RelatedVideo
-import com.android.purebilibili.data.model.response.UgcSeason
-import com.android.purebilibili.data.model.response.ViewInfo
-
-/**
- * Follow-up segments for a single multi-P video inside portrait immersive.
- * UGC season episodes deliberately stay out of the recommendation queue: inserting the whole
- * season makes normal swiping cluster videos from the same uploader. Explicit season selection
- * remains available through the detail sheet.
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.model.response.Owner
 import com.android.purebilibili.data.model.response.Page
 import com.android.purebilibili.data.model.response.RelatedVideo
@@ -181,34 +164,12 @@ private fun toPortraitSeasonEpisodeItem(
 
 /**
  * Legacy follow-up helper kept for callers/tests expecting [RelatedVideo] follow-ups.
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 internal fun resolvePortraitCollectionFollowUps(
     info: ViewInfo,
     currentCid: Long = info.cid,
     onlyVertical: Boolean = false,
     minVerticalRatio: Float = 1.0f,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-): List<RelatedVideo> {
-    return resolvePortraitMultiPageFollowUps(
-        info = info,
-        currentCid = currentCid,
-        onlyVertical = onlyVertical,
-        minVerticalRatio = minVerticalRatio,
-    )
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     enabled: Boolean = true,
     reverseSeason: Boolean = false,
 ): List<RelatedVideo> {
@@ -236,13 +197,6 @@ internal fun resolvePortraitCollectionFollowUps(
             else -> null
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun resolvePortraitMultiPageFollowUps(
@@ -310,14 +264,6 @@ internal fun shouldPortraitAutoContinueToNextItem(
 }
 
 /**
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * Insert collection previous items immediately before [currentPage] and follow-ups immediately
  * after [currentPage], skipping bvids/cids already present anywhere in [pageItems].
  */
@@ -352,13 +298,6 @@ internal fun resolvePortraitCollectionBidirectionalInjectionPlan(
 }
 
 /**
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * Insert collection follow-ups immediately after [currentPage], before unrelated feed items.
  * Skips bvids/cids already present later in the list.
  */

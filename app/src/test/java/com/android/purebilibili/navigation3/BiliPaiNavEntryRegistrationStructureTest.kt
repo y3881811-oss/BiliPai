@@ -23,31 +23,7 @@ class BiliPaiNavEntryRegistrationStructureTest {
             .map { it.groupValues[1] }
             .toSet()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val registeredKeys = Regex("""entry<BiliPaiNavKey\.([A-Za-z]+)>""")
-=======
         val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val registeredKeys = Regex("""(?:entry|settingsEntry|sharedControlEntry)<BiliPaiNavKey\.([A-Za-z]+)>""")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .findAll(providerSource)
             .map { it.groupValues[1] }
             .toSet()

@@ -35,42 +35,9 @@ internal fun HomeFeedReturnEffects(
                     firstVisibleItemScrollOffset = gridState.firstVisibleItemScrollOffset,
                     headerOffsetPx = headerScrollState.offsetPx,
                     regularGrid = gridState.regularLayout,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
                     viewportWidthPx = gridState.viewportWidthPx,
                     columns = gridState.activeColumns,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
-                    viewportWidthPx = gridState.viewportWidthPx,
-                    columns = gridState.activeColumns,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
-                    viewportWidthPx = gridState.viewportWidthPx,
-                    columns = gridState.activeColumns,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
-                    viewportWidthPx = gridState.viewportWidthPx,
-                    columns = gridState.activeColumns,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
-                    viewportWidthPx = gridState.viewportWidthPx,
-                    columns = gridState.activeColumns,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    firstVisibleVideoKey = gridState.firstVisibleVideoKey(),
-                    viewportWidthPx = gridState.viewportWidthPx,
-                    columns = gridState.activeColumns,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ))
             }
             pagerCoordinator.hasSynced = false
@@ -102,74 +69,16 @@ internal fun HomeFeedReturnEffects(
             state.consumeAnchor(restoreAnchor)
             return@LaunchedEffect
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val target = restoreAnchor.resolveReturnTarget(
             currentVideoIndex = restoreAnchor.firstVisibleVideoKey?.let(gridState::indexOfVideo),
             currentRegularGrid = gridState.regularLayout,
             currentViewportWidthPx = gridState.viewportWidthPx,
             currentColumns = gridState.activeColumns,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val restorePlan = resolveHomeFeedScrollRestorePlan(
             currentIndex = gridState.firstVisibleItemIndex,
             currentOffset = gridState.firstVisibleItemScrollOffset,
             currentHeaderOffsetPx = headerScrollState.offsetPx,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            anchor = restoreAnchor,
-            currentRegularGrid = gridState.regularLayout,
-        )
-        if (restorePlan.restoreGrid) {
-            gridState.scrollToItem(
-                restoreAnchor.firstVisibleItemIndex,
-                restoreAnchor.firstVisibleItemScrollOffset
-            )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             anchor = target ?: restoreAnchor,
             currentRegularGrid = gridState.regularLayout,
         )
@@ -181,51 +90,12 @@ internal fun HomeFeedReturnEffects(
             target.firstVisibleItemIndex < gridState.totalItemsCount
         ) {
             gridState.scrollToItem(target.firstVisibleItemIndex, target.firstVisibleItemScrollOffset)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         if (state.pendingAnchor !== restoreAnchor) return@LaunchedEffect
         if (restorePlan.restoreHeader) {
             headerScrollState.setOffsetImmediately(restoreAnchor.headerOffsetPx)
         }
         state.consumeAnchor(restoreAnchor)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        com.android.purebilibili.core.performance.PerformanceCapture.recordDataEvent("home", "viewport_restored")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }

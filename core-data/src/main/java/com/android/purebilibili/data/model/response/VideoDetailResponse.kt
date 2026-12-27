@@ -47,14 +47,7 @@ data class ViewInfo(
     val desc: String = "",
     val pic: String = "",
     val pubdate: Long = 0,  //  发布时间戳 (秒)
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val tid: Int = 0,       //  分区 ID
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val tid: Int = 0,       //  分区 ID
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val tname: String = "", //  分区名称
     val owner: Owner = Owner(),
     val stat: Stat = Stat(),
@@ -87,19 +80,10 @@ data class ViewInfo(
     val isCooperation: Boolean
         get() = rights.isCooperation == 1 || staff.isNotEmpty()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 是否为互动视频；B 站 view 接口下发在 rights.is_stein_gate，同时兼容顶层字段。 */
     val isInteractiveVideo: Boolean
         get() = rights.isSteinGate == 1 || isSteinGate == 1
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 转载稿件服务端强制 1 币上限；与 PiliPlus `copyright != 2` 判定一致。 */
     val isRepost: Boolean
         get() = copyright == 2
@@ -154,19 +138,9 @@ data class VideoDetailRights(
     @SerialName("is_cooperation")
     val isCooperation: Int = 0,
     @SerialName("no_reprint")
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val noReprint: Int = 0
-=======
     val noReprint: Int = 0,
     @SerialName("is_stein_gate")
     val isSteinGate: Int = 0
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val noReprint: Int = 0,
-    @SerialName("is_stein_gate")
-    val isSteinGate: Int = 0
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 @Serializable

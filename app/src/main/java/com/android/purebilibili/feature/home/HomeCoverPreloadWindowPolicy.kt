@@ -17,14 +17,6 @@ internal const val HOME_COVER_PRELOAD_MAX_DECODE_BYTES = 10L * 1024 * 1024
 // 滚动中重新计算窗口的最小间隔，用来把 fling 期间每帧的窗口重算压到可接受频率。
 internal const val HOME_COVER_PRELOAD_SCROLL_THROTTLE_MS = 140L
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-// 可见行数脏值的兜底上限：超过 8 行的“可见区”一定不是真实布局，按 8 行估算即可。
-internal const val HOME_COVER_PRELOAD_VISIBLE_ROW_MAX = 8
-
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 // 高速 Fling 暂停封面预载与取色的进入/退出速率迟滞阈值（行/秒）。
 // 慢速跟手浏览保持 near 预载，只有高速掠过大量卡片时才让出解码线程与纹理上传带宽。
 internal const val HOME_COVER_FAST_FLING_ENTER_ROWS_PER_SEC = 7.5f
@@ -70,10 +62,6 @@ internal fun resolveHomeScrollRowsPerSecond(
     return deltaRows * 1000f / elapsedMillis.toFloat()
 }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 首页信息流最近一次的滚动方向。
  *
@@ -93,34 +81,7 @@ internal enum class HomeScrollDirection { FORWARD, BACKWARD, IDLE }
 internal data class HomeCoverPreloadWindow(
     val near: IntRange? = null,
     val far: IntRange? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val backward: Boolean = false,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val backward: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val backward: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val backward: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val backward: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val backward: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val backward: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     /** 两个窗口都为空时，调用方可以直接跳过整条预取链路。 */
     val isEmpty: Boolean
@@ -151,43 +112,6 @@ private fun IntRange?.countInclusive(): Int {
 }
 
 /**
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
- * 由“上一次可见首项”和“本次可见首项”推导滚动方向。
- *
- * 首项变小说明内容在往上走（用户往下回滚），此时下一屏在可见区上方；
- * 没有上一次样本（首次布局 / 切换 tab 后重建）时返回 [HomeScrollDirection.IDLE]，
- * 让调用方落到默认的向下预取，而不是猜一个方向。
- */
-internal fun resolveHomeScrollDirection(
-    previousFirstVisibleIndex: Int?,
-    currentFirstVisibleIndex: Int,
-): HomeScrollDirection {
-    if (previousFirstVisibleIndex == null) return HomeScrollDirection.IDLE
-    return when {
-        currentFirstVisibleIndex > previousFirstVisibleIndex -> HomeScrollDirection.FORWARD
-        currentFirstVisibleIndex < previousFirstVisibleIndex -> HomeScrollDirection.BACKWARD
-        else -> HomeScrollDirection.IDLE
-    }
-}
-
-/**
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 计算一次封面预取窗口。
  *
  * 决策顺序刻意固定，因为每一步的代价不同：
@@ -220,22 +144,10 @@ internal fun resolveHomeCoverPreloadWindow(
     isLowRamDevice: Boolean,
     isMeteredNetwork: Boolean = false,
     maxItems: Int = HOME_COVER_PRELOAD_MAX_ITEMS,
-<<<<<<< HEAD
-<<<<<<< HEAD
-): HomeCoverPreloadWindow {
-    // 省流是第一优先级：连“紧邻一行”也不预取，否则省流开关形同虚设。
-    if (isDataSaverActive) return HomeCoverPreloadWindow()
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspendForFastFlingOrMotion: Boolean = false,
 ): HomeCoverPreloadWindow {
     // 省流是第一优先级：连“紧邻一行”也不预取，否则省流开关形同虚设。
     if (isDataSaverActive || suspendForFastFlingOrMotion) return HomeCoverPreloadWindow()
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 整屏 header / 轮播时没有可见视频卡：此时任何猜测都会把预取锚点弄错。
     if (visibleVideoRange == null) return HomeCoverPreloadWindow()
     if (totalItemCount <= 0) return HomeCoverPreloadWindow()
@@ -253,43 +165,8 @@ internal fun resolveHomeCoverPreloadWindow(
     // 容量为 0 时什么都不该预取，提前返回可以省掉后面的全部算术。
     if (effectiveMaxItems <= 0) return HomeCoverPreloadWindow()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // 正在滚动但方向未知（首次布局 / 刚 settle）时按向下预取，这是信息流的主方向。
-    val effectiveDirection = if (isScrolling && direction == HomeScrollDirection.IDLE) {
-        HomeScrollDirection.FORWARD
-    } else {
-        direction
-    }
-    val isForward = effectiveDirection != HomeScrollDirection.BACKWARD
-=======
     // 首次布局没有滚动方向时按向下预取。
     val isForward = direction != HomeScrollDirection.BACKWARD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    // 首次布局没有滚动方向时按向下预取。
-    val isForward = direction != HomeScrollDirection.BACKWARD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // 首次布局没有滚动方向时按向下预取。
-    val isForward = direction != HomeScrollDirection.BACKWARD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // 首次布局没有滚动方向时按向下预取。
-    val isForward = direction != HomeScrollDirection.BACKWARD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // 首次布局没有滚动方向时按向下预取。
-    val isForward = direction != HomeScrollDirection.BACKWARD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // 首次布局没有滚动方向时按向下预取。
-    val isForward = direction != HomeScrollDirection.BACKWARD
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val maxIndex = totalItemCount - 1
 
     val nearCandidate = if (isForward) {
@@ -354,35 +231,7 @@ internal fun resolveHomeCoverPreloadWindow(
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    return HomeCoverPreloadWindow(near = near, far = far)
-=======
     return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    return HomeCoverPreloadWindow(near = near, far = far, backward = !isForward)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /**

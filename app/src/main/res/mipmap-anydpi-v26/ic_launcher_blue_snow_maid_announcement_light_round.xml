@@ -1,26 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background" />
-=======
     <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    <background android:drawable="@drawable/ic_launcher_blue_snow_maid_announcement_background_light" />
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <foreground android:drawable="@mipmap/ic_launcher_blue_snow_maid_announcement_light_foreground" />
     <monochrome android:drawable="@mipmap/ic_launcher_blue_snow_maid_announcement_monochrome" />
 </adaptive-icon>

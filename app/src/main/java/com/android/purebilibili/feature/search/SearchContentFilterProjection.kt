@@ -35,47 +35,10 @@ internal fun StateFlow<SearchUiState>.filteredSearchContent(scope: CoroutineScop
             val rooms = roomsCache.getOrPut(type) { ContentListProjection() }.filter(page.liveResults, rules) { !rules.blocksUser(it.uid) }
             val liveUsers = liveUsersCache.getOrPut(type) { ContentListProjection() }.filter(page.liveUserResults, rules) { !rules.blocksUser(it.uid) }
             val visible = filtered.size + users.size + page.bangumiResults.size + page.matchResults.size +
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                rooms.size + liveUsers.size +
-                page.articleResults.size + page.topicResults.size + page.photoResults.size
-            val raw = page.searchResults.size + page.upResults.size + page.bangumiResults.size + page.matchResults.size +
-                page.liveResults.size + page.liveUserResults.size + page.articleResults.size + page.topicResults.size + page.photoResults.size
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 page.activityResults.size + rooms.size + liveUsers.size +
                 page.articleResults.size + page.topicResults.size + page.photoResults.size
             val raw = page.searchResults.size + page.upResults.size + page.bangumiResults.size + page.matchResults.size +
                 page.activityResults.size + page.liveResults.size + page.liveUserResults.size + page.articleResults.size + page.topicResults.size + page.photoResults.size
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return page.copy(
                 searchResults = filtered, upResults = users,
                 liveResults = rooms, liveUserResults = liveUsers,
@@ -87,23 +50,6 @@ internal fun StateFlow<SearchUiState>.filteredSearchContent(scope: CoroutineScop
         state.copy(resultPages = pages).withSearchResultPageMirrored(state.searchType, current)
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun SearchUiState.videoItemsForTagBackfill(): List<VideoItem> {
     val pages = buildList {
@@ -195,19 +141,3 @@ private fun SearchUiState.visibleResultCount(): Int =
     searchResults.size + upResults.size + bangumiResults.size + matchResults.size +
         activityResults.size + liveResults.size + liveUserResults.size + articleResults.size +
         topicResults.size + photoResults.size
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

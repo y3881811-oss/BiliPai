@@ -1,28 +1,6 @@
 package com.android.purebilibili.feature.home.components.cards
 
 import androidx.compose.runtime.Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.remember
-import com.android.purebilibili.core.util.HomeCoverReturnPrefetchEntry
-import com.android.purebilibili.core.util.HomeCoverReturnPrefetchRegistry
-
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.State
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.runtime.DisposableEffect
@@ -56,22 +34,6 @@ internal fun RegisterVideoCardCover(
     )
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Publish once per visible session and cover identity; leaving keeps the return snapshot. */
 @Composable
 internal fun RegisterVisibleHomeCover(
@@ -83,33 +45,6 @@ internal fun RegisterVisibleHomeCover(
     heightPx: Int,
 ) {
     if (!allowed || widthPx <= 0 || heightPx <= 0) return
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val publication = remember(bvid, url, cacheKey, widthPx, heightPx) {
-        object {
-            val entry = HomeCoverReturnPrefetchEntry(bvid.trim(), url, cacheKey, widthPx, heightPx)
-            var published = false
-        }
-    }
-    SideEffect {
-        if (!publication.published) {
-            HomeCoverReturnPrefetchRegistry.onCardVisible(publication.entry)
-            publication.published = true
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val viewport = LocalHomeCoverViewport.current
     DisposableEffect(viewport, bvid, url, cacheKey, widthPx, heightPx) {
         val entry = HomeCoverReturnPrefetchEntry(bvid.trim(), url, cacheKey, widthPx, heightPx)
@@ -148,22 +83,6 @@ internal fun rememberPinnedVideoCardCover(
                 HomeCoverRequestSpec(snapshot.coverDecodeWidthPx, snapshot.coverDecodeHeightPx)
             } else null
             PinnedVideoCardCover(snapshot.coverUrl, snapshot.coverCacheKey, size)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

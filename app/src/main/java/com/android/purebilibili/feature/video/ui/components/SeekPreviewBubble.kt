@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.MediaContrastPalette
 
 import androidx.compose.runtime.collectAsState
@@ -480,67 +473,14 @@ internal fun CompactSeekPreview(
 
             Spacer(modifier = Modifier.height(8.dp))
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        Row(verticalAlignment = Alignment.CenterVertically) {
-=======
         Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        Row(modifier = Modifier.seekTimeGlass(), verticalAlignment = Alignment.CenterVertically) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val shadow = Shadow(
                 color = Color.Black.copy(alpha = 0.65f),
                 offset = Offset(0f, 1.2f),
                 blurRadius = 4f
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppText(
-=======
             PlayerFeedbackNumber(
                 value = targetPositionMs / 1000L,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
                 color = Color.White,
                 fontWeight = FontWeight.SemiBold,
@@ -677,37 +617,8 @@ private fun BoxScope.SeekPreviewTimeLabel(
                 start = horizontalPaddingDp.dp,
                 end = horizontalPaddingDp.dp,
                 bottom = verticalPaddingDp.dp
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            ),
-=======
             )
             .seekTimeGlass(),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            )
-            .seekTimeGlass(),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            )
-            .seekTimeGlass(),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            )
-            .seekTimeGlass(),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            )
-            .seekTimeGlass(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            )
-            .seekTimeGlass(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         verticalAlignment = Alignment.CenterVertically
     ) {
         val shadow = Shadow(
@@ -715,37 +626,8 @@ private fun BoxScope.SeekPreviewTimeLabel(
             offset = Offset(0f, 1.2f),
             blurRadius = 4f
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        AppText(
-=======
         PlayerFeedbackNumber(
             value = targetPositionMs / 1000L,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        PlayerFeedbackNumber(
-            value = targetPositionMs / 1000L,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        PlayerFeedbackNumber(
-            value = targetPositionMs / 1000L,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        PlayerFeedbackNumber(
-            value = targetPositionMs / 1000L,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        PlayerFeedbackNumber(
-            value = targetPositionMs / 1000L,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        PlayerFeedbackNumber(
-            value = targetPositionMs / 1000L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
             color = Color.White,
             fontSize = timeFontSp.sp,
@@ -756,37 +638,8 @@ private fun BoxScope.SeekPreviewTimeLabel(
         val deltaSeconds = (targetPositionMs - currentPositionMs) / 1000L
         if (deltaSeconds != 0L) {
             Spacer(modifier = Modifier.width(6.dp))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppText(
-=======
             PlayerFeedbackNumber(
                 value = deltaSeconds,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            PlayerFeedbackNumber(
-                value = deltaSeconds,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            PlayerFeedbackNumber(
-                value = deltaSeconds,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            PlayerFeedbackNumber(
-                value = deltaSeconds,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            PlayerFeedbackNumber(
-                value = deltaSeconds,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            PlayerFeedbackNumber(
-                value = deltaSeconds,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = if (deltaSeconds > 0L) "+${deltaSeconds}s" else "${deltaSeconds}s",
                 color = com.android.purebilibili.core.ui.MediaContrastPalette.Foreground,
                 fontSize = deltaFontSp.sp,
@@ -834,49 +687,11 @@ internal fun SeekPreviewBubbleSimple(
         )
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    AppSurface(
-        color = Color.Black.copy(alpha = 0.9f),
-        shape = RoundedCornerShape(style.cornerRadiusDp.dp),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    val glass = playerFeedbackGlassEnabled()
-    val shape = RoundedCornerShape(style.cornerRadiusDp.dp)
-    AppSurface(
-        color = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.9f),
-        shape = shape,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val glass = playerFeedbackGlassEnabled()
     val shape = RoundedCornerShape(style.cornerRadiusDp.dp).withGlassCorners(glass)
     AppSurface(
         color = if (glass) Color.Transparent else Color.Black.copy(alpha = 0.9f),
         shape = shape,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         shadowElevation = style.shadowElevationDp.dp,
         modifier = modifier
             .then(
@@ -887,30 +702,7 @@ internal fun SeekPreviewBubbleSimple(
                 }
             )
             .width(bubbleWidthDp.dp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .then(if (glass) Modifier.playerFeedbackSurface(shape, Color.Transparent) else Modifier)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Column(
             modifier = Modifier.padding(
@@ -929,37 +721,8 @@ internal fun SeekPreviewBubbleSimple(
                 )
                 Spacer(modifier = Modifier.height(2.dp))
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppText(
-=======
             PlayerFeedbackNumber(
                 value = targetPositionMs / 1000L,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            PlayerFeedbackNumber(
-                value = targetPositionMs / 1000L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
                 color = Color.White,
                 fontSize = style.timeFontSp.sp,
@@ -969,37 +732,8 @@ internal fun SeekPreviewBubbleSimple(
             val deltaSeconds = (targetPositionMs - currentPositionMs) / 1000L
             if (deltaSeconds != 0L) {
                 Spacer(modifier = Modifier.height(2.dp))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppText(
-=======
                 PlayerFeedbackNumber(
                     value = deltaSeconds,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                PlayerFeedbackNumber(
-                    value = deltaSeconds,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                PlayerFeedbackNumber(
-                    value = deltaSeconds,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                PlayerFeedbackNumber(
-                    value = deltaSeconds,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                PlayerFeedbackNumber(
-                    value = deltaSeconds,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                PlayerFeedbackNumber(
-                    value = deltaSeconds,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     text = if (deltaSeconds > 0L) "+${deltaSeconds}s" else "${deltaSeconds}s",
                     color = com.android.purebilibili.core.ui.MediaContrastPalette.Foreground,
                     fontSize = style.deltaFontSp.sp,
@@ -1009,163 +743,3 @@ internal fun SeekPreviewBubbleSimple(
         }
     }
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-/**
- * 精准时间轴横向缩略图胶片带（Fine Scrubbing）：
- * 以当前目标帧为中心展开连续 5 帧缩略图，无雪碧图时降级为精准刻度时间胶囊。
- */
-@Composable
-internal fun SeekPreviewFilmstrip(
-    videoshotData: VideoshotData?,
-    targetPositionMs: Long,
-    currentPositionMs: Long,
-    durationMs: Long,
-    statusLabel: String?,
-    modifier: Modifier = Modifier,
-) {
-    val framePositions = remember(targetPositionMs, durationMs) {
-        com.android.purebilibili.feature.video.ui.overlay.resolveFilmstripFramePositionsMs(
-            centerPositionMs = targetPositionMs,
-            durationMs = durationMs,
-            frameCount = 5,
-        )
-    }
-    val deltaSeconds = (targetPositionMs - currentPositionMs) / 1000L
-    val deltaText = when {
-        deltaSeconds > 0L -> "+${deltaSeconds}s"
-        deltaSeconds < 0L -> "${deltaSeconds}s"
-        else -> null
-    }
-    val headerLabel = statusLabel?.takeIf { it.isNotBlank() } ?: stringResource(R.string.w10v_fine_scrub_exit_hint)
-
-    AppSurface(
-        color = Color.Black.copy(alpha = 0.88f),
-        shape = RoundedCornerShape(12.dp),
-        shadowElevation = 8.dp,
-        modifier = modifier
-            .padding(horizontal = 8.dp)
-            .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(12.dp))
-    ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                AppText(
-                    text = FormatUtils.formatDuration((targetPositionMs / 1000L).toInt()),
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                if (deltaText != null) {
-                    Spacer(modifier = Modifier.width(6.dp))
-                    AppText(
-                        text = deltaText,
-                        color = MediaContrastPalette.Foreground,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                AppText(
-                    text = headerLabel,
-                    color = Color.White.copy(alpha = 0.72f),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                )
-            }
-            Spacer(modifier = Modifier.height(5.dp))
-            if (videoshotData != null && videoshotData.isValid && framePositions.isNotEmpty()) {
-                val centerIndex = framePositions.size / 2
-                Box(contentAlignment = Alignment.Center) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        framePositions.forEachIndexed { index, frameMs ->
-                            val isCenter = index == centerIndex
-                            val anchorMs = remember(videoshotData, frameMs, durationMs) {
-                                resolveSeekPreviewAnchorPositionMs(videoshotData, frameMs, durationMs)
-                            }
-                            val previewInfo = remember(videoshotData, anchorMs, durationMs) {
-                                videoshotData.getPreviewInfo(anchorMs, durationMs)
-                            }
-                            val frameWidth = if (isCenter) 84.dp else 64.dp
-                            val frameHeight = if (isCenter) 48.dp else 38.dp
-                            Box(
-                                modifier = Modifier
-                                    .padding(horizontal = 2.dp)
-                                    .width(frameWidth)
-                                    .height(frameHeight)
-                                    .clip(RoundedCornerShape(if (isCenter) 7.dp else 5.dp))
-                                    .then(
-                                        if (isCenter) {
-                                            Modifier.border(
-                                                1.5.dp,
-                                                Color.White,
-                                                RoundedCornerShape(7.dp),
-                                            )
-                                        } else {
-                                            Modifier.background(Color.Black.copy(alpha = 0.25f))
-                                        }
-                                    )
-                            ) {
-                                SeekPreviewImage(
-                                    videoshotData = videoshotData,
-                                    currentPreviewInfo = previewInfo,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                            }
-                        }
-                    }
-                }
-            } else {
-                // 无雪碧图时以精准刻度尺呈现微调参考
-                Canvas(
-                    modifier = Modifier
-                        .width(220.dp)
-                        .height(18.dp)
-                ) {
-                    val tickCount = 21
-                    val spacing = size.width / (tickCount - 1)
-                    for (i in 0 until tickCount) {
-                        val x = i * spacing
-                        val isCenter = i == tickCount / 2
-                        val isMajor = i % 5 == 0
-                        val tickHeight = when {
-                            isCenter -> size.height
-                            isMajor -> size.height * 0.65f
-                            else -> size.height * 0.35f
-                        }
-                        drawLine(
-                            color = if (isCenter) Color.White else Color.White.copy(alpha = 0.45f),
-                            start = Offset(x, (size.height - tickHeight) / 2f),
-                            end = Offset(x, (size.height + tickHeight) / 2f),
-                            strokeWidth = if (isCenter) 2.5f else 1.5f,
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

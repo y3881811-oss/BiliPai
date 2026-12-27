@@ -6,36 +6,8 @@ import com.android.purebilibili.core.store.HomeCardInfoGlassMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectScope
 import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.toLegacyRoute
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
-import com.android.purebilibili.navigation3.toLegacyRoute
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
-import com.android.purebilibili.navigation3.toLegacyRoute
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
-import com.android.purebilibili.navigation3.toLegacyRoute
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
-import com.android.purebilibili.navigation3.toLegacyRoute
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
-import com.android.purebilibili.navigation3.toLegacyRoute
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -245,46 +217,6 @@ class HomeGlassVisualPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun globalWallpaperCoversSupportedPagesAndRetainsMediaBoundaries() {
-        val supportedRoutes = listOf(
-            "home", "dynamic", "profile", "settings", "settings_category/HOME",
-            "appearance_settings", "history", "favorite", "watch_later", "inbox",
-            "message/reply_me", "chat/123/1?name=UP主", "search?keyword=壁纸", "bangumi",
-            "dynamic_detail/123?openComments=true", "article/123", "article_collection/123",
-            "comment_detail/123/456?type=1", "category/1?name=动画", "space/123", "fans/123",
-            "account_ledger/coin", "live_match", "match_info/123", "keyboard_shortcuts_settings",
-            "open_source_licenses", "performance_history",
-        )
-        supportedRoutes.forEach { route ->
-            assertTrue(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, route), route)
-            assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.HOME_ONLY, route), route)
-        }
-        listOf(null, "", "main_host", "video/BV1", "story", "live/123", "bangumi/play/1/2",
-            "offline_video/1", "external_media/123", "web", "login", "unknown"
-        ).forEach { route ->
-            assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, route), route)
-        }
-        assertTrue(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, "main_host", "home"))
-        assertTrue(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, "main_host", "dynamic"))
-        assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, "main_host", "story"))
-        assertTrue(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.GLOBAL, true, "history"))
-        assertFalse(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.GLOBAL, false, "history"))
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun homeWallpaperCustomBlurInterpolatesBetweenPresetsAndRespectsDataSaver() {
         val original = resolveHomeWallpaperBackdropAppearance(
             hasWallpaper = true,
@@ -392,13 +324,6 @@ class HomeGlassVisualPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun staticWallpaperKeepsBlurUnderLowBlurBudgetAndDynamicNeverDropsToOriginal() {
         // 静态壁纸不受滚动触发的低模糊预算影响，始终保持设定模糊半径。
         assertEquals(
@@ -526,46 +451,11 @@ class HomeGlassVisualPolicyTest {
         assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, "main_host", "listen_video"))
         assertTrue(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.BROWSING, true, "history"))
         assertFalse(shouldExposeGlobalHomeWallpaperChrome(HomeWallpaperEffectScope.BROWSING, false, "history"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals("home", resolveGlobalHomeWallpaperRoute("main_host", "home"))
         assertEquals("video/BV1", resolveGlobalHomeWallpaperRoute("video/BV1", "home"))
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun movingWallpaperStaysMountedAcrossEligibleRoutes() {
-        val wallpaperRoutes = listOf("home", "chat/123/1", "dynamic", "appearance_settings")
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun settingsTabUsesThemeBackgroundWhileContentSearchRetainsWallpaper() {
         for (scope in HomeWallpaperEffectScope.entries) {
             assertFalse(shouldRenderGlobalHomeWallpaperBackdrop(scope, "main_host", "settings"))
@@ -629,22 +519,6 @@ class HomeGlassVisualPolicyTest {
     @Test
     fun movingWallpaperStaysMountedAcrossEligibleRoutes() {
         val wallpaperRoutes = listOf("home", "chat/123/1", "dynamic", "article/123", "search?keyword=test")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         wallpaperRoutes.forEach { route ->
             val usesWallpaper = shouldRenderGlobalHomeWallpaperBackdrop(HomeWallpaperEffectScope.GLOBAL, route)
             assertTrue(shouldRenderRootHomeWallpaperMedia(true, false, usesWallpaper), route)

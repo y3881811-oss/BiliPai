@@ -5,47 +5,11 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.datastore.preferences.core.floatPreferencesKey
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.android.purebilibili.core.coroutines.AppScope
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.DanmakuPanelWidthMode
 import com.android.purebilibili.core.store.DanmakuSettings
 import com.android.purebilibili.core.store.DanmakuSettingsScope
@@ -55,31 +19,6 @@ import com.android.purebilibili.core.store.normalizeDanmakuDisplayArea
 import com.android.purebilibili.core.store.normalizeDanmakuFontScale
 import com.android.purebilibili.core.store.normalizeDanmakuFullscreenPanelWidthMode
 import com.android.purebilibili.core.store.settingsDataStore
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.feature.video.danmaku.DANMAKU_DEFAULT_OPACITY
-import com.android.purebilibili.feature.video.danmaku.normalizeDanmakuOpacity
-import com.android.purebilibili.feature.video.danmaku.parseDanmakuBlockRules
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.Logger
 import com.android.purebilibili.feature.video.danmaku.DANMAKU_DEFAULT_OPACITY
 import com.android.purebilibili.feature.video.danmaku.normalizeDanmakuOpacity
@@ -94,22 +33,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 
 /**
@@ -118,23 +41,6 @@ import kotlinx.coroutines.launch
  */
 object DanmakuSettingsStore {
     // ==========  弹幕设置 ==========
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val cachedSettings = ConcurrentHashMap<DanmakuSettingsScope, DanmakuSettings>()
     private var cacheObserver: Job? = null
 
@@ -159,22 +65,6 @@ object DanmakuSettingsStore {
                 }
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     private const val DANMAKU_DEFAULTS_VERSION = 6
     private const val DEFAULT_DANMAKU_OPACITY = DANMAKU_DEFAULT_OPACITY
@@ -430,37 +320,7 @@ object DanmakuSettingsStore {
             defaultValue = ""
         )
         return DanmakuSettings(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            enabled = readSharedDanmakuPreference(
-                preferences = preferences,
-                scopeKey = keyDanmakuEnabled(scope),
-                legacyPortraitKey = keyDanmakuLegacyPortraitEnabled(),
-                legacyKey = KEY_DANMAKU_ENABLED,
-                defaultValue = true
-            ),
-=======
             enabled = readDanmakuEnabled(preferences, scope),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            enabled = readDanmakuEnabled(preferences, scope),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            enabled = readDanmakuEnabled(preferences, scope),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            enabled = readDanmakuEnabled(preferences, scope),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            enabled = readDanmakuEnabled(preferences, scope),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            enabled = readDanmakuEnabled(preferences, scope),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             opacity = readDanmakuOpacity(preferences, scope),
             fontScale = readDanmakuFontScale(preferences, scope),
             speed = readScopedDanmakuPreference(
@@ -627,30 +487,7 @@ object DanmakuSettingsStore {
         return context.settingsDataStore.data
             .map { preferences -> mapDanmakuSettingsFromPreferences(preferences, scope) }
             .distinctUntilChanged()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             .onEach { settings -> cachedSettings[scope] = settings }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            .onEach { settings -> cachedSettings[scope] = settings }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            .onEach { settings -> cachedSettings[scope] = settings }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            .onEach { settings -> cachedSettings[scope] = settings }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            .onEach { settings -> cachedSettings[scope] = settings }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            .onEach { settings -> cachedSettings[scope] = settings }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     
     // --- 弹幕开关 ---
@@ -658,32 +495,6 @@ object DanmakuSettingsStore {
         context: Context,
         scope: DanmakuSettingsScope = DanmakuSettingsScope.PORTRAIT
     ): Flow<Boolean> = context.settingsDataStore.data
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        .map { preferences ->
-            readSharedDanmakuPreference(
-                preferences = preferences,
-                scopeKey = keyDanmakuEnabled(scope),
-                legacyPortraitKey = keyDanmakuLegacyPortraitEnabled(),
-                legacyKey = KEY_DANMAKU_ENABLED,
-                defaultValue = true
-            )
-        }.distinctUntilChanged()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .map { readDanmakuEnabled(it, scope) }.distinctUntilChanged()
 
     internal fun readDanmakuEnabled(preferences: Preferences, scope: DanmakuSettingsScope): Boolean =
@@ -694,22 +505,6 @@ object DanmakuSettingsStore {
             legacyKey = KEY_DANMAKU_ENABLED,
             defaultValue = true,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     suspend fun setDanmakuEnabled(
         context: Context,
@@ -1280,23 +1075,6 @@ object DanmakuSettingsStore {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal data class SendPreferences(
         val color: Int = 16_777_215,
         val mode: Int = 1,
@@ -1312,22 +1090,6 @@ object DanmakuSettingsStore {
             )
         }.distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getDanmakuSendColor(context: Context): Flow<Int> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_DANMAKU_SEND_COLOR] ?: 16777215 }.distinctUntilChanged()
 

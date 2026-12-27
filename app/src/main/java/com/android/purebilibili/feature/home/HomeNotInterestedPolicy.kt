@@ -6,11 +6,6 @@ import com.android.purebilibili.data.model.response.RecommendationFeedbackReason
 import com.android.purebilibili.data.model.response.RecommendationFeedbackType
 import com.android.purebilibili.R
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class HomeFeedbackEvent(
     val message: String,
     val undoTokenId: Long? = null,
@@ -45,10 +40,6 @@ internal fun restoreVideoAfterNotInterestedUndo(
     }
 }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal data class HomeNotInterestedAction(
     val bvid: String,
     val shouldBlockCreator: Boolean,

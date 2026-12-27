@@ -8,37 +8,9 @@ object BiliImageQualityPolicy {
     )
 
     const val HIGH_QUALITY = 100
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    const val DATA_SAVER_QUALITY = 10
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
     const val SLOW_NETWORK_QUALITY = 40
     const val DATA_SAVER_QUALITY = 10
     const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    const val SLOW_NETWORK_QUALITY = 40
-    const val DATA_SAVER_QUALITY = 10
-    const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    const val SLOW_NETWORK_QUALITY = 40
-    const val DATA_SAVER_QUALITY = 10
-    const val DATA_SAVER_COVER_MAX_WIDTH_PX = 240
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val cdnWidthBuckets = intArrayOf(240, 320, 480, 672, 960, 1280)
     private val supportedHosts = arrayOf("hdslb.com", "biliimg.com")
     private val qualityParameter = Regex("(?:^|_)\\d+q(?=_|$)")
@@ -88,67 +60,15 @@ object BiliImageQualityPolicy {
 
     /**
      * 解析最终图片 URL 并返回本次实际追加到 URL 中的 CDN 宽度桶；
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-     * 若原 URL 已自带宽度参数（如 `640w`）或不受支持，则 [ResolvedImageUrl.appliedWidthBucket] 为 null，
-=======
      * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
      * [ResolvedImageUrl.appliedWidthBucket] 为 null，
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-     * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
-     * [ResolvedImageUrl.appliedWidthBucket] 为 null，
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-     * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
-     * [ResolvedImageUrl.appliedWidthBucket] 为 null，
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-     * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
-     * [ResolvedImageUrl.appliedWidthBucket] 为 null，
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-     * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
-     * [ResolvedImageUrl.appliedWidthBucket] 为 null，
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-     * 若原 URL 已自带宽度参数（如 `640w`）且未指定 [maxWidthPx]，或 URL 不受支持，则
-     * [ResolvedImageUrl.appliedWidthBucket] 为 null，
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
      * 避免预取与显示路径因附带未生效的宽度桶而产生不同的缓存键。
      */
     fun resolveUrlWithMetadata(
         url: String,
         quality: Int,
         targetWidthPx: Int? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         maxWidthPx: Int? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        maxWidthPx: Int? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        maxWidthPx: Int? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        maxWidthPx: Int? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        maxWidthPx: Int? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        maxWidthPx: Int? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): ResolvedImageUrl {
         // 签名和查询参数地址、动图与装饰素材保持服务端原有语义。
         if (!supportsCdnTransforms(url) || "/bfs/emote/" in url || "/bfs/garb/" in url) {
@@ -163,30 +83,6 @@ object BiliImageQualityPolicy {
         if ('!' in suffix) return ResolvedImageUrl(url)
         val transform = suffix.substringBeforeLast('.', suffix)
             .replace(qualityParameter, "").trim('_')
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val widthBucket = targetWidthPx
-            ?.takeUnless { widthParameter.containsMatchIn(transform) }
-            ?.let(::resolveCdnWidthBucket)
-        val sizedTransform = when {
-            widthBucket == null -> transform
-            transform.isEmpty() -> "${widthBucket}w"
-            else -> "${transform}_${widthBucket}w"
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val capWidthBucket = maxWidthPx?.let(::resolveCdnWidthBucket)
         val cappedTransform = if (capWidthBucket != null && widthParameter.containsMatchIn(transform)) {
             widthParameter.replace(transform) { match ->
@@ -204,22 +100,6 @@ object BiliImageQualityPolicy {
             widthParameter.containsMatchIn(cappedTransform) -> cappedTransform
             cappedTransform.isEmpty() -> "${widthBucket}w"
             else -> "${cappedTransform}_${widthBucket}w"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         val parameters = if (sizedTransform.isEmpty()) "${safeQuality}q" else "${sizedTransform}_${safeQuality}q"
         return ResolvedImageUrl(

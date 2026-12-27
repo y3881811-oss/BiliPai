@@ -8,30 +8,7 @@ import com.android.purebilibili.core.ui.components.AppSegmentOption
 import com.android.purebilibili.core.ui.AppSpacingTokens
 
 import com.android.purebilibili.core.ui.AppSurfaceTokens
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.globalWallpaperAwareChromeColor
 
 import androidx.compose.animation.AnimatedVisibility
@@ -50,10 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FilterList
-<<<<<<< HEAD
-=======
 import androidx.compose.material.icons.outlined.Schedule
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
@@ -151,10 +125,7 @@ fun DynamicTopBarWithTabs(
     authorSearchSource: com.android.purebilibili.core.ui.components.AppGlassMenuSource? = null,
     onFilterClick: (() -> Unit)? = null,
     isFilterActive: Boolean = false,
-<<<<<<< HEAD
-=======
     onUpdateWindowClick: (() -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val density = LocalDensity.current
     val statusBarHeight = WindowInsets.statusBars
@@ -176,31 +147,6 @@ fun DynamicTopBarWithTabs(
     // Shared layout request: both materials put the toggle beside the tabs and expand
     // actions downward. Glass controls decoration only, not the header structure.
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    BiliPaiImmersiveTopBar(
-        backdrop = dockBackdrop,
-        enabled = isProgressiveBlurActive,
-        headerBlurActive = headerBlurEnabled &&
-            hazeState?.let { recoverableBlurEnabled(it) } == true &&
-            !isProgressiveBlurActive,
-        fadeEnabled = isProgressiveFadeActive,
-        iconSurfaceColor = if (!isProgressiveBlurActive && headerBlurEnabled && hazeState != null) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val headerBlurActive = headerBlurEnabled && hazeState?.let { recoverableBlurEnabled(it) } == true
     BiliPaiImmersiveTopBar(
         backdrop = dockBackdrop,
@@ -209,22 +155,6 @@ fun DynamicTopBarWithTabs(
         wallpaperBackgroundFallback = LocalGlobalWallpaperBackdropVisible.current,
         fadeEnabled = isProgressiveFadeActive,
         iconSurfaceColor = if (headerBlurActive && hazeState != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             AppSurfaceTokens.cardContainer().copy(alpha = AppSurfaceTokens.FrostedScrimAlpha)
         } else Color.Transparent,
         surfaceColor = globalWallpaperAwareChromeColor(MaterialTheme.colorScheme.background),
@@ -232,31 +162,7 @@ fun DynamicTopBarWithTabs(
         // 顶栏自身渐进模糊效果保持不变，仅收敛其向下延伸。
         extendBelowBounds = false,
         modifier = modifier.then(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            if (!isProgressiveBlurActive && headerBlurEnabled && hazeState != null) {
-=======
             if (headerBlurActive && hazeState != null) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            if (headerBlurActive && hazeState != null) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            if (headerBlurActive && hazeState != null) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            if (headerBlurActive && hazeState != null) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (headerBlurActive && hazeState != null) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (headerBlurActive && hazeState != null) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Modifier
                     .unifiedBlur(hazeState = hazeState, surfaceType = BlurSurfaceType.HEADER)
                     .background(AppSurfaceTokens.cardContainer().copy(alpha = AppSurfaceTokens.FrostedScrimAlpha))
@@ -278,81 +184,14 @@ fun DynamicTopBarWithTabs(
             horizontalArrangement = Arrangement.spacedBy(AppSpacingTokens.Small),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             val tabOptions = remember(tabs) {
                 tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
             }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            val tabOptions = remember(tabs) {
-                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
-            }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val tabOptions = remember(tabs) {
-                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
-            }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val tabOptions = remember(tabs) {
-                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
-            }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val tabOptions = remember(tabs) {
-                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
-            }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val tabOptions = remember(tabs) {
-                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
-            }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val tabOptions = remember(tabs) {
-                tabs.mapIndexed { index, label -> AppSegmentOption(index, label) }
-            }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             AppThemeAdaptiveTabRow(
                 // Glass indicator fills the measured slot; native geometry keeps its defaults.
                 liquidGlassAdaptIndicatorToLabel = !com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled,
                 role = com.android.purebilibili.core.ui.components.AppTabRowRole.PRIMARY,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                options = tabs.mapIndexed { index, label -> AppSegmentOption(index, label) },
-=======
                 options = tabOptions,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                options = tabOptions,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                options = tabOptions,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                options = tabOptions,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                options = tabOptions,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                options = tabOptions,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                options = tabOptions,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 selectedValue = selectedTab,
                 onSelectionChange = onTabSelected,
                 modifier = Modifier.weight(1f).height(tabHeight),
@@ -416,8 +255,6 @@ fun DynamicTopBarWithTabs(
                         horizontalArrangement = Arrangement.spacedBy(AppSpacingTokens.Small, Alignment.End),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-<<<<<<< HEAD
-=======
                         if (onUpdateWindowClick != null) {
                             AppIconButton(onClick = onUpdateWindowClick) {
                                 AppIcon(
@@ -427,7 +264,6 @@ fun DynamicTopBarWithTabs(
                                 )
                             }
                         }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (onFilterClick != null) {
                             AppIconButton(onClick = onFilterClick) {
                                 AppIcon(

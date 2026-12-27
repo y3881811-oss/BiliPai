@@ -85,14 +85,7 @@ class MaskDrawItem: DrawItem<MaskData>() {
         drawPath = null
         drawBounds.setEmpty()
         mPaint.reset()
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         mPaint.flags = Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        mPaint.flags = Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

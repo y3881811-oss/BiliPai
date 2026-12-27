@@ -89,30 +89,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import kotlinx.coroutines.launch
 import com.android.purebilibili.core.util.localizedString
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.AppDialogAction
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 enum class LoginMethod {
     /** Official Bilibili TV QR login; the phone confirms on Bilibili's servers. */
@@ -320,15 +297,7 @@ internal fun LoginPage(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        .widthIn(max = 560.dp)
-=======
                         .widthIn(max = com.android.purebilibili.core.ui.AppContentWidthTokens.FormDialogMaxWidth)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        .widthIn(max = com.android.purebilibili.core.ui.AppContentWidthTokens.FormDialogMaxWidth)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .testTag("login_scroll_content"),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -523,21 +492,6 @@ internal fun BiliPaiTransferDialog(
     var approvals by remember { mutableStateOf<List<BiliPaiTransferPluginApproval>>(emptyList()) }
     var approvedKeys by remember { mutableStateOf<Set<String>>(emptySet()) }
     var inventory by remember {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        mutableStateOf(BiliPaiTransferContentInventory(0, emptyList(), emptyList(), emptyList(), false))
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         mutableStateOf(
             BiliPaiTransferContentInventory(
                 settingCount = 0,
@@ -546,19 +500,6 @@ internal fun BiliPaiTransferDialog(
                 hasJsonRules = false,
             )
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     var selection by remember { mutableStateOf(BiliPaiTransferContentSelection()) }
 
@@ -859,33 +800,8 @@ internal fun BiliPaiTransferDialog(
                                     jsonRules = inventory.hasJsonRules,
                                     keepsakes = inventory.keepsakeCount > 0,
                                     jsPluginIds = inventory.jsPlugins.mapTo(mutableSetOf()) { it.id },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
-                                    kotlinPluginIds = inventory.kotlinPlugins.mapTo(mutableSetOf()) { it.id },
-=======
                                     bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
                                     skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                    bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
-                                    skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                    bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
-                                    skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                    bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
-                                    skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                    bpxExtensionIds = inventory.bpxExtensions.mapTo(mutableSetOf()) { it.id },
-                                    skinIds = inventory.skins.mapTo(mutableSetOf()) { it.id },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 )
                                 requestAccepted = true
                                 message = context.getString(R.string.login_transfer_select_content_hint)
@@ -902,31 +818,7 @@ internal fun BiliPaiTransferDialog(
         },
         confirmButton = {
             if (importReport != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
-=======
                 AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(onClick = if (lastImportedSession) onContinueLogin else onDismiss) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(
                         stringResource(
                             if (lastImportedSession) R.string.login_transfer_continue_login else R.string.common_done
@@ -934,31 +826,7 @@ internal fun BiliPaiTransferDialog(
                     )
                 }
             } else {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                AppTextButton(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
-=======
                 AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                AppDialogAction(onClick = onDismiss, enabled = !busy) { AppText(stringResource(R.string.common_cancel)) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         },
     )
@@ -1015,33 +883,8 @@ private fun transferPreviewText(payload: BiliPaiTransferPayload, context: androi
     payload.jsonRules?.let { extras.add(context.getString(R.string.login_transfer_item_json_rules)) }
     if (payload.keepsakes.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_keepsakes_x, payload.keepsakes.size))
     if (payload.jsPlugins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_js_plugins_x, payload.jsPlugins.size))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
-    if (payload.kotlinPlugins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_kotlin_plugins_x, payload.kotlinPlugins.size))
-=======
     if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
     if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
-    if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
-    if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
-    if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    if (payload.bpxExtensions.isNotEmpty()) extras.add("BPX 扩展（${payload.bpxExtensions.size} 个）")
-    if (payload.skins.isNotEmpty()) extras.add(context.getString(R.string.login_transfer_item_skins_x, payload.skins.size))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (extras.isNotEmpty()) append(context.getString(R.string.login_transfer_preview_extras_prefix, extras.joinToString("、")))
 }
 
@@ -1068,45 +911,12 @@ private fun TransferContentSelectionUi(
         TransferGroup(stringResource(R.string.login_transfer_group_js_plugins), inventory.jsPlugins, selection.jsPluginIds) { ids ->
             onChange(selection.copy(jsPluginIds = ids))
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        TransferGroup(stringResource(R.string.login_transfer_group_skins), inventory.skins, selection.skinIds) { ids ->
-            onChange(selection.copy(skinIds = ids))
-        }
-        TransferGroup(stringResource(R.string.login_transfer_group_kotlin_plugins), inventory.kotlinPlugins, selection.kotlinPluginIds) { ids ->
-            onChange(selection.copy(kotlinPluginIds = ids))
-        }
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         TransferGroup("BPX 扩展（不含敏感密钥）", inventory.bpxExtensions, selection.bpxExtensionIds) { ids ->
             onChange(selection.copy(bpxExtensionIds = ids))
         }
         TransferGroup(stringResource(R.string.login_transfer_group_skins), inventory.skins, selection.skinIds) { ids ->
             onChange(selection.copy(skinIds = ids))
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

@@ -40,35 +40,7 @@ internal class PlaybackCoordinator(
         repeatCurrent: () -> Unit,
         playNextInOrder: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean,
         playNextFromPlaylistLoop: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Unit
-=======
         autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        autoContinue: (ignoreSavedProgress: Boolean, autoPlay: Boolean) -> Boolean
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): Boolean {
         return when (action) {
             PlaybackEndAction.STOP -> false
@@ -78,38 +50,7 @@ internal class PlaybackCoordinator(
             }
             PlaybackEndAction.PLAY_NEXT_IN_PLAYLIST -> playNextInOrder(true, true)
             PlaybackEndAction.PLAY_NEXT_IN_PLAYLIST_LOOP -> playNextFromPlaylistLoop(true, true)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            PlaybackEndAction.AUTO_CONTINUE -> {
-                autoContinue(true, true)
-                true
-            }
-=======
             PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            PlaybackEndAction.AUTO_CONTINUE -> autoContinue(true, true)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 

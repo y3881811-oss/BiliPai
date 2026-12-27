@@ -1,40 +1,7 @@
 package com.android.purebilibili.feature.video.screen
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import kotlinx.coroutines.flow.SharedFlow
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import kotlinx.coroutines.flow.SharedFlow
-import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.viewmodel.SponsorContributionEditorAction
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -48,34 +15,7 @@ import com.android.purebilibili.feature.video.viewmodel.CommentSortMode
 internal data class VideoDetailPlaybackActions(
     val resolveNextWatch: () -> com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion? = { null },
     val playNextWatch: (com.android.purebilibili.feature.video.playback.next.NextWatchSuggestion) -> Boolean = { false },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val playbackEnds: SharedFlow<PlaybackEndResult<Pair<String, Long>>>,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val changeQuality: (Int) -> Unit,
     val reloadVideo: () -> Unit,
     val switchCdn: () -> Unit,

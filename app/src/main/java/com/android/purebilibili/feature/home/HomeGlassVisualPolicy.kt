@@ -6,40 +6,6 @@ import androidx.compose.ui.graphics.Color
 import com.android.purebilibili.core.store.HomeCardInfoGlassMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectMode
 import com.android.purebilibili.core.store.HomeWallpaperEffectScope
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.AppSurfaceTokens
-import com.android.purebilibili.core.ui.transition.VideoCardTransitionBackgroundPhase
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.navigation3.BiliPaiNavKey
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-import kotlin.math.max
-import kotlin.math.min
-
-private const val HOME_WALLPAPER_MAIN_HOST_ROUTE = "main_host"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.MAX_HOME_WALLPAPER_BLUR_DP
 import com.android.purebilibili.core.store.MAX_HOME_WALLPAPER_DIM_PERCENT
 import com.android.purebilibili.core.store.UNSET_HOME_WALLPAPER_BLUR_DP
@@ -54,13 +20,6 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 private const val HOME_WALLPAPER_MAIN_HOST_ROUTE = "main_host"
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP = 10f
 
 /** 页面在壁纸体系中的归属域；新增 [BiliPaiNavKey] 时由编译器强制归类。 */
@@ -76,22 +35,6 @@ internal enum class WallpaperPageZone {
     /** 设置页、沉浸播放与独立画布始终使用各自的背景。 */
     EXCLUDED,
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 底栏宿主的当前路由是 `main_host`，真正的首页/动态等 tab 在 [mainHostTabRoute]。
@@ -109,38 +52,6 @@ internal fun resolveGlobalHomeWallpaperRoute(
     return normalized
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-// 浏览与设置页面复用根层壁纸；播放器和独立网页保留自己的底图。
-private val GLOBAL_WALLPAPER_PAGE_ROUTES = setOf(
-    "home", "dynamic", "dynamic_detail", "article", "article_collection", "comment_detail",
-    "profile", "space", "account_ledger", "settings", "settings_category", "settings_search",
-    "appearance_settings", "home_settings", "icon_settings", "animation_settings",
-    "playback_settings", "permission_settings", "space_privacy_settings", "login_activity_settings", "message_notification_settings",
-    "plugins_settings", "content_filter_history", "bottom_bar_settings", "settings_share", "webdav_backup",
-    "tips_settings", "keyboard_shortcuts_settings", "gamepad_control_settings", "open_source_licenses", "performance_history", "process_memory",
-    "history", "history_search", "favorite", "favorite_subscribed", "favorite_search",
-    "liked_videos", "watch_later", "watch_later_search", "following", "fans", "download_list",
-    "live_list", "live_search", "live_area", "live_area_detail", "live_following", "live_match", "match_info",
-    "inbox", "message", "chat", "partition", "category", "search", "search_trending", "topic",
-    "bangumi", "weekly_series", "season_series_detail",
-)
-
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val WALLPAPER_BROWSING_ROUTES = setOf(
     "dynamic", "subscriptions",
     "search", "search_trending", "topic",
@@ -225,54 +136,12 @@ internal fun shouldRenderGlobalHomeWallpaperBackdrop(
     )
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Whether a destination uses the shared wallpaper rather than its own media background. */
 internal fun shouldRenderGlobalHomeWallpaperBackdrop(
     effectScope: HomeWallpaperEffectScope,
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    if (effectScope != HomeWallpaperEffectScope.GLOBAL) return false
-    val route = resolveGlobalHomeWallpaperRoute(
-        currentRoute = currentRoute,
-        mainHostTabRoute = mainHostTabRoute,
-    )
-    if (route.isNullOrBlank()) return false
-    // bangumi/play is a player even though bangumi itself is a catalog page.
-    if (route == "bangumi/play" || route.startsWith("bangumi/play/")) return false
-    return route.substringBefore('/') in GLOBAL_WALLPAPER_PAGE_ROUTES
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (!effectScope.usesRootWallpaper) return false
     return shouldRenderGlobalHomeWallpaperForZone(
         effectScope = effectScope,
@@ -297,22 +166,6 @@ internal fun resolveEffectiveHomeWallpaperBlurRadiusDp(
     return (requestedBlurRadiusDp * 0.5f)
         .coerceAtLeast(DYNAMIC_WALLPAPER_LOW_BUDGET_MIN_BLUR_DP)
         .coerceAtMost(requestedBlurRadiusDp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /**
@@ -338,23 +191,6 @@ internal fun shouldApplyVideoCardDepthToGlobalHomeWallpaper(
 internal fun shouldExposeGlobalHomeWallpaperChrome(
     effectScope: HomeWallpaperEffectScope,
     hasWallpaperUri: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     key: BiliPaiNavKey?,
     mainHostTabKey: BiliPaiNavKey? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(
@@ -366,22 +202,6 @@ internal fun shouldExposeGlobalHomeWallpaperChrome(
 internal fun shouldExposeGlobalHomeWallpaperChrome(
     effectScope: HomeWallpaperEffectScope,
     hasWallpaperUri: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     currentRoute: String?,
     mainHostTabRoute: String? = null,
 ): Boolean = shouldRenderGlobalHomeWallpaperBackdrop(
@@ -585,25 +405,9 @@ internal fun resolveHomeWallpaperBackdropAppearance(
     effectMode: HomeWallpaperEffectMode = HomeWallpaperEffectMode.SOFT_BLUR,
     isDarkTheme: Boolean,
     isDataSaverActive: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    globalWallpaper: Boolean = false
-=======
     globalWallpaper: Boolean = false,
     customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
     customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    globalWallpaper: Boolean = false,
-    customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
-    customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    globalWallpaper: Boolean = false,
-    customBlurRadiusDp: Float = UNSET_HOME_WALLPAPER_BLUR_DP,
-    customDimPercent: Int = UNSET_HOME_WALLPAPER_DIM_PERCENT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): HomeWallpaperBackdropAppearance {
     if (!hasWallpaper || effectMode == HomeWallpaperEffectMode.OFF) {
         return HomeWallpaperBackdropAppearance(
@@ -616,14 +420,6 @@ internal fun resolveHomeWallpaperBackdropAppearance(
         )
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val sanitizedBlur = sanitizeHomeWallpaperCustomBlurDp(customBlurRadiusDp)
     val sanitizedDim = sanitizeHomeWallpaperDimPercent(customDimPercent)
     val preset = resolvePresetHomeWallpaperBackdropAppearance(
@@ -712,13 +508,6 @@ private fun resolvePresetHomeWallpaperBackdropAppearance(
     isDataSaverActive: Boolean,
     globalWallpaper: Boolean,
 ): HomeWallpaperBackdropAppearance {
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (globalWallpaper) {
         if (isDataSaverActive) {
             return HomeWallpaperBackdropAppearance(

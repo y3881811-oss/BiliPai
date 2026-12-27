@@ -15,30 +15,7 @@ import com.android.purebilibili.core.util.BilibiliNavigationTarget
 import com.android.purebilibili.core.util.BilibiliNavigationTargetParser
 import com.android.purebilibili.data.model.response.DynamicDesc
 import com.android.purebilibili.data.model.response.DynamicItem
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.data.model.response.DynamicTopic
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.data.model.response.DynamicTopic
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.data.model.response.DynamicTopic
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.data.model.response.DynamicTopic
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.data.model.response.DynamicTopic
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.data.model.response.DynamicTopic
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.model.response.OpusContentBlock
 import com.android.purebilibili.data.model.response.plainText
 import com.android.purebilibili.data.model.response.EmojiInfo
@@ -106,23 +83,6 @@ internal fun resolveDynamicRichTextLinkAction(tag: String): DynamicRichTextLinkA
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal data class DynamicTopicChipItem(
     val name: String,
     val topicId: Long? = null,
@@ -331,22 +291,6 @@ private fun trimLeadingCharactersFromRichTextNodes(
     return result
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal enum class DynamicRichTextOpenMode {
     IN_APP,
     EXTERNAL
@@ -891,31 +835,7 @@ private fun AnnotatedString.Builder.appendDynamicRichTextNode(
             )
         }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        nodeType.equals("TOPIC", ignoreCase = true) -> {
-=======
         isDynamicRichTextTopicLikeNode(nodeType, node) -> {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        isDynamicRichTextTopicLikeNode(nodeType, node) -> {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        isDynamicRichTextTopicLikeNode(nodeType, node) -> {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        isDynamicRichTextTopicLikeNode(nodeType, node) -> {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        isDynamicRichTextTopicLikeNode(nodeType, node) -> {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        isDynamicRichTextTopicLikeNode(nodeType, node) -> {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             appendDynamicRichTextTopic(
                 node = node,
                 primaryColor = primaryColor,

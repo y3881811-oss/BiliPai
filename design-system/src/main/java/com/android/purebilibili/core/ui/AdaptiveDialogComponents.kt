@@ -26,47 +26,11 @@ import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.rememberUpdatedState
@@ -235,19 +199,7 @@ internal fun AdaptiveAlertDialog(
                                         contentAlignment = Alignment.Center,
                                     ) { surface() }
                                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                AppStatusPillHost()
-=======
                                 AppStatusPillHost(enabled = !exit.isClosing)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                AppStatusPillHost(enabled = !exit.isClosing)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                AppStatusPillHost(enabled = !exit.isClosing)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
                         }
                     }
@@ -478,37 +430,6 @@ private fun MiuixAlertDialogBody(
                 }
             }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.End
-        ) {
-            if (dismissButton != null) {
-                Box(modifier = Modifier.padding(horizontal = 4.dp)) {
-                    ProvideAppActionContentColor(dismissContentColor, dismissButton)
-                }
-            }
-            if (confirmButton != null) {
-                Box(modifier = Modifier.padding(horizontal = 4.dp)) {
-                    ProvideAppActionContentColor(confirmContentColor, confirmButton)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (confirmButton != null || dismissButton != null) {
             if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
                 androidx.compose.runtime.CompositionLocalProvider(LocalNativeMiuixDialogActionRow provides true) {
@@ -549,22 +470,6 @@ private fun MiuixAlertDialogBody(
                             ProvideAppActionContentColor(confirmContentColor, confirmButton)
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             }
         }
@@ -647,23 +552,6 @@ private fun NativeMiuixDialogTextSlot(
  * But actually providing TextStyle above might be enough for simple Text() children.
  * If user passes TextButton, we might need to conform it.
  */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 enum class AppDialogActionVisualRole {
     NEUTRAL,
     PRIMARY,
@@ -679,56 +567,12 @@ internal fun resolveAppDialogActionVisualRole(
     else -> AppDialogActionVisualRole.NEUTRAL
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 internal fun AdaptiveDialogAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     enabled: Boolean = true,
     tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    enabled: Boolean = true,
-    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable () -> Unit
 ) {
     if (com.android.purebilibili.core.ui.renderer.glass.LocalGlassDialogActionRow.current) {
@@ -736,69 +580,13 @@ internal fun AdaptiveDialogAction(
             onClick = onClick,
             isConfirm = com.android.purebilibili.core.ui.renderer.glass.LocalGlassDialogConfirmAction.current,
             modifier = modifier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             enabled = enabled,
             tone = tone,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            enabled = enabled,
-            tone = tone,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            enabled = enabled,
-            tone = tone,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            enabled = enabled,
-            tone = tone,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            enabled = enabled,
-            tone = tone,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            enabled = enabled,
-            tone = tone,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             content = content,
         )
         return
     }
     if (LocalAppUiStyle.current == AppUiStyle.MIUIX) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val colors = if (LocalNativeMiuixConfirmAction.current) {
-            top.yukonga.miuix.kmp.basic.ButtonDefaults.buttonColorsPrimary()
-        } else {
-            top.yukonga.miuix.kmp.basic.ButtonDefaults.buttonColors()
-        }
-        top.yukonga.miuix.kmp.basic.Button(
-            onClick = onClick,
-            modifier = if (LocalNativeMiuixDialogActionRow.current) modifier.fillMaxWidth() else modifier,
-            colors = colors,
-        ) {
-            ProvideAppActionContentColor(top.yukonga.miuix.kmp.theme.LocalContentColor.current, content)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val visualRole = resolveAppDialogActionVisualRole(
             isConfirm = LocalNativeMiuixConfirmAction.current,
             tone = tone,
@@ -834,43 +622,10 @@ internal fun AdaptiveDialogAction(
                     content = content,
                 )
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         return
     }
     val layoutPolicy = resolveDialogActionLayoutPolicy()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val visualRole = resolveAppDialogActionVisualRole(isConfirm = false, tone = tone)
     val baseContentColor = if (visualRole == AppDialogActionVisualRole.DESTRUCTIVE) {
         MaterialTheme.colorScheme.error
@@ -878,22 +633,6 @@ internal fun AdaptiveDialogAction(
         androidx.compose.material3.LocalContentColor.current
     }
     val resolvedContentColor = if (enabled) baseContentColor else baseContentColor.copy(alpha = 0.38f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     Box(
         modifier = modifier
             .then(
@@ -903,48 +642,11 @@ internal fun AdaptiveDialogAction(
                     Modifier.defaultMinSize(minWidth = 64.dp, minHeight = 48.dp)
                 }
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        content()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .clip(MaterialTheme.shapes.small)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         ProvideAppActionContentColor(resolvedContentColor, content)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }

@@ -14,32 +14,9 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.runtime.getValue
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import androidx.compose.runtime.mutableIntStateOf
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.runtime.mutableIntStateOf
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.runtime.mutableIntStateOf
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.runtime.mutableIntStateOf
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.runtime.mutableIntStateOf
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
@@ -114,22 +91,6 @@ internal data class AmbientRenderFrame(
     val contentBoundsInWindow: androidx.compose.ui.geometry.Rect? = videoBoundsInWindow,
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-@Stable
-internal class AmbientPresentation {
-    private var bindingOwner: Any? = null
-    var previous by mutableStateOf<AmbientRenderFrame?>(null)
-    var current by mutableStateOf<AmbientRenderFrame?>(null)
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal data class AmbientFramePair(
     val previous: AmbientRenderFrame? = null,
     val current: AmbientRenderFrame? = null,
@@ -141,66 +102,18 @@ internal class AmbientPresentation {
     var frames by mutableStateOf(AmbientFramePair())
     val previous: AmbientRenderFrame? get() = frames.previous
     val current: AmbientRenderFrame? get() = frames.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-    var visible by mutableStateOf(false)
-    var requiredRefresh by mutableStateOf(0)
-    var epoch by mutableStateOf(0L)
-=======
     var visible by mutableStateOf(false)
     var requiredRefresh by mutableIntStateOf(0)
     var epoch by mutableLongStateOf(0L)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var layoutEnabled by mutableStateOf(false)
     var inlineBoundsInWindow by mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
     var visibilityGate: () -> Boolean by mutableStateOf({ true })
     var videoBoundsInWindow: () -> androidx.compose.ui.geometry.Rect? by mutableStateOf({ null })
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    var videoBoundsRevision by mutableIntStateOf(0)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    var videoBoundsRevision by mutableIntStateOf(0)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-    var opacity by mutableStateOf(0.30f)
-    var aspectRatio by mutableStateOf(16f / 9f)
-    var failureFadeAt by mutableStateOf<Long?>(null)
-    fun clear() { epoch++; previous = null; current = null; failureFadeAt = null }
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-    var videoBoundsRevision by mutableIntStateOf(0)
-    var opacity by mutableStateOf(0.30f)
-    var aspectRatio by mutableStateOf(16f / 9f)
-    var failureFadeAt by mutableStateOf<Long?>(null)
-    fun clear() { epoch++; frames = AmbientFramePair(); failureFadeAt = null }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     var videoBoundsRevision by mutableIntStateOf(0)
     var opacity by mutableFloatStateOf(0.30f)
     var aspectRatio by mutableFloatStateOf(16f / 9f)
     var failureFadeAt by mutableStateOf<Long?>(null)
     fun clear() { epoch++; frames = AmbientFramePair(); failureFadeAt = null }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun claimBinding(owner: Any) { bindingOwner = owner }
 
@@ -223,33 +136,7 @@ internal data class AmbientRunPolicy(
     val saving: Boolean,
     val refreshGeneration: Int,
     val diagnosticLogging: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val glass: Boolean = false,
-    val interactionRateHz: Float? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val glass: Boolean = false,
-    val interactionRateHz: Float? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val glass: Boolean = false,
-    val interactionRateHz: Float? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val glass: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val glass: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val glass: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 /** A stopped sampler owns no timer; only a new observable policy can wake it. */
@@ -278,65 +165,15 @@ internal class AmbientFrameController(
         val session = ++generation
         sessionMutex.withLock {
             val analyzer = AmbientFrameAnalyzer()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val (w, h) = ambientSampleSize(width, height)
-            val pixels = IntArray(w * h)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-            var edge = 0
-            var w = 0
-            var h = 0
-            var pixels = IntArray(0)
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var edge = 0
             var w = 0
             var h = 0
             val (aw, ah) = ambientSampleSize(width, height, AMBIENT_ANALYSIS_LONG_EDGE)
             val analysisPixels = IntArray(aw * ah)
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var failures = 0
             var lastRefresh = -1
             var frames = 0
             var reportAt = clock()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            try {
-                while (currentCoroutineContext().isActive && generation == session) {
-                    if (!policy().active) {
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             var gpuBlurEnabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
             var gpuBlurSession: AmbientGpuBlurPolicy.Session? = null
             fun releaseGpuSession() {
@@ -349,75 +186,21 @@ internal class AmbientFrameController(
                 while (currentCoroutineContext().isActive && generation == session) {
                     if (!policy().active) {
                         releaseGpuSession()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         source.release()
                     }
                     // snapshotFlow waits without a timer while hidden or paused on the final frame.
                     val config = awaitAmbientSamplePolicy(lastRefresh, policy)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-                    val nextEdge = ambientSampleEdge(config.glass, config.glow, config.saving)
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val nextEdge = ambientSampleEdge(
                         glass = config.glass,
                         glow = config.glow,
                         saving = config.saving,
                     )
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (edge != nextEdge) {
                         edge = nextEdge
                         val size = ambientSampleSize(width, height, edge)
                         w = size.first
                         h = size.second
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        pixels = IntArray(w * h)
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val started = clock()
                     val capturedBounds = source.boundsInWindow()
                     val sample = try { source.capture(w, h) }
@@ -445,47 +228,6 @@ internal class AmbientFrameController(
                     } else {
                         val analyzed = withContext(Dispatchers.Default) {
                             // source 的复用缓冲在本轮处理完成前不会再次采样。
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            // 像素读取、快照复制和分析在同一 worker 顺序执行。
-                            sample.getPixels(pixels, 0, w, 0, 0, w, h)
-                            val raw = sample.copy(Bitmap.Config.ARGB_8888, false)
-                                ?: return@withContext null
-                            val crop = analyzer.analyze(pixels, w, h, started)
-                            val glow = if (config.glow) {
-<<<<<<< HEAD
-                                // HardwareBufferRenderer 仅 API 34+ 可用；失败或低版本回退 CPU 内核。
-                                val gpuGlow = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                                    AmbientGpuBlurPolicy.glow(raw, crop)
-=======
-                                // HardwareBufferRenderer 仅 API 34+ 可用；一旦本会话失败即锁定回退 CPU，
-                                // 避免逐帧在 GPU 与 CPU 模糊之间反复切换引起亮度/色差闪烁。
-                                val gpuGlow = if (gpuBlurEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                                    val activeSession = gpuBlurSession
-                                        ?: AmbientGpuBlurPolicy.Session().also { gpuBlurSession = it }
-                                    activeSession.glow(raw, crop).also {
-                                        if (it == null) {
-                                            gpuBlurEnabled = false
-                                            releaseGpuSession()
-                                        }
-                                    }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-                                } else {
-                                    null
-                                }
-                                gpuGlow ?: Bitmap.createBitmap(
-                                    analyzer.blur(pixels, w, h, crop), w, h, Bitmap.Config.ARGB_8888
-                                )
-                            } else {
-                                raw
-                            }
-                            Triple(raw, crop, glow)
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             // 玻璃保留更高分辨率 raw 帧；黑边分析与光晕模糊始终在 <= 96 边小图上运行，
                             // 避免高分辨率玻璃底图放大模糊开销或改变光晕半径。
                             val raw = sample.copy(Bitmap.Config.ARGB_8888, false)
@@ -526,79 +268,27 @@ internal class AmbientFrameController(
                                     analysisBitmap.recycle()
                                 }
                             }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         } ?: continue
                         val raw = analyzed.first
                         val result = analyzed.third
                         val contentBounds = capturedBounds?.let { bounds ->
                             val crop = analyzed.second
                             androidx.compose.ui.geometry.Rect(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                bounds.left + bounds.width * crop.left / w,
-                                bounds.top + bounds.height * crop.top / h,
-                                bounds.left + bounds.width * crop.right / w,
-                                bounds.top + bounds.height * crop.bottom / h,
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 bounds.left + bounds.width * crop.left / aw,
                                 bounds.top + bounds.height * crop.top / ah,
                                 bounds.left + bounds.width * crop.right / aw,
                                 bounds.top + bounds.height * crop.bottom / ah,
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             )
                         }
                         currentCoroutineContext().ensureActive()
                         if (generation != session || !policy().active || policy().refreshGeneration != config.refreshGeneration) continue
                         // Never recycle published images: Compose/RenderThread may still reference them.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        val oldCurrent = presentation.current
-                        val oldPrevious = presentation.previous
-                        val publishAt = clock()
-                        val elapsed = publishAt - (oldCurrent?.atMs ?: 0)
-                        presentation.previous = if (config.glow && oldCurrent != null && oldPrevious != null && elapsed < oldCurrent.transitionMs) {
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val snapshot = presentation.frames
                         val oldCurrent = snapshot.current
                         val oldPrevious = snapshot.previous
                         val publishAt = clock()
                         val elapsed = publishAt - (oldCurrent?.atMs ?: 0)
                         val nextPrevious = if (config.glow && oldCurrent != null && oldPrevious != null && elapsed < oldCurrent.transitionMs) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val blended = withContext(Dispatchers.Default) {
                                 val a = oldPrevious.glow.asAndroidBitmap()
                                 val b = oldCurrent.glow.asAndroidBitmap()
@@ -626,21 +316,6 @@ internal class AmbientFrameController(
                             oldCurrent.copy(glow = blended.asImageBitmap())
                         } else oldCurrent
                         val rawFrame = raw.asImageBitmap()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        presentation.current = AmbientRenderFrame(rawFrame, result.asImageBitmap(), clock(),
-                            if (config.refreshGeneration != lastRefresh) 48L else analyzer.transitionMs,
-                            config.refreshGeneration, capturedBounds,
-                            contentBoundsInWindow = contentBounds)
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val nextCurrent = AmbientRenderFrame(
                             rawFrame,
                             result.asImageBitmap(),
@@ -652,16 +327,6 @@ internal class AmbientFrameController(
                         )
                         // 单次原子发布 previous + current，消除 Compose 在两次写入之间读到混合帧闪回。
                         presentation.frames = AmbientFramePair(previous = nextPrevious, current = nextCurrent)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onFrame?.invoke(rawFrame)
                         presentation.failureFadeAt = null
                         failures = 0; frames++
@@ -672,45 +337,10 @@ internal class AmbientFrameController(
                         android.util.Log.d("VideoAmbient", "fps=${frames * 1000f / (now - reportAt)} sample_ms=${now - started} saving=${config.saving} static=${analyzer.static}")
                         frames = 0; reportAt = now
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    val dueAt = started + ambientIntervalMs(config.glow, config.saving, analyzer.static)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-                    val dueAt = started + ambientIntervalMs(
-                        config.glow, config.saving, analyzer.static, config.glass,
-                        interactionRateHz = config.interactionRateHz, sampleCostMs = now - started,
-                    )
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val dueAt = started + ambientIntervalMs(
                         config.glow, config.saving, analyzer.static, config.glass,
                         sampleCostMs = now - started,
                     )
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     // Seek/resume/foreground events interrupt the interval, not an in-flight
                     // PixelCopy. Its callback still owns the destination until completion.
                     val remaining = (dueAt - clock()).coerceAtLeast(0L)
@@ -718,67 +348,16 @@ internal class AmbientFrameController(
                         withTimeoutOrNull(remaining) {
                             snapshotFlow { policy() }.first { latest ->
                                 latest.active != config.active || latest.refreshGeneration != config.refreshGeneration ||
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow
-=======
-                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
-                                    latest.glass != config.glass || latest.interactionRateHz != config.interactionRateHz
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
-                                    latest.glass != config.glass || latest.interactionRateHz != config.interactionRateHz
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
-                                    latest.glass != config.glass || latest.interactionRateHz != config.interactionRateHz
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
                                     latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
                                     latest.glass != config.glass
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
-                                    latest.glass != config.glass
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                    latest.playing != config.playing || latest.saving != config.saving || latest.glow != config.glow ||
-                                    latest.glass != config.glass
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
                         }
                     }
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            } finally { source.release() }
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } finally {
                 releaseGpuSession()
                 source.release()
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }

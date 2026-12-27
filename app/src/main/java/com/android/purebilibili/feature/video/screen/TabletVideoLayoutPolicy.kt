@@ -1,45 +1,8 @@
 package com.android.purebilibili.feature.video.screen
 
 import com.android.purebilibili.core.store.TabletCommentPanelWidthPreset
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.store.TabletSecondaryDefaultTab
 import com.android.purebilibili.core.util.AppFoldPosture
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.ui.graphics.Color
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.util.AppFoldPosture
-import androidx.compose.runtime.compositionLocalOf
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal data class TabletTheaterModeController(
     val isActive: Boolean,
@@ -110,48 +73,6 @@ data class TabletVideoLayoutPolicy(
     val useTabletopLayout: Boolean = false
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-data class TabletCinemaLayoutPolicy(
-    val curtainPeekWidthDp: Int,
-    val curtainOpenWidthDp: Int,
-    val horizontalPaddingDp: Int,
-    val playerMaxWidthDp: Int,
-    val useTabletopLayout: Boolean = false
-)
-
-internal enum class CinemaMetaPanelBlock {
-    ACTIONS,
-    INTRO,
-    COLLECTION,
-    PAGES
-}
-
-internal enum class TabletSideCurtainState {
-    HIDDEN,
-    PEEK,
-    OPEN
-}
-
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal enum class TabletSecondaryPaneMode {
     EXPANDED,
     COMPACT,
@@ -241,67 +162,11 @@ internal fun resolveTabletSecondaryDefaultTabIndex(
 internal fun resolveTabletCommentTabIndex(tabs: List<TabletSecondaryTab>): Int =
     tabs.indexOf(TabletSecondaryTab.COMMENTS)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal fun resolveTabletCinemaDefaultTab(tab: TabletSecondaryDefaultTab): Int =
-    if (tab == TabletSecondaryDefaultTab.RELATED) 1 else 0
-
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 发弹幕 / 弹幕开关跟随设置项；默认开启以对齐手机详情页。 */
 internal fun shouldShowTabletSecondaryDanmakuActions(
     enabled: Boolean = true,
 ): Boolean = enabled
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal fun shouldShowTabletCinemaDanmakuActions(
-    curtainState: TabletSideCurtainState
-): Boolean = curtainState == TabletSideCurtainState.OPEN
-
-internal fun resolveCinemaPlayerViewportWidthDp(
-    availableWidthDp: Int,
-    playerMaxWidthDp: Int,
-): Int = minOf(
-    availableWidthDp.coerceAtLeast(1),
-    playerMaxWidthDp.coerceAtLeast(1),
-)
-
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal data class TabletSecondaryTabLabelSet(
     val displayLabels: List<String>,
     val measurementLabels: List<String>,
@@ -348,209 +213,9 @@ internal fun resolveTabletSecondaryTabLabels(
     )
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun TabletCommentPanelWidthPreset.scaleWidth(widthDp: Float): Float = when (this) {
     TabletCommentPanelWidthPreset.COMPACT -> widthDp * 0.85f
     TabletCommentPanelWidthPreset.STANDARD -> widthDp
     TabletCommentPanelWidthPreset.WIDE -> widthDp * 1.15f
     TabletCommentPanelWidthPreset.ULTRA_WIDE -> widthDp * 1.30f
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-fun resolveTabletCinemaLayoutPolicy(
-    widthDp: Int,
-    commentWidthPreset: TabletCommentPanelWidthPreset = TabletCommentPanelWidthPreset.STANDARD,
-    foldPosture: AppFoldPosture = AppFoldPosture.None
-): TabletCinemaLayoutPolicy {
-    val useTabletopLayout = foldPosture == AppFoldPosture.Tabletop
-    val normalizedWidth = widthDp.coerceIn(960, 1800)
-    val baseCurtainOpenWidthDp = interpolateByWidth(
-        widthDp = normalizedWidth,
-        minWidthDp = 960,
-        maxWidthDp = 1800,
-        minValue = 320,
-        maxValue = 480
-    )
-    val curtainPeekWidthDp = interpolateByWidth(
-        widthDp = normalizedWidth,
-        minWidthDp = 960,
-        maxWidthDp = 1800,
-        minValue = 56,
-        maxValue = 74
-    )
-    val horizontalPaddingDp = interpolateByWidth(
-        widthDp = normalizedWidth,
-        minWidthDp = 960,
-        maxWidthDp = 1800,
-        minValue = 12,
-        maxValue = 24
-    )
-    val playerMaxWidthDp = interpolateByWidth(
-        widthDp = normalizedWidth,
-        minWidthDp = 960,
-        maxWidthDp = 1800,
-        minValue = 980,
-        maxValue = 1280
-    )
-    val minimumPlayerWidthDp = interpolateByWidth(
-        widthDp = normalizedWidth,
-        minWidthDp = 960,
-        maxWidthDp = 1800,
-        minValue = 600,
-        maxValue = 960
-    )
-    val targetCurtainOpenWidthDp = commentWidthPreset.scaleWidth(baseCurtainOpenWidthDp.toFloat()).toInt()
-    val maxCurtainWidthWithPlayerGuard =
-        widthDp - horizontalPaddingDp * 2 - minimumPlayerWidthDp - 4
-    val curtainOpenWidthDp = if (useTabletopLayout) {
-        // Tabletop 模式下侧栏收起，避免铰链遮挡
-        0
-    } else {
-        targetCurtainOpenWidthDp
-            .coerceIn(280, 560)
-            .coerceAtMost(maxCurtainWidthWithPlayerGuard.coerceAtLeast(280))
-    }
-
-    return TabletCinemaLayoutPolicy(
-        curtainPeekWidthDp = if (useTabletopLayout) 0 else curtainPeekWidthDp,
-        curtainOpenWidthDp = curtainOpenWidthDp,
-        horizontalPaddingDp = horizontalPaddingDp,
-        playerMaxWidthDp = playerMaxWidthDp,
-        useTabletopLayout = useTabletopLayout
-    )
-}
-
-internal fun resolveCurtainWidthDp(
-    state: TabletSideCurtainState,
-    policy: TabletCinemaLayoutPolicy
-): Int {
-    return when (state) {
-        TabletSideCurtainState.HIDDEN -> 0
-        TabletSideCurtainState.PEEK -> policy.curtainPeekWidthDp
-        TabletSideCurtainState.OPEN -> policy.curtainOpenWidthDp
-    }
-}
-
-@Suppress("UNUSED_PARAMETER")
-internal fun resolveInitialCurtainState(widthDp: Int): TabletSideCurtainState {
-    // Tablet cinema is only used on expanded widths. Always land with the
-    // right pane open so comments are immediately available.
-    return TabletSideCurtainState.OPEN
-}
-
-internal fun resolveCurtainStateAfterAutoBehavior(
-    currentState: TabletSideCurtainState,
-    isActivelyPlaying: Boolean
-): TabletSideCurtainState {
-    return when {
-        isActivelyPlaying && currentState == TabletSideCurtainState.OPEN -> {
-            TabletSideCurtainState.PEEK
-        }
-        !isActivelyPlaying && currentState == TabletSideCurtainState.HIDDEN -> {
-            TabletSideCurtainState.PEEK
-        }
-        else -> currentState
-    }
-}
-
-@Suppress("UNUSED_PARAMETER")
-internal fun resolveCinemaSideCurtainSelectedTab(
-    currentSelectedTab: Int,
-    replyCount: Int,
-    isRepliesLoading: Boolean,
-    hasRelatedVideos: Boolean
-): Int {
-    // Comments is the default landing tab. Do not auto-switch to related
-    // when replies are empty or still loading — that moved the indicator
-    // off 评论 as soon as the page opened.
-    return currentSelectedTab
-}
-
-internal fun resolveCinemaMetaPanelContainerColor(
-    isDarkTheme: Boolean,
-    surfaceColor: Color
-): Color {
-    return if (isDarkTheme) {
-        surfaceColor.copy(alpha = 0.92f)
-    } else {
-        Color.White
-    }
-}
-
-internal fun resolveCinemaIntroCardContainerColor(
-    isDarkTheme: Boolean,
-    surfaceContainerLowColor: Color
-): Color {
-    return if (isDarkTheme) {
-        surfaceContainerLowColor.copy(alpha = 0.96f)
-    } else {
-        Color.White
-    }
-}
-
-internal fun resolveCinemaMetaPanelBlocks(
-    hasCollection: Boolean,
-    hasMultiplePages: Boolean
-): List<CinemaMetaPanelBlock> {
-    return buildList {
-        add(CinemaMetaPanelBlock.ACTIONS)
-        add(CinemaMetaPanelBlock.INTRO)
-        if (hasCollection) {
-            add(CinemaMetaPanelBlock.COLLECTION)
-        }
-        if (hasMultiplePages) {
-            add(CinemaMetaPanelBlock.PAGES)
-        }
-    }
-}
-
-private fun interpolateByWidth(
-    widthDp: Int,
-    minWidthDp: Int,
-    maxWidthDp: Int,
-    minValue: Int,
-    maxValue: Int
-): Int {
-    if (widthDp <= minWidthDp) return minValue
-    if (widthDp >= maxWidthDp) return maxValue
-    val progress = (widthDp - minWidthDp).toFloat() / (maxWidthDp - minWidthDp).toFloat()
-    return (minValue + (maxValue - minValue) * progress).toInt()
-}
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

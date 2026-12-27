@@ -278,30 +278,7 @@ class HomeRegularCardMetadataTest {
     fun missingPublishTimeStaysHiddenUntilDateArrivesWithoutAddingAnotherFooterRow() {
         var video by mutableStateOf(VideoItem(bvid = "BV_publish_time_fixture"))
         val knownPubdate = 1_700_000_000L
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         val imageWorkAllowed = mutableStateOf(false)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val imageWorkAllowed = mutableStateOf(false)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val imageWorkAllowed = mutableStateOf(false)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val imageWorkAllowed = mutableStateOf(false)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val imageWorkAllowed = mutableStateOf(false)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val imageWorkAllowed = mutableStateOf(false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rule.setContent {
             MaterialTheme {
                 CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
@@ -309,31 +286,7 @@ class HomeRegularCardMetadataTest {
                         VideoCardDurationPublishRow(
                             durationText = "12:34:56",
                             publishTimeText = rememberVideoCardPublishTimeText(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                video, enabled = true, isVisibleInWindow = false,
-=======
                                 video, enabled = true, imageWorkAllowed = imageWorkAllowed,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                video, enabled = true, imageWorkAllowed = imageWorkAllowed,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             ),
                             emphasizePublishTime = false,
                             publishTimeColor = Color.Gray,

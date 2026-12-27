@@ -42,8 +42,6 @@ class VideoCommentCountPolicyTest {
         assertEquals(12, seeded.copy(replyCount = 12, replyCountIsAuthoritative = true).resolveReplyCount(video, 70))
         assertEquals(0, CommentUiState().resolveReplyCount(video, 0))
     }
-<<<<<<< HEAD
-=======
 
     @Test
     fun unknownToZeroToNineToTenToHundred_transitionsWithoutStaleSubjectLeak() {
@@ -75,5 +73,4 @@ class VideoCommentCountPolicyTest {
         assertNull(hundredPlus.resolveReplyCount(subject = subjectB, detailCount = null))
         assertEquals(0, hundredPlus.resolveReplyCount(subject = subjectB, detailCount = 0))
     }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

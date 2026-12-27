@@ -29,24 +29,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
 
     private val client by lazy {
         OkHttpClient.Builder()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .dns(buildAppDns())
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .protocols(com.android.purebilibili.core.network.NetworkModule.resolveSharedNetworkProtocols())
             .fastFallback(true)
             .dns(buildAppDns(allowHardcodedIpFallback = false, isPlaybackMedia = true))
@@ -54,22 +36,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
             .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
             .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
             .writeTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .followRedirects(true)
             .followSslRedirects(true)
             .build()
@@ -112,17 +78,12 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
 
     private fun serveProxy(session: IHTTPSession): NanoHTTPD.Response {
         val params = session.parameters.mapValues { (_, values) -> values.firstOrNull().orEmpty() }
-<<<<<<< HEAD
-        val targetUrl = params["url"]
-
-=======
         val token = params["token"]
         val targetUrl = params["url"]
 
         if (!isAuthorizedProxyRequest(token = token, targetUrl = targetUrl)) {
             return newFixedLengthResponse(Response.Status.FORBIDDEN, MIME_PLAINTEXT, "Forbidden")
         }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (targetUrl.isNullOrEmpty()) {
             return newFixedLengthResponse(Response.Status.BAD_REQUEST, MIME_PLAINTEXT, "Missing 'url' parameter")
         }
@@ -132,11 +93,7 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
         val parsedTargetUrl = targetUrl.toHttpUrlOrNull()
             ?: return newFixedLengthResponse(Response.Status.BAD_REQUEST, MIME_PLAINTEXT, "Invalid target URL")
 
-<<<<<<< HEAD
-        Logger.d("LocalProxyServer", "📺 [Proxy] 正在代理请求: $targetUrl")
-=======
         Logger.d("LocalProxyServer", "📺 [Proxy] 正在代理请求: ${parsedTargetUrl.host}")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         try {
             val referer = params["referer"] ?: "https://www.bilibili.com"
@@ -210,15 +167,10 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
         const val DASH_CONTENT_TYPE = "application/dash+xml"
 
         private const val MAX_CACHED_MANIFESTS = 8
-<<<<<<< HEAD
-        @Volatile private var sharedServer: LocalProxyServer? = null
-        @Volatile private var activePort: Int = PORT
-=======
         private const val MAX_AUTHORIZED_TARGETS = 32
         @Volatile private var sharedServer: LocalProxyServer? = null
         @Volatile private var activePort: Int = PORT
         @Volatile private var sessionToken: String = ""
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         private val bootstrapLock = Any()
         private val manifestStore = java.util.Collections.synchronizedMap(
             object : LinkedHashMap<String, String>(12, 0.75f, true) {
@@ -226,8 +178,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
                     size > MAX_CACHED_MANIFESTS
             }
         )
-<<<<<<< HEAD
-=======
         private val authorizedTargets = java.util.Collections.synchronizedMap(
             object : LinkedHashMap<String, Boolean>(16, 0.75f, true) {
                 override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Boolean>?): Boolean =
@@ -246,16 +196,12 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
             if (token != sessionToken) return false
             return authorizedTargets.containsKey(targetUrl)
         }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         @JvmStatic
         fun ensureStarted(): Boolean {
             synchronized(bootstrapLock) {
                 if (sharedServer != null) return false
-<<<<<<< HEAD
-=======
                 sessionToken = generateSessionToken()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val server = try {
                     LocalProxyServer(PORT).apply { start() }
                 } catch (_: java.net.BindException) {
@@ -272,9 +218,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
                 sharedServer?.stop()
                 sharedServer = null
                 activePort = PORT
-<<<<<<< HEAD
-                manifestStore.clear()
-=======
                 sessionToken = ""
                 manifestStore.clear()
                 authorizedTargets.clear()
@@ -305,7 +248,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
                 com.android.purebilibili.feature.plugin.googlecast.GoogleCastPlaybackController.playbackState.value.isActive
             if (!anyCastActive) {
                 stopAndClear()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
 
@@ -335,14 +277,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
          */
         fun getProxyUrl(context: Context, targetUrl: String): String {
             ensureStarted()
-<<<<<<< HEAD
-            val ipAddress = resolveLocalIpv4Address(context)
-
-            // 对目标 URL 进行编码，作为参数传递
-            val encodedUrl = URLEncoder.encode(targetUrl, "UTF-8")
-
-            return "http://$ipAddress:$activePort/proxy?url=$encodedUrl"
-=======
             authorizedTargets[targetUrl] = true
             val ipAddress = resolveLocalIpv4Address(context)
 
@@ -350,7 +284,6 @@ class LocalProxyServer(port: Int = 8901) : NanoHTTPD(port) {
             val encodedUrl = URLEncoder.encode(targetUrl, "UTF-8")
 
             return "http://$ipAddress:$activePort/proxy?token=$sessionToken&url=$encodedUrl"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
 
         internal fun pickBestIpv4Address(addresses: List<InetAddress>): String? {

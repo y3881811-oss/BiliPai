@@ -29,21 +29,9 @@ class VideoPreviewPeekPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun releaseOutcome_triggersHoveredItemOnSlideAndKeepsOpenWhenNoItemHoveredOrPlainTap() {
-        assertEquals(
-            VideoPreviewReleaseOutcome.TRIGGER_HOVERED,
-=======
     fun releaseOutcome_alwaysKeepsPreviewOpenToAvoidAccidentalTrigger() {
         assertEquals(
             VideoPreviewReleaseOutcome.KEEP_OPEN,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fun releaseOutcome_alwaysKeepsPreviewOpenToAvoidAccidentalTrigger() {
-        assertEquals(
-            VideoPreviewReleaseOutcome.KEEP_OPEN,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             resolveVideoPreviewReleaseOutcome(hoveredItemId = "watch_later", isSlideSelectGesture = true),
         )
         assertEquals(
@@ -57,32 +45,6 @@ class VideoPreviewPeekPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun peekSession_distinguishesLongPressHoldSlideFromSubsequentPlainTap() {
-        val session = VideoPreviewPeekSession()
-        val targets = listOf(
-            VideoPreviewMenuHitTarget("play", Rect(0f, 100f, 300f, 160f)) {},
-            VideoPreviewMenuHitTarget("watch_later", Rect(0f, 160f, 300f, 220f)) {},
-        )
-
-        // 1. Long-press hold slides straight onto watch_later and releases -> triggers slide select.
-        session.captureSource(Rect(0f, 0f, 100f, 100f))
-        session.onPointerMove(Offset(150f, 180f), touchSlopPx = 12f)
-        assertEquals("watch_later", resolveVideoPreviewHoveredItemId(session.activePointerRootOffset, targets))
-        session.onPointerReleased()
-        assertEquals(1, session.releaseRequestSeq)
-        assertTrue(session.lastReleaseWasSlideSelect)
-
-        // 2. Subsequent stationary tap (below touch slop) must NOT emit a slide-release signal (avoids double-trigger).
-        session.clearPointer()
-        session.onPointerMove(Offset(150f, 120f), touchSlopPx = 12f)
-        assertNull(session.activePointerRootOffset)
-        session.onPointerReleased()
-        assertEquals(1, session.releaseRequestSeq)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun peekSession_longPressReleaseDoesNotAutoTriggerMenuItems() {
         val session = VideoPreviewPeekSession()
 
@@ -91,10 +53,6 @@ class VideoPreviewPeekPolicyTest {
         assertNull(session.activePointerRootOffset)
         session.onPointerReleased()
         assertEquals(0, session.releaseRequestSeq)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(session.lastReleaseWasSlideSelect)
     }
 }

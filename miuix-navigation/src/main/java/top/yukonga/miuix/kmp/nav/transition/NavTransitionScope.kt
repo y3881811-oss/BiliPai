@@ -41,48 +41,13 @@ class NavGesture(
     val swipeEdge: NavSwipeEdge,
     val touchY: Float,
     val initialTouchY: Float = touchY,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val touchX: Float = Float.NaN,
     val initialTouchX: Float = touchX,
     val freeDrag: Boolean = false,
     val velocityX: Float = 0f,
     val velocityY: Float = 0f,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
     /** Input timestamp for motion effects that sample a subset of pointer events. Zero if unavailable. */
     val eventTimeMillis: Long = 0L,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    /** Input timestamp for motion effects that sample a subset of pointer events. Zero if unavailable. */
-    val eventTimeMillis: Long = 0L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 /** Which release path started the current settle. */
@@ -165,8 +130,6 @@ interface NavTransitionScope {
     val gesture: NavGesture?
 
     /**
-<<<<<<< HEAD
-=======
      * Coarse, composition-safe flag indicating whether a gesture currently owns this transition.
      * Unlike [gesture] (replaced on every pointer event), live scopes derive this so it only flips
      * at gesture start and resolution.
@@ -174,7 +137,6 @@ interface NavTransitionScope {
     val isGestureActive: Boolean get() = gesture != null
 
     /**
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
      * Whether this [NavDisplay] is currently handling a navigation transition.
      *
      * Unlike per-frame values such as [relativeDepth], this is a coarse, composition-safe signal.

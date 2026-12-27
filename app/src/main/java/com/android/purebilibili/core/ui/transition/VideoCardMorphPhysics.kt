@@ -89,35 +89,7 @@ internal object VideoCardMorphSprings {
         val curve = hero.motionConfig.curve
         val blurRhythm = hero.motionConfig.blurRhythm
         if (
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            curve == CardTransitionCurve.STANDARD &&
-=======
             !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            !hero.usesExplicitCurveTween && curve == CardTransitionCurve.STANDARD &&
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             blurRhythm == CardTransitionBlurRhythm.FOLLOW_PRESET &&
             abs(openScale - 1f) < 0.001f &&
             abs(closeScale - 1f) < 0.001f
@@ -136,51 +108,6 @@ internal object VideoCardMorphSprings {
         val effectsFactor = blurRhythm.effectsResponseScale
         val maskFactor = blurRhythm.maskResponseScale
         return base.copy(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            openCurveTween = tween(
-                durationMillis = enterMs,
-                easing = hero.enterSpatialSpec,
-            ),
-            closeCurveTween = tween(
-                durationMillis = returnMs,
-                easing = hero.returnSpatialSpec,
-            ),
-            // 显式曲线模式下仍保持“压暗先于模糊、返回先清模糊再落位”的光学层次，与卡片主时长及散焦节奏同源缩放。
-            openEffectsTween = tween(
-                durationMillis = (enterMs * 0.92f * effectsFactor).toInt().coerceAtLeast(1),
-                easing = hero.enterSpatialSpec,
-            ),
-            openMaskTween = tween(
-                durationMillis = (enterMs * 0.55f * maskFactor).toInt().coerceAtLeast(1),
-                easing = hero.enterSpatialSpec,
-            ),
-            closeEffectsTween = tween(
-                durationMillis = (returnMs * 0.62f * effectsFactor).toInt().coerceAtLeast(1),
-                easing = hero.returnSpatialSpec,
-            ),
-            closeMaskTween = tween(
-                durationMillis = (returnMs * 0.72f * maskFactor).toInt().coerceAtLeast(1),
-                easing = hero.returnSpatialSpec,
-            ),
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             openCurveTween = if (hero.usesExplicitEnterCurveTween) tween(
                 durationMillis = enterMs,
                 easing = hero.enterSpatialSpec,
@@ -206,25 +133,6 @@ internal object VideoCardMorphSprings {
                 durationMillis = (returnMs * 0.72f * maskFactor).toInt().coerceAtLeast(1),
                 easing = hero.returnSpatialSpec,
             ) else null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 

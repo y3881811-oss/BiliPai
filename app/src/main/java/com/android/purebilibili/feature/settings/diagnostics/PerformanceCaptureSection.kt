@@ -73,29 +73,6 @@ internal fun PerformanceCaptureSection(onOpenMemory: () -> Unit, onOpenHistory: 
     }
 
     SettingsCardGroup {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        AppPreference(
-            icon = rememberSettingsSemanticIcon(SettingsIconRole.PROCESS_MEMORY),
-            title = stringResource(R.string.process_memory_title),
-            subtitle = stringResource(R.string.process_memory_summary),
-            onClick = onOpenMemory,
-        )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         SettingsNavigationContainerOrigin(
             target = com.android.purebilibili.navigation3.BiliPaiNavKey.ProcessMemory,
             first = true,
@@ -110,22 +87,6 @@ internal fun PerformanceCaptureSection(onOpenMemory: () -> Unit, onOpenHistory: 
                 onClick = open,
             )
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         AppPreferenceDivider()
         SettingsItemAnchor(PERFORMANCE_CAPTURE_SETTING_ID) {
             AppSwitchPreference(
@@ -183,29 +144,6 @@ internal fun PerformanceCaptureSection(onOpenMemory: () -> Unit, onOpenHistory: 
         }
         AppPreferenceDivider()
         SettingsItemAnchor(PERFORMANCE_HISTORY_SETTING_ID) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            AppPreference(
-                icon = rememberSettingsSemanticIcon(SettingsIconRole.PERFORMANCE_HISTORY),
-                title = PERFORMANCE_HISTORY_TITLE,
-                subtitle = if (status.recording) stringResource(R.string.w16b_perf_hist_stop_first) else stringResource(R.string.w16b_perf_hist_sub_fmt, PERFORMANCE_HISTORY_LIMIT),
-                onClick = if (busy || status.recording) null else { onOpenHistory },
-            )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             SettingsNavigationContainerOrigin(
                 target = if (busy || status.recording) null else com.android.purebilibili.navigation3.BiliPaiNavKey.PerformanceHistory,
                 first = false,
@@ -220,22 +158,6 @@ internal fun PerformanceCaptureSection(onOpenMemory: () -> Unit, onOpenHistory: 
                     onClick = if (busy || status.recording) null else open,
                 )
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         AppPreferenceDivider()
         AppPreference(

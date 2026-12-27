@@ -57,30 +57,7 @@ import com.android.purebilibili.core.ui.AppModalBottomSheet
 import com.android.purebilibili.core.ui.components.AppSurface
 import com.android.purebilibili.core.ui.components.AppText
 import androidx.compose.runtime.Composable
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.runtime.DisposableEffect
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.runtime.DisposableEffect
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -106,30 +83,7 @@ import com.android.purebilibili.core.ui.AppChromeSizeTokens
 import com.android.purebilibili.core.ui.components.AppTextButton
 import com.android.purebilibili.core.util.FormatUtils
 import androidx.lifecycle.viewmodel.compose.viewModel
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage as AsyncImage
 import com.android.purebilibili.feature.audio.library.ListenVideoAlbum
@@ -153,43 +107,10 @@ import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import com.android.purebilibili.R
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.PlayHistoryStore
 import com.android.purebilibili.core.store.SettingsManager
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.feature.video.screen.AudioStartupAutoPlayGuard
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
 
@@ -206,31 +127,7 @@ internal fun ListenVideoRoute(
     onNowPlayingClick: (bvid: String, coverUrl: String) -> Unit,
     onLogin: () -> Unit,
     onPlayCollection: (mediaId: Long, seasonId: Long, title: String) -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    onPlayFromHistory: (bvid: String, cid: Long) -> Unit,
-=======
     onPlayFromHistory: (bvid: String, cid: Long, positionMs: Long) -> Unit,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    onPlayFromHistory: (bvid: String, cid: Long, positionMs: Long) -> Unit,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    onPlayFromHistory: (bvid: String, cid: Long, positionMs: Long) -> Unit,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    onPlayFromHistory: (bvid: String, cid: Long, positionMs: Long) -> Unit,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    onPlayFromHistory: (bvid: String, cid: Long, positionMs: Long) -> Unit,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onPlayFromHistory: (bvid: String, cid: Long, positionMs: Long) -> Unit,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier,
     viewModel: ListenVideoViewModel = viewModel()
 ) {
@@ -241,13 +138,6 @@ internal fun ListenVideoRoute(
     var showSleepTimerDialog by rememberSaveable { mutableStateOf(false) }
     val localSleepTimer by miniPlayerManager.sleepTimer.collectAsStateWithLifecycle()
     val remoteSleepTimer by miniPlayerManager.remoteSleepTimer.collectAsStateWithLifecycle()
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val sleepTimerFinishedEvent by miniPlayerManager.sleepTimerFinishedEvent.collectAsStateWithLifecycle()
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val audioSessionActive by com.android.purebilibili.feature.audio.player.AudioNowPlayingSession.active
         .collectAsStateWithLifecycle()
     val activeSleepTimer = localSleepTimer?.takeIf { it.player === miniPlayerManager.player }?.timer
@@ -294,41 +184,6 @@ internal fun ListenVideoRoute(
     }
 
     LaunchedEffect(Unit) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (com.android.purebilibili.feature.video.screen.AudioStartupAutoPlayGuard.handled) return@LaunchedEffect
-        val enabled = com.android.purebilibili.core.store.SettingsManager
-            .getStartupAutoPlayEnabled(context)
-            .firstOrNull() == true
-        if (!enabled || miniPlayerManager.isActive || playlistState.playlist.isNotEmpty()) {
-            com.android.purebilibili.feature.video.screen.AudioStartupAutoPlayGuard.handled = true
-            return@LaunchedEffect
-        }
-        val session = com.android.purebilibili.core.store.PlayHistoryStore
-            .lastSession(context)
-            .firstOrNull()
-        if (session == null || session.bvid.isBlank()) {
-            com.android.purebilibili.feature.video.screen.AudioStartupAutoPlayGuard.handled = true
-            return@LaunchedEffect
-        }
-        // 交由 AudioModeMusicPlayer 落地续播位置后标记 handled，确保同时恢复 session.positionMs。
-        viewModel.pauseBackgroundLoading()
-        onPlayFromHistory(session.bvid, session.cid)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val guard = AudioStartupAutoPlayGuard
         if (guard.handled) return@LaunchedEffect
         val identity = TokenManager.accountIdentity.value
@@ -341,22 +196,6 @@ internal fun ListenVideoRoute(
         ) return@LaunchedEffect
         viewModel.pauseBackgroundLoading()
         onPlayFromHistory(session.bvid, session.cid, session.positionMs)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
@@ -381,30 +220,7 @@ internal fun ListenVideoRoute(
                 viewModel.pauseBackgroundLoading()
                 onPlayCollection(playlist.mediaId, 0L, playlist.title)
             },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             onAlbumCoverNeeded = viewModel::setAlbumCoverNeeded,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            onAlbumCoverNeeded = viewModel::setAlbumCoverNeeded,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            onAlbumCoverNeeded = viewModel::setAlbumCoverNeeded,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            onAlbumCoverNeeded = viewModel::setAlbumCoverNeeded,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            onAlbumCoverNeeded = viewModel::setAlbumCoverNeeded,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            onAlbumCoverNeeded = viewModel::setAlbumCoverNeeded,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onAlbumSelected = viewModel::openAlbum,
             onAlbumQuickPlay = { album ->
                 viewModel.pauseBackgroundLoading()
@@ -428,24 +244,6 @@ internal fun ListenVideoRoute(
             onLogin = onLogin,
             modifier = Modifier.fillMaxSize()
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-        com.android.purebilibili.feature.video.ui.components.SleepTimerGoodnightOverlay(
-            event = sleepTimerFinishedEvent,
-            onExtend15Minutes = { miniPlayerManager.extendAfterSleepTimer() },
-            onDismiss = {
-                sleepTimerFinishedEvent?.let { miniPlayerManager.consumeSleepTimerFinishedEvent(it.id) }
-            },
-            extendLabel = stringResource(R.string.w13_aud_extend_15m),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 16.dp),
-        )
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     if (showPlayHistory) {
@@ -453,31 +251,7 @@ internal fun ListenVideoRoute(
             onPlay = { entry ->
                 showPlayHistory = false
                 viewModel.pauseBackgroundLoading()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                onPlayFromHistory(entry.bvid, entry.cid)
-=======
                 onPlayFromHistory(entry.bvid, entry.cid, 0L)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                onPlayFromHistory(entry.bvid, entry.cid, 0L)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                onPlayFromHistory(entry.bvid, entry.cid, 0L)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                onPlayFromHistory(entry.bvid, entry.cid, 0L)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                onPlayFromHistory(entry.bvid, entry.cid, 0L)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                onPlayFromHistory(entry.bvid, entry.cid, 0L)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
             onDismiss = { showPlayHistory = false },
         )
@@ -559,30 +333,7 @@ internal fun ListenVideoScreen(
     onSectionSelected: (ListenVideoSection) -> Unit,
     onPlaylistSelected: (ListenVideoPlaylist) -> Unit,
     onPlaylistQuickPlay: (ListenVideoPlaylist) -> Unit = onPlaylistSelected,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onAlbumSelected: (ListenVideoAlbum) -> Unit,
     onAlbumQuickPlay: (ListenVideoAlbum) -> Unit = onAlbumSelected,
     onArtistSelected: (ListenVideoArtist) -> Unit,
@@ -738,30 +489,7 @@ internal fun ListenVideoScreen(
                     layout = layout,
                     onPlaylistSelected = onPlaylistSelected,
                     onPlaylistQuickPlay = onPlaylistQuickPlay,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onAlbumSelected = onAlbumSelected,
                     onAlbumQuickPlay = onAlbumQuickPlay,
                     onArtistSelected = onArtistSelected,
@@ -933,30 +661,7 @@ private fun ListenVideoPage(
     layout: ListenVideoLayout,
     onPlaylistSelected: (ListenVideoPlaylist) -> Unit,
     onPlaylistQuickPlay: (ListenVideoPlaylist) -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onAlbumSelected: (ListenVideoAlbum) -> Unit,
     onAlbumQuickPlay: (ListenVideoAlbum) -> Unit,
     onArtistSelected: (ListenVideoArtist) -> Unit,
@@ -1007,30 +712,7 @@ private fun ListenVideoPage(
                 failedFolderCount = state.failedFolderIds.size,
                 indexErrorMessage = state.error,
                 onRetryIndex = onRetryIndex,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onSelected = onAlbumSelected,
                 onQuickPlay = onAlbumQuickPlay,
                 modifier = modifier
@@ -1134,30 +816,7 @@ private fun ListenVideoAlbumPage(
     failedFolderCount: Int,
     indexErrorMessage: String?,
     onRetryIndex: () -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onAlbumCoverNeeded: (Long, String, Boolean) -> Unit,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onSelected: (ListenVideoAlbum) -> Unit,
     onQuickPlay: (ListenVideoAlbum) -> Unit,
     modifier: Modifier = Modifier
@@ -1202,36 +861,8 @@ private fun ListenVideoAlbumPage(
                         title = album.title,
                         subtitle = album.artistName.ifBlank { stringResource(R.string.w13_aud_album_count_fmt, album.trackCount) },
                         coverUrl = album.coverUrl,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                         albumId = album.seasonId,
                         onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         fallbackIcon = Icons.Filled.Album,
                         onClick = { onSelected(album) },
                         onQuickPlay = { onQuickPlay(album) },
@@ -1252,36 +883,8 @@ private fun ListenVideoAlbumPage(
                         title = album.title,
                         subtitle = album.artistName.ifBlank { stringResource(R.string.w13_aud_album_count_fmt, album.trackCount) },
                         coverUrl = album.coverUrl,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                         albumId = album.seasonId,
                         onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        albumId = album.seasonId,
-                        onAlbumCoverNeeded = onAlbumCoverNeeded,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         fallbackIcon = Icons.Filled.Album,
                         onClick = { onSelected(album) },
                         onQuickPlay = { onQuickPlay(album) },
@@ -1442,36 +1045,8 @@ private fun MusicEntityCard(
     onClick: () -> Unit,
     onQuickPlay: () -> Unit,
     modifier: Modifier = Modifier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     albumId: Long? = null,
     onAlbumCoverNeeded: ((Long, String, Boolean) -> Unit)? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    albumId: Long? = null,
-    onAlbumCoverNeeded: ((Long, String, Boolean) -> Unit)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    albumId: Long? = null,
-    onAlbumCoverNeeded: ((Long, String, Boolean) -> Unit)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    albumId: Long? = null,
-    onAlbumCoverNeeded: ((Long, String, Boolean) -> Unit)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    albumId: Long? = null,
-    onAlbumCoverNeeded: ((Long, String, Boolean) -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    albumId: Long? = null,
-    onAlbumCoverNeeded: ((Long, String, Boolean) -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     circularCover: Boolean = false,
     alignTitleLines: Boolean = false,
 ) {
@@ -1482,23 +1057,6 @@ private fun MusicEntityCard(
     val sizedCoverUrl = remember(coverUrl) {
         FormatUtils.buildSizedImageUrl(coverUrl, width = 240, height = 240)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var imageFailed by remember(coverUrl) { mutableStateOf(false) }
     val needsCover = sizedCoverUrl.isBlank() || imageFailed
     if (albumId != null && onAlbumCoverNeeded != null && needsCover && LocalPageImageLoadingAllowed.current) {
@@ -1507,22 +1065,6 @@ private fun MusicEntityCard(
             onDispose { onAlbumCoverNeeded(albumId, coverUrl, false) }
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppSurface(
         modifier = modifier
             .heightIn(min = 92.dp)
@@ -1544,46 +1086,10 @@ private fun MusicEntityCard(
                     .background(MaterialTheme.colorScheme.primaryContainer),
                 contentAlignment = Alignment.Center
             ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                if (sizedCoverUrl.isNotBlank()) {
-                    PageAwareAsyncImage(
-                        model = sizedCoverUrl,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (!needsCover) {
                     PageAwareAsyncImage(
                         model = sizedCoverUrl,
                         onError = { if (albumId != null) imageFailed = true },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         contentDescription = null,
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop

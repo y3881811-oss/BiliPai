@@ -51,34 +51,6 @@ class HomeNavigationMiuixStructureTest {
         assertFalse(source.contains("SharedFloatingBottomBarIconStyle.CUPERTINO"))
         assertFalse(source.contains("BottomBarBlendedCupertinoIcon("))
         assertTrue(source.contains("LocalFloatingBottomBarActiveContent.current"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertTrue(source.contains("MiuixIcons.Search"))
-        assertTrue(source.contains("resolveHomeNavigationBarIcon("))
-        assertTrue(floatingSource.contains("LocalFloatingBottomBarActiveContent provides true"))
-        assertTrue(source.contains("resolveMiuixBottomNavigationIcon(item, selected)"))
-        assertTrue(iconPolicySource.contains("BottomNavItem.HOME -> MiuixIcons.Regular.Home"))
-        assertTrue(iconPolicySource.contains("BottomNavItem.SETTINGS -> MiuixIcons.Regular.Settings"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.LIVE -> MiuixIcons.Light.Recording"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.HOME -> R.drawable.ms_home_fill_24"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.HISTORY -> R.drawable.ms_history_fill_24"))
-        assertFalse(iconPolicySource.contains("HomeNavigationIconRole.DYNAMIC -> R.drawable.ms_notifications_fill_24"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.DYNAMIC -> MiuixIcons.Light.Community"))
-        assertFalse(iconPolicySource.contains("HomeNavigationIconRole.LISTEN_VIDEO -> R.drawable.ms_library_music_fill_24"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.LISTEN_VIDEO -> MiuixIcons.Light.Music"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.SETTINGS -> if (selected) MiuixIcons.Demibold.Settings else MiuixIcons.Light.Settings"))
-        assertFalse(iconPolicySource.contains("R.drawable.ms_settings"))
-        assertFalse(iconPolicySource.contains("HomeNavigationIconRole.PARTITION -> R.drawable.ms_grid_view_fill_24"))
-        assertTrue(iconPolicySource.contains("HomeNavigationIconRole.PARTITION -> MiuixIcons.Light.GridView"))
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(source.contains("MiuixIcons.Symbol.Search"))
         assertTrue(source.contains("resolveHomeNavigationBarIcon("))
         assertTrue(floatingSource.contains("LocalFloatingBottomBarActiveContent provides true"))
@@ -96,16 +68,6 @@ class HomeNavigationMiuixStructureTest {
         assertFalse(iconPolicySource.contains("R.drawable.ms_settings"))
         assertFalse(iconPolicySource.contains("HomeNavigationIconRole.PARTITION -> R.drawable.ms_grid_view_fill_24"))
         assertTrue(iconPolicySource.contains("HomeNavigationIconRole.PARTITION -> MiuixIcons.Symbol.GridView.toCachedImageVector(SymbolWeights.Light)"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(iconPolicySource.contains("return ImageVector.vectorResource(filledResource)"))
         assertTrue(iconPolicySource.contains("HomeNavigationIconRole.HOME -> ImageVector.vectorResource(R.drawable.bp_nav_home_outline_24)"))
         assertTrue(iconPolicySource.contains("HomeNavigationIconRole.HISTORY -> ImageVector.vectorResource(R.drawable.bp_nav_history_outline_24)"))
@@ -116,23 +78,7 @@ class HomeNavigationMiuixStructureTest {
         val source = sourceText("HomeHeader.kt")
 
         assertTrue(source.contains("resolveHomeTopActionIcons(semanticVisualPolicy.effectiveIconFamily)"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertTrue(source.contains("search = MiuixIcons.Search"))
-=======
         assertTrue(source.contains("search = MiuixIcons.Symbol.Search"))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertTrue(source.contains("search = MiuixIcons.Symbol.Search"))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertTrue(source.contains("search = MiuixIcons.Symbol.Search"))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertTrue(source.contains("search = MiuixIcons.Symbol.Search"))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(source.contains("settings = resolveAppSettingsIcon()"))
         assertTrue(source.contains("inbox = resolveAppInboxIcon()"))
     }

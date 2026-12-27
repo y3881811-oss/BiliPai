@@ -87,18 +87,7 @@ import com.android.purebilibili.feature.dynamic.components.DynamicCardPresentati
 import com.android.purebilibili.feature.dynamic.components.DynamicManageAction
 import com.android.purebilibili.feature.dynamic.components.dispatchDynamicManageAction
 import com.android.purebilibili.feature.dynamic.components.DynamicPublishComposer
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.feature.dynamic.components.DynamicDetailImageLayoutIconTransition
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.dynamic.components.DynamicDetailImageLayoutIconTransition
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.dynamic.components.DynamicDetailImageLayoutIconTransition
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.dynamic.components.shouldShowDynamicDetailImageLayoutToggle
 import com.android.purebilibili.feature.dynamic.components.toggleDynamicDetailImageLayout
 import com.android.purebilibili.feature.dynamic.components.resolveDynamicReportReasons
@@ -335,18 +324,6 @@ fun DynamicDetailScreen(
     var previewInitialIndex by remember { mutableIntStateOf(0) }
     var previewSourceRect by remember { mutableStateOf<ImagePreviewSourceAnchor?>(null) }
     var previewTextContent by remember { mutableStateOf<ImagePreviewTextContent?>(null) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    StatusBarScrollableContent(
-        activeCommentListState,
-        enabled = !subReplyState.visible && !showImagePreview && showRepostDialog == null &&
-            pendingReport == null && editingAction == null && pendingMessageShare == null && reactionItem == null,
-    )
-    LaunchedEffect(commentsRefreshError) {
-        commentsRefreshError?.let { message ->
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val dynamicOverlayActive = subReplyState.visible || showImagePreview || showRepostDialog != null ||
         pendingReport != null || editingAction != null || pendingMessageShare != null || reactionItem != null
     com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(dynamicOverlayActive)
@@ -363,10 +340,6 @@ fun DynamicDetailScreen(
             comments.isEmpty() &&
             !commentsLoading
         if (!inlineErrorVisible) {
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             showFeedback(message)
         }
     }
@@ -409,24 +382,6 @@ fun DynamicDetailScreen(
                                 detailImageLayoutOverrideName = nextImageLayout.name
                             }
                         ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            AppIcon(
-                                imageVector = if (effectiveDetailImageLayout ==
-                                    SettingsManager.DynamicDetailImageLayout.EXPANDED
-                                ) {
-                                    rememberAppGridLayoutIcon()
-                                } else {
-                                    rememberAppListLayoutIcon()
-                                },
-                                contentDescription = stringResource(R.string.w11_switch_img_layout_cd_fmt, effectiveDetailImageLayout.label),
-                            )
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             DynamicDetailImageLayoutIconTransition(
                                 layout = effectiveDetailImageLayout,
                             ) { targetLayout ->
@@ -444,13 +399,6 @@ fun DynamicDetailScreen(
                                     ),
                                 )
                             }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }
@@ -569,13 +517,6 @@ fun DynamicDetailScreen(
                     interactionViewModel.likeDynamic(
                         dynamicId = targetDynamicId,
                         knownIsLiked = isLiked,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    ) { _, message ->
-                        showFeedback(message)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     ) { success, message ->
                         if (message.isNotBlank() && com.android.purebilibili.feature.comment.shouldShowLikeFeedbackMessage(
                                 success = success,
@@ -584,10 +525,6 @@ fun DynamicDetailScreen(
                         ) {
                             showFeedback(message)
                         }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
                 val dynamicStats = state.item.modules.module_stat
@@ -700,44 +637,9 @@ fun DynamicDetailScreen(
                             onSortModeChange = interactionViewModel::setDynamicCommentSortMode,
                         )
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    val loadError = commentUiState.refreshError
-                        .takeIf { commentUiState.dynamicId == state.item.id_str }
-=======
                     val commentsSupported = isDynamicCommentSupported(state.item)
                     val loadError = commentUiState.refreshError
                         .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    val commentsSupported = isDynamicCommentSupported(state.item)
-                    val loadError = commentUiState.refreshError
-                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    val commentsSupported = isDynamicCommentSupported(state.item)
-                    val loadError = commentUiState.refreshError
-                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    val commentsSupported = isDynamicCommentSupported(state.item)
-                    val loadError = commentUiState.refreshError
-                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    val commentsSupported = isDynamicCommentSupported(state.item)
-                    val loadError = commentUiState.refreshError
-                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    val commentsSupported = isDynamicCommentSupported(state.item)
-                    val loadError = commentUiState.refreshError
-                        .takeIf { commentUiState.dynamicId == state.item.id_str && commentsSupported }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (loadError != null && comments.isEmpty() && !commentsLoading) {
                         item(key = "dynamic_detail_comment_load_error") {
                             ListLoadError(
@@ -756,30 +658,7 @@ fun DynamicDetailScreen(
                         comments = comments,
                         isLoading = commentsLoading,
                         isLoadingMore = commentsLoadingMore,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                         commentsSupported = commentsSupported,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        commentsSupported = commentsSupported,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        commentsSupported = commentsSupported,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        commentsSupported = commentsSupported,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        commentsSupported = commentsSupported,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        commentsSupported = commentsSupported,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         onViewReplies = { reply, targetReplyId ->
                             val target = if (targetReplyId > 0L || reply.rpid != commentUiState.pinnedRootReplyId) {
                                 targetReplyId
@@ -1016,37 +895,9 @@ fun DynamicDetailScreen(
                         contentKey = repostDynamicId,
                         onDismiss = { showRepostDialog = null },
                         onRepost = { content, alsoComment, richContents, topic, onComplete ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            interactionViewModel.repostDynamic(repostDynamicId, content, alsoComment, richContents, topic) { success, msg ->
-=======
                             interactionViewModel.repostDynamic(
                                 repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
                             ) { success, msg ->
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                            interactionViewModel.repostDynamic(
-                                repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
-                            ) { success, msg ->
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                            interactionViewModel.repostDynamic(
-                                repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
-                            ) { success, msg ->
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                            interactionViewModel.repostDynamic(
-                                repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
-                            ) { success, msg ->
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                            interactionViewModel.repostDynamic(
-                                repostDynamicId, content, alsoComment, richContents, topic, sourceItem = state.item,
-                            ) { success, msg ->
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 showFeedback(msg)
                                 if (success) {
                                     forwardCountDelta++

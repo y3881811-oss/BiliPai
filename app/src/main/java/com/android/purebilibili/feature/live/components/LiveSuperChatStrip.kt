@@ -43,26 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.purebilibili.core.ui.AppAlertDialog
 import com.android.purebilibili.core.ui.AppDialogAction
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.ui.LocalComponentMotionEnabled
-import com.android.purebilibili.core.ui.LocalSystemReduceMotion
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.core.ui.resolveAppContentDialogLayoutPolicy
 import com.android.purebilibili.core.ui.rememberDecorativeAnimationGate
@@ -92,46 +72,11 @@ internal fun LiveSuperChatStrip(
     var selected by remember { mutableStateOf<LiveDanmakuItem?>(null) }
     if (items.isEmpty()) return
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val countdownGate = rememberDecorativeAnimationGate()
-    val showProgress = !persistent && LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val countdownGate = rememberDecorativeAnimationGate(
         respectComponentMotion = false,
         respectSystemReduceMotion = false,
     )
     val showProgress = !persistent
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val ticking = countdownEnabled && showProgress && countdownGate.active
     val nowEpochSeconds = remember { mutableLongStateOf(System.currentTimeMillis() / 1_000L) }
     LaunchedEffect(ticking) {
@@ -154,44 +99,10 @@ internal fun LiveSuperChatStrip(
             itemsIndexed(items, key = { index, item ->
                 if (item.superChatId > 0L) item.superChatId else "unidentified:$index"
             }) { _, item ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                val duration = resolveLiveSuperChatDurationSec(item.superChatDuration).toFloat()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val duration = resolveLiveSuperChatDurationSec(
                     item.superChatDuration,
                     item.superChatPrice,
                 ).toFloat()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 LiveSuperChatBadge(
                     item = item,
                     opacity = opacity,
@@ -230,30 +141,7 @@ internal fun LiveSuperChatStrip(
                 LiveSuperChatCard(
                     item = item,
                     persistent = persistent,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     remainingSeconds = remainingSeconds,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    remainingSeconds = remainingSeconds,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    remainingSeconds = remainingSeconds,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    remainingSeconds = remainingSeconds,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    remainingSeconds = remainingSeconds,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    remainingSeconds = remainingSeconds,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onExpired = dismiss,
                     onUserClick = {
                         dismiss()

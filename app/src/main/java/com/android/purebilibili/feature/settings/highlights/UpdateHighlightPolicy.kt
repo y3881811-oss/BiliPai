@@ -76,31 +76,7 @@ internal data class UpdateHighlight(
  * Each release adds entries tagged with its `introducedVersionCode` (matching `app/build.gradle.kts`).
  * `latestReleaseHighlights(versionCode)` always resolves only the highest `introducedVersionCode <= versionCode`,
  * so every new version automatically replaces the previous release's preview cards.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
- * 每版的赞赏入口默认放在第一位。只有点击「支持作者」时才打开赞赏弹窗。
-=======
  * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
- * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
- * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
- * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
- * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
- * 赞赏入口放在首位，仅在点击「支持作者」时打开赞赏弹窗。
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 internal val updateHighlightCatalog: List<UpdateHighlight>
     get() = listOf(
@@ -1519,66 +1495,15 @@ internal val updateHighlightCatalog: List<UpdateHighlight>
     ),
 ) + communityReleaseHighlights(658) + communityReleaseHighlights(659) + communityReleaseHighlights(660) +
     release0129Highlights(661) + release0129Highlights(662) +
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    release0130Highlights(663) + release0130Highlights(664)
-=======
-    release0130Highlights(663) + release0130Highlights(664) +
-    release0131Highlights(665) + release0132Highlights(666)
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     release0130Highlights(663) + release0130Highlights(664) +
     release0131Highlights(665) + release0132Highlights(666) + release0133Highlights(667) +
     release0134Highlights(669) + release0136Highlights(672) + release0137Highlights(675) +
     release0138Highlights(676) + release0139Highlights(677) + release0140Highlights(678) +
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
-    release0145Highlights(686) + release0146Highlights(687)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
-    release0145Highlights(686) + release0146Highlights(687) + release0147Highlights(688)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
-    release0145Highlights(686) + release0146Highlights(687) + release0147Highlights(688) +
-        release0149Highlights(690)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
-    release0145Highlights(686) + release0146Highlights(687) + release0147Highlights(688) +
-        release0149Highlights(690) + release0150Highlights(692) + release0151Highlights(693) +
-        release0152Highlights(694) + release0153Highlights(696) + release0154Highlights(697)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     release0141Highlights(679) + release0142Highlights(682) + release0143Highlights(683) +
     release0145Highlights(686) + release0146Highlights(687) + release0147Highlights(688) +
         release0149Highlights(690) + release0150Highlights(692) + release0151Highlights(693) +
         release0152Highlights(694) + release0153Highlights(696) + release0154Highlights(697) +
         release0155Highlights(700)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHighlight(
     id = "support_author_polish_$versionCode",
@@ -1591,26 +1516,6 @@ private fun supportAuthorHighlight(versionCode: Int): UpdateHighlight = UpdateHi
     icon = UpdateHighlightIcon.FAVORITE,
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1647,23 +1552,6 @@ private fun release0132Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0141Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1849,19 +1737,6 @@ private fun release0143Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0147Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -1931,14 +1806,6 @@ private fun release0147Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0153Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2008,8 +1875,6 @@ private fun release0153Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-=======
 private fun release0155Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2066,7 +1931,6 @@ private fun release0155Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0154Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2341,10 +2205,6 @@ private fun release0150Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0149Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2414,13 +2274,6 @@ private fun release0149Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0146Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -2559,19 +2412,6 @@ private fun release0145Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0140Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -3007,22 +2847,6 @@ private fun release0133Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = listOf(
     supportAuthorHighlight(versionCode),
     UpdateHighlight(
@@ -3067,25 +2891,6 @@ private fun release0131Highlights(versionCode: Int): List<UpdateHighlight> = lis
     ),
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun release0130Highlights(versionCode: Int): List<UpdateHighlight> = listOfNotNull(
     supportAuthorHighlight(versionCode),
     if (versionCode >= 664) UpdateHighlight(
@@ -3268,23 +3073,7 @@ private fun communityReleaseHighlights(versionCode: Int): List<UpdateHighlight> 
             ),
             action = UpdateHighlightAction.OPEN_PLAYBACK_SETTINGS,
             actionLabel = localizedString(R.string.release653_hl_player_action, "播放设置"),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            icon = UpdateHighlightIcon.PLAY_CIRCLE,
-=======
             icon = UpdateHighlightIcon.PLAYBACK_QUEUE,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            icon = UpdateHighlightIcon.PLAYBACK_QUEUE,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            icon = UpdateHighlightIcon.PLAYBACK_QUEUE,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            icon = UpdateHighlightIcon.PLAYBACK_QUEUE,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ),
     )
 } else {
@@ -3345,14 +3134,7 @@ internal fun formatDisplayVersionName(versionName: String): String {
 
 internal fun resolveReleaseEditionLabel(displayVersionName: String): String? = when (displayVersionName) {
     "0.10.7" -> localizedString(R.string.w16a_hl_1st_anniv, "一周年特别纪念版")
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     "0.15.4" -> localizedString(R.string.release697_edition_label, "圣诞节特别更新")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    "0.15.4" -> localizedString(R.string.release697_edition_label, "圣诞节特别更新")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     else -> null
 }
 

@@ -5,34 +5,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.unit.dp
-import com.android.purebilibili.core.ui.AppSurfaceTokens
-import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentation
-import com.android.purebilibili.core.ui.components.LocalAppPreferenceGroupPresentation
-import com.android.purebilibili.core.ui.components.adaptivePreferenceGroupContainerColor
-import com.android.purebilibili.core.ui.components.rememberAdaptiveListVisualCapabilities
-import com.android.purebilibili.navigation3.BiliPaiNavKey
-import com.android.purebilibili.navigation3.settingsSharedContainerBounds
-
-/** 仅登记实际点击的设置行，开关、编辑器和弹窗保持原有操作。 */
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -55,22 +27,6 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.sharedContainerSourceCaptureAndHide
 
 /** 仅登记实际点击的设置行或按钮入口，开关、编辑器和弹窗保持原有操作。 */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 internal fun SettingsNavigationContainerOrigin(
     target: BiliPaiNavKey?,
@@ -78,36 +34,8 @@ internal fun SettingsNavigationContainerOrigin(
     first: Boolean = true,
     last: Boolean = true,
     flatGroup: Boolean = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     shape: Shape? = null,
     containerColor: Color? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    shape: Shape? = null,
-    containerColor: Color? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    shape: Shape? = null,
-    containerColor: Color? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    shape: Shape? = null,
-    containerColor: Color? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    shape: Shape? = null,
-    containerColor: Color? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    shape: Shape? = null,
-    containerColor: Color? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable (Modifier, () -> Unit) -> Unit,
 ) {
     val sources = LocalSettingsContainerSources.current
@@ -118,77 +46,16 @@ internal fun SettingsNavigationContainerOrigin(
     }
     val isFlatGroup = flatGroup ||
         LocalAppPreferenceGroupPresentation.current == AppPreferenceGroupPresentation.FLAT
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val color = if (isFlatGroup) {
-        AppSurfaceTokens.groupedListContainer()
-    } else {
-        adaptivePreferenceGroupContainerColor()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val wallpaperVisible = LocalGlobalWallpaperBackdropVisible.current
     val color = containerColor ?: when {
         !isFlatGroup -> adaptivePreferenceGroupContainerColor()
         wallpaperVisible -> Color.Transparent
         else -> AppSurfaceTokens.groupedListContainer()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val origin = remember(target, sources, owner) {
         sources.sources[target]?.takeIf { it.owner == owner && it.coordinates?.isAttached != true }
             ?: SettingsSharedContainerOrigin(owner, color)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val ownedCoordinates = remember(origin) { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
-    val radius = if (isFlatGroup) 0.dp else
-        rememberAdaptiveListVisualCapabilities().componentSpec.groupCornerRadiusDp.dp
-    SideEffect {
-        origin.color = color
-        origin.topRadius = if (first) radius else 0.dp
-        origin.bottomRadius = if (last) radius else 0.dp
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val ownedCoordinates = remember(origin) { arrayOfNulls<LayoutCoordinates>(1) }
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
@@ -216,22 +83,6 @@ internal fun SettingsNavigationContainerOrigin(
             origin.topRadius = if (first) radius else 0.dp
             origin.bottomRadius = if (last) radius else 0.dp
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     DisposableEffect(origin) {
         onDispose {
@@ -246,91 +97,21 @@ internal fun SettingsNavigationContainerOrigin(
     }
     content(
         Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .navigationReturnLanding(
                 landing = origin.returnLanding,
                 sharedBoundsReleased = origin.sharedBounds == null,
                 style = NavigationReturnLandingStyle.SETTINGS_ROW,
                 isSourceVisible = { origin.coordinates.isVisibleReturnLanding() },
             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .onGloballyPositioned {
                 ownedCoordinates[0] = it
                 origin.coordinates = it
                 if (origin.sharedBounds != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    origin.available = sources.isAvailable(it)
-                }
-            }
-            .then(settingsSharedContainerBounds(origin.sharedBounds)),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     origin.available = sources.isAvailable(it, origin.depthZoomPivot)
                     shapeRadiusUpdater?.invoke(it)
                 }
             }
             .sharedContainerSourceCaptureAndHide(origin = origin, recordSourceLayer = true),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         sources.capture(target, origin)
         onClick()

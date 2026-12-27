@@ -138,17 +138,6 @@ internal fun selectLatestAbnormalMainProcessExitIndex(
     return latestIndex.takeIf { isAbnormalProcessExitReason(exits[it].reason) }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveProcessImportanceLabel(importance: Int): String = when (importance) {
     ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND -> "前台可见 ($importance)"
     ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE -> "前台服务 ($importance)"
@@ -168,16 +157,6 @@ internal fun formatDiagnosticMemoryKb(kb: Long): String = when {
     else -> "${kb}KB"
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 解析 API 31+ 的 ApplicationExitInfo 子原因（subReason）。
  */
@@ -377,32 +356,6 @@ internal object Android17Diagnostics {
                         append(formatter.format(Date(exitInfo.timestamp)))
                         append(" · ")
                         append(resolveProcessExitReasonLabel(exitInfo.reason))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        append(" · status=")
-                        append(exitInfo.status)
-                        append(" · importance=")
-                        append(exitInfo.importance)
-                        append(" · pss=")
-                        append(exitInfo.pss)
-                        append("KB · rss=")
-                        append(exitInfo.rss)
-                        append("KB")
-                        readExitProcessContext(exitInfo)?.let {
-                            append(" · previousState=").append(it.describe())
-                        }
-                        val subReasonCode = extractApplicationExitSubReason(exitInfo)
-                        if (subReasonCode != 0) {
-                            append(" · subReason=")
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         append(" · 退出码=")
                         append(exitInfo.status)
                         append(" · 进程状态=")
@@ -418,16 +371,6 @@ internal object Android17Diagnostics {
                         val subReasonCode = extractApplicationExitSubReason(exitInfo)
                         if (subReasonCode != 0) {
                             append(" · 子原因=")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             append(resolveProcessExitSubReasonLabel(subReasonCode))
                         }
                         exitInfo.description
@@ -435,23 +378,7 @@ internal object Android17Diagnostics {
                             ?.takeIf(String::isNotEmpty)
                             ?.take(240)
                             ?.let { description ->
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                append(" · description=")
-=======
                                 append(" · 系统说明=")
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                append(" · 系统说明=")
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                append(" · 系统说明=")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                append(" · 系统说明=")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 append(description.replace('\n', ' ').replace('\r', ' '))
                             }
                     }
@@ -557,26 +484,6 @@ internal object Android17Diagnostics {
                 append(localizedString(R.string.w18_exit_time_kv, "；退出时间="))
                 append(SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.getDefault())
                     .format(Date(exitInfo.timestamp)))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                append("；status=")
-                append(exitInfo.status)
-                append("；importance=")
-                append(exitInfo.importance)
-                append("；pss=")
-                append(exitInfo.pss)
-                append("KB；rss=")
-                append(exitInfo.rss)
-                append("KB")
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 append("；退出码=")
                 append(exitInfo.status)
                 append("；进程状态=")
@@ -586,16 +493,6 @@ internal object Android17Diagnostics {
                 append("(PSS) / ")
                 append(formatDiagnosticMemoryKb(exitInfo.rss))
                 append("(RSS)")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 append(localizedString(R.string.w18_exit_trace_kv, "；系统回溯="))
                 append(
                     if (trace.isNullOrBlank()) localizedString(R.string.w18_exit_trace_unavail, "不可用（系统未保留、已覆盖或读取失败）")

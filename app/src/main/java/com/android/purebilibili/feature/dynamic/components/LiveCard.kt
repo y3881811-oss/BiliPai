@@ -180,11 +180,7 @@ private fun DynamicLiveRoomCard(
                     ImageRequest.Builder(context)
                         .data(url)
                         .httpHeaders(LIVE_CARD_BILIBILI_REFERER_HEADERS)
-<<<<<<< HEAD
-                        .crossfade(true)
-=======
                         .crossfade(false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .build()
                 }
                 LiveRoomCover(

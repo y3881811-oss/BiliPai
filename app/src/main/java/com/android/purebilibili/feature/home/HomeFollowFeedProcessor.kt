@@ -28,30 +28,7 @@ internal fun mapHomeFollowDynamicItemsToVideos(
             dynamicId = item.id_str.trim(),
             aid = resolvedAid,
             title = archive.title,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             isChargingArc = archive.isChargingExclusive,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            isChargingArc = archive.isChargingExclusive,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            isChargingArc = archive.isChargingExclusive,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            isChargingArc = archive.isChargingExclusive,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            isChargingArc = archive.isChargingExclusive,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            isChargingArc = archive.isChargingExclusive,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             pic = archive.cover,
             duration = parseDurationText(archive.duration_text),
             owner = com.android.purebilibili.data.model.response.Owner(
@@ -123,27 +100,6 @@ internal fun mergeHomeFollowFeed(
             val currentIds = currentVideos.mapTo(HashSet()) { it.id }
             eligibleVideos.any { it.bvid in currentBvids || it.id in currentIds }
         })
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val merged = when {
-        forceReplace -> eligibleVideos
-        isLoadMore -> appendDistinctByKey(currentVideos, eligibleVideos, HomeFeedMergePolicy::keyOf)
-        canPrepend -> prependDistinctByKey(currentVideos, eligibleVideos, HomeFeedMergePolicy::keyOf)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val retained = if (!forceReplace && (isLoadMore || canPrepend)) {
         syncFollowChargeBadges(currentVideos, eligibleVideos)
     } else currentVideos
@@ -151,43 +107,10 @@ internal fun mergeHomeFollowFeed(
         forceReplace -> eligibleVideos
         isLoadMore -> appendDistinctByKey(retained, eligibleVideos, HomeFeedMergePolicy::keyOf)
         canPrepend -> prependDistinctByKey(retained, eligibleVideos, HomeFeedMergePolicy::keyOf)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         else -> eligibleVideos
     }.toImmutableList()
     return HomeFollowFeedMerge(merged, (merged.size - currentVideos.size).coerceAtLeast(0), canPrepend)
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 // 增量合并保留旧卡片的位置和本地状态，只同步同一动态、同一稿件的充电标记。
 private fun syncFollowChargeBadges(current: List<VideoItem>, incoming: List<VideoItem>): List<VideoItem> {
@@ -203,19 +126,3 @@ private fun syncFollowChargeBadges(current: List<VideoItem>, incoming: List<Vide
     }
     return updated ?: current
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

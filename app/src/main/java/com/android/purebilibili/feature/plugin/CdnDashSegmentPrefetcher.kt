@@ -49,35 +49,7 @@ internal class CdnDashSegmentPrefetcher(
         segments.forEach { segment ->
             currentCoroutineContext().ensureActive()
             // Live transfer samples rank nodes; do not download probe bytes for every segment.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val winner = CdnTransferRuntime.rank(request.candidates).firstOrNull() ?: return@forEach
-=======
             val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val winner = CdnTransferRuntime.rankForDispatch(request.candidates).firstOrNull() ?: return@forEach
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val (upstreamFactory, cancelUpstream) = PlaybackMediaCache.buildCancelableOkHttpDataSourceFactory(
                 callFactory = client,
                 defaultRequestProperties = PLAYBACK_HEADERS,
@@ -107,35 +79,7 @@ internal class CdnDashSegmentPrefetcher(
     }
 
     private suspend fun loadIndex(candidates: List<String>, range: CdnByteRange): CdnDashIndex? {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        candidates.forEach { url ->
-=======
         CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        CdnTransferRuntime.rankForDispatch(candidates).forEach { url ->
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val bytes = readRange(url, range) ?: return@forEach
             parseCdnSidx(bytes, range.start)?.let { return it }
         }

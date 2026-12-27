@@ -80,42 +80,9 @@ internal const val VIDEO_COMMENT_CACHE_MAX_REPLIES = 80
 internal class VideoCommentCache(private val maxEntries: Int = 12) {
 
     private val entries = LinkedHashMap<String, VideoCommentCacheSnapshot>()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     @Volatile
     internal var generation = 0L
         private set
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    @Volatile
-    internal var generation = 0L
-        private set
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    @Volatile
-    internal var generation = 0L
-        private set
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    @Volatile
-    internal var generation = 0L
-        private set
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    @Volatile
-    internal var generation = 0L
-        private set
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    @Volatile
-    internal var generation = 0L
-        private set
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Synchronized
     internal fun get(key: String): VideoCommentCacheSnapshot? {
@@ -126,35 +93,6 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     }
 
     @Synchronized
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    internal fun put(key: String, snapshot: VideoCommentCacheSnapshot) {
-        if (key.isBlank() || snapshot.replies.isEmpty()) return
-        val bounded = if (snapshot.replies.size > VIDEO_COMMENT_CACHE_MAX_REPLIES) {
-            snapshot.copy(
-                replies = snapshot.replies.take(VIDEO_COMMENT_CACHE_MAX_REPLIES),
-                isEnd = false,
-            )
-        } else {
-            snapshot
-        }
-        entries.remove(key)
-        entries[key] = bounded
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun put(
         key: String,
         snapshot: VideoCommentCacheSnapshot,
@@ -164,22 +102,6 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
         entries.remove(key)
         if (snapshot.replies.size > VIDEO_COMMENT_CACHE_MAX_REPLIES) return
         entries[key] = snapshot
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         while (entries.size > maxEntries) {
             val oldestKey = entries.keys.firstOrNull() ?: break
             entries.remove(oldestKey)
@@ -191,30 +113,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 
     @Synchronized
     internal fun clear() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         generation++
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        generation++
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        generation++
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        generation++
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        generation++
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        generation++
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         entries.clear()
     }
 }

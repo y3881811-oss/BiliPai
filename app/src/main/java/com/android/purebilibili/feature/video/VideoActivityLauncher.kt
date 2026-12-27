@@ -24,26 +24,6 @@ import com.itgsa.animation.sharedview.ViewAnimationManager
 /** 独立窗口入口；官方转场的启动配置与播放参数分别传递。 */
 internal object VideoActivityLauncher {
     private val openingJobs = WeakHashMap<ComponentActivity, Job>()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private const val EXTRA_PARENT_SESSION = "video_parent_window_session"
-    private val parentWindows = mutableMapOf<String, WeakReference<ComponentActivity>>()
-    private val keepLandscapeBack = WeakHashMap<Activity, Boolean>()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal const val EXTRA_ADJACENT_WINDOW = "video_adjacent_window"
     private const val EXTRA_PARENT_SESSION = "video_parent_window_session"
     private val parentWindows = mutableMapOf<String, WeakReference<ComponentActivity>>()
@@ -59,22 +39,6 @@ internal object VideoActivityLauncher {
             activeAdjacentWindow = null
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private fun parentWindowOf(activity: Activity): ComponentActivity? =
         activity.intent?.getStringExtra(EXTRA_PARENT_SESSION)?.let { parentWindows[it]?.get() }
@@ -119,49 +83,12 @@ internal object VideoActivityLauncher {
     ): Intent {
         return Intent(context, VideoActivity::class.java)
             .putExtras(request.toBundle())
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            .addFlags(
-                Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
-                    Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_MULTIPLE_TASK,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .putExtra(EXTRA_ADJACENT_WINDOW, true)
             .addFlags(
                 Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
                     Intent.FLAG_ACTIVITY_NEW_TASK or
                     Intent.FLAG_ACTIVITY_MULTIPLE_TASK or
                     Intent.FLAG_ACTIVITY_NO_USER_ACTION,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
     }
 
@@ -172,41 +99,6 @@ internal object VideoActivityLauncher {
         cid: Long = 0L,
         title: String = "",
         coverUrl: String = "",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    ): Boolean {
-        val trimmedBvid = bvid.trim()
-        if (trimmedBvid.isEmpty()) return false
-        val intent = buildAdjacentVideoWindowIntent(
-            context = context,
-            request = VideoOpenRequest(
-                bvid = trimmedBvid,
-                cid = cid,
-                title = title,
-                coverUrl = coverUrl,
-            ),
-        )
-        MiniPlayerManager.getInstance(context).apply {
-            haltForeignPlaybackForIncomingVideo(trimmedBvid)
-            exitMiniMode(animate = false)
-        }
-        context.startActivity(intent)
-        return true
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resumePositionMs: Long = 0L,
     ): Boolean {
         val trimmedBvid = bvid.trim()
@@ -269,22 +161,6 @@ internal object VideoActivityLauncher {
         is Activity -> context
         is android.content.ContextWrapper -> unwrapActivity(context.baseContext)
         else -> null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     suspend fun open(

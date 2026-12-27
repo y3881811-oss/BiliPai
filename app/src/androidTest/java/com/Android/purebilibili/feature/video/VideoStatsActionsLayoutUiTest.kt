@@ -1,29 +1,6 @@
 package com.Android.purebilibili.feature.video
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.store.SettingsManager
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.store.SettingsManager
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.store.SettingsManager
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.store.SettingsManager
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.store.SettingsManager
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.store.SettingsManager
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -82,23 +59,6 @@ class VideoStatsActionsLayoutUiTest {
                     MaterialTheme { MiuixTheme {
                         Box(Modifier.width(width.value.dp)) {
                             VideoTitleWithDesc(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 headerSettings = SettingsManager.VideoDetailHeaderSettings(
                                     showCommentCount = true,
                                     showOnlineCount = true,
@@ -106,22 +66,6 @@ class VideoStatsActionsLayoutUiTest {
                                     showNote = showNote.value,
                                 ),
                                 showOnlineCount = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 info = ViewInfo(
                                     bvid = "stats-actions", title = "统计与操作入口",
                                     pubdate = 1_793_588_400L,
@@ -150,30 +94,7 @@ class VideoStatsActionsLayoutUiTest {
                 for ((widthDp, scale, count) in listOf(
                     Triple(280, 1f, "3000+人正在看"),
                     Triple(360, 1.5f, "99.9万人正在看"),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     Triple(380, 1f, "1人正在看"),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    Triple(380, 1f, "1人正在看"),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    Triple(380, 1f, "1人正在看"),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    Triple(380, 1f, "1人正在看"),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    Triple(380, 1f, "1人正在看"),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    Triple(380, 1f, "1人正在看"),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     Triple(840, 1f, "0人正在看"),
                 )) {
                     for ((ai, note) in listOf(true to true, true to false, false to true)) {
@@ -187,29 +108,6 @@ class VideoStatsActionsLayoutUiTest {
                         val beforeCountArrives = labels.associateWith { label ->
                             rule.onNodeWithContentDescription(label).fetchSemanticsNode().boundsInRoot
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        rule.runOnIdle { online.value = count }
-                        val countBounds = rule.onNodeWithText(count, useUnmergedTree = true)
-                            .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-                        val publishText = FormatUtils.formatPrecisePublishTime(timestampSeconds = 1_793_588_400L)
-                        val publishBounds = rule.onNodeWithText(publishText, useUnmergedTree = true)
-                            .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val publishText = FormatUtils.formatPrecisePublishTime(timestampSeconds = 1_793_588_400L)
                         val publishBefore = rule.onNodeWithText(publishText, useUnmergedTree = true)
                             .fetchSemanticsNode().boundsInRoot
@@ -221,22 +119,6 @@ class VideoStatsActionsLayoutUiTest {
                         if (count == "1人正在看") {
                             assertEquals("Short count must not move the date", publishBefore, publishBounds)
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         for (label in labels) {
                             val action = rule.onNodeWithContentDescription(label).assertIsDisplayed()
                             val actionBounds = action.fetchSemanticsNode().boundsInRoot

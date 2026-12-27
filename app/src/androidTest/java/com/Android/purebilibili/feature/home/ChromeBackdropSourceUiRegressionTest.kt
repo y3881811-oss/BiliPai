@@ -30,16 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntOffset
 import com.android.purebilibili.core.ui.LocalGlobalWallpaperBackdropVisible
 import com.android.purebilibili.core.ui.AppScaffold
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.ImmersiveAppScaffold
 import com.android.purebilibili.core.ui.LocalProgressiveTopChromeActive
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.ImmersiveAppScaffold
-import com.android.purebilibili.core.ui.LocalProgressiveTopChromeActive
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppThemeConfig
 import com.android.purebilibili.core.ui.LocalAppThemeConfig
 import com.android.purebilibili.core.theme.AppUiStyle
@@ -48,16 +40,8 @@ import com.android.purebilibili.core.ui.components.LocalAppTopBarIconBackdrop
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 import com.android.purebilibili.core.ui.blur.ChromeBackdropSource
 import com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed
 import com.android.purebilibili.core.ui.blur.ChromeBackdropRegistry
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.blur.LocalProgressiveBackdropExposed
-import com.android.purebilibili.core.ui.blur.ChromeBackdropRegistry
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.blur.rememberPagerChromeBackdropRecordingAllowed
 import com.android.purebilibili.feature.home.components.floatingDockCaptureOverflow
 import com.android.purebilibili.feature.home.components.FloatingBottomBar
@@ -89,11 +73,6 @@ class ChromeBackdropSourceUiRegressionTest {
     val composeRule = createComposeRule()
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun firstFrameAfterExposureBlursCurrentContentWithoutWaitingForAnotherComposition() {
         assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
         val exposed = mutableStateOf(true)
@@ -261,10 +240,6 @@ class ChromeBackdropSourceUiRegressionTest {
     }
 
     @Test
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun isolatedSourceReusesChildDrawingWhileBackdropChangesAndKeepsLiveUpdates() {
         assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
         val background = mutableStateOf(Color.Red)

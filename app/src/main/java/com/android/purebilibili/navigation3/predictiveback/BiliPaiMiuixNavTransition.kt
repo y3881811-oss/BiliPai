@@ -83,59 +83,19 @@ private fun realtimeCoveredBlurTransition(
             }
             // 模糊只作用于被覆盖页；开关关闭或进入/退出的顶层页不挂额外效果图层。
             if (!blurEnabled || scope.role != NavRole.Covered) return transformed
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            return transformed.navigationBlurBlend {
-=======
-            return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return transformed.navigationBlurBlend(
                 freezeOpaqueSource = true,
                 isSettledCoveredProvider = {
                     !scope.isRunning && scope.relativeDepth.isFinite() && scope.relativeDepth >= 1f
                 },
             ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val progress = if (scope.gesture != null || scope.settle != null) {
                     val coveredDepth = if (progressControlEnabled && scope.relativeDepth > 0f) {
                         resolveMiuixPredictiveBackCoveredDepth(scope, maxPreviewFraction)
                     } else scope.relativeDepth
                     resolveMiuixNavCoveredBlurProgress(coveredDepth)
                 } else 0f
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                resolveQuantizedNavigationBlurBlendFrame(
-=======
                 resolveMiuixNavCoveredBlurFrame(
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                resolveMiuixNavCoveredBlurFrame(
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                resolveMiuixNavCoveredBlurFrame(
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     progress = progress,
                     density = scope.density.density,
                     motionTier = motionTierProvider(),
@@ -146,14 +106,6 @@ private fun realtimeCoveredBlurTransition(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveMiuixNavCoveredBlurFrame(
     progress: Float,
     density: Float,
@@ -171,13 +123,6 @@ internal fun resolveMiuixNavCoveredBlurFrame(
         fineRadiusSteps = true,
     )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Depth 0 is fully revealed; depth 1 is fully covered by the current page. */
 internal fun resolveMiuixNavCoveredBlurProgress(relativeDepth: Float): Float {
     if (!relativeDepth.isFinite()) return 0f

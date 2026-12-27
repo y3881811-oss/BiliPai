@@ -22,8 +22,6 @@ class DynamicEmoteCatalogPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-=======
     fun `signing back into the same account invalidates old emotes and cooldown`() {
         assertTrue(shouldReloadDynamicEmoteCatalog(
             requestedSessionKey = signedIn.copy(generation = 2),
@@ -35,7 +33,6 @@ class DynamicEmoteCatalogPolicyTest {
     }
 
     @Test
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `partial catalog retries after cooldown`() {
         assertFalse(
             shouldReloadDynamicEmoteCatalog(

@@ -1,46 +1,8 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-package com.android.purebilibili.feature.video.ui.pager
-
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 
 package com.android.purebilibili.feature.video.ui.pager
 
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.core.ui.AppSurfaceTokens
@@ -105,34 +67,7 @@ fun PortraitDetailSheet(
     onDismiss: () -> Unit,
     info: ViewInfo?,
     modifier: Modifier = Modifier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    tags: List<com.android.purebilibili.data.model.response.VideoTag> = emptyList(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     currentCid: Long = 0L,
     recommendationTitle: String = stringResource(R.string.w10v_rec_videos),
     recommendations: List<RelatedVideo> = emptyList(),
@@ -140,30 +75,7 @@ fun PortraitDetailSheet(
     /** Select multi-P by cid (same bvid) or season episode by bvid+cid. */
     onCollectionItemClick: (bvid: String, cid: Long) -> Unit = { _, _ -> },
     onAuthorClick: (Long) -> Unit = {},
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    onOpenLiveRoom: ((String) -> Unit)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     danmakuEnabled: Boolean = true,
     onDanmakuToggle: () -> Unit = {},
     onActiveChange: (Boolean) -> Unit = {},
@@ -171,26 +83,6 @@ fun PortraitDetailSheet(
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
     if (!visible && info == null) return
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var fetchedTags by remember(info?.bvid) {
         mutableStateOf<List<com.android.purebilibili.data.model.response.VideoTag>>(emptyList())
     }
@@ -199,44 +91,10 @@ fun PortraitDetailSheet(
         if (!visible || bvid.isBlank() || tags.isNotEmpty() || fetchedTags.isNotEmpty()) return@LaunchedEffect
         val loaded = try {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                com.android.purebilibili.core.network.NetworkModule.api.getVideoTags(bvid).data.orEmpty()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 com.android.purebilibili.core.network.NetworkModule.api
                     .getVideoTags(bvid, currentCid.takeIf { it > 0L })
                     .data
                     .orEmpty()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
@@ -252,25 +110,6 @@ fun PortraitDetailSheet(
         raw.filter { it.tag_name.isNotBlank() }.distinctBy { it.tag_name }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val configuration = LocalConfiguration.current
     val screenHeight = configuration.screenHeightDp.dp
     val sheetMotion = rememberAppBottomSheetMotion()
@@ -427,28 +266,6 @@ fun PortraitDetailSheet(
                                                     }
                                                     showBlockConfirmDialog = false
                                                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                            }
-                                        ) {
-                                            AppText(
-                                                text = stringResource(if (isBlocked) R.string.w10v_unblock_up else R.string.w10v_block),
-                                                color = if (!isBlocked) AppContentColors.error() else AppContentColors.neutralAction()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             },
                                             tone = if (!isBlocked) {
                                                 com.android.purebilibili.core.ui.AppDialogActionTone.DESTRUCTIVE
@@ -458,22 +275,6 @@ fun PortraitDetailSheet(
                                         ) {
                                             AppText(
                                                 text = stringResource(if (isBlocked) R.string.w10v_unblock_up else R.string.w10v_block),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             )
                                         }
                                     },
@@ -552,29 +353,6 @@ fun PortraitDetailSheet(
                                 Column(
                                     verticalArrangement = Arrangement.Center
                                 ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    AppText(
-                                        text = info.owner.name,
-                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
-                                        color = if (isBlocked) AppContentColors.neutralAction() else AppContentColors.error(),
-                                        modifier = Modifier.clickable { showBlockConfirmDialog = true }
-                                    )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         AppText(
                                             text = info.owner.name,
@@ -590,22 +368,6 @@ fun PortraitDetailSheet(
                                             )
                                         }
                                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     Spacer(modifier = Modifier.height(2.dp))
                                     AppText(
                                         text = stringResource(R.string.w10v_portrait_stats_fmt, com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtContext, info.stat.view.toLong()), com.android.purebilibili.core.util.LocalizedFormatUtils.formatStat(lfmtContext, info.stat.danmaku.toLong())),
@@ -714,27 +476,8 @@ fun PortraitDetailSheet(
                                                 modifier = Modifier.fillMaxSize(),
                                                 contentScale = ContentScale.Crop
                                             )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                            com.android.purebilibili.core.ui.components.VideoStatusBadges(
-=======
                                             FeedVideoStatusBadges(
                                                 bvid = video.bvid,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                            FeedVideoStatusBadges(
-                                                bvid = video.bvid,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                            FeedVideoStatusBadges(
-                                                bvid = video.bvid,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                            FeedVideoStatusBadges(
-                                                bvid = video.bvid,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                                 labels = video.statusLabels,
                                                 modifier = Modifier
                                                     .align(Alignment.TopEnd)
@@ -762,29 +505,6 @@ fun PortraitDetailSheet(
                                 }
                             }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                            // 标签 (Flow Layout usually, simplified here for now)
-                            // TODO: If tags available in ViewInfo, display them.
-                            // Currently ViewInfo usually has minimal info, might need separate tags fetch or check ViewInfo structure.
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             if (displayTags.isNotEmpty()) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 FlowRow(
@@ -807,25 +527,6 @@ fun PortraitDetailSheet(
                                     }
                                 }
                             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }

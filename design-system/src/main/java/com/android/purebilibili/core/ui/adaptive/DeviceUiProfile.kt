@@ -21,22 +21,6 @@ data class DeviceUiProfileSpec(
     val foldPosture: AdaptiveFoldPosture = AdaptiveFoldPosture.None,
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-fun resolveDeviceUiProfileSpec(
-    widthClass: AdaptiveWidthClass,
-    foldPosture: AdaptiveFoldPosture = AdaptiveFoldPosture.None,
-): DeviceUiProfileSpec {
-    val baseTier = if (widthClass >= AdaptiveWidthClass.Large) {
-        MotionTier.Enhanced
-    } else {
-        MotionTier.Normal
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 const val LOW_END_DEVICE_MAX_HEAP_BYTES: Long = 192L * 1024L * 1024L
 const val LEGACY_LOW_END_MAX_SDK_INT: Int = 28
 const val LEGACY_LOW_END_MAX_CPU_CORES: Int = 4
@@ -70,13 +54,6 @@ fun resolveDeviceUiProfileSpec(
         isLowEndDevice -> MotionTier.Reduced
         widthClass >= AdaptiveWidthClass.Large -> MotionTier.Enhanced
         else -> MotionTier.Normal
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val motionTier = when (foldPosture) {
         AdaptiveFoldPosture.Book,

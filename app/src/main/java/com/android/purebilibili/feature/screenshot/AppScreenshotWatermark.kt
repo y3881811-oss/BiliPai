@@ -4,41 +4,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.RectF
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.graphics.Typeface
 import android.net.Uri
 import android.text.TextPaint
@@ -53,39 +23,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.roundToInt
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.util.localizedString
-
-private const val WATERMARK_TAG = "ScreenshotWatermark"
-=======
 
 private const val WATERMARK_TAG = "ScreenshotWatermark"
 private const val WATERMARK_BRAND_NAME = "BiliPai"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-
-private const val WATERMARK_TAG = "ScreenshotWatermark"
-private const val WATERMARK_BRAND_NAME = "BiliPai"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-
-private const val WATERMARK_TAG = "ScreenshotWatermark"
-private const val WATERMARK_BRAND_NAME = "BiliPai"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-
-private const val WATERMARK_TAG = "ScreenshotWatermark"
-private const val WATERMARK_BRAND_NAME = "BiliPai"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-
-private const val WATERMARK_TAG = "ScreenshotWatermark"
-private const val WATERMARK_BRAND_NAME = "BiliPai"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal const val GLOBAL_SCREENSHOT_PROMPT_COOLDOWN_MS = 1_800L
 private const val SHARED_WATERMARK_PREFIX = "watermark_screenshot_"
 private const val SHARED_WATERMARK_TTL_MS = 24 * 60 * 60 * 1000L
@@ -110,20 +50,6 @@ data class AppScreenshotWatermarkContext(
         get() = !title.isNullOrBlank() || !bvid.isNullOrBlank()
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 data class IslandWatermarkCanvasPlacement(
     /** 需在原图上方补齐的安全顶边距高度（0 表示直接复用原图顶部干净状态栏区，不改变画幅）。 */
     val extraTopBandHeightPx: Int,
@@ -133,19 +59,6 @@ data class IslandWatermarkCanvasPlacement(
     val pillCenterYPx: Float,
 )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun buildWatermarkVideoMetadataLine(
     title: String?,
     bvid: String?,
@@ -160,29 +73,6 @@ fun buildWatermarkVideoMetadataLine(
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-fun resolveWatermarkHeaderHeightPx(
-    contentWidthPx: Int,
-    hasVideoMetadata: Boolean = false,
-): Int {
-    if (contentWidthPx <= 0) return if (hasVideoMetadata) 140 else 96
-    return if (hasVideoMetadata) {
-        (contentWidthPx * 0.132f).roundToInt().coerceIn(132, 232)
-    } else {
-        (contentWidthPx * 0.088f).roundToInt().coerceIn(88, 164)
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 计算截图顶部灵动岛品牌胶囊的高度（与画幅宽度成比例并限制上下界）。
  */
@@ -215,140 +105,25 @@ fun resolveIslandWatermarkCanvasPlacement(
             pillHeightPx = pillHeightPx,
             pillCenterYPx = minRequiredBandHeightPx / 2f,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
 /**
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
- * 在截图顶部拼接简洁的 BiliPai 客户端品牌水印条，原图完整保留在下方。
- * 在视频/听视频页触发时，额外附带当前视频标题与 BV 号。
-=======
  * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
  * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
- * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
- * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
- * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
- * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
- * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
- * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
- * 仅在截图导出/分享时为画面生成顶部灵动岛风格 BiliPai 发光胶囊水印；
- * 若当前位于视频/听视频页，则在底部安全区叠加紧凑的视频标题与 BV 号信息胶囊。
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 suspend fun composeAppScreenshotWithTopWatermark(
     context: Context,
     source: Bitmap,
     isDarkTheme: Boolean,
     watermarkContext: AppScreenshotWatermarkContext? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     statusBarHeightPx: Int = 0,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    statusBarHeightPx: Int = 0,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    statusBarHeightPx: Int = 0,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    statusBarHeightPx: Int = 0,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    statusBarHeightPx: Int = 0,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Bitmap = withContext(Dispatchers.Default) {
     val width = source.width.coerceAtLeast(1)
     val sourceHeight = source.height.coerceAtLeast(1)
     val cleanTitle = watermarkContext?.title?.trim()?.takeIf { it.isNotEmpty() }
     val cleanBvid = watermarkContext?.bvid?.trim()?.takeIf { it.isNotEmpty() }
     val hasVideoMetadata = cleanTitle != null || cleanBvid != null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val headerHeight = resolveWatermarkHeaderHeightPx(width, hasVideoMetadata = hasVideoMetadata)
-    val brandRowHeight = resolveWatermarkHeaderHeightPx(width, hasVideoMetadata = false)
-    val output = Bitmap.createBitmap(width, headerHeight + sourceHeight, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(output)
-
-    val backgroundColor = if (isDarkTheme) Color.rgb(20, 22, 24) else Color.WHITE
-    val titleColor = if (isDarkTheme) Color.rgb(242, 244, 247) else Color.rgb(20, 23, 26)
-    val subtitleColor = if (isDarkTheme) Color.rgb(155, 163, 174) else Color.rgb(101, 119, 134)
-    val bvidBgColor = if (isDarkTheme) Color.argb(34, 255, 255, 255) else Color.argb(18, 0, 0, 0)
-    val dividerColor = if (isDarkTheme) Color.argb(38, 255, 255, 255) else Color.argb(24, 0, 0, 0)
-
-    val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = backgroundColor }
-    canvas.drawRect(0f, 0f, width.toFloat(), headerHeight.toFloat(), bgPaint)
-
-    val iconSize = (brandRowHeight * 0.48f).roundToInt().coerceAtLeast(36)
-    val iconGap = brandRowHeight * 0.16f
-    val subtitleGap = brandRowHeight * 0.12f
-    val horizontalMargin = (width * 0.05f).coerceAtLeast(24f)
-
-    val brandName = context.getString(R.string.app_name)
-    val tagline = localizedString(R.string.w15_scr_watermark_tag, "· 哔哩哔哩第三方客户端")
-
-    val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = titleColor
-        textSize = brandRowHeight * 0.34f
-        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-    }
-    val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = subtitleColor
-        textSize = brandRowHeight * 0.22f
-        typeface = Typeface.DEFAULT
-    }
-
-    val titleWidth = titlePaint.measureText(brandName)
-    val subtitleWidth = subtitlePaint.measureText(tagline)
-    val fullLockupWidth = iconSize + iconGap + titleWidth + subtitleGap + subtitleWidth
-    val compactLockupWidth = iconSize + iconGap + titleWidth
-    val showTagline = fullLockupWidth <= width - horizontalMargin * 2f
-    val lockupWidth = if (showTagline) fullLockupWidth else compactLockupWidth
-
-    val startX = ((width - lockupWidth) / 2f).coerceAtLeast(horizontalMargin)
-    val centerY = if (hasVideoMetadata) brandRowHeight * 0.50f else headerHeight / 2f
-
-    val bitmapPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val placement = resolveIslandWatermarkCanvasPlacement(
         contentWidthPx = width,
@@ -502,59 +277,15 @@ private fun drawTopIslandBrandCapsule(
     val contentWidth = iconSize + iconTextGap + textWidth
     val contentStartX = (pillRect.centerX() - contentWidth / 2f)
         .coerceAtLeast(pillRect.left + horizontalPad)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 先将图标绘制到独立 (0, 0, iconSize, iconSize) 位图，规避 AdaptiveIconDrawable 非零 bounds 偏移导致不可见的问题
     val iconBitmap = renderAppIconBitmap(context = context, sizePx = iconSize)
     if (iconBitmap != null) {
         try {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val iconLeft = startX
-            val iconTop = centerY - iconSize / 2f
-            val iconRect = RectF(iconLeft, iconTop, iconLeft + iconSize, iconTop + iconSize)
-            val cornerRadius = iconSize * 0.24f
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val iconLeft = contentStartX
             val iconTop = centerY - iconSize / 2f
             val iconRect = RectF(iconLeft, iconTop, iconLeft + iconSize, iconTop + iconSize)
             val cornerRadius = iconSize * 0.26f
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val clipPath = Path().apply {
                 addRoundRect(iconRect, cornerRadius, cornerRadius, Path.Direction.CW)
             }
@@ -567,101 +298,6 @@ private fun drawTopIslandBrandCapsule(
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val titleX = startX + iconSize + iconGap
-    val titleMetrics = titlePaint.fontMetrics
-    val titleBaseline = centerY - (titleMetrics.ascent + titleMetrics.descent) / 2f
-    canvas.drawText(brandName, titleX, titleBaseline, titlePaint)
-
-    if (showTagline) {
-        val subtitleX = titleX + titleWidth + subtitleGap
-        val subtitleMetrics = subtitlePaint.fontMetrics
-        val subtitleBaseline = centerY - (subtitleMetrics.ascent + subtitleMetrics.descent) / 2f
-        canvas.drawText(tagline, subtitleX, subtitleBaseline, subtitlePaint)
-    }
-
-    if (hasVideoMetadata) {
-        val maxMetaWidth = (width - horizontalMargin * 2f).coerceAtLeast(120f)
-        val metaCenterY = brandRowHeight + (headerHeight - brandRowHeight) * 0.42f
-        val metaTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = subtitleColor
-            textSize = brandRowHeight * 0.22f
-            typeface = Typeface.DEFAULT
-        }
-        val bvidTextPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = titleColor
-            textSize = brandRowHeight * 0.20f
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-        }
-        val bvidPadH = brandRowHeight * 0.14f
-        val bvidPadV = brandRowHeight * 0.06f
-        val gapBetweenTitleAndBvid = brandRowHeight * 0.14f
-        val bvidWidth = cleanBvid?.let { bvidTextPaint.measureText(it) + bvidPadH * 2f } ?: 0f
-
-        val availableTitleWidth = if (cleanBvid != null) {
-            (maxMetaWidth - bvidWidth - gapBetweenTitleAndBvid).coerceAtLeast(0f)
-        } else {
-            maxMetaWidth
-        }
-        val ellipsizedTitle = if (cleanTitle != null && availableTitleWidth > 40f) {
-            TextUtils.ellipsize(cleanTitle, metaTextPaint, availableTitleWidth, TextUtils.TruncateAt.END).toString()
-        } else {
-            null
-        }
-        val drawnTitleWidth = ellipsizedTitle?.let { metaTextPaint.measureText(it) } ?: 0f
-        val totalMetaWidth = when {
-            ellipsizedTitle != null && cleanBvid != null -> drawnTitleWidth + gapBetweenTitleAndBvid + bvidWidth
-            ellipsizedTitle != null -> drawnTitleWidth
-            else -> bvidWidth
-        }
-        var cursorX = ((width - totalMetaWidth) / 2f).coerceAtLeast(horizontalMargin)
-
-        if (ellipsizedTitle != null) {
-            val metrics = metaTextPaint.fontMetrics
-            val baseline = metaCenterY - (metrics.ascent + metrics.descent) / 2f
-            canvas.drawText(ellipsizedTitle, cursorX, baseline, metaTextPaint)
-            cursorX += drawnTitleWidth + gapBetweenTitleAndBvid
-        }
-
-        if (cleanBvid != null) {
-            val metrics = bvidTextPaint.fontMetrics
-            val textHeight = metrics.descent - metrics.ascent
-            val pillRect = RectF(
-                cursorX,
-                metaCenterY - textHeight / 2f - bvidPadV,
-                cursorX + bvidWidth,
-                metaCenterY + textHeight / 2f + bvidPadV,
-            )
-            val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bvidBgColor }
-            val pillRadius = pillRect.height() / 2f
-            canvas.drawRoundRect(pillRect, pillRadius, pillRadius, pillPaint)
-            val baseline = metaCenterY - (metrics.ascent + metrics.descent) / 2f
-            canvas.drawText(cleanBvid, cursorX + bvidPadH, baseline, bvidTextPaint)
-        }
-    }
-
-    val dividerPaint = Paint().apply {
-        color = dividerColor
-        strokeWidth = 1f
-    }
-    canvas.drawLine(0f, headerHeight - 1f, width.toFloat(), headerHeight - 1f, dividerPaint)
-
-    canvas.drawBitmap(source, 0f, headerHeight.toFloat(), bitmapPaint)
-
-    output
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val titleX = contentStartX + iconSize + iconTextGap
     val titleMetrics = titlePaint.fontMetrics
     val titleBaseline = centerY - (titleMetrics.ascent + titleMetrics.descent) / 2f
@@ -763,19 +399,6 @@ private fun drawBottomVideoMetadataCapsule(
         val baseline = centerY - (metrics.ascent + metrics.descent) / 2f
         canvas.drawText(cleanBvid, cursorX + bvidPadH, baseline, bvidTextPaint)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun renderAppIconBitmap(context: Context, sizePx: Int): Bitmap? {

@@ -14,8 +14,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class PortraitPagerSwitchPolicyTest {
-<<<<<<< HEAD
-=======
     @Test
     fun restoredLockWaitsForIdentityAndOnlyFollowsTheSamePart() {
         val owner = "BV1:42"
@@ -26,7 +24,6 @@ class PortraitPagerSwitchPolicyTest {
         assertNull(retainedPortraitLock(owner, owner, true))
     }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private fun related(
         bvid: String,
@@ -106,8 +103,6 @@ class PortraitPagerSwitchPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-=======
     fun shouldEnablePortraitPagerUserScroll_blocksWhenScreenLocked() {
         assertFalse(
             shouldEnablePortraitPagerUserScroll(
@@ -119,7 +114,6 @@ class PortraitPagerSwitchPolicyTest {
     }
 
     @Test
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun shouldBlockPortraitPagerScrollForCommentOverlay_tracksSheetAndThreadStates() {
         assertTrue(
             shouldBlockPortraitPagerScrollForCommentOverlay(

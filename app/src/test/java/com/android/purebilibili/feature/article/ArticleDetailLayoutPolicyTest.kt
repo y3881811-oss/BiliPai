@@ -1,22 +1,11 @@
 package com.android.purebilibili.feature.article
 
 import androidx.compose.ui.unit.dp
-<<<<<<< HEAD
-<<<<<<< HEAD
-import kotlin.test.Test
-import kotlin.test.assertEquals
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.WindowHeightSizeClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 class ArticleDetailLayoutPolicyTest {
 
@@ -39,11 +28,6 @@ class ArticleDetailLayoutPolicyTest {
     fun `resolveArticleImageAspectRatio returns null for missing dimensions`() {
         assertEquals(null, resolveArticleImageAspectRatio(width = 0, height = 3600))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `resolveArticleDetailSplitComments enables on expanded width with adequate height`() {
@@ -87,8 +71,4 @@ class ArticleDetailLayoutPolicyTest {
             )
         )
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

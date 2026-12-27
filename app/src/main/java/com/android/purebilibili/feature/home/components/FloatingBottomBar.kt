@@ -13,25 +13,11 @@
 // BiliPai-only knobs: nullable backdrop, shellHeight / indicatorHeight parameters.
 package com.android.purebilibili.feature.home.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
-
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 import com.android.purebilibili.core.ui.liquidglass.primitives.drawGlassFrontRim
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.animation.rememberLiquidIndicatorWobble
 import com.android.purebilibili.core.ui.animation.liquidWobbleScaleX
 import com.android.purebilibili.core.ui.animation.liquidWobbleScaleY
@@ -92,60 +78,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.drawWithContent
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.RoundRect
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.graphics.Color
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.geometry.Offset
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.geometry.Offset
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.graphics.CompositingStrategy
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.CompositingStrategy
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.CompositingStrategy
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.CompositingStrategy
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.CompositingStrategy
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.CompositingStrategy
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -192,15 +131,7 @@ import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.blur.blur
 import top.yukonga.miuix.kmp.blur.drawBackdrop
-<<<<<<< HEAD
-<<<<<<< HEAD
-import top.yukonga.miuix.kmp.material.drawEdgeStroke
-=======
 import com.android.purebilibili.core.ui.liquidglass.optical.drawGlassEdgeStroke
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.optical.drawGlassEdgeStroke
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.material3.LocalContentColor as M3LocalContentColor
@@ -227,45 +158,10 @@ internal val LocalFloatingBottomBarItemAlignmentOffset =
 internal val LocalFloatingBottomBarBaseContentAlpha =
     staticCompositionLocalOf<(Int) -> Float> { { 1f } }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-internal val LocalFloatingBottomBarIndicatorStretchX =
-    staticCompositionLocalOf { { 1f } }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val IdentityFloatProvider: () -> Float = { 1f }
 
 internal val LocalFloatingBottomBarIndicatorStretchX =
     staticCompositionLocalOf { IdentityFloatProvider }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 激活内容捕获层会为指示器提供每个槽位的选中态图标。 */
 internal val LocalFloatingBottomBarActiveContent = staticCompositionLocalOf { false }
@@ -418,23 +314,6 @@ fun PlainMiuixFloatingBottomBar(
                         offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
                     }
                 },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onDragCancelled = {
                     val selected = selectedIndexLatest.value.coerceIn(0, maxIndex).toFloat()
                     animateToValue(selected, animatePress = false)
@@ -443,22 +322,6 @@ fun PlainMiuixFloatingBottomBar(
                         offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
                     }
                 },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onDrag = { _, dragAmount ->
                     if (itemWidthPx > 0f) {
                         val direction = if (isLtr) 1f else -1f
@@ -498,12 +361,8 @@ fun PlainMiuixFloatingBottomBar(
                 .width(itemWidth + indicatorHorizontalOverflow * 2)
                 .fillMaxHeight()
                 .clip(shape)
-<<<<<<< HEAD
-                .background(indicatorContainerColor, shape),
-=======
                 // 外层已按胶囊轮廓裁剪，内部改用单矩形填充，避免半透明路径/圆角在 y=h/2 处出现 2x alpha 接缝。
                 .background(indicatorContainerColor),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         CompositionLocalProvider(
             LocalFloatingBottomBarContentColor provides colors.contentColor,
@@ -820,36 +679,8 @@ fun FloatingBottomBar(
     dragScrollViewportWidthPx: () -> Float = { 0f },
     dragScrollShellLeadingInsetPx: () -> Float = { 0f },
     dragScrollShellTrailingInsetPx: () -> Float = { 0f },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     dragScrollHorizontalBloomPx: Float = 0f,
     initialRowWidthPx: Int = 0,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    dragScrollHorizontalBloomPx: Float = 0f,
-    initialRowWidthPx: Int = 0,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    dragScrollHorizontalBloomPx: Float = 0f,
-    initialRowWidthPx: Int = 0,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    dragScrollHorizontalBloomPx: Float = 0f,
-    initialRowWidthPx: Int = 0,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    dragScrollHorizontalBloomPx: Float = 0f,
-    initialRowWidthPx: Int = 0,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    dragScrollHorizontalBloomPx: Float = 0f,
-    initialRowWidthPx: Int = 0,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isPagerDraggingProvider: (() -> Boolean)? = null,
     pagerTargetPositionProvider: (() -> Float)? = null,
     isPagerNavigatingProvider: (() -> Boolean)? = null,
@@ -861,23 +692,6 @@ fun FloatingBottomBar(
     val isInDark = resolveBottomBarDarkTheme(AppSurfaceTokens.background())
     val materialBlur = rememberMaterialBackdropBlur(liquidGlassTuning)
     val isLiquidGlassMode = mode == FloatingBottomBarMode.LiquidGlass
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val glassQualityTier = if (isLiquidGlassMode) {
         com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
     } else null
@@ -885,22 +699,6 @@ fun FloatingBottomBar(
         com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
     val globalDragFeedbackEnabled = com.android.purebilibili.core.ui.LocalAppThemeConfig.current.globalDragFeedbackEnabled
     val shellDragDeformationEnabled = dockMotionEnabled && globalDragFeedbackEnabled
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val gravityGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate(
         respectComponentMotion = isLiquidGlassMode,
         // 原生拖动是功能输入；减少动态效果仅停掉边缘滚动帧任务，仍可直接选中标签。
@@ -915,15 +713,7 @@ fun FloatingBottomBar(
     val horizontalPadding = contentHorizontalPadding.coerceAtLeast(0.dp)
     val verticalPadding = contentVerticalPadding.coerceIn(0.dp, shellHeight.coerceAtLeast(0.dp) / 2)
     val horizontalPaddingLatest = rememberUpdatedState(horizontalPadding)
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val pillShape = remember { resolveSharedBottomBarCapsuleShape() }
-=======
     val pillShape = if (isLiquidGlassMode) GlassCapsuleShape else resolveSharedBottomBarCapsuleShape()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val pillShape = if (isLiquidGlassMode) GlassCapsuleShape else resolveSharedBottomBarCapsuleShape()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isBlurMode = mode == FloatingBottomBarMode.Blur
     val adaptiveReadabilityEnabled = isLiquidGlassMode &&
         liquidGlassTuning.readabilityMode == LiquidGlassReadabilityMode.ADAPTIVE
@@ -945,16 +735,6 @@ fun FloatingBottomBar(
             colors.containerColor
         }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val tabsBackdropSource = if (isLiquidGlassMode && materialBackdrop != null) {
-        rememberChromeBackdropSource(drawContentToScreen = false)
-    } else null
-    val tabsBackdrop = tabsBackdropSource?.backdrop
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val density = LocalDensity.current
     val shellLensDp = resolveCompactDockLensDp(shellHeight.value)
     val pressBloomDp = resolveCompactDockPressBloomDp(shellHeight.value) * DOCK_SHELL_ELASTIC_GAIN
@@ -979,25 +759,6 @@ fun FloatingBottomBar(
     val systemGestures = WindowInsets.systemGestures
     val animationScope = rememberCoroutineScope()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    var tabWidthPx by remember { mutableFloatStateOf(0f) }
-    var totalWidthPx by remember { mutableFloatStateOf(0f) }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 已知宽度的玻璃分段首帧就由胶囊绘制选中文字，避免先显示未选中的底层文字。
     // 后续尺寸仍以可见行的实际布局为准。
     var totalWidthPx by remember { mutableFloatStateOf(initialRowWidthPx.toFloat()) }
@@ -1010,22 +771,6 @@ fun FloatingBottomBar(
             )
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val tabWidth = with(density) { tabWidthPx.toDp() }
     val fittedIndicatorWidth = if (indicatorWidth != null) {
         minOf(indicatorWidth, tabWidth).coerceAtLeast(minimumIndicatorWidth)
@@ -1045,15 +790,7 @@ fun FloatingBottomBar(
     ).dp
     // Navigation capsules share the shell's rounded contour, inset by the current
     // resting margin. Derive the radius again as the dock changes size.
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val indicatorShape = if (geometryMode != FloatingBottomBarGeometryMode.Segmented) {
-=======
     val indicatorBaseShape = if (geometryMode != FloatingBottomBarGeometryMode.Segmented) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val indicatorBaseShape = if (geometryMode != FloatingBottomBarGeometryMode.Segmented) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         RoundedCornerShape(
             resolveFloatingDockIndicatorCornerRadiusDp(
                 shellThicknessDp = shellHeight.value,
@@ -1064,18 +801,9 @@ fun FloatingBottomBar(
     } else {
         pillShape
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val indicatorShape = remember(indicatorBaseShape, isLiquidGlassMode) {
         if (isLiquidGlassMode) indicatorBaseShape.withGlassCorners() else indicatorBaseShape
     }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val indicatorShape = remember(indicatorBaseShape, isLiquidGlassMode) {
-        if (isLiquidGlassMode) indicatorBaseShape.withGlassCorners() else indicatorBaseShape
-    }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // Match the home top dock: capture unscaled labels at indicator height.
     // The consuming glass layer owns the capsule and label deformation together.
     val capturedContentHeight = fittedIndicatorHeight
@@ -1114,44 +842,9 @@ fun FloatingBottomBar(
     val offsetAnimation = remember { Animatable(0f) }
     val offsetJobHolder = remember { object { var job: Job? = null } }
     val rubberBandPx = with(density) { 4.dp.toPx() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val panelOffset by remember(rubberBandPx) {
-        derivedStateOf {
-=======
     // 延迟到 graphicsLayer / draw 读取橡皮筋位移，避免拖动和回弹每帧触发整棵底栏重组。
     val panelOffsetProvider: () -> Float = remember(rubberBandPx, offsetAnimation) {
         {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    // 延迟到 graphicsLayer / draw 读取橡皮筋位移，避免拖动和回弹每帧触发整棵底栏重组。
-    val panelOffsetProvider: () -> Float = remember(rubberBandPx, offsetAnimation) {
-        {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // 延迟到 graphicsLayer / draw 读取橡皮筋位移，避免拖动和回弹每帧触发整棵底栏重组。
-    val panelOffsetProvider: () -> Float = remember(rubberBandPx, offsetAnimation) {
-        {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // 延迟到 graphicsLayer / draw 读取橡皮筋位移，避免拖动和回弹每帧触发整棵底栏重组。
-    val panelOffsetProvider: () -> Float = remember(rubberBandPx, offsetAnimation) {
-        {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // 延迟到 graphicsLayer / draw 读取橡皮筋位移，避免拖动和回弹每帧触发整棵底栏重组。
-    val panelOffsetProvider: () -> Float = remember(rubberBandPx, offsetAnimation) {
-        {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // 延迟到 graphicsLayer / draw 读取橡皮筋位移，避免拖动和回弹每帧触发整棵底栏重组。
-    val panelOffsetProvider: () -> Float = remember(rubberBandPx, offsetAnimation) {
-        {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (totalWidthPx == 0f) {
                 0f
             } else {
@@ -1216,14 +909,7 @@ fun FloatingBottomBar(
             remember(animationScope, holder, isLiquidGlassMode) {
                 InteractiveHighlight(
                     animationScope = animationScope,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                     continuousCorners = isLiquidGlassMode,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    continuousCorners = isLiquidGlassMode,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     // Glass touch light follows pointer lifetime independently of selection bloom.
                     pressProgressProvider = if (isLiquidGlassMode) null else {
                         { holder.instance?.pressProgress ?: 0f }
@@ -1251,36 +937,8 @@ fun FloatingBottomBar(
         isLtr,
         dragTrackingMode,
         isLiquidGlassMode,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         dockMotionEnabled,
         globalDragFeedbackEnabled,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        dockMotionEnabled,
-        globalDragFeedbackEnabled,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        dockMotionEnabled,
-        globalDragFeedbackEnabled,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        dockMotionEnabled,
-        globalDragFeedbackEnabled,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        dockMotionEnabled,
-        globalDragFeedbackEnabled,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        dockMotionEnabled,
-        globalDragFeedbackEnabled,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         singleDragRecoil,
         gestureHaptics,
         interactiveHighlight,
@@ -1294,27 +952,6 @@ fun FloatingBottomBar(
             initialScale = 1f,
             pressedScale = pressedScale,
             trackingMode = dragTrackingMode,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            useMiuixIndicatorMotion = isLiquidGlassMode,
-            dampDragReleaseScale = singleDragRecoil,
-            canDrag = { offset ->
-                if (!interactionEnabled || !gravityGate.active) return@DampedDragAnimation false
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             useMiuixIndicatorMotion = isLiquidGlassMode && dockMotionEnabled,
             animateGestureFeedback = dockMotionEnabled,
             dampDragReleaseScale = singleDragRecoil,
@@ -1323,22 +960,6 @@ fun FloatingBottomBar(
             cancelOnCrossAxis = !(isLiquidGlassMode && globalDragFeedbackEnabled),
             canDrag = { offset ->
                 if (!interactionEnabled || !gravityGate.interactiveVisible) return@DampedDragAnimation false
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val animation = holder.instance ?: return@DampedDragAnimation true
                 if (tabWidthPx == 0f) return@DampedDragAnimation false
 
@@ -1411,24 +1032,6 @@ fun FloatingBottomBar(
                 onIndicatorDragStateChangedLatest.value?.invoke(false)
                 offsetJobHolder.job?.cancel()
                 offsetJobHolder.job = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (dockMotionEnabled) offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
                     else offsetAnimation.snapTo(0f)
                 }
@@ -1451,22 +1054,6 @@ fun FloatingBottomBar(
                 offsetJobHolder.job = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
                     if (dockMotionEnabled) offsetAnimation.animateTo(0f, spring(1f, 300f, 0.5f))
                     else offsetAnimation.snapTo(0f)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
             onDrag = { _, dragAmount ->
@@ -1479,47 +1066,11 @@ fun FloatingBottomBar(
                     if (isLiquidGlassMode && gestureHaptics.update(nextPosition, SystemClock.uptimeMillis()) && hapticsEnabled) {
                         latestHaptic(HapticType.GESTURE_STEP)
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    offsetJobHolder.job?.cancel()
-                    offsetJobHolder.job = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-                        offsetAnimation.snapTo(offsetAnimation.value + dragAmount.x)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (shellDragDeformationEnabled) {
                         offsetJobHolder.job?.cancel()
                         offsetJobHolder.job = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
                             offsetAnimation.snapTo(offsetAnimation.value + dragAmount.x)
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -1619,47 +1170,11 @@ fun FloatingBottomBar(
         // field keeps press bloom in sync without recreating the pointerInput owner.
         dampedDragAnimation.pressedScale = pressedScale
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // 玻璃与原生共用门控；被遮挡、失焦或退到后台时不保留拖拽帧任务。
-    val dragInteractionActive = enabled && gravityGate.active
-    val dragEdgeScrollActive = dragInteractionActive && !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 功能拖动要求组件在视口内、页面活跃且处于 RESUMED，不因减弱动态效果、关闭组件动画或分屏失焦失灵；
     // 边缘自动滚动只在真实拖动期间触发，仍遵守减弱动态效果门控。
     val dragInteractionActive = enabled && gravityGate.interactiveVisible
     val dragEdgeScrollActive = dragInteractionActive &&
         !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(dampedDragAnimation, dragInteractionActive) {
         if (!dragInteractionActive) {
             pendingDragSelectionOrigin = null
@@ -2012,26 +1527,6 @@ fun FloatingBottomBar(
 
     // Kyant button rubber band, driven by the indicator pointer (including vertical deltas).
     // Releasing the shared light position spring also returns the complete dock to its anchor.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val dockDragTranslationY: () -> Float = remember(density, shellHeight, interactiveHighlight, inheritDeformation) {
-        {
-            if (inheritDeformation) 0f else resolveDockDragTranslationPx(
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val dockDragTranslationY: () -> Float = remember(
         density,
         shellHeight,
@@ -2041,22 +1536,6 @@ fun FloatingBottomBar(
     ) {
         {
             if (inheritDeformation || !shellDragDeformationEnabled) 0f else resolveDockDragTranslationPx(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 crossAxisExtentPx = with(density) { shellHeight.toPx() },
                 dragPx = interactiveHighlight?.offset?.y ?: 0f,
             )
@@ -2064,39 +1543,12 @@ fun FloatingBottomBar(
     }
     SideEffect { onDockTranslationProviderChanged?.invoke(dockDragTranslationY) }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val indicatorOpticalActive = if (isLiquidGlassMode) {
-        remember(indicatorOpticalProgressProvider) {
-            derivedStateOf { indicatorOpticalProgressProvider() > 0.001f }
-        }.value
-    } else false
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestOpticalProgress = rememberUpdatedState(indicatorOpticalProgressProvider)
     val indicatorOpticalActive = if (isLiquidGlassMode) {
         remember {
             derivedStateOf { latestOpticalProgress.value() > 0.001f }
         }.value
     } else false
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 静止态指示器无折射、无高光且无内阴影，按需录制隐藏采样层，避免常规滚动期间每帧多录一层离屏纹理。
     val tabsBackdropSource = if (isLiquidGlassMode && materialBackdrop != null) {
         rememberChromeBackdropSource(
@@ -2106,10 +1558,6 @@ fun FloatingBottomBar(
         )
     } else null
     val tabsBackdrop = tabsBackdropSource?.backdrop
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 稳住 staticCompositionLocalOf 的函数引用，避免状态切换触发整棵标签子树强制重组。
     val latestSelectionTapFeedback = rememberUpdatedState(selectionTapFeedback)
     val stableSelectionTapFeedback: (Int) -> Unit = remember {
@@ -2131,22 +1579,6 @@ fun FloatingBottomBar(
     val stableBaseContentAlpha: (Int) -> Float = remember {
         { index -> latestBaseContentAlpha.value(index) }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 静止态指示器完全位于可见外壳内且无折射，复用可见外壳材质即可，避免每帧重复跑全壳模糊与折射。
     val captureShellBackdrop = !drawShell || indicatorOpticalActive
     val baseHighlight = if (isLiquidGlassMode) rememberBiliPaiGravityHighlight(
@@ -2191,49 +1623,11 @@ fun FloatingBottomBar(
             LocalFloatingBottomBarSelectedContentColor provides if (isLiquidGlassMode) {
                 Color.Unspecified
             } else colors.activeContentColor,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            LocalFloatingBottomBarTapFeedback provides selectionTapFeedback,
-            LocalFloatingBottomBarActionFeedback provides glassActionFeedback,
-            LocalFloatingBottomBarIndicatorPosition provides visualIndicatorPositionProvider,
-            LocalFloatingBottomBarItemAlignmentOffset provides itemAlignmentOffsetProvider,
-            LocalFloatingBottomBarBaseContentAlpha provides baseContentAlphaProvider,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             LocalFloatingBottomBarTapFeedback provides stableSelectionTapFeedback,
             LocalFloatingBottomBarActionFeedback provides stableGlassActionFeedback,
             LocalFloatingBottomBarIndicatorPosition provides stableVisualIndicatorPosition,
             LocalFloatingBottomBarItemAlignmentOffset provides stableItemAlignmentOffset,
             LocalFloatingBottomBarBaseContentAlpha provides stableBaseContentAlpha,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             LocalFloatingBottomBarContentVerticalPadding provides verticalPadding,
         ) {
             if (drawShell) {
@@ -2246,45 +1640,10 @@ fun FloatingBottomBar(
                     materialBackdrop = materialBackdrop,
                     hasParentGlass = parentGlass != null,
                     inheritDeformation = inheritDeformation,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    liquidGlassTuning = liquidGlassTuning,
-                    materialBlur = materialBlur,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     shellDragDeformationEnabled = shellDragDeformationEnabled,
                     liquidGlassTuning = liquidGlassTuning,
                     materialBlur = materialBlur,
                     glassQualityTier = glassQualityTier,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     shellEffectPaddingPx = shellEffectPaddingPx,
                     shellRefractionHeightPx = shellRefractionHeightPx,
                     shellRefractionAmountPx = shellRefractionAmountPx,
@@ -2295,31 +1654,7 @@ fun FloatingBottomBar(
                     dampedDragAnimation = dampedDragAnimation,
                     interactiveHighlight = interactiveHighlight,
                     shellContentInsetProvider = shellContentInsetProvider,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    panelOffset = panelOffset,
-=======
                     panelOffsetProvider = panelOffsetProvider,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    panelOffsetProvider = panelOffsetProvider,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    panelOffsetProvider = panelOffsetProvider,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    panelOffsetProvider = panelOffsetProvider,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    panelOffsetProvider = panelOffsetProvider,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    panelOffsetProvider = panelOffsetProvider,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     dockDragTranslationY = dockDragTranslationY,
                     shellOverlay = shellOverlay,
                 )
@@ -2340,31 +1675,7 @@ fun FloatingBottomBar(
                         )
                     }
                     .graphicsLayer {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        translationX = panelOffset
-=======
                         translationX = panelOffsetProvider()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        translationX = panelOffsetProvider()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        translationX = panelOffsetProvider()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        translationX = panelOffsetProvider()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        translationX = panelOffsetProvider()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        translationX = panelOffsetProvider()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         translationY = dockDragTranslationY()
                         if (allowOverflow) {
                             clip = false
@@ -2387,51 +1698,12 @@ fun FloatingBottomBar(
             )
         }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (isLiquidGlassMode && materialBackdrop != null) {
-            FloatingBottomBarGlassCaptureLayer(
-                colors = colors,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                visualIndicatorPositionProvider = visualIndicatorPositionProvider,
-                itemAlignmentOffsetProvider = itemAlignmentOffsetProvider,
-                panelOffset = panelOffset,
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
-                itemAlignmentOffsetProvider = stableItemAlignmentOffset,
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
-                itemAlignmentOffsetProvider = stableItemAlignmentOffset,
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
-                itemAlignmentOffsetProvider = stableItemAlignmentOffset,
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
-                itemAlignmentOffsetProvider = stableItemAlignmentOffset,
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (isLiquidGlassMode && materialBackdrop != null && indicatorOpticalActive) {
             FloatingBottomBarGlassCaptureLayer(
                 colors = colors,
                 visualIndicatorPositionProvider = stableVisualIndicatorPosition,
                 itemAlignmentOffsetProvider = stableItemAlignmentOffset,
                 panelOffsetProvider = panelOffsetProvider,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 dockDragTranslationY = dockDragTranslationY,
                 capturedContentHeight = capturedContentHeight,
                 tabsBackdropSource = tabsBackdropSource,
@@ -2444,30 +1716,7 @@ fun FloatingBottomBar(
                 shellRefractionAmountPx = shellRefractionAmountPx,
                 liquidGlassTuning = liquidGlassTuning,
                 materialBlur = materialBlur,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 glassQualityTier = glassQualityTier,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                glassQualityTier = glassQualityTier,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                glassQualityTier = glassQualityTier,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                glassQualityTier = glassQualityTier,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                glassQualityTier = glassQualityTier,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                glassQualityTier = glassQualityTier,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 containerColor = containerColor,
                 readabilityScrimColor = readabilityScrimColor,
                 shellOverlay = shellOverlay,
@@ -2505,127 +1754,29 @@ fun FloatingBottomBar(
                 segmentedGeometry = segmentedGeometry,
                 drawShell = drawShell,
                 inheritDeformation = inheritDeformation,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 shellDragDeformationEnabled = shellDragDeformationEnabled,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                shellDragDeformationEnabled = shellDragDeformationEnabled,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                shellDragDeformationEnabled = shellDragDeformationEnabled,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                shellDragDeformationEnabled = shellDragDeformationEnabled,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                shellDragDeformationEnabled = shellDragDeformationEnabled,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                shellDragDeformationEnabled = shellDragDeformationEnabled,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 enabled = enabled,
                 dragSelectionEnabled = dragSelectionEnabled,
                 longPressDragSelectionEnabled = longPressDragSelectionEnabled,
                 indicatorHighlightFromDrag = indicatorHighlightFromDrag,
                 indicatorWobbleEnabled = indicatorWobble.enabled,
                 pressBloomPx = pressBloomPx,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                panelOffset = panelOffset,
-=======
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                panelOffsetProvider = panelOffsetProvider,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-                colors = colors,
-                liquidGlassTuning = liquidGlassTuning,
-                indicatorIdleSurfaceColorOverride = indicatorIdleSurfaceColorOverride,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 panelOffsetProvider = panelOffsetProvider,
                 colors = colors,
                 liquidGlassTuning = liquidGlassTuning,
                 indicatorIdleSurfaceColorOverride = indicatorIdleSurfaceColorOverride,
                 indicatorOpticalActive = indicatorOpticalActive,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 combinedBackdrop = combinedBackdrop,
                 tabsBackdropReady = tabsBackdropSource?.isReady == true,
                 dampedDragAnimation = dampedDragAnimation,
                 interactiveHighlight = interactiveHighlight,
                 pillHighlight = pillHighlight,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                visualIndicatorPositionProvider = visualIndicatorPositionProvider,
-=======
                 visualIndicatorPositionProvider = stableVisualIndicatorPosition,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                visualIndicatorPositionProvider = stableVisualIndicatorPosition,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 rawIndicatorPositionProvider = rawIndicatorPositionProvider,
                 indicatorWidthPxProvider = indicatorWidthPxProvider,
                 indicatorOpticalProgressProvider = indicatorOpticalProgressProvider,
                 indicatorScaleXProvider = indicatorScaleXProvider,
                 indicatorScaleYProvider = indicatorScaleYProvider,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                itemAlignmentOffsetProvider = itemAlignmentOffsetProvider,
-                dockDragTranslationY = dockDragTranslationY,
-                recoilStretch = recoilStretch,
-                glassActionFeedback = glassActionFeedback,
-                onReselected = onReselected,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 itemAlignmentOffsetProvider = stableItemAlignmentOffset,
                 dockDragTranslationY = dockDragTranslationY,
                 recoilStretch = recoilStretch,
@@ -2636,22 +1787,6 @@ fun FloatingBottomBar(
                 dragScrollLeadingInsetProvider = { dragScrollShellLeadingInsetLatest.value() },
                 dragScrollTrailingInsetProvider = { dragScrollShellTrailingInsetLatest.value() },
                 dragScrollHorizontalBloomPx = dragScrollHorizontalBloomPx,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 content = content,
             )
         }
@@ -2668,45 +1803,10 @@ private fun BoxScope.FloatingBottomBarShellLayer(
     materialBackdrop: Backdrop?,
     hasParentGlass: Boolean,
     inheritDeformation: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    liquidGlassTuning: LiquidGlassTuning,
-    materialBlur: top.yukonga.miuix.kmp.blur.BackdropEffectScope.(Float) -> Unit,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     shellDragDeformationEnabled: Boolean,
     liquidGlassTuning: LiquidGlassTuning,
     materialBlur: top.yukonga.miuix.kmp.blur.BackdropEffectScope.(Float) -> Unit,
     glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     shellEffectPaddingPx: Float,
     shellRefractionHeightPx: Float,
     shellRefractionAmountPx: Float,
@@ -2717,27 +1817,6 @@ private fun BoxScope.FloatingBottomBarShellLayer(
     dampedDragAnimation: DampedDragAnimation,
     interactiveHighlight: InteractiveHighlight?,
     shellContentInsetProvider: (Boolean) -> Float,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    panelOffset: Float,
-    dockDragTranslationY: () -> Float,
-    shellOverlay: (@Composable BoxScope.() -> Unit)?,
-) {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     panelOffsetProvider: () -> Float,
     dockDragTranslationY: () -> Float,
     shellOverlay: (@Composable BoxScope.() -> Unit)?,
@@ -2785,22 +1864,6 @@ private fun BoxScope.FloatingBottomBarShellLayer(
         }
         block
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val shellModifier = Modifier
         .dropShadow(
             shape = pillShape,
@@ -2820,58 +1883,8 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                 isLiquidGlassMode && materialBackdrop != null -> {
                     Modifier.drawBackdrop(
                         backdrop = materialBackdrop,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        shape = { pillShape },
-                        effects = {
-                            padding = maxOf(
-                                padding,
-                                shellEffectPaddingPx,
-                            )
-                            if (!hasParentGlass) {
-                                vibrancy(liquidGlassTuning.saturation)
-                                materialBlur(liquidGlassTuning.backdropBlurRadius.dp.toPx())
-                                lens(
-                                    refractionHeight = shellRefractionHeightPx,
-                                    refractionAmount = shellRefractionAmountPx,
-                                    chromaticAberration =
-                                        liquidGlassTuning.shellChromaticAberrationAmount,
-                                )
-                            }
-                        },
-=======
                         shape = shapeBlock,
                         effects = shellEffects,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        shape = shapeBlock,
-                        effects = shellEffects,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        shape = shapeBlock,
-                        effects = shellEffects,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-                        onDrawFront = {
-                            if (!hasParentGlass) baseHighlight?.value?.let {
-                                drawEdgeStroke(pillShape, it, 0.75f)
-                            }
-                        },
-=======
-                        shape = shapeBlock,
-                        effects = shellEffects,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        shape = shapeBlock,
-                        effects = shellEffects,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        shape = shapeBlock,
-                        effects = shellEffects,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         layerBlock = {
                             if (!inheritDeformation) {
                                 val width = size.width.coerceAtLeast(1f)
@@ -2881,43 +1894,9 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                                     dampedDragAnimation.pressProgress
                                 )
                                 scaleX = s
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                val dragY = kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
-=======
                                 val dragY = if (shellDragDeformationEnabled) {
                                     kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
                                 } else 0f
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                val dragY = if (shellDragDeformationEnabled) {
-                                    kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
-                                } else 0f
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                val dragY = if (shellDragDeformationEnabled) {
-                                    kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
-                                } else 0f
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                val dragY = if (shellDragDeformationEnabled) {
-                                    kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
-                                } else 0f
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                val dragY = if (shellDragDeformationEnabled) {
-                                    kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
-                                } else 0f
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                val dragY = if (shellDragDeformationEnabled) {
-                                    kotlin.math.abs(interactiveHighlight?.offset?.y ?: 0f)
-                                } else 0f
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 val extraStretch = (4.dp.toPx() / size.height.coerceAtLeast(1f)) *
                                     (dragY / width) * (size.height / width).coerceAtMost(1f) *
                                     DOCK_SHELL_ELASTIC_GAIN
@@ -2934,29 +1913,11 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                                 )
                             }
                         },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    )
-=======
-                    ).drawGlassFrontRim {
-                        if (!hasParentGlass) baseHighlight?.value?.let {
-                            drawEdgeStroke(pillShape, it, 0.75f)
-                        }
-                    }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     ).drawGlassFrontRim {
                         if (!hasParentGlass) baseHighlight?.value?.let {
                             drawGlassEdgeStroke(pillShape, it, 0.75f)
                         }
                     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 isBlurMode && backdrop != null -> {
                     Modifier.drawBackdrop(
@@ -2970,28 +1931,6 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                         },
                     )
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                else -> Modifier
-                    .graphicsLayer {
-                        val bloom = if (interactiveHighlight != null) dampedDragAnimation.pressProgress else 0f
-                        val scale = 1f + pressBloomPx / size.width.coerceAtLeast(1f) * bloom
-                        scaleX = scale
-                        scaleY = scale
-                    }
-                    .background(containerColor, pillShape)
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 else -> {
                     val fallbackSurface = if (isLiquidGlassMode && liquidGlassTuning.contentReadabilityScrimAlpha > 0f) {
                         readabilityScrimColor
@@ -3010,23 +1949,10 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                         .background(fallbackSurface, pillShape)
                         .then(
                             if (isLiquidGlassMode && !hasParentGlass) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                Modifier.drawWithContent {
-                                    drawContent()
-                                    baseHighlight?.value?.let { stroke ->
-                                        drawEdgeStroke(pillShape, stroke, 0.75f)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 Modifier.clip(pillShape).drawWithContent {
                                     drawContent()
                                     baseHighlight?.value?.let { stroke ->
                                         drawGlassEdgeStroke(pillShape, stroke, 0.75f)
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 }
                             } else {
@@ -3034,19 +1960,6 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                             }
                         )
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         )
         .then(
@@ -3072,31 +1985,7 @@ private fun BoxScope.FloatingBottomBarShellLayer(
                 }
             }
             .graphicsLayer {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                translationX = panelOffset
-=======
                 translationX = panelOffsetProvider()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                translationX = panelOffsetProvider()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                translationX = panelOffsetProvider()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                translationX = panelOffsetProvider()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                translationX = panelOffsetProvider()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                translationX = panelOffsetProvider()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 translationY = dockDragTranslationY()
             }
             .then(shellModifier),
@@ -3117,31 +2006,7 @@ private fun BoxScope.FloatingBottomBarGlassCaptureLayer(
     colors: FloatingBottomBarColors,
     visualIndicatorPositionProvider: () -> Float,
     itemAlignmentOffsetProvider: (Int) -> Float,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    panelOffset: Float,
-=======
     panelOffsetProvider: () -> Float,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     dockDragTranslationY: () -> Float,
     capturedContentHeight: Dp,
     tabsBackdropSource: com.android.purebilibili.core.ui.blur.ChromeBackdropSource?,
@@ -3154,30 +2019,7 @@ private fun BoxScope.FloatingBottomBarGlassCaptureLayer(
     shellRefractionAmountPx: Float,
     liquidGlassTuning: LiquidGlassTuning,
     materialBlur: top.yukonga.miuix.kmp.blur.BackdropEffectScope.(Float) -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    glassQualityTier: androidx.compose.runtime.State<com.android.purebilibili.core.ui.liquidglass.policy.GlassQualityTier>?,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     containerColor: Color,
     readabilityScrimColor: Color,
     shellOverlay: (@Composable BoxScope.() -> Unit)?,
@@ -3195,126 +2037,24 @@ private fun BoxScope.FloatingBottomBarGlassCaptureLayer(
 ) {
     // No inverse stretch or extra press zoom in the exported labels. The lens
     // applies the same single transform as the home top dock's capture path.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val indicatorStretchXProvider: () -> Float = { 1f }
-    CompositionLocalProvider(
-        LocalFloatingBottomBarTabScale provides { 1f },
-=======
     CompositionLocalProvider(
         LocalFloatingBottomBarTabScale provides IdentityFloatProvider,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    CompositionLocalProvider(
-        LocalFloatingBottomBarTabScale provides IdentityFloatProvider,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    CompositionLocalProvider(
-        LocalFloatingBottomBarTabScale provides IdentityFloatProvider,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    CompositionLocalProvider(
-        LocalFloatingBottomBarTabScale provides IdentityFloatProvider,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    CompositionLocalProvider(
-        LocalFloatingBottomBarTabScale provides IdentityFloatProvider,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    CompositionLocalProvider(
-        LocalFloatingBottomBarTabScale provides IdentityFloatProvider,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         LocalFloatingBottomBarContentColor provides colors.activeContentColor,
         LocalFloatingBottomBarSelectedContentColor provides colors.activeContentColor,
         LocalFloatingBottomBarActiveContent provides true,
         LocalFloatingBottomBarIndicatorPosition provides visualIndicatorPositionProvider,
         LocalFloatingBottomBarItemAlignmentOffset provides itemAlignmentOffsetProvider,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        LocalFloatingBottomBarIndicatorStretchX provides indicatorStretchXProvider,
-=======
         LocalFloatingBottomBarIndicatorStretchX provides IdentityFloatProvider,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        LocalFloatingBottomBarIndicatorStretchX provides IdentityFloatProvider,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        LocalFloatingBottomBarIndicatorStretchX provides IdentityFloatProvider,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        LocalFloatingBottomBarIndicatorStretchX provides IdentityFloatProvider,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        LocalFloatingBottomBarIndicatorStretchX provides IdentityFloatProvider,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        LocalFloatingBottomBarIndicatorStretchX provides IdentityFloatProvider,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         // 背景材质的轮廓只裁剪背景，不裁剪越过图标上沿的提醒徽标。
         // 扩大隐藏纹理的上下采样范围，但保持槽位高度、文字基线和命中区域不变。
         val captureOverflow = 16.dp
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val homeFeedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Box(
             Modifier
                 .clearAndSetSemantics {}
                 .graphicsLayer {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    translationX = panelOffset
-=======
                     translationX = panelOffsetProvider()
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    translationX = panelOffsetProvider()
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    translationX = panelOffsetProvider()
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    translationX = panelOffsetProvider()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    translationX = panelOffsetProvider()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    translationX = panelOffsetProvider()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     translationY = dockDragTranslationY()
                     clip = false
                 }
@@ -3350,25 +2090,6 @@ private fun BoxScope.FloatingBottomBarGlassCaptureLayer(
                                     ) {
                                         padding = maxOf(padding, shellRefractionAmountPx)
                                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                    vibrancy(liquidGlassTuning.saturation)
-                                    materialBlur(liquidGlassTuning.backdropBlurRadius.dp.toPx())
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     val qualityTier = glassQualityTier?.value
                                     val isScrolling = homeFeedScrolling.value
                                     val blurRadiusPx = liquidGlassTuning.backdropBlurRadius.dp.toPx()
@@ -3382,57 +2103,13 @@ private fun BoxScope.FloatingBottomBarGlassCaptureLayer(
                                     if (targetDownscale > downscaleFactor) {
                                         downscaleFactor = targetDownscale
                                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     lens(
                                         refractionHeight = shellRefractionHeightPx,
                                         refractionAmount = shellRefractionAmountPx,
                                         chromaticAberration =
                                             liquidGlassTuning.shellChromaticAberrationAmount,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                                         qualityTier = qualityTier,
                                         preferFastDispersion = isScrolling,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                        qualityTier = qualityTier,
-                                        preferFastDispersion = isScrolling,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                        qualityTier = qualityTier,
-                                        preferFastDispersion = isScrolling,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                        qualityTier = qualityTier,
-                                        preferFastDispersion = isScrolling,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                        qualityTier = qualityTier,
-                                        preferFastDispersion = isScrolling,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                        qualityTier = qualityTier,
-                                        preferFastDispersion = isScrolling,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     )
                                 }
                             },
@@ -3505,70 +2182,18 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
     segmentedGeometry: Boolean,
     drawShell: Boolean,
     inheritDeformation: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     shellDragDeformationEnabled: Boolean,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    shellDragDeformationEnabled: Boolean,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    shellDragDeformationEnabled: Boolean,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    shellDragDeformationEnabled: Boolean,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    shellDragDeformationEnabled: Boolean,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    shellDragDeformationEnabled: Boolean,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     enabled: Boolean,
     dragSelectionEnabled: Boolean,
     longPressDragSelectionEnabled: Boolean,
     indicatorHighlightFromDrag: Boolean,
     indicatorWobbleEnabled: Boolean,
     pressBloomPx: Float,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    panelOffset: Float,
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    panelOffsetProvider: () -> Float,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-    colors: FloatingBottomBarColors,
-    liquidGlassTuning: LiquidGlassTuning,
-    indicatorIdleSurfaceColorOverride: Color?,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     panelOffsetProvider: () -> Float,
     colors: FloatingBottomBarColors,
     liquidGlassTuning: LiquidGlassTuning,
     indicatorIdleSurfaceColorOverride: Color?,
     indicatorOpticalActive: Boolean,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     combinedBackdrop: Backdrop?,
     tabsBackdropReady: Boolean,
     dampedDragAnimation: DampedDragAnimation,
@@ -3585,65 +2210,15 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
     recoilStretch: () -> Float,
     glassActionFeedback: (() -> Unit) -> Unit,
     onReselected: () -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     dragScrollState: ScrollState?,
     dragScrollViewportWidthProvider: () -> Float,
     dragScrollLeadingInsetProvider: () -> Float,
     dragScrollTrailingInsetProvider: () -> Float,
     dragScrollHorizontalBloomPx: Float,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable RowScope.() -> Unit,
 ) {
     val tabWidthDp = with(density) { tabWidthPx.toDp() }
     val tabsContentStartPx = with(density) { horizontalPadding.toPx() }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val indicatorHeightPx = with(density) { fittedIndicatorHeight.toPx() }
     val scrollViewportActive = dragScrollState != null && isLiquidGlassMode
 
@@ -3706,92 +2281,19 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
     } else {
         indicatorWidthModifier
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-
-    // Keep the capsule and its direct label together until the optical copy has pixels.
-    if (isLiquidGlassMode && combinedBackdrop != null && tabsBackdropReady) {
-=======
 
     // Keep the capsule and its direct label together until the optical copy is active and has pixels.
     if (isLiquidGlassMode && indicatorOpticalActive && combinedBackdrop != null && tabsBackdropReady) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-
-    // Keep the capsule and its direct label together until the optical copy is active and has pixels.
-    if (isLiquidGlassMode && indicatorOpticalActive && combinedBackdrop != null && tabsBackdropReady) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Box(
             Modifier
                 .padding(horizontal = horizontalPadding)
                 .graphicsLayer {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    val indicatorOffsetPx = resolveFloatingDockIndicatorOffsetPx(
-                        position = visualIndicatorPositionProvider(),
-                        tabWidthPx = tabWidthPx,
-                        tabsCount = safeTabsCount,
-                        indicatorWidthPx = indicatorWidthPxProvider(),
-                    )
-                    translationX = if (isLtr) {
-                        indicatorOffsetPx + panelOffset
-                    } else {
-                        -indicatorOffsetPx + panelOffset
-                    }
-                    translationY = dockDragTranslationY()
-                    if (isLiquidGlassMode) {
-                        translationX += com.android.purebilibili.core.ui.animation.liquidWobbleEdgeTranslationPx(
-                            recoilStretch(), rawIndicatorPositionProvider(), maxTabIndex,
-                            indicatorWidthPxProvider(), horizontalPadding.toPx(),
-                            baseScale = dampedDragAnimation.scaleX,
-                        ) * if (isLtr) 1f else -1f
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val rawTranslation = rawIndicatorTranslationX()
                     val viewportGeometry = if (scrollViewportActive) cachedScrollViewportGeometry.value else null
                     translationX = rawTranslation + (viewportGeometry?.translationShiftPx ?: 0f)
                     translationY = dockDragTranslationY()
                     if (viewportGeometry != null) {
                         alpha = viewportGeometry.alpha
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                     if (allowOverflow) {
                         clip = false
@@ -3807,26 +2309,6 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                     gapOnlyDispersion = false,
                     tuning = liquidGlassTuning,
                     darkTheme = isInDark,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    progressProvider = indicatorOpticalProgressProvider,
-                    scaleXProvider = indicatorScaleXProvider,
-                    scaleYProvider = indicatorScaleYProvider,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     progressProvider = {
                         val base = indicatorOpticalProgressProvider()
                         if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
@@ -3837,63 +2319,13 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                     scaleYProvider = {
                         if (scrollViewportActive) cachedScrollViewportGeometry.value.scaleY else indicatorScaleYProvider()
                     },
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     shellScaleProvider = {
                         val shellWidth = totalWidthPx.coerceAtLeast(1f)
                         val shellHeightPx = with(density) { shellHeight.toPx().coerceAtLeast(1f) }
                         val shellBloom = 1f + pressBloomPx / shellWidth * dampedDragAnimation.pressProgress
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        val dragY = abs(interactiveHighlight?.offset?.y ?: 0f)
-=======
                         val dragY = if (shellDragDeformationEnabled) {
                             abs(interactiveHighlight?.offset?.y ?: 0f)
                         } else 0f
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        val dragY = if (shellDragDeformationEnabled) {
-                            abs(interactiveHighlight?.offset?.y ?: 0f)
-                        } else 0f
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        val dragY = if (shellDragDeformationEnabled) {
-                            abs(interactiveHighlight?.offset?.y ?: 0f)
-                        } else 0f
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        val dragY = if (shellDragDeformationEnabled) {
-                            abs(interactiveHighlight?.offset?.y ?: 0f)
-                        } else 0f
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        val dragY = if (shellDragDeformationEnabled) {
-                            abs(interactiveHighlight?.offset?.y ?: 0f)
-                        } else 0f
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        val dragY = if (shellDragDeformationEnabled) {
-                            abs(interactiveHighlight?.offset?.y ?: 0f)
-                        } else 0f
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val shellStretch = (with(density) { 4.dp.toPx() } / shellHeightPx) *
                             (dragY / shellWidth) * (shellHeightPx / shellWidth).coerceAtMost(1f) * DOCK_SHELL_ELASTIC_GAIN
                         if (drawShell && !inheritDeformation) {
@@ -3904,155 +2336,31 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                         if (isLiquidGlassMode || indicatorHighlightFromDrag) pillHighlight?.value else null
                     },
                     highlightAlphaProvider = {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        indicatorOpticalProgressProvider()
-=======
                         val base = indicatorOpticalProgressProvider()
                         if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                        val base = indicatorOpticalProgressProvider()
-                        if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                        val base = indicatorOpticalProgressProvider()
-                        if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                        val base = indicatorOpticalProgressProvider()
-                        if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                        val base = indicatorOpticalProgressProvider()
-                        if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        val base = indicatorOpticalProgressProvider()
-                        if (scrollViewportActive) base * cachedScrollViewportGeometry.value.opticalFactor else base
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     },
                     idleColor = indicatorIdleSurfaceColorOverride,
                 )
                 .height(fittedIndicatorHeight)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .then(indicatorWidthModifier)
-=======
                 .then(effectiveIndicatorWidthModifier)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .then(effectiveIndicatorWidthModifier)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .then(effectiveIndicatorWidthModifier)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .then(effectiveIndicatorWidthModifier)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .then(effectiveIndicatorWidthModifier)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .then(effectiveIndicatorWidthModifier)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     } else {
         Box(
             modifier = Modifier
                 .padding(horizontal = horizontalPadding)
                 .graphicsLayer {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    val indicatorOffsetPx = resolveFloatingDockIndicatorOffsetPx(
-                        position = visualIndicatorPositionProvider(),
-                        tabWidthPx = tabWidthPx,
-                        tabsCount = safeTabsCount,
-                        indicatorWidthPx = indicatorWidthPxProvider(),
-                    )
-                    translationX = if (isLtr) {
-                        indicatorOffsetPx + panelOffset
-                    } else {
-                        -indicatorOffsetPx + panelOffset
-                    }
-                    translationY = dockDragTranslationY()
-                    if (isLiquidGlassMode) {
-                        translationX += com.android.purebilibili.core.ui.animation.liquidWobbleEdgeTranslationPx(
-                            recoilStretch(), rawIndicatorPositionProvider(), maxTabIndex,
-                            indicatorWidthPxProvider(), horizontalPadding.toPx(),
-                            baseScale = dampedDragAnimation.scaleX,
-                        ) * if (isLtr) 1f else -1f
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val rawTranslation = rawIndicatorTranslationX()
                     val viewportGeometry = if (scrollViewportActive) cachedScrollViewportGeometry.value else null
                     translationX = rawTranslation + (viewportGeometry?.translationShiftPx ?: 0f)
                     translationY = dockDragTranslationY()
                     if (viewportGeometry != null) {
                         alpha = viewportGeometry.alpha
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                     if (allowOverflow) {
                         clip = false
                     }
                 }
                 .then(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    if (indicatorWobbleEnabled) Modifier.graphicsLayer {
-                        scaleX = liquidWobbleScaleX(1f, recoilStretch())
-                        scaleY = liquidWobbleScaleY(1f, recoilStretch())
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (indicatorWobbleEnabled || scrollViewportActive) Modifier.graphicsLayer {
                         val wobbleX = if (indicatorWobbleEnabled) liquidWobbleScaleX(1f, recoilStretch()) else 1f
                         val wobbleY = if (indicatorWobbleEnabled) liquidWobbleScaleY(1f, recoilStretch()) else 1f
@@ -4064,56 +2372,6 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                             scaleX = wobbleX
                             scaleY = wobbleY
                         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                    } else Modifier
-                )
-                .clip(indicatorShape)
-                .background(
-                    indicatorIdleSurfaceColorOverride ?: if (isLiquidGlassMode) {
-<<<<<<< HEAD
-                        colors.contentColor.copy(alpha = 0.1f)
-=======
-                        if (isInDark) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.1f)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-                    } else colors.indicatorColor.copy(alpha = 0.14f),
-                    indicatorShape,
-                )
-                .height(fittedIndicatorHeight)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .then(indicatorWidthModifier),
-=======
-                .then(effectiveIndicatorWidthModifier),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .then(effectiveIndicatorWidthModifier),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .then(effectiveIndicatorWidthModifier),
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .then(effectiveIndicatorWidthModifier),
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .then(effectiveIndicatorWidthModifier),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
                     } else Modifier
                 )
                 .clip(indicatorShape)
@@ -4126,7 +2384,6 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                 )
                 .height(fittedIndicatorHeight)
                 .then(effectiveIndicatorWidthModifier),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             contentAlignment = Alignment.CenterStart
         ) {
             // 原生前景不再依赖经过裁切与平移的副本；仅保留玻璃回退副本。
@@ -4155,28 +2412,6 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                                         tabsCount = safeTabsCount,
                                         indicatorWidthPx = indicatorWidthPxProvider(),
                                     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                translationX = if (isLtr) {
-                                    contentTranslationPx
-                                } else {
-                                    -contentTranslationPx
-                                }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 val shiftCompensation = if (scrollViewportActive) {
                                     cachedScrollViewportGeometry.value.translationShiftPx
                                 } else 0f
@@ -4185,22 +2420,6 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
                                 } else {
                                     -contentTranslationPx
                                 }) - shiftCompensation
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             },
                         verticalAlignment = Alignment.CenterVertically,
                         content = { content(this) }
@@ -4218,48 +2437,11 @@ private fun BoxScope.FloatingBottomBarIndicatorAndHitLayer(
             .zIndex(if (isLiquidGlassMode) 0f else 2f)
             .graphicsLayer {
                 val slotOffsetPx = visualIndicatorPositionProvider() * tabWidthPx
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                translationX = if (isLtr) {
-                    tabsContentStartPx + slotOffsetPx + panelOffset
-                } else {
-                    -tabsContentStartPx - slotOffsetPx + panelOffset
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val currentPanelOffset = panelOffsetProvider()
                 translationX = if (isLtr) {
                     tabsContentStartPx + slotOffsetPx + currentPanelOffset
                 } else {
                     -tabsContentStartPx - slotOffsetPx + currentPanelOffset
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
                 translationY = dockDragTranslationY()
                 if (allowOverflow) {
@@ -4296,23 +2478,6 @@ private fun Modifier.liquidIndicatorWidth(widthPx: () -> Int): Modifier = layout
     layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun resolveFloatingBottomBarIndicatorViewportState(
     dragScrollState: ScrollState?,
     isLiquidGlassMode: Boolean,
@@ -4372,22 +2537,6 @@ private fun resolveFloatingBottomBarIndicatorViewportState(
     )
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun Modifier.clipFloatingDockScrollableLabelRow(
     dragScrollState: ScrollState?,
     viewportWidthPx: () -> Float,
@@ -4419,57 +2568,6 @@ private fun Modifier.clipFloatingDockScrollableLabelRow(
             }
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    return this.drawWithCache {
-        val path = Path()
-        onDrawWithContent {
-            val viewportWidth = viewportWidthPx()
-            if (viewportWidth <= 0f) {
-                drawContent()
-            } else {
-                val bounds = resolveFloatingDockScrollLabelClipBounds(
-                    contentWidthPx = size.width,
-                    rowHeightPx = size.height,
-                    shellHeightPx = shellHeightPx,
-                    viewportWidthPx = viewportWidth,
-                    scrollOffsetPx = scroll.value.toFloat(),
-                    leadingInsetPx = leadingInsetPx(),
-                    trailingInsetPx = trailingInsetPx(),
-                    borderInsetPx = borderInsetPx,
-                    isLtr = isLtr,
-                )
-                if (bounds.rightPx > bounds.leftPx && bounds.bottomPx > bounds.topPx) {
-                    path.rewind()
-                    path.addRoundRect(
-                        RoundRect(
-                            left = bounds.leftPx,
-                            top = bounds.topPx,
-                            right = bounds.rightPx,
-                            bottom = bounds.bottomPx,
-                            cornerRadius = CornerRadius(bounds.cornerRadiusPx),
-                        )
-                    )
-                    clipPath(path) { this@onDrawWithContent.drawContent() }
-                }
-            }
-        }
-    }
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return this
         .graphicsLayer {
             // 仅在标签确实溢出滚动时才申请离屏合成以支持 DstIn 边缘渐隐，静止放得下时避免常驻离屏纹理。
@@ -4502,27 +2600,9 @@ private fun Modifier.clipFloatingDockScrollableLabelRow(
                     val visibleWidth = bounds.rightPx - bounds.leftPx
                     val visibleHeight = bounds.bottomPx - bounds.topPx
                     if (visibleWidth > 0f && visibleHeight > 0f) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        path.rewind()
-                        path.addRoundRect(
-                            RoundRect(
-                                left = bounds.leftPx,
-                                top = bounds.topPx,
-                                right = bounds.rightPx,
-                                bottom = bounds.bottomPx,
-                                cornerRadius = CornerRadius(bounds.cornerRadiusPx),
-                            )
-=======
                         path.setGlassRoundRect(
                             androidx.compose.ui.geometry.Rect(bounds.leftPx, bounds.topPx, bounds.rightPx, bounds.bottomPx),
                             bounds.cornerRadiusPx,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        path.setGlassRoundRect(
-                            androidx.compose.ui.geometry.Rect(bounds.leftPx, bounds.topPx, bounds.rightPx, bounds.bottomPx),
-                            bounds.cornerRadiusPx,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         )
                         clipPath(path) {
                             this@onDrawWithContent.drawContent()
@@ -4563,20 +2643,4 @@ private fun Modifier.clipFloatingDockScrollableLabelRow(
                 }
             }
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

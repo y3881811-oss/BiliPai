@@ -300,29 +300,6 @@ private fun TimelineEpisodeCard(
 ) {
     val isFollowed = episode.follow == 1
     val isDelayed = episode.delay == 1
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    AppSurface(
-        onClick = onClick,
-        shape = AppShapes.container(ContainerLevel.Card),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        modifier = Modifier.fillMaxWidth()
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val transition = rememberBangumiCardTransition(
         seasonId = episode.seasonId,
         epId = episode.episodeId,
@@ -336,22 +313,6 @@ private fun TimelineEpisodeCard(
         modifier = Modifier
             .fillMaxWidth()
             .then(transition.modifier)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
@@ -400,31 +361,7 @@ private fun TimelineEpisodeCard(
                     text = episode.title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Medium,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    maxLines = 1,
-=======
                     maxLines = 2,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    maxLines = 2,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    maxLines = 2,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    maxLines = 2,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    maxLines = 2,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    maxLines = 2,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     overflow = TextOverflow.Ellipsis
                 )
 

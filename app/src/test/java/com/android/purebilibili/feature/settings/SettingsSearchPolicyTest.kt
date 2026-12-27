@@ -107,47 +107,10 @@ class SettingsSearchPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun queryByGlassKeyword_hitsAppearanceEntry() {
-        val results = resolveSettingsSearchResults("玻璃")
-
-        assertTrue(results.any { it.target == SettingsSearchTarget.APPEARANCE })
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun queryByGlassKeyword_hitsAnimationOrAppearanceEntry() {
         val results = resolveSettingsSearchResults("玻璃")
 
         assertTrue(results.any { it.target == SettingsSearchTarget.ANIMATION || it.target == SettingsSearchTarget.APPEARANCE })
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -206,31 +169,7 @@ class SettingsSearchPolicyTest {
         assertTrue(
             results.any {
                 it.target == SettingsSearchTarget.APPEARANCE &&
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    it.focusId == SettingsSearchFocusIds.APPEARANCE_THEME
-=======
                     it.focusId == "appearance_theme_color"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    it.focusId == "appearance_theme_color"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    it.focusId == "appearance_theme_color"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    it.focusId == "appearance_theme_color"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    it.focusId == "appearance_theme_color"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    it.focusId == "appearance_theme_color"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         )
     }
@@ -249,31 +188,7 @@ class SettingsSearchPolicyTest {
 
         assertEquals("屏幕刷新率", result?.title)
         assertEquals(SettingsSearchTarget.APPEARANCE, result?.target)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(SettingsSearchFocusIds.APPEARANCE_THEME, result?.focusId)
-=======
         assertEquals("appearance_screen", result?.focusId)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals("appearance_screen", result?.focusId)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals("appearance_screen", result?.focusId)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals("appearance_screen", result?.focusId)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals("appearance_screen", result?.focusId)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals("appearance_screen", result?.focusId)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

@@ -4,14 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeOut
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.foundation.Image
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.foundation.Image
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,57 +17,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import androidx.media3.ui.AspectRatioFrameLayout
-import coil3.request.ImageRequest
-import coil3.request.crossfade
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import androidx.media3.ui.AspectRatioFrameLayout
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.android.purebilibili.R
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.components.LocalPageImageLoadingAllowed
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -82,31 +33,7 @@ import com.android.purebilibili.core.ui.components.rememberContentImageDimFilter
 import com.android.purebilibili.core.ui.motion.continuityTween
 import com.android.purebilibili.core.util.FormatUtils
 import com.android.purebilibili.feature.video.ui.components.VideoAspectRatio
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.feature.video.ui.overlay.BiliTvAnimatedBufferingIndicator
-=======
 import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.feature.video.ui.overlay.PlayerLoadingIndicator
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.ui.section.resolveVideoPlayerRevealMotionSpec
 import kotlin.math.roundToInt
 
@@ -136,33 +63,9 @@ internal fun PortraitVideoCoverLayer(
     videoWidth: Int,
     videoHeight: Int,
     showBuffering: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    networkSpeedBytesPerSecond: Long? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    networkSpeedBytesPerSecond: Long? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    networkSpeedBytesPerSecond: Long? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    networkSpeedBytesPerSecond: Long? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    networkSpeedBytesPerSecond: Long? = null,
-    handoffFrame: ImageBitmap? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
     networkSpeedBytesPerSecond: Long? = null,
     player: androidx.media3.common.Player? = null,
     handoffFrame: ImageBitmap? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(
@@ -207,39 +110,6 @@ internal fun PortraitVideoCoverLayer(
                                 .build()
                         }
                     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    PageAwareAsyncImage(
-                        colorFilter = rememberContentImageDimFilter(),
-                        model = imageModel,
-                        contentDescription = null,
-                        modifier = Modifier.requiredSize(
-                            with(density) { imageSize.width.toDp() },
-                            with(density) { imageSize.height.toDp() },
-                        ),
-                        // Thumbnail dimensions are independent of the actual video format.
-                        contentScale = ContentScale.Crop,
-                    )
-                }
-            }
-            if (showBuffering) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                BiliTvAnimatedBufferingIndicator(
-                    modifier = Modifier.align(Alignment.Center),
-                    tint = AppContentColors.accent(),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     if (handoffFrame != null) {
                         Image(
                             bitmap = handoffFrame,
@@ -266,34 +136,13 @@ internal fun PortraitVideoCoverLayer(
                 }
             }
             if (showBuffering) {
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
                 val resolvedNetworkSpeed = networkSpeedBytesPerSecond
                     ?: com.android.purebilibili.feature.video.ui.overlay.rememberPlaybackNetworkSpeed(player)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 PlayerLoadingIndicator(
                     label = stringResource(R.string.w9v_loading_dots),
                     modifier = Modifier.align(Alignment.Center),
                     tint = AppContentColors.accent(),
-<<<<<<< HEAD
-                    networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
                     networkSpeedBytesPerSecond = resolvedNetworkSpeed,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             }
         }

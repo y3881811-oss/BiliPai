@@ -38,60 +38,12 @@ class ViewPointSegmentFillUiTest {
         )
         rule.setContent {
             MaterialTheme(colorScheme = lightColorScheme(primary = Color.Red)) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                Box(Modifier.background(Color.Black)) {
-                    // Position changes only through the provider, including a simulated seek preview.
-                    if (glass) {
-                        com.android.purebilibili.feature.video.ui.overlay.glass.ViewPointSegmentBar(
-                            viewPoints = chapters, durationMs = 20_000, currentPositionMs = 0,
-                            onSeek = {}, positionProvider = { position.longValue },
-                            modifier = Modifier.width(240.dp).testTag("chapters"),
-                        )
-                    } else {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 androidx.compose.runtime.CompositionLocalProvider(
                     com.android.purebilibili.core.ui.LocalAppThemeConfig provides
                         com.android.purebilibili.core.ui.AppThemeConfig(liquidGlassEnabled = glass),
                 ) {
                     Box(Modifier.background(Color.Black)) {
                         // Position changes only through the provider, including a simulated seek preview.
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         com.android.purebilibili.feature.video.ui.overlay.ViewPointSegmentBar(
                             viewPoints = chapters, durationMs = 20_000, currentPositionMs = 0,
                             onSeek = {}, positionProvider = { position.longValue },

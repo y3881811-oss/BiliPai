@@ -1,29 +1,6 @@
 package com.android.purebilibili.feature.video.ui.section
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.unit.IntSize
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.ui.unit.IntSize
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.unit.IntSize
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.unit.IntSize
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.unit.IntSize
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.unit.IntSize
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.lifecycle.Lifecycle
 import androidx.media3.common.Player
 import androidx.media3.common.PlaybackParameters
@@ -40,23 +17,6 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class VideoPlayerSectionPolicyTest {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun predictiveBackCancelKeepsTheRenderedSurfaceUntilItsGenerationChanges() {
         val output = RenderedVideoOutput()
@@ -135,22 +95,6 @@ class VideoPlayerSectionPolicyTest {
         assertFalse(matchesPortraitExitMedia("BV1", 12L, null))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun inlineAmbientCapture_stopsWhenPortraitFullscreenOwnsPlayback() {
@@ -249,42 +193,6 @@ class VideoPlayerSectionPolicyTest {
 
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun autoFullscreen_snapshotDoesNotReenterAfterFullscreenPlayerIsRecreated() {
-        assertFalse(
-            shouldToggleAutoFullscreenForCurrentPlaybackSnapshot(
-                autoEnterFullscreenEnabled = true,
-                autoExitFullscreenEnabled = false,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_READY,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = false,
-                isFullscreen = false,
-            )
-        )
-    }
-
-    @Test
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun coverCorner_sharedReturnKeepsFrozenSourceCardCorner() {
         assertEquals(
             18,
@@ -566,23 +474,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun incrementalLevelGestureValue_tracksContinuouslyAndReversesImmediatelyAtBounds() {
         val pushedPastMax = resolveIncrementalLevelGestureValue(
             currentFraction = 0.90f,
@@ -639,22 +530,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pinchExitFullscreen_onlyTriggersForInwardPinchWithoutConflictingGestures() {
         assertTrue(
             shouldTriggerPinchExitFullscreen(
@@ -704,45 +579,11 @@ class VideoPlayerSectionPolicyTest {
                 playbackState = Player.STATE_BUFFERING
             )
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertTrue(
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
     fun keepScreenAwake_releasesWhileReadyPlaybackIsSuppressed() {
         assertFalse(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             shouldKeepVideoPlaybackAwake(
                 playWhenReady = true,
                 isPlaying = false,
@@ -1106,26 +947,6 @@ class VideoPlayerSectionPolicyTest {
 
     @Test
     fun foregroundSurfaceRecovery_kicksPlaybackOnlyWhenRenderChainLooksStuck() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(
             shouldKickPlaybackAfterSurfaceRecovery(
                 playWhenReady = true,
@@ -1134,25 +955,6 @@ class VideoPlayerSectionPolicyTest {
                 suppressionReason = Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS,
             )
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(
             shouldKickPlaybackAfterSurfaceRecovery(
                 playWhenReady = true,
@@ -1494,11 +1296,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun longPressStart_keepsLockedCustomSpeed_whenLockAlreadyActive() {
         val decision = resolveLongPressSpeedStartDecision(
             currentPlaybackParameters = PlaybackParameters(3.0f, 1.0f),
@@ -1514,10 +1311,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun longPressCompatHint_showsOnlyWhenRuntimeSpeedIsReducedFirstTime() {
         assertTrue(
             shouldShowHiResLongPressCompatHint(
@@ -1561,103 +1354,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun playbackReadyAutoFullscreen_enabledForPhonesInOrientationDrivenMode() {
-        assertTrue(
-            shouldAllowPlaybackStateAutoFullscreen(
-                hasValidWindow = true
-            )
-        )
-    }
-
-    @Test
-    fun playbackReadyAutoFullscreen_allowsTabletsBecauseSettingIsExplicit() {
-        assertTrue(
-            shouldAllowPlaybackStateAutoFullscreen(
-                hasValidWindow = true
-            )
-        )
-    }
-
-    @Test
-    fun playbackStateAutoFullscreen_triggersWhenAttachedAfterPlaybackAlreadyStarted() {
-        // 快照路径刻意恒 false：退出全屏后的重组会把「重新组合」误认成「开始播放」，
-        // 自动全屏只能由 Player 的实际状态事件补发（见 shouldToggleAutoFullscreenForPlaybackEvent）。
-        assertFalse(
-            shouldToggleAutoFullscreenForCurrentPlaybackSnapshot(
-                autoEnterFullscreenEnabled = true,
-                autoExitFullscreenEnabled = true,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_READY,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = false,
-                isFullscreen = false
-            )
-        )
-
-        // 事件路径在挂载后采样时补发自动全屏（播放已开始、无 playWhenReady 跳变）
-        assertTrue(
-            shouldToggleAutoFullscreenForPlaybackEvent(
-                autoEnterFullscreenEnabled = true,
-                autoExitFullscreenEnabled = true,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_READY,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = false,
-                isFullscreen = false,
-                previousPlayWhenReady = true,
-            )
-        )
-    }
-
-    @Test
-    fun playbackSnapshot_doesNotAutoExitFullscreenFromStaleEndedStateDuringContinuousPlayback() {
-        assertFalse(
-            shouldToggleAutoFullscreenForCurrentPlaybackSnapshot(
-                autoEnterFullscreenEnabled = false,
-                autoExitFullscreenEnabled = true,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_ENDED,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = true,
-                isFullscreen = true,
-                willContinueToNextItem = false,
-            )
-        )
-    }
-
-    @Test
-    fun playbackStateAutoFullscreen_triggersWhenReadyStartsPlayingInline() {
-        assertTrue(
-            shouldToggleAutoFullscreenForPlaybackEvent(
-                autoEnterFullscreenEnabled = true,
-                autoExitFullscreenEnabled = true,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_READY,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = false,
-                isFullscreen = false
-            )
-        )
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun autoFullscreenRequiresANewPlaybackEventAndOnlyEntersOnce() {
         fun enter(changed: Boolean = true, state: Int = Player.STATE_READY, play: Boolean = true,
                   enabled: Boolean = true, fullscreen: Boolean = false, entered: Boolean = false) =
@@ -1669,25 +1365,6 @@ class VideoPlayerSectionPolicyTest {
         assertFalse(enter(enabled = false))
         assertFalse(enter(fullscreen = true))
         assertFalse(enter(entered = true))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -1719,90 +1396,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun willContinueAfterCurrentItem_detectsMultiPartAndSeason() {
-        assertTrue(
-            resolveWillContinuePlaybackAfterCurrentItem(
-                pageCount = 3,
-                currentPageIndex = 0,
-                hasUgcSeasonNext = false,
-                hasPlaylistNext = false,
-                completionAdvancesToNext = true,
-            )
-        )
-        assertFalse(
-            resolveWillContinuePlaybackAfterCurrentItem(
-                pageCount = 3,
-                currentPageIndex = 2,
-                hasUgcSeasonNext = false,
-                hasPlaylistNext = false,
-                completionAdvancesToNext = true,
-            )
-        )
-        assertTrue(
-            resolveWillContinuePlaybackAfterCurrentItem(
-                pageCount = 1,
-                currentPageIndex = 0,
-                hasUgcSeasonNext = true,
-                hasPlaylistNext = false,
-                completionAdvancesToNext = true,
-            )
-        )
-    }
-
-    @Test
-    fun playbackStateAutoFullscreen_triggersWhenPlayWhenReadyTurnsTrueAfterReady() {
-        assertTrue(
-            shouldToggleAutoFullscreenForPlaybackEvent(
-                autoEnterFullscreenEnabled = true,
-                autoExitFullscreenEnabled = true,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_READY,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = false,
-                isFullscreen = false,
-                previousPlayWhenReady = false
-            )
-        )
-    }
-
-    @Test
-    fun playbackStateAutoFullscreen_ignoresRepeatedPlayWhenReadyTrueEventsAfterEntering() {
-        assertFalse(
-            shouldToggleAutoFullscreenForPlaybackEvent(
-                autoEnterFullscreenEnabled = true,
-                autoExitFullscreenEnabled = true,
-                allowPlaybackStateAutoFullscreen = true,
-                playbackState = Player.STATE_READY,
-                playWhenReady = true,
-                hasAutoEnteredFullscreen = true,
-                isFullscreen = false,
-                previousPlayWhenReady = false
-            )
-        )
-    }
-
-    @Test
-=======
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun autoplayChromeAutoHide_triggersOnceAfterFirstFrameWhilePlaying() {
         assertTrue(
             shouldAutoHidePlayerChromeOnPlaybackStart(
@@ -2162,14 +1755,7 @@ class VideoPlayerSectionPolicyTest {
             shouldUnlockLockedLongPressSpeedFromRightDownDrag(
                 longPressSpeedLocked = true,
                 isLongPressing = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 lockedAtGestureStart = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                lockedAtGestureStart = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 startX = 720f,
                 startY = 300f,
                 currentY = 380f,
@@ -2182,11 +1768,6 @@ class VideoPlayerSectionPolicyTest {
             shouldUnlockLockedLongPressSpeedFromRightDownDrag(
                 longPressSpeedLocked = true,
                 isLongPressing = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 lockedAtGestureStart = false,
                 startX = 720f,
                 startY = 300f,
@@ -2201,10 +1782,6 @@ class VideoPlayerSectionPolicyTest {
                 longPressSpeedLocked = true,
                 isLongPressing = true,
                 lockedAtGestureStart = true,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 startX = 420f,
                 startY = 300f,
                 currentY = 380f,
@@ -2217,14 +1794,7 @@ class VideoPlayerSectionPolicyTest {
             shouldUnlockLockedLongPressSpeedFromRightDownDrag(
                 longPressSpeedLocked = true,
                 isLongPressing = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 lockedAtGestureStart = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                lockedAtGestureStart = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 startX = 720f,
                 startY = 300f,
                 currentY = 340f,
@@ -2237,14 +1807,7 @@ class VideoPlayerSectionPolicyTest {
             shouldUnlockLockedLongPressSpeedFromRightDownDrag(
                 longPressSpeedLocked = true,
                 isLongPressing = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 lockedAtGestureStart = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                lockedAtGestureStart = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 startX = 720f,
                 startY = 300f,
                 currentY = 380f,
@@ -2684,23 +2247,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `companion fullscreen and return reject the previous host even when it has a nonzero size`() {
         val pane = IntSize(1024, 658)
         val window = IntSize(1893, 1280)
@@ -2738,64 +2284,16 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun `single portrait fullscreen waits for the new viewport and releases it on exit`() {
-=======
     fun `vertical video uses independent placements on entry and return`() {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    fun `vertical video uses independent placements on entry and return`() {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    fun `vertical video uses independent placements on entry and return`() {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    fun `vertical video uses independent placements on entry and return`() {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fun `vertical video uses independent placements on entry and return`() {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         fun source(fullscreen: Boolean, companion: Boolean? = null) = resolvePlayerViewportSource(
             isFullscreen = fullscreen,
             companionFillsWindow = companion,
             usePlacedLandscapeViewport = false,
             usePlacedPortraitViewport = true,
         )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(PlayerViewportSource.Native, source(false))
-=======
         val inline = PlayerViewportPlacement(source(false))
         assertEquals(PlayerViewportSource.Placed, inline.source)
         assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val inline = PlayerViewportPlacement(source(false))
-        assertEquals(PlayerViewportSource.Placed, inline.source)
-        assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val inline = PlayerViewportPlacement(source(false))
-        assertEquals(PlayerViewportSource.Placed, inline.source)
-        assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val inline = PlayerViewportPlacement(source(false))
-        assertEquals(PlayerViewportSource.Placed, inline.source)
-        assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val inline = PlayerViewportPlacement(source(false))
-        assertEquals(PlayerViewportSource.Placed, inline.source)
-        assertEquals(PlayerViewportSource.AwaitingPane, source(false, true))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(PlayerViewportSource.AwaitingPane, source(true, false))
         val viewport = PlayerViewportPlacement(source(true))
         assertEquals(PlayerViewportSource.Placed, viewport.source)
@@ -2805,36 +2303,9 @@ class VideoPlayerSectionPolicyTest {
         assertEquals(IntSize(922, 2048), viewport.size)
         viewport.onPlaced(IntSize(922, 1840))
         assertEquals(IntSize(922, 1840), viewport.size)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         inline.onPlaced(IntSize(922, 1331))
         viewport.onPlaced(IntSize(922, 2048))
         assertEquals(IntSize(922, 1331), inline.size)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        inline.onPlaced(IntSize(922, 1331))
-        viewport.onPlaced(IntSize(922, 2048))
-        assertEquals(IntSize(922, 1331), inline.size)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        inline.onPlaced(IntSize(922, 1331))
-        viewport.onPlaced(IntSize(922, 2048))
-        assertEquals(IntSize(922, 1331), inline.size)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        inline.onPlaced(IntSize(922, 1331))
-        viewport.onPlaced(IntSize(922, 2048))
-        assertEquals(IntSize(922, 1331), inline.size)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        inline.onPlaced(IntSize(922, 1331))
-        viewport.onPlaced(IntSize(922, 2048))
-        assertEquals(IntSize(922, 1331), inline.size)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -2845,22 +2316,6 @@ class VideoPlayerSectionPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `fullscreen toggle triggers surface rebind only on active transition`() {
         assertTrue(
             shouldRebindInlineSurfaceAfterFullscreenToggle(
@@ -2933,26 +2388,6 @@ class VideoPlayerSectionPolicyTest {
             )
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun resolveVideoPlayerCoverMotionSpec_enablesSmoothFadeForFullscreenSwitchEvenWithoutSurfaceCrossfade() {
@@ -2967,24 +2402,6 @@ class VideoPlayerSectionPolicyTest {
         assertTrue(spec.enterFadeDurationMillis >= 160)
         assertTrue(spec.exitFadeDurationMillis >= 220)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun resolveVerticalGestureMode_switchesToSwipeSwitchEpisodeOnlyInFullscreenWhenCollectionAvailable() {
@@ -3183,11 +2600,4 @@ class VideoPlayerSectionPolicyTest {
         assertTrue(shouldCommitFullscreenSwipeEpisode(-210f, 1000f, 100f))
         assertFalse(shouldCommitFullscreenSwipeEpisode(-150f, 1000f, 100f))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

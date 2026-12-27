@@ -31,14 +31,7 @@ class BiliPaiFeedFilterPluginTest {
         view: Int = 100_000,
         like: Int = 5_000,
         tname: String = "",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         tid: Int = 0,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        tid: Int = 0,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         isFollowed: Boolean = false
     ) = VideoItem(
         bvid = "BV1",
@@ -47,14 +40,7 @@ class BiliPaiFeedFilterPluginTest {
         stat = Stat(view = view, like = like),
         duration = duration,
         tname = tname,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         tid = tid,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        tid = tid,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         isFollowed = isFollowed
     )
 
@@ -164,11 +150,6 @@ class BiliPaiFeedFilterPluginTest {
         assertTrue(show(cfg, video(tname = "音乐区")))
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun `zone keywords fall back to known tid when tname is missing`() {
         val cfg = rules(zoneWords = "游戏")
@@ -190,10 +171,6 @@ class BiliPaiFeedFilterPluginTest {
         assertEquals(listOf("单机游戏"), removed)
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // ==================== 已关注豁免 ====================
 
     @Test

@@ -323,11 +323,6 @@
                 <data android:scheme="http" android:host="plugins.bilipai.app" android:pathPrefix="/plugin/install" />
                 <data android:scheme="http" android:host="plugins.bilipai.app" android:pathPrefix="/plugins/install" />
             </intent-filter>
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
             <!-- 🎨 .bpskin Theme Skin File Open -->
             <intent-filter>
@@ -344,10 +339,6 @@
                 <data android:scheme="content" android:host="*" android:pathPattern=".*\\.bpskin" />
                 <data android:scheme="file" android:host="*" android:pathPattern=".*\\.bpskin" />
             </intent-filter>
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         </activity>
 
         <activity
@@ -1322,35 +1313,7 @@
             android:name=".feature.video.VideoActivity"
             android:exported="true"
             android:resizeableActivity="true"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|uiMode|density|fontScale|layoutDirection"
-=======
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PureBiliBili.Main" />
@@ -1359,35 +1322,7 @@
             android:name=".navigation.NavigationCardActivity"
             android:exported="false"
             android:resizeableActivity="true"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|uiMode|density|fontScale|layoutDirection"
-=======
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden|mcc|mnc|colorMode|uiMode|density|fontScale|layoutDirection"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             android:supportsPictureInPicture="true"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.PureBiliBili.Main" />
@@ -1501,27 +1436,7 @@
 
         <service
             android:name=".core.plugin.web.WebSandboxService"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            android:process=":web"
-=======
             android:process=":plugins"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            android:process=":plugins"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            android:process=":plugins"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            android:process=":plugins"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            android:process=":plugins"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             android:exported="false" />
         <receiver
             android:name=".feature.message.notification.MessageNotificationBootReceiver"
@@ -1564,12 +1479,9 @@
             <meta-data
                 android:name="androidx.profileinstaller.ProfileInstallerInitializer"
                 tools:node="remove" />
-<<<<<<< HEAD
-=======
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"
                 tools:node="remove" />
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         </provider>
         <!-- BEGIN BILIPAI THEME ICON PALETTE -->
         <activity android:name=".MainActivitySplashBiliPaiTheme000"

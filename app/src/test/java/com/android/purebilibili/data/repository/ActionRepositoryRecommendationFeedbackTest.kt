@@ -28,44 +28,9 @@ class ActionRepositoryRecommendationFeedbackTest {
                     "goto" to "av",
                     "id" to "123",
                     "reason_id" to "4",
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    "build" to "1",
-                    "mobi_app" to "android",
-=======
                     "spmid" to "tm.recommend.0.0",
                     "build" to "1",
                     "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                    "spmid" to "tm.recommend.0.0",
-                    "build" to "1",
-                    "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                    "spmid" to "tm.recommend.0.0",
-                    "build" to "1",
-                    "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                    "spmid" to "tm.recommend.0.0",
-                    "build" to "1",
-                    "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                    "spmid" to "tm.recommend.0.0",
-                    "build" to "1",
-                    "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    "spmid" to "tm.recommend.0.0",
-                    "build" to "1",
-                    "mobi_app" to if (platform == TokenManager.ACCESS_TOKEN_PLATFORM_ANDROID_HD) "android_hd" else "android",
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     "appkey" to key,
                     "access_key" to "token",
                     "ts" to "100",
@@ -127,23 +92,6 @@ class ActionRepositoryRecommendationFeedbackTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `feedback request carries card attribution fields`() {
         val request = buildRecommendationFeedbackRequest(
             metadata = RecommendationFeedbackMetadata(
@@ -177,22 +125,6 @@ class ActionRepositoryRecommendationFeedbackTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `local fallback does not build server request`() {
         val request = buildRecommendationFeedbackRequest(
             metadata = RecommendationFeedbackMetadata(

@@ -69,24 +69,8 @@ class BackdropRecordingController(
 
 /**
  * 基于 `miuix-blur` 封装的统一背景源：
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
- * - 底层仍复用 `rememberChromeBackdropSource`（单点隔离 `rememberLayerBackdrop`）；
- * - 上层统一提供引用计数按需录制与就绪状态查询；
- * - 后续升级 `miuix-blur` 至 `0.9.5-rc06+` 的 `onDrawUnderlay` 时仅修改适配器单点。
-=======
  * - 底层仍复用 `rememberChromeBackdropSource`（单点隔离 `rememberLayerBackdrop(onDrawUnderlay = ...)`）；
  * - 上层统一提供引用计数按需录制与就绪状态查询。
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
- * - 底层仍复用 `rememberChromeBackdropSource`（单点隔离 `rememberLayerBackdrop(onDrawUnderlay = ...)`）；
- * - 上层统一提供引用计数按需录制与就绪状态查询。
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
- * - 底层仍复用 `rememberChromeBackdropSource`（单点隔离 `rememberLayerBackdrop(onDrawUnderlay = ...)`）；
- * - 上层统一提供引用计数按需录制与就绪状态查询。
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 @Stable
 class BackdropGraphSource internal constructor(
@@ -114,20 +98,10 @@ fun rememberBackdropGraphSource(
     }
     val foldablePaused = LocalFoldableChromeBackdropPaused.current
     val qualityTierState = LocalGlassQualityTier.current
-<<<<<<< HEAD
-    val realtimeAllowed by remember(qualityTierState) {
-        androidx.compose.runtime.derivedStateOf { qualityTierState.value.allowsRealtimeBackdrop }
-    }
-    controller.updateEnvironment(
-        recordingAllowed = recordingAllowed,
-        foldablePaused = foldablePaused,
-        qualityTier = if (realtimeAllowed) GlassQualityTier.T3_FULL else GlassQualityTier.T0_SAFE,
-=======
     controller.updateEnvironment(
         recordingAllowed = recordingAllowed,
         foldablePaused = foldablePaused,
         qualityTier = qualityTierState.value,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     if (alwaysActive) {
         val permanentToken = remember { Any() }

@@ -159,11 +159,6 @@ class UiSkinCompositionPreviewPolicyTest {
         assertNull(d.assetPath("assets/missing.png"))
         assertNull(d.assetPath(null))
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun resolvePreviewDeviceSpecAdaptsAspectCutoutAndUserLayout() {
@@ -220,8 +215,4 @@ class UiSkinCompositionPreviewPolicyTest {
         assertEquals(PreviewCutoutStyle.NONE, noCutoutDevice.cutoutStyle)
         assertEquals(0.68f, noCutoutDevice.aspectRatio, 0.001f)
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

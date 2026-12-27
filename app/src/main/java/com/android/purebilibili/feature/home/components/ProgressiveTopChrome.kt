@@ -14,36 +14,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
 import com.android.purebilibili.core.ui.wallpaper.sharedGlobalWallpaperBackground
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
-import com.android.purebilibili.core.ui.wallpaper.sharedGlobalWallpaperBackground
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
-import com.android.purebilibili.core.ui.wallpaper.sharedGlobalWallpaperBackground
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
-import com.android.purebilibili.core.ui.wallpaper.sharedGlobalWallpaperBackground
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
-import com.android.purebilibili.core.ui.wallpaper.sharedGlobalWallpaperBackground
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.wallpaper.resolveWallpaperProtectionAlpha
-import com.android.purebilibili.core.ui.wallpaper.sharedGlobalWallpaperBackground
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.blur.BlendColorEntry
 import top.yukonga.miuix.kmp.blur.BlurColors
@@ -82,29 +54,6 @@ internal fun shouldUseBiliPaiProgressiveTopBlur(
 ): Boolean = enabled && hasBackdrop && sdkInt >= Build.VERSION_CODES.TIRAMISU &&
     blurRadiusDp.isFinite() && blurRadiusDp > 0.001f
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-/** Floating controls need a continuous opaque surface when neither header blur is active. */
-internal fun shouldUseOpaqueTopChromeBackground(
-    progressiveBlurActive: Boolean,
-    headerBlurActive: Boolean,
-    liquidGlassActive: Boolean = false,
-): Boolean = !progressiveBlurActive && !headerBlurActive && !liquidGlassActive
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal enum class TopChromeFallback { NONE, THEME, WALLPAPER }
 
 internal fun resolveTopChromeFallback(
@@ -117,22 +66,6 @@ internal fun resolveTopChromeFallback(
     wallpaperVisible -> TopChromeFallback.WALLPAPER
     else -> TopChromeFallback.THEME
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun resolveProgressiveTopBlurBottomExtension(
     enabled: Boolean,
@@ -218,34 +151,7 @@ internal fun Modifier.biliPaiProgressiveTopBlur(
     shape: Shape = BiliPaiProgressiveTopBlurShape,
     blurRadiusDp: Float = BILIPAI_PROGRESSIVE_TOP_BLUR_RADIUS_DP,
     gradient: ProgressiveBlur = BILIPAI_PROGRESSIVE_TOP_BLUR_DEFAULT_GRADIENT,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     progressiveCompositeEnabled: Boolean = true,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    progressiveCompositeEnabled: Boolean = true,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    progressiveCompositeEnabled: Boolean = true,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    progressiveCompositeEnabled: Boolean = true,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    progressiveCompositeEnabled: Boolean = true,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    progressiveCompositeEnabled: Boolean = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    progressiveCompositeEnabled: Boolean = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Modifier {
     val blurColors = remember(surfaceColor) {
         if (surfaceColor.alpha > 0.001f) {
@@ -261,34 +167,7 @@ internal fun Modifier.biliPaiProgressiveTopBlur(
         blurRadiusDp = blurRadiusDp,
         gradient = gradient,
         colors = blurColors,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        progressiveCompositeEnabled = progressiveCompositeEnabled,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
@@ -303,23 +182,6 @@ internal fun currentTopChromeWallpaperPalette(surfaceColor: Color): com.android.
     return com.android.purebilibili.feature.home.components.cards.LocalWallpaperPalette.current
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal const val NON_GLASS_PROGRESSIVE_TOP_SCRIM_ALPHA = 0.78f
 
 /** 关闭液态玻璃且启用顶部渐进模糊时，在顶部叠加柔和背景遮罩，保证状态栏与顶栏文字清晰可读。 */
@@ -329,22 +191,6 @@ internal fun shouldApplyNonGlassProgressiveTopScrim(
     headerBlurActive: Boolean,
 ): Boolean = !liquidGlassActive && progressiveBlurActive && !headerBlurActive
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Draws the shared gradient beyond the chrome without enlarging its layout or touch region.
  *
@@ -364,30 +210,7 @@ internal fun BiliPaiImmersiveTopBar(
     fadeEnabled: Boolean? = null,
     extendBelowBounds: Boolean = false,
     opaqueBackgroundFallback: Boolean = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     wallpaperBackgroundFallback: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    wallpaperBackgroundFallback: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    wallpaperBackgroundFallback: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    wallpaperBackgroundFallback: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    wallpaperBackgroundFallback: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    wallpaperBackgroundFallback: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     progressiveCompositeEnabled: Boolean = true,
     iconSurfaceColor: Color = Color.Transparent,
     content: @androidx.compose.runtime.Composable () -> Unit,
@@ -396,27 +219,6 @@ internal fun BiliPaiImmersiveTopBar(
     val active = shouldUseBiliPaiProgressiveTopBlur(enabled, backdrop != null) &&
         !isLowBlurBudgetForced()
     val solidFadeActive = (fadeEnabled ?: themeConfig.progressiveTopFadeEnabled) && !headerBlurActive
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val wallpaperPalette = currentTopChromeWallpaperPalette(surfaceColor)
-    val readability = wallpaperPalette?.readability
-    // 渐隐取色属于顶部特效，玻璃和原生路径共用；特效关闭后的背景不参与。
-    val fadeColor = resolveTopChromeFadeColor(
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val effectiveLiquidGlass = liquidGlassActive || themeConfig.liquidGlassEnabled
     val nonGlassProgressiveScrim = shouldApplyNonGlassProgressiveTopScrim(
         liquidGlassActive = effectiveLiquidGlass,
@@ -427,49 +229,12 @@ internal fun BiliPaiImmersiveTopBar(
     val readability = wallpaperPalette?.readability
     // 渐隐取色属于顶部特效，玻璃和原生路径共用；特效关闭后的背景不参与。
     val baseFadeColor = resolveTopChromeFadeColor(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         surfaceColor = surfaceColor,
         foregroundColor = MaterialTheme.colorScheme.onSurface,
         blurred = active,
         backgroundColor = wallpaperPalette?.topColor,
         readabilityBand = readability?.top,
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // Local protection is part of the enabled progressive material. With both effects off,
-    // preserve the user's plain chrome choice; Haze continues to own its existing scrim.
-    val drawProtectionFade = solidFadeActive || (active && !headerBlurActive && readability != null)
-    val protectedFraction = if (readability != null) 0.65f else 0f
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val fadeColor = if (nonGlassProgressiveScrim && surfaceColor.alpha > 0f) {
         baseFadeColor.copy(
             alpha = maxOf(baseFadeColor.alpha, NON_GLASS_PROGRESSIVE_TOP_SCRIM_ALPHA * surfaceColor.alpha),
@@ -487,22 +252,6 @@ internal fun BiliPaiImmersiveTopBar(
         nonGlassProgressiveScrim -> 0.28f
         else -> 0f
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val fadeBrush = if (drawProtectionFade) {
         remember(fadeColor, protectedFraction) {
             androidx.compose.ui.graphics.Brush.verticalGradient(
@@ -512,35 +261,6 @@ internal fun BiliPaiImmersiveTopBar(
             )
         }
     } else null
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val opaqueBackground = opaqueBackgroundFallback && shouldUseOpaqueTopChromeBackground(
-        progressiveBlurActive = (active || solidFadeActive),
-        headerBlurActive = headerBlurActive,
-        liquidGlassActive = liquidGlassActive,
-    )
-    androidx.compose.foundation.layout.Box(
-        modifier = Modifier
-            .background(
-                if (opaqueBackground) MaterialTheme.colorScheme.background.copy(alpha = 1f)
-                else Color.Transparent
-            )
-            .then(modifier),
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val fallback = if (opaqueBackgroundFallback) resolveTopChromeFallback(
         progressiveBlurActive = active || solidFadeActive,
         headerBlurActive = headerBlurActive,
@@ -562,22 +282,6 @@ internal fun BiliPaiImmersiveTopBar(
     } else Modifier
     androidx.compose.foundation.layout.Box(
         modifier = backing.background(fallbackColor).then(modifier),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         // 两种特效共用相同绘制边界：先绘制模糊，再叠加渐隐，不增加第二个测量层。
         // 不改变玻璃开关关闭时的原生布局，也不改变任一特效的独立开关。
@@ -608,39 +312,8 @@ internal fun BiliPaiImmersiveTopBar(
                     .then(if (fadeBrush != null) Modifier.background(fadeBrush) else Modifier),
             )
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val iconBackground = if (opaqueBackground) {
-            iconSurfaceColor.compositeOver(MaterialTheme.colorScheme.background)
-        } else iconSurfaceColor
-=======
         val iconBackground = if (fallback == TopChromeFallback.NONE) iconSurfaceColor
             else iconSurfaceColor.compositeOver(fallbackColor)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        val iconBackground = if (fallback == TopChromeFallback.NONE) iconSurfaceColor
-            else iconSurfaceColor.compositeOver(fallbackColor)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        val iconBackground = if (fallback == TopChromeFallback.NONE) iconSurfaceColor
-            else iconSurfaceColor.compositeOver(fallbackColor)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        val iconBackground = if (fallback == TopChromeFallback.NONE) iconSurfaceColor
-            else iconSurfaceColor.compositeOver(fallbackColor)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        val iconBackground = if (fallback == TopChromeFallback.NONE) iconSurfaceColor
-            else iconSurfaceColor.compositeOver(fallbackColor)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        val iconBackground = if (fallback == TopChromeFallback.NONE) iconSurfaceColor
-            else iconSurfaceColor.compositeOver(fallbackColor)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         androidx.compose.runtime.CompositionLocalProvider(
             com.android.purebilibili.core.ui.components.LocalAppTopBarSurfaceColor provides iconBackground,
             com.android.purebilibili.core.ui.LocalImmersiveTopChromeActive provides

@@ -1,13 +1,6 @@
 package com.android.purebilibili.core.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -90,15 +83,7 @@ fun AppCompactInputField(
     }
     val isGlass = com.android.purebilibili.core.ui.rememberAppThemeRenderer() ==
         com.android.purebilibili.core.ui.AppThemeRenderer.LIQUID_GLASS
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val effectiveShape = if (isGlass) CircleShape else shape
-=======
     val effectiveShape = if (isGlass) GlassCapsuleShape else shape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val effectiveShape = if (isGlass) GlassCapsuleShape else shape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val effectiveContainerColor = if (isGlass && containerColor == AppSurfaceTokens.searchContainer()) {
         com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.neutralPillFill()
     } else containerColor
@@ -172,30 +157,14 @@ fun AppCompactSearchInputField(
                 Modifier.border(
                     com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.SpecularBorderWidth,
                     com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.cardRimColor(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    CircleShape,
-=======
                     GlassCapsuleShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    GlassCapsuleShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             } else Modifier
             BasicTextField(
                 state = state,
                 modifier = modifier
                     .heightIn(min = height)
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    .clip(CircleShape)
-=======
                     .clip(if (isGlass) GlassCapsuleShape else CircleShape)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    .clip(if (isGlass) GlassCapsuleShape else CircleShape)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .background(bgColor)
                     .then(glassBorder),
                 lineLimits = TextFieldLineLimits.SingleLine,
@@ -306,15 +275,7 @@ fun AppCompactInputField(
     }
     val isGlass = com.android.purebilibili.core.ui.rememberAppThemeRenderer() ==
         com.android.purebilibili.core.ui.AppThemeRenderer.LIQUID_GLASS
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val effectiveShape = if (isGlass) CircleShape else shape
-=======
     val effectiveShape = if (isGlass) GlassCapsuleShape else shape
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val effectiveShape = if (isGlass) GlassCapsuleShape else shape
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val effectiveContainerColor = if (isGlass && containerColor == AppSurfaceTokens.searchContainer()) {
         com.android.purebilibili.core.ui.renderer.glass.AppGlassTokens.neutralPillFill()
     } else containerColor

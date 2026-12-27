@@ -39,31 +39,7 @@ internal fun MainBottomPagerHost(
             } else {
                 AnimatedContentTransitionScope.SlideDirection.End
             }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            val transform = if (state.reduceMotion) {
-=======
             val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-            val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-            val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 EnterTransition.None togetherWith ExitTransition.None
             } else {
                 slideIntoContainer(direction, iosMorphTween(AppTabIndicatorMotion.DurationMillis)) togetherWith

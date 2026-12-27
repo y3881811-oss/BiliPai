@@ -1,37 +1,6 @@
 package com.android.purebilibili.core.plugin.bpx
 
 import android.content.Context
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import com.android.purebilibili.core.network.GithubMirrorInterceptor
-import com.android.purebilibili.core.network.NetworkModule
-import com.android.purebilibili.core.network.buildAppDns
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
-import okhttp3.CookieJar
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import java.util.concurrent.TimeUnit
-import com.android.purebilibili.R
-import com.android.purebilibili.core.util.localizedString
-
-private const val PREFS_BPX_REGISTRIES = "bpx_registries"
-private const val KEY_REGISTRY_URLS = "subscribed_urls"
-const val OFFICIAL_STARTER_REGISTRY_URL =
-    "https://raw.githubusercontent.com/jay3-yy/BiliPai/main/plugins/bpx-cookbook/registry.json"
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.util.AtomicFile
 import com.android.purebilibili.R
 import com.android.purebilibili.core.coroutines.AppScope
@@ -78,47 +47,11 @@ const val OFFICIAL_STARTER_REGISTRY_URL =
  */
 internal const val OFFICIAL_STARTER_REGISTRY_KEY_FINGERPRINT =
     "4dd089a0933c207302c3c5973bac9c1a9739f2b7dd2d2dc72e238cb6c39f1a26"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 data class LoadedBpxRegistry(
     val sourceUrl: String,
     val manifest: BpxRegistryManifest?,
     val error: String? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-)
-
-object BpxRegistryManager {
-    private val json = Json { ignoreUnknownKeys = true }
-    private val httpClient by lazy {
-        OkHttpClient.Builder()
-            .cookieJar(CookieJar.NO_COOKIES)
-            .dns(buildAppDns())
-            .addInterceptor(GithubMirrorInterceptor())
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val revokedInstalledIds: List<String> = emptyList(),
 ) {
     val isOfficial: Boolean
@@ -335,19 +268,6 @@ object BpxRegistryManager {
     private val httpClient by lazy {
         BpxNetworkGuard.restrict(OkHttpClient.Builder().addInterceptor(GithubMirrorInterceptor()))
             .cookieJar(CookieJar.NO_COOKIES)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .protocols(NetworkModule.resolveSharedNetworkProtocols())
             .connectTimeout(12, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
@@ -355,20 +275,6 @@ object BpxRegistryManager {
             .also { NetworkModule.registerIdleConnectionPool(it.connectionPool) }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun downloadSource(request: Request, errorMessage: (Int) -> String): String =
         httpClient.newCall(request).execute().use { response ->
             require(response.isSuccessful) { errorMessage(response.code) }
@@ -401,19 +307,6 @@ object BpxRegistryManager {
         }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun getSubscribedUrls(context: Context): List<String> {
         val prefs = context.applicationContext.getSharedPreferences(PREFS_BPX_REGISTRIES, Context.MODE_PRIVATE)
         val stored = prefs.getStringSet(KEY_REGISTRY_URLS, null)
@@ -421,94 +314,6 @@ object BpxRegistryManager {
         return (listOf(OFFICIAL_STARTER_REGISTRY_URL) + stored).distinct()
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun addSubscribedUrl(context: Context, rawUrl: String): Result<List<String>> = runCatching {
-        val url = rawUrl.trim()
-        require(url.startsWith("https://") || url.startsWith("http://")) { "请输入有效的 http/https 订阅源链接" }
-        val prefs = context.applicationContext.getSharedPreferences(PREFS_BPX_REGISTRIES, Context.MODE_PRIVATE)
-        val next = (getSubscribedUrls(context) + url).toSet()
-        prefs.edit().putStringSet(KEY_REGISTRY_URLS, next).apply()
-        next.toList()
-    }
-
-    fun removeSubscribedUrl(context: Context, url: String): List<String> {
-        val prefs = context.applicationContext.getSharedPreferences(PREFS_BPX_REGISTRIES, Context.MODE_PRIVATE)
-        val next = (getSubscribedUrls(context) - url).filter { it != OFFICIAL_STARTER_REGISTRY_URL }.toSet()
-        prefs.edit().putStringSet(KEY_REGISTRY_URLS, next).apply()
-        return getSubscribedUrls(context)
-    }
-
-    suspend fun fetchAllSubscribedRegistries(context: Context): List<LoadedBpxRegistry> =
-        withContext(Dispatchers.IO) {
-            getSubscribedUrls(context).map { url ->
-                runCatching {
-                    val req = Request.Builder()
-                        .url(url)
-                        .header("User-Agent", "BiliPai-BPX-Registry/1.0")
-                        .get()
-                        .build()
-                    httpClient.newCall(req).execute().use { resp ->
-                        if (!resp.isSuccessful) throw IllegalStateException("HTTP ${resp.code}")
-                        val manifest = json.decodeFromString(BpxRegistryManifest.serializer(), resp.body.string())
-                        LoadedBpxRegistry(sourceUrl = url, manifest = manifest)
-                    }
-                }.getOrElse { err ->
-                    LoadedBpxRegistry(sourceUrl = url, manifest = null, error = err.message ?: localizedString(R.string.w11_load_failed, "加载失败"))
-                }
-            }
-        }
-
-    suspend fun downloadExtensionPreview(entry: BpxRegistryExtensionEntry): Result<BpxPreviewPackage> =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                val req = Request.Builder()
-                    .url(entry.downloadUrl.trim())
-                    .header("User-Agent", "BiliPai-BPX-Registry/1.0")
-                    .get()
-                    .build()
-                val rawSource = httpClient.newCall(req).execute().use { resp ->
-                    if (!resp.isSuccessful) throw IllegalStateException(localizedString(R.string.w17_dl_http_err_fmt, "下载失败: HTTP ${resp.code}", resp.code))
-                    resp.body.string()
-                }
-                val parsed = BpxOfflineCodec.parseBpxSource(rawSource).getOrThrow()
-                if (entry.sha256.isNotBlank() && !entry.sha256.equals(parsed.sha256, ignoreCase = true)) {
-                    throw SecurityException(localizedString(R.string.w17_bpx_sha_mismatch, "扩展包 SHA-256 校验不一致，已拦截安装"))
-                }
-                parsed
-            }
-        }
-
-    fun hasNewerVersion(remoteVersion: String, installedVersion: String?): Boolean {
-        if (installedVersion.isNullOrBlank()) return false
-        val r = parseSemVerTriplet(remoteVersion) ?: return remoteVersion != installedVersion
-        val i = parseSemVerTriplet(installedVersion) ?: return remoteVersion != installedVersion
-        if (r.first != i.first) return r.first > i.first
-        if (r.second != i.second) return r.second > i.second
-        return r.third > i.third
-    }
-
-    private fun parseSemVerTriplet(v: String): Triple<Int, Int, Int>? {
-        val core = v.trim().removePrefix("v").substringBefore('-')
-        val parts = core.split('.')
-        if (parts.size < 3) return null
-        val major = parts[0].toIntOrNull() ?: return null
-        val minor = parts[1].toIntOrNull() ?: return null
-        val patch = parts[2].toIntOrNull() ?: return null
-        return Triple(major, minor, patch)
-    }
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun validateHttpsPublicUrl(rawUrl: String, label: String): String {
         val url = rawUrl.trim()
         val parsed = url.toHttpUrlOrNull()
@@ -831,17 +636,4 @@ object BpxRegistryManager {
 
     fun hasNewerVersion(remoteVersion: String, installedVersion: String?): Boolean =
         BpxCompatibility.isNewer(remoteVersion, installedVersion)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

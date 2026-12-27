@@ -9,30 +9,7 @@ import com.android.purebilibili.core.ui.components.appVerticalScroll as vertical
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MyLocation
 import androidx.compose.material3.Icon
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.components.AppIcon
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import com.android.purebilibili.core.ui.components.AppIcon
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import com.android.purebilibili.core.ui.components.AppIcon
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import com.android.purebilibili.core.ui.components.AppIcon
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import com.android.purebilibili.core.ui.components.AppIcon
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.components.AppIcon
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.MaterialTheme
 import com.android.purebilibili.core.ui.components.AppText as Text
 import com.android.purebilibili.core.ui.components.AppText
@@ -196,31 +173,7 @@ fun PlayerSponsorSegmentsPanel(
                             if (marker.actionType == SponsorActionType.POI || marker.actionType == SponsorActionType.MUTE ||
                                 behavior == SponsorBlockSegmentBehavior.MARKER_ONLY
                             ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                Icon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
-=======
                                 AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                                AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                                AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                                AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                                AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                                AppIcon(Icons.Outlined.MyLocation, null, Modifier.size(18.dp), tint)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             } else SponsorStepOverIcon(tint)
                         }
                     } else Spacer(Modifier.width(10.dp))

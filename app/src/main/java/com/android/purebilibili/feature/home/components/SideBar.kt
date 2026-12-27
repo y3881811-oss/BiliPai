@@ -49,41 +49,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -145,34 +112,7 @@ fun FrostedSideBar(
     onSidebarExpandedChange: (Boolean) -> Unit = {},
     onToggleSidebar: (() -> Unit)? = null,
     onAccountSwitchClick: (() -> Unit)? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     isRightSidebar: Boolean = false,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    isRightSidebar: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isRightSidebar: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isRightSidebar: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isRightSidebar: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isRightSidebar: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isRightSidebar: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val foldPosture = LocalAppWindowAdaptiveInfo.current.posture
     if (foldPosture == AppFoldPosture.Tabletop) {
@@ -196,34 +136,7 @@ fun FrostedSideBar(
                 onSidebarExpandedChange = onSidebarExpandedChange,
                 onToggleSidebar = onToggleSidebar,
                 onAccountSwitchClick = onAccountSwitchClick,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 isRightSidebar = isRightSidebar,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         } else if (
             com.android.purebilibili.core.theme.LocalAppUiStyle.current == com.android.purebilibili.core.theme.AppUiStyle.MATERIAL3 &&
@@ -260,34 +173,7 @@ fun FrostedSideBar(
                 onSidebarExpandedChange = onSidebarExpandedChange,
                 onToggleSidebar = onToggleSidebar,
                 onAccountSwitchClick = onAccountSwitchClick,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
                 isRightSidebar = isRightSidebar,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                isRightSidebar = isRightSidebar,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
     }
@@ -309,34 +195,7 @@ private fun MiuixSideBar(
     onSidebarExpandedChange: (Boolean) -> Unit,
     onToggleSidebar: (() -> Unit)?,
     onAccountSwitchClick: (() -> Unit)?,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     isRightSidebar: Boolean,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    isRightSidebar: Boolean,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isRightSidebar: Boolean,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isRightSidebar: Boolean,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isRightSidebar: Boolean,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isRightSidebar: Boolean,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isRightSidebar: Boolean,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val haptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     val expandable = shouldUseExpandableMiuixSideBar(
@@ -367,42 +226,6 @@ private fun MiuixSideBar(
     var lastHomeClickMs by remember { mutableLongStateOf(0L) }
     var lastDynamicClickMs by remember { mutableLongStateOf(0L) }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    AppPlatformNavigationRail(
-        expanded = expandable,
-        initiallyExpanded = sidebarExpanded,
-        onExpandedChange = onSidebarExpandedChange,
-        modifier = modifier
-            .fillMaxHeight()
-            .then(
-                if (hazeState != null) {
-                    Modifier.unifiedBlur(hazeState, shape = androidx.compose.ui.graphics.RectangleShape)
-                } else {
-                    Modifier
-                }
-            ),
-        color = railColor,
-        showDivider = true,
-    ) {
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // MiuixNavigationRail 的 showDivider 固定画在右边缘；侧栏靠右时关闭原生分割线，
     // 改为在贴近内容区的左边缘绘制分割线，避免在屏幕最右边缘出现多出的竖线。
     Row(modifier = Modifier.fillMaxHeight()) {
@@ -427,25 +250,6 @@ private fun MiuixSideBar(
             color = railColor,
             showDivider = !isRightSidebar,
         ) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         visibleItems.forEachIndexed { itemIndex, item ->
             val isSelected = item == currentItem
             val itemLabel = resolveBottomNavItemLabel(item, itemLabels)
@@ -536,34 +340,7 @@ private fun MiuixSideBar(
                 label = stringResource(R.string.home_switch_to_bottom_bar),
             )
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         }
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-        }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -651,34 +428,7 @@ private fun FrostedSideBarContent(
     onSidebarExpandedChange: (Boolean) -> Unit,
     onToggleSidebar: (() -> Unit)?,
     onAccountSwitchClick: (() -> Unit)?,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     isRightSidebar: Boolean,
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    isRightSidebar: Boolean,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isRightSidebar: Boolean,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isRightSidebar: Boolean,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isRightSidebar: Boolean,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isRightSidebar: Boolean,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isRightSidebar: Boolean,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val haptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.NAVIGATION)
     var lastHomeClickMs by remember { mutableLongStateOf(0L) }
@@ -715,51 +465,12 @@ private fun FrostedSideBarContent(
         label = "frostedSideBarWidth",
     )
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val contentFacingDividerColor = if (hazeState != null) {
         AppContentColors.primaryText().copy(alpha = 0.1f)
     } else {
         MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppSurface(
         modifier = modifier
             .width(sideBarWidth)
@@ -770,45 +481,6 @@ private fun FrostedSideBarContent(
                 } else {
                     Modifier.background(chromeBackground)
                 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-            ),
-        shape = androidx.compose.ui.graphics.RectangleShape,
-        color = sideBarContainerColor,
-        border = if (hazeState != null) {
-            androidx.compose.foundation.BorderStroke(
-                width = AppSpacingTokens.Micro / 4,
-                brush = androidx.compose.ui.graphics.Brush.horizontalGradient(
-                    colors = listOf(
-                        Color.Transparent,
-                        AppContentColors.primaryText().copy(alpha = 0.1f)
-                    )
-                )
-            )
-        } else {
-            androidx.compose.foundation.BorderStroke(
-                width = AppSpacingTokens.Micro / 4,
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
-            )
-        }
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
             .drawBehind {
                 val strokeWidth = (AppSpacingTokens.Micro / 4).toPx()
@@ -823,25 +495,6 @@ private fun FrostedSideBarContent(
         shape = androidx.compose.ui.graphics.RectangleShape,
         color = sideBarContainerColor,
         border = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         Column(
             modifier = Modifier

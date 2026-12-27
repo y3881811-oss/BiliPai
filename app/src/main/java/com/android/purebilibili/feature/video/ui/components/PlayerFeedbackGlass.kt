@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -53,14 +46,7 @@ internal fun Modifier.playerFeedbackSurface(
     source: top.yukonga.miuix.kmp.blur.Backdrop? = null,
 ): Modifier {
     if (!playerFeedbackGlassEnabled()) return background(fallback, shape)
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val contour = shape.withGlassCorners()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val contour = shape.withGlassCorners()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val capture = LocalPlayerFeedbackCapture.current
     val allowed = playerBackdropRecordingAllowed()
     if (allowed && capture != null) {
@@ -72,18 +58,8 @@ internal fun Modifier.playerFeedbackSurface(
     val backdrop = if (allowed) source ?: capture?.readyBackdrop ?: LocalPlayerPageBackdrop.current else null
     val tint = if (respectAlpha) fallback else null
     return if (backdrop != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-        gestureGlassPopupSurface(backdrop, shape, darkTheme = true, tintOverride = tint)
-    } else background(tint ?: Color.Black.copy(alpha = 0.72f), shape)
-=======
         gestureGlassPopupSurface(backdrop, contour, darkTheme = true, tintOverride = tint)
     } else background(tint ?: Color.Black.copy(alpha = 0.72f), contour)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        gestureGlassPopupSurface(backdrop, contour, darkTheme = true, tintOverride = tint)
-    } else background(tint ?: Color.Black.copy(alpha = 0.72f), contour)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable

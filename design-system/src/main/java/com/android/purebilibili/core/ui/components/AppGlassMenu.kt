@@ -1,13 +1,6 @@
 package com.android.purebilibili.core.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.view.View
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
@@ -66,31 +59,7 @@ class AppGlassMenuRequest(
     val title: String,
     val onDismissRequest: () -> Unit,
     val content: @Composable (AppGlassMenuScope) -> Unit,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val backdrop: Backdrop? = null,
-=======
     val backdrop: () -> Backdrop? = { null },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val backdrop: () -> Backdrop? = { null },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val backdrop: () -> Backdrop? = { null },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val backdrop: () -> Backdrop? = { null },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val backdrop: () -> Backdrop? = { null },
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val backdrop: () -> Backdrop? = { null },
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val sourceLayer: GraphicsLayer? = null,
     val carriedPress: AppSingleChoicePopupPress? = null,
     val sourceBounds: () -> Rect? = { null },
@@ -170,30 +139,7 @@ fun AppGlassMenu(
     onNavigateBack: () -> Unit = {},
     longPressDragSelection: Boolean = false,
     requestKeyboardFocus: Boolean = true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     dragOffsetPx: (() -> Offset)? = null,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    dragOffsetPx: (() -> Offset)? = null,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    dragOffsetPx: (() -> Offset)? = null,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    dragOffsetPx: (() -> Offset)? = null,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    dragOffsetPx: (() -> Offset)? = null,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    dragOffsetPx: (() -> Offset)? = null,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable () -> Unit,
 ): Boolean {
     val presenter = LocalAppGlassMenuPresenter.current
@@ -201,37 +147,8 @@ fun AppGlassMenu(
         presenter == null || presenter.ownerView !== LocalView.current) return false
     // 关闭时保留来源身份供退场使用，但不订阅随列表滚动变化的边界。
     val activeSource = source?.takeIf { it.enabled && (!expanded || it.isAvailable) }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val suppliedBackdrop = LocalAppGlassMenuBackdrop.current
-=======
     // 采样层可能晚于菜单首帧就绪，更新底图不重启锚点动画。
     val suppliedBackdrop by rememberUpdatedState(LocalAppGlassMenuBackdrop.current)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    // 采样层可能晚于菜单首帧就绪，更新底图不重启锚点动画。
-    val suppliedBackdrop by rememberUpdatedState(LocalAppGlassMenuBackdrop.current)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    // 采样层可能晚于菜单首帧就绪，更新底图不重启锚点动画。
-    val suppliedBackdrop by rememberUpdatedState(LocalAppGlassMenuBackdrop.current)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    // 采样层可能晚于菜单首帧就绪，更新底图不重启锚点动画。
-    val suppliedBackdrop by rememberUpdatedState(LocalAppGlassMenuBackdrop.current)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    // 采样层可能晚于菜单首帧就绪，更新底图不重启锚点动画。
-    val suppliedBackdrop by rememberUpdatedState(LocalAppGlassMenuBackdrop.current)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    // 采样层可能晚于菜单首帧就绪，更新底图不重启锚点动画。
-    val suppliedBackdrop by rememberUpdatedState(LocalAppGlassMenuBackdrop.current)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val suppliedDarkTheme = LocalAppGlassMenuDarkTheme.current
     val owner = remember { Any() }
     val generation = remember { intArrayOf(0) }
@@ -259,32 +176,8 @@ fun AppGlassMenu(
         else measuredAnchor = null
     }
     val currentAnchor by rememberUpdatedState(resolvedAnchor)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    val currentDragOffset by rememberUpdatedState(dragOffsetPx)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val currentDragOffset by rememberUpdatedState(dragOffsetPx)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val currentDragOffset by rememberUpdatedState(dragOffsetPx)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val currentDragOffset by rememberUpdatedState(dragOffsetPx)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
     val currentSourceBounds by rememberUpdatedState(anchorBounds)
     val currentDragOffset by rememberUpdatedState(dragOffsetPx)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val currentSourceBounds by rememberUpdatedState(anchorBounds)
-    val currentDragOffset by rememberUpdatedState(dragOffsetPx)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestExpanded by rememberUpdatedState(expanded)
     val scope = rememberCoroutineScope()
     val latestDismiss by rememberUpdatedState(onDismissRequest)
@@ -307,42 +200,6 @@ fun AppGlassMenu(
         val requestGeneration = ++generation[0]
         if (expanded && (currentAnchor != null || placement != AppGlassMenuPlacement.ANCHOR_END)) {
             presenter.show(owner, AppGlassMenuRequest(
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                anchor = { currentAnchor }, placement = placement, maxWidth = maxWidth,
-                minWidth = minWidth, maxHeight = maxHeight, scrollState = scrollState,
-                backdrop = suppliedBackdrop,
-=======
-                anchor = { currentAnchor?.translate(currentDragOffset?.invoke() ?: Offset.Zero) }, placement = placement, maxWidth = maxWidth,
-                minWidth = minWidth, maxHeight = maxHeight, scrollState = scrollState,
-                backdrop = { suppliedBackdrop },
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                anchor = { currentAnchor?.translate(currentDragOffset?.invoke() ?: Offset.Zero) }, placement = placement, maxWidth = maxWidth,
-                minWidth = minWidth, maxHeight = maxHeight, scrollState = scrollState,
-                backdrop = { suppliedBackdrop },
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                anchor = { currentAnchor?.translate(currentDragOffset?.invoke() ?: Offset.Zero) }, placement = placement, maxWidth = maxWidth,
-                minWidth = minWidth, maxHeight = maxHeight, scrollState = scrollState,
-                backdrop = { suppliedBackdrop },
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                anchor = { currentAnchor?.translate(currentDragOffset?.invoke() ?: Offset.Zero) }, placement = placement, maxWidth = maxWidth,
-                minWidth = minWidth, maxHeight = maxHeight, scrollState = scrollState,
-                backdrop = { suppliedBackdrop },
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-                darkTheme = suppliedDarkTheme,
-                // 交互面板只响应自身滚动边界，不把触发按钮的按住拖动作为面板拉伸。
-                carriedPress = (activeSource?.press ?: carriedPress).takeUnless { interactiveContent },
-                sourceBounds = { activeSource?.takeIf { it.isAvailable }?.bounds ?: anchorBounds },
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 anchor = { currentAnchor?.translate(currentDragOffset?.invoke() ?: Offset.Zero) }, placement = placement, maxWidth = maxWidth,
                 minWidth = minWidth, maxHeight = maxHeight, scrollState = scrollState,
                 backdrop = { suppliedBackdrop },
@@ -353,10 +210,6 @@ fun AppGlassMenu(
                     if (activeSource != null) activeSource.returnBounds ?: activeSource.bounds
                     else currentSourceBounds
                 },
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 sourceAvailable = { activeSource?.isAvailable ?: (sourceLayer?.isReleased == false) },
                 sourceLayer = activeSource?.layer ?: sourceLayer,
                 onSourceVisibilityChange = { visible ->
@@ -435,15 +288,7 @@ fun Modifier.glassMenuItem(
     DisposableEffect(scope, key) { onDispose { scope.unregister(key) } }
     return this
         .onGloballyPositioned { coordinates[0] = it; scope.register(key, it, enabled, dismissOnClick) { latestClick() } }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
-=======
         .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp).withGlassCorners())
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp).withGlassCorners())
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .drawBehind {
             // 绘制阶段读取当前命中项，滑过条目只刷新背景，不触发保存或重复点击。
             if (enabled && scope.pressedItem() === key) drawRect(pressedColor)

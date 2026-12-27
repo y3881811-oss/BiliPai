@@ -23,31 +23,7 @@ class SpaceTabChromePolicyTest {
         )
 
         assertEquals(1, spec.selectedIndex)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertFalse(spec.scrollable)
-=======
         assertTrue(spec.scrollable)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertTrue(spec.scrollable)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertTrue(spec.scrollable)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertTrue(spec.scrollable)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertTrue(spec.scrollable)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertTrue(spec.scrollable)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(40, spec.heightDp)
         assertTrue(spec.indicatorHeightDp < spec.heightDp)
         assertFalse(spec.liquidGlassEffectsEnabled)
@@ -183,31 +159,7 @@ class SpaceTabChromePolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    fun `secondary switch caps longest title to three visible slots`() {
-=======
     fun `secondary switch uses compact content sized tabs`() {
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    fun `secondary switch uses compact content sized tabs`() {
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    fun `secondary switch uses compact content sized tabs`() {
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    fun `secondary switch uses compact content sized tabs`() {
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    fun `secondary switch uses compact content sized tabs`() {
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    fun `secondary switch uses compact content sized tabs`() {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val items = listOf(
             SpaceSecondarySwitchItem("video", "视频", SpaceMainTab.CONTRIBUTION),
             SpaceSecondarySwitchItem(
@@ -222,47 +174,6 @@ class SpaceTabChromePolicyTest {
         assertEquals(1, spec.selectedIndex)
         assertEquals(48, spec.heightDp)
         assertEquals(30, spec.indicatorHeightDp)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(315, spec.itemWidthDp)
-        // A single outlier title must not propagate its estimated width to every
-        // item in the rail. The viewport cap keeps three compact slots visible.
-        assertEquals(
-            122,
-            resolveSpaceSecondarySwitchAdaptiveItemWidthDp(
-                preferredItemWidthDp = spec.itemWidthDp ?: 0,
-                itemCount = 5,
-                viewportWidthDp = 375,
-                containerHorizontalPaddingDp = 4
-            )
-        )
-        assertTrue(spec.liquidGlassEffectsEnabled)
-        assertFalse(shouldScrollSpaceSecondarySwitch(2, 104, 360, 4))
-        assertTrue(shouldScrollSpaceSecondarySwitch(3, 176, 328, 4))
-        assertTrue(shouldScrollSpaceSecondarySwitch(4, 104, 360, 4))
-        assertEquals(48, resolveSpaceSecondarySwitchNonGlassMinTabWidthDp())
-        assertTrue(shouldScrollSpaceSecondarySwitchForNonGlass(itemCount = 1))
-        assertTrue(shouldScrollSpaceSecondarySwitchForNonGlass(itemCount = 2))
-        assertTrue(shouldScrollSpaceSecondarySwitchForNonGlass(itemCount = 6))
-    }
-
-    @Test
-    fun `secondary contribution switch uses page padding without narrowing either native viewport`() {
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(16, spec.horizontalPaddingDp)
         assertEquals(null, spec.itemWidthDp)
         assertFalse(spec.liquidGlassEffectsEnabled)
@@ -272,66 +183,14 @@ class SpaceTabChromePolicyTest {
 
     @Test
     fun `secondary contribution switch keeps compact tabs aligned to page padding`() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val items = listOf(
             SpaceSecondarySwitchItem("video", "视频", SpaceMainTab.CONTRIBUTION),
             SpaceSecondarySwitchItem("article", "图文", SpaceMainTab.CONTRIBUTION),
         )
         val m3Spec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MATERIAL3)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(0, m3Spec.horizontalPaddingDp)
-        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
-        assertEquals(0, miuixSpec.horizontalPaddingDp)
-=======
         assertEquals(16, m3Spec.horizontalPaddingDp)
         val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
         assertEquals(16, miuixSpec.horizontalPaddingDp)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        assertEquals(16, m3Spec.horizontalPaddingDp)
-        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
-        assertEquals(16, miuixSpec.horizontalPaddingDp)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        assertEquals(16, m3Spec.horizontalPaddingDp)
-        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
-        assertEquals(16, miuixSpec.horizontalPaddingDp)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertEquals(16, m3Spec.horizontalPaddingDp)
-        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
-        assertEquals(16, miuixSpec.horizontalPaddingDp)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertEquals(16, m3Spec.horizontalPaddingDp)
-        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
-        assertEquals(16, miuixSpec.horizontalPaddingDp)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertEquals(16, m3Spec.horizontalPaddingDp)
-        val miuixSpec = resolveSpaceSecondarySwitchChromeSpec(items, "video", uiStyle = AppUiStyle.MIUIX)
-        assertEquals(16, miuixSpec.horizontalPaddingDp)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

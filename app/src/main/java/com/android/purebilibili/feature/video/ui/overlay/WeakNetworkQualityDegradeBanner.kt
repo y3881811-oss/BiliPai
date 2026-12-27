@@ -512,24 +512,9 @@ internal fun WeakNetworkDegradeOverlayHost(
             }
             activeBuffering = transition.trackingActiveBuffering
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             if (transition.warningMessage != null) {
                 com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
             }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            if (transition.warningMessage != null) {
-                com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
-            }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            if (transition.warningMessage != null) {
-                com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
-            }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (transition.warningMessage != null &&
                 warningMessage.isBlank() &&
                 !isWeakNetworkPromptInCooldown(bucketLearningState, System.currentTimeMillis())
@@ -606,18 +591,7 @@ internal fun WeakNetworkDegradeOverlayHost(
             isNetworkAvailable = isDeviceNetworkAvailable(context),
         )
         if (frequentWarning != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val bucket = resolveActiveWeakNetworkBucket(context)
             activeNetworkBucket = bucket
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
@@ -639,18 +613,7 @@ internal fun WeakNetworkDegradeOverlayHost(
             isNetworkAvailable = isDeviceNetworkAvailable(context),
         )
         if (longStallWarning != null) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackStall()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val bucket = resolveActiveWeakNetworkBucket(context)
             activeNetworkBucket = bucket
             val bucketLearningState = latestAdaptiveLearningState.stateFor(bucket)
@@ -668,18 +631,7 @@ internal fun WeakNetworkDegradeOverlayHost(
         if (player.playbackState == Player.STATE_READY && player.playWhenReady) {
             warningMessage = ""
             tracker.reset()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackRecovered()
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackRecovered()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            com.android.purebilibili.core.util.NetworkQualityGuard.reportPlaybackRecovered()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             SettingsManager.recordWeakNetworkPromptOutcome(
                 context = context,
                 bucket = bannerNetworkBucket,

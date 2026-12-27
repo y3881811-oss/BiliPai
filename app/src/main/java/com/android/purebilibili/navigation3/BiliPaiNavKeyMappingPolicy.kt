@@ -7,23 +7,6 @@ import java.net.URLDecoder
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 动态卡片与点击分发共用链接判定，普通网页不能认领收藏夹的返回位置。 */
 internal fun resolveDynamicCollectionTarget(
     mediaId: Long,
@@ -37,22 +20,6 @@ internal fun resolveDynamicCollectionTarget(
     else -> null
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveNavigation3SaveableStateKey(key: BiliPaiNavKey): String {
     // 带 openId 的媒体详情按进入会话隔离，避免同视频再进复用已退出页面的播放器状态。
     return when (key) {
@@ -107,39 +74,9 @@ private fun BiliPaiNavKey.toCoreLegacyRoute(): String? = when (this) {
     is BiliPaiNavKey.TopicDetail -> ScreenRoutes.TopicDetail.createRoute(topicId)
     BiliPaiNavKey.Settings -> ScreenRoutes.Settings.route
     is BiliPaiNavKey.SettingsCategory -> "settings_category/${category.name}"
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-    BiliPaiNavKey.SettingsSearch -> "settings_search"
-=======
     is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
     BiliPaiNavKey.SettingsSearch -> "settings_search"
     BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
-    BiliPaiNavKey.SettingsSearch -> "settings_search"
-    BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
-    BiliPaiNavKey.SettingsSearch -> "settings_search"
-    BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    is BiliPaiNavKey.SettingsSection -> "settings_section/${detail.name}"
-    BiliPaiNavKey.SettingsSearch -> "settings_search"
-    BiliPaiNavKey.SettingsAssistant -> "settings_assistant"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.ProcessMemory -> "process_memory"
     BiliPaiNavKey.PerformanceHistory -> "performance_history"
     BiliPaiNavKey.OpenSourceLicenses -> ScreenRoutes.OpenSourceLicenses.route
@@ -158,14 +95,7 @@ private fun BiliPaiNavKey.toSettingsLegacyRoute(): String? = when (this) {
     BiliPaiNavKey.AppearanceSettings -> ScreenRoutes.AppearanceSettings.route
     BiliPaiNavKey.HomeSettings -> ScreenRoutes.HomeSettings.route
     BiliPaiNavKey.IconSettings -> ScreenRoutes.IconSettings.route
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     BiliPaiNavKey.ThemeSkins -> BiliPaiNavKey.ThemeSkins.routeBase
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    BiliPaiNavKey.ThemeSkins -> BiliPaiNavKey.ThemeSkins.routeBase
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     BiliPaiNavKey.AnimationSettings -> ScreenRoutes.AnimationSettings.route
     BiliPaiNavKey.PlaybackSettings -> ScreenRoutes.PlaybackSettings.route
     BiliPaiNavKey.PermissionSettings -> ScreenRoutes.PermissionSettings.route
@@ -315,68 +245,23 @@ internal fun legacyRouteToBiliPaiNavKey(route: String?): BiliPaiNavKey {
             BiliPaiNavKey.TopicDetail(topicId = segments[1].toLongOrNull() ?: 0L)
         }
         normalized == ScreenRoutes.Settings.route -> BiliPaiNavKey.Settings
-<<<<<<< HEAD
-        routeBase == "settings_category" && segments.size >= 2 -> {
-=======
         segments.firstOrNull() == "settings_category" && segments.size >= 2 -> {
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val category = SettingsRootCategory.entries.firstOrNull { it.name == segments[1] }
                 ?: SettingsRootCategory.APPEARANCE_THEME
             BiliPaiNavKey.SettingsCategory(category = category)
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        segments.firstOrNull() == "settings_section" && segments.size == 2 ->
-            com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
-                ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        segments.firstOrNull() == "settings_section" && segments.size == 2 ->
-            com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
-                ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-        normalized == "settings_search" -> BiliPaiNavKey.SettingsSearch
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         segments.firstOrNull() == "settings_section" && segments.size == 2 ->
             com.android.purebilibili.feature.settings.SettingsDetail.entries.firstOrNull { it.name == segments[1] }
                 ?.let { BiliPaiNavKey.SettingsSection(it) } ?: BiliPaiNavKey.Unknown(normalized)
         normalized == "settings_search" -> BiliPaiNavKey.SettingsSearch
         normalized == "settings_assistant" -> BiliPaiNavKey.SettingsAssistant
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         normalized == "process_memory" -> BiliPaiNavKey.ProcessMemory
         normalized == "performance_history" -> BiliPaiNavKey.PerformanceHistory
         normalized == ScreenRoutes.OpenSourceLicenses.route -> BiliPaiNavKey.OpenSourceLicenses
         normalized == ScreenRoutes.AppearanceSettings.route -> BiliPaiNavKey.AppearanceSettings
         normalized == ScreenRoutes.HomeSettings.route -> BiliPaiNavKey.HomeSettings
         normalized == ScreenRoutes.IconSettings.route -> BiliPaiNavKey.IconSettings
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         normalized == BiliPaiNavKey.ThemeSkins.routeBase -> BiliPaiNavKey.ThemeSkins
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        normalized == BiliPaiNavKey.ThemeSkins.routeBase -> BiliPaiNavKey.ThemeSkins
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         normalized == ScreenRoutes.AnimationSettings.route -> BiliPaiNavKey.AnimationSettings
         normalized == ScreenRoutes.PlaybackSettings.route -> BiliPaiNavKey.PlaybackSettings
         normalized == ScreenRoutes.PermissionSettings.route -> BiliPaiNavKey.PermissionSettings

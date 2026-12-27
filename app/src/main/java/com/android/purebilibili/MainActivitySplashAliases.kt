@@ -10,10 +10,7 @@ import android.os.Bundle
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 internal const val EXTRA_LAUNCHER_COMPONENT = "com.android.purebilibili.extra.LAUNCHER_COMPONENT"
-<<<<<<< HEAD
-=======
 internal const val EXTRA_LAUNCHER_TARGET_CLASS = "com.android.purebilibili.extra.LAUNCHER_TARGET_CLASS"
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun resolveSplashThemeResIdForActivityClassName(className: String?): Int {
     val themePrefix = "com.android.purebilibili.MainActivitySplashBiliPaiTheme"
@@ -43,8 +40,6 @@ internal fun resolveSplashThemeResIdForActivityClassName(className: String?): In
     }
 }
 
-<<<<<<< HEAD
-=======
 internal fun resolveForwardedLauncherTargetClassName(
     context: Context,
     launchIntent: Intent?,
@@ -62,7 +57,6 @@ internal fun resolveForwardedLauncherTargetClassName(
     return null
 }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Suppress("DEPRECATION")
 internal fun resolveForwardedLauncherActivityInfo(context: Context, launchIntent: Intent?): ActivityInfo? {
     val component = launchIntent?.getStringExtra(EXTRA_LAUNCHER_COMPONENT)
@@ -92,13 +86,10 @@ abstract class MainActivityLauncherEntry : Activity() {
                 EXTRA_LAUNCHER_COMPONENT,
                 (intent.component ?: componentName).flattenToString()
             )
-<<<<<<< HEAD
-=======
             putExtra(
                 EXTRA_LAUNCHER_TARGET_CLASS,
                 this@MainActivityLauncherEntry.javaClass.name
             )
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             setClass(this@MainActivityLauncherEntry, MainActivity::class.java)
         })
         finish()

@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.nearby
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -64,63 +57,28 @@ internal fun NearbyGlassPill(
     }
     val resolvedGlassBorder = borderColor ?: Color.White.copy(alpha = if (isDark) 0.22f else 0.58f)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val contour = shape.withGlassCorners(glassEnabled)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val contour = shape.withGlassCorners(glassEnabled)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (blurAllowed) {
         val tuning = LocalLiquidGlassRenderConfig.current.tuning
         BottomBarMatchedLiquidDock(
             backdrop = backdrop,
             containerColor = resolvedGlassFill,
-<<<<<<< HEAD
-<<<<<<< HEAD
-            shape = shape,
-=======
             shape = contour,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            shape = contour,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             blurEnabled = true,
             glassEnabled = true,
             drawShellLens = true,
             shellLensIntensity = shellLensIntensity,
             blurRadius = blurRadius,
             liquidGlassTuning = tuning,
-<<<<<<< HEAD
-<<<<<<< HEAD
-            modifier = modifier.border(borderWidth, resolvedGlassBorder, shape),
-=======
             modifier = modifier.border(borderWidth, resolvedGlassBorder, contour),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            modifier = modifier.border(borderWidth, resolvedGlassBorder, contour),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             content = content,
         )
     } else if (glassEnabled) {
         Box(
             modifier = modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .clip(shape)
-                .background(resolvedGlassFill)
-                .border(borderWidth, resolvedGlassBorder, shape),
-=======
                 .clip(contour)
                 .background(resolvedGlassFill)
                 .border(borderWidth, resolvedGlassBorder, contour),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .clip(contour)
-                .background(resolvedGlassFill)
-                .border(borderWidth, resolvedGlassBorder, contour),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             content = content,
         )
     } else {
@@ -167,17 +125,6 @@ internal fun NearbySheetCardSurface(
         elevated -> Color.White.copy(alpha = 0.72f)
         else -> Color.White.copy(alpha = 0.56f)
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val rimColor = Color.White.copy(alpha = if (isDark) 0.14f else 0.68f)
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .background(glassFill)
-            .border(0.75.dp, rimColor, shape),
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val contour = shape.withGlassCorners()
     val rimColor = Color.White.copy(alpha = if (isDark) 0.14f else 0.68f)
     Box(
@@ -185,10 +132,6 @@ internal fun NearbySheetCardSurface(
             .clip(contour)
             .background(glassFill)
             .border(0.75.dp, rimColor, contour),
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         content()
     }

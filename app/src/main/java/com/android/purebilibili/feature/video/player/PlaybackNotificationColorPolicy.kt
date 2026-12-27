@@ -78,8 +78,6 @@ internal fun resolvePlaybackNotificationAccentColor(
     )
 }
 
-<<<<<<< HEAD
-=======
 /**
  * Android 11+ (API 30+) 的 MediaStyle 通知由 SystemUI 接管背景与按钮对比度；
  * 在深色模式下对 MediaStyle 启用 colorized 并传入浅色主色（如 M3 tone 80）
@@ -105,7 +103,6 @@ internal fun isPlaybackNotificationDarkTheme(
     ).useDarkTheme
 }
 
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Resolve on notification refresh, including current timezone and scheduled appearance. */
 internal fun resolvePlaybackNotificationColor(context: Context, settings: AppThemeSettings): Int {
     val clock = Calendar.getInstance()

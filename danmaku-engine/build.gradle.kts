@@ -7,11 +7,7 @@ android {
     namespace = "com.bytedance.danmaku.render.engine"
     compileSdk {
         version = release(37) {
-<<<<<<< HEAD
-            minorApiLevel = 0
-=======
             minorApiLevel = 2
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 

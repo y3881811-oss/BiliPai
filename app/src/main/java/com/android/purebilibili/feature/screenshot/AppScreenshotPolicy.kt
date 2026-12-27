@@ -7,31 +7,7 @@ import kotlin.math.abs
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-private const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
-=======
 internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val APP_SCREENSHOT_FILE_TIME_FORMAT: DateTimeFormatter =
     DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")
 private val ILLEGAL_FILE_CHAR_REGEX = Regex("[\\\\/:*?\"<>|\\p{Cntrl}]")

@@ -2,28 +2,6 @@ package com.android.purebilibili.core.ui.adaptive
 
 import android.app.Activity
 import android.content.Context
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-import android.content.Intent
-import android.os.Build
-import com.android.purebilibili.feature.video.VideoActivity
-import com.android.purebilibili.feature.video.VideoOpenRequest
-
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.content.ContextWrapper
 import android.content.Intent
 import android.os.Build
@@ -36,22 +14,6 @@ internal enum class AdjacentWindowHomeAction {
     RETURN_TO_MAIN_HOME,
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 平板、折叠屏展开态或多窗口模式下允许以相邻多实例方式打开独立视频窗口。
  */
@@ -61,23 +23,6 @@ internal fun canLaunchAdjacentMultiInstance(
     sdkInt: Int = Build.VERSION.SDK_INT,
 ): Boolean = sdkInt >= Build.VERSION_CODES.N && (isLargeScreen || isInMultiWindowMode)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 分屏相邻视频窗口中点首页时，若仍在分屏多窗口下只关闭当前副窗，避免劫持并清空另一侧主窗口。 */
 internal fun resolveAdjacentWindowHomeAction(
     isAdjacentWindow: Boolean,
@@ -138,157 +83,30 @@ internal fun shouldTreatChildWindowAsVisible(
     return lifecycleState.isAtLeast(minState)
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun buildAdjacentVideoWindowIntent(
     context: Context,
     bvid: String,
     cid: Long = 0L,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    coverUrl: String = "",
-=======
     title: String = "",
     coverUrl: String = "",
     resumePositionMs: Long = 0L,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    title: String = "",
-    coverUrl: String = "",
-    resumePositionMs: Long = 0L,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    title: String = "",
-    coverUrl: String = "",
-    resumePositionMs: Long = 0L,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    title: String = "",
-    coverUrl: String = "",
-    resumePositionMs: Long = 0L,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    title: String = "",
-    coverUrl: String = "",
-    resumePositionMs: Long = 0L,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    title: String = "",
-    coverUrl: String = "",
-    resumePositionMs: Long = 0L,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Intent? {
     val cleanBvid = bvid.trim()
     if (cleanBvid.isEmpty()) return null
     val request = VideoOpenRequest(
         bvid = cleanBvid,
         cid = cid.coerceAtLeast(0L),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        coverUrl = coverUrl,
-    )
-    return Intent(context, VideoActivity::class.java)
-        .putExtras(request.toBundle())
-        .addFlags(
-            Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT or
-                Intent.FLAG_ACTIVITY_NEW_TASK or
-                Intent.FLAG_ACTIVITY_MULTIPLE_TASK
-        )
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         title = title,
         coverUrl = coverUrl,
         resumePositionMs = resumePositionMs.coerceAtLeast(0L),
     )
     return VideoActivityLauncher.buildAdjacentVideoWindowIntent(context, request)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun launchVideoInAdjacentWindow(
     context: Context,
     bvid: String,
     cid: Long = 0L,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    coverUrl: String = "",
-): Boolean {
-    val intent = buildAdjacentVideoWindowIntent(
-        context = context,
-        bvid = bvid,
-        cid = cid,
-        coverUrl = coverUrl,
-    ) ?: return false
-    return runCatching {
-        context.startActivity(intent)
-        true
-    }.getOrDefault(false)
-}
-
-internal fun isActivityMultiWindowCompat(context: Context): Boolean {
-    val activity = context as? Activity ?: return false
-    return Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInMultiWindowMode
-}
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     title: String = "",
     coverUrl: String = "",
     resumePositionMs: Long = 0L,
@@ -311,19 +129,3 @@ private tailrec fun unwrapActivity(context: Context): Activity? = when (context)
     is ContextWrapper -> unwrapActivity(context.baseContext)
     else -> null
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

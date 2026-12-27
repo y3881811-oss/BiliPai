@@ -42,14 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import androidx.compose.ui.geometry.Offset
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import androidx.compose.ui.geometry.Offset
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -629,31 +622,6 @@ private fun MiniPlayerSessionOverlay(
         offsetY = clamped.y
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // X 轴速度注入状态：声明须先于 snapMiniPlayerToNearestHorizontalEdge
-    // 等局部函数，Kotlin 局部函数不能前向引用局部 val。
-    val offsetXAnimatable = remember { Animatable(targetOffsetX) }
-    var pendingSnapVelocityX by remember { mutableFloatStateOf(0f) }
-    val dragVelocityTracker = remember { VelocityTracker() }
-
-    fun snapMiniPlayerToNearestHorizontalEdge() {
-        offsetX = if (offsetX < screenWidthPx / 2 - miniPlayerWidthPx / 2) {
-            paddingPx
-        } else {
-            screenWidthPx - miniPlayerWidthPx - paddingPx
-        }
-        clampCurrentOffset()
-    }
-
-    /** 读取累积的手势速度并转交给 X 轴贴边动画，随后清空累积。 */
-    fun handOffDragVelocityToSnapAnimation() {
-        pendingSnapVelocityX = dragVelocityTracker.calculateVelocity().x
-        dragVelocityTracker.resetTracking()
-    }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 2D 速度注入状态：声明须先于局部释放函数，Kotlin 局部函数不能前向引用局部 val。
     val offsetXAnimatable = remember { Animatable(targetOffsetX) }
     val offsetYAnimatable = remember { Animatable(targetOffsetY) }
@@ -661,10 +629,6 @@ private fun MiniPlayerSessionOverlay(
     var pendingSnapVelocityY by remember { mutableFloatStateOf(0f) }
     val dragVelocityTracker = remember { VelocityTracker() }
     val flingStashVelocityPxPerSec = with(density) { MINI_PLAYER_FLING_STASH_VELOCITY_DP_PER_SEC.dp.toPx() }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun stashMiniPlayer(side: com.android.purebilibili.core.util.CardPositionManager.CardHorizontalPosition) {
         stashSide = side
@@ -677,14 +641,7 @@ private fun MiniPlayerSessionOverlay(
         isDraggingPosition = false
         showControls = false
         pendingSnapVelocityX = 0f
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         pendingSnapVelocityY = 0f
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        pendingSnapVelocityY = 0f
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         dragVelocityTracker.resetTracking()
         isStashed = true
     }
@@ -699,26 +656,6 @@ private fun MiniPlayerSessionOverlay(
     }
 
     fun finishPositionDrag(cancelled: Boolean) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val side = if (cancelled) null else edgeStashSide
-        isDraggingPosition = false
-        rawDragOffsetX = null
-        edgeStashSide = null
-        if (side != null) {
-            stashMiniPlayer(if (side == MiniPlayerEdgeStashSide.LEFT) {
-                com.android.purebilibili.core.util.CardPositionManager.CardHorizontalPosition.LEFT
-            } else com.android.purebilibili.core.util.CardPositionManager.CardHorizontalPosition.RIGHT)
-        } else if (cancelled) {
-            dragVelocityTracker.resetTracking()
-            pendingSnapVelocityX = 0f
-            clampCurrentOffset()
-        } else {
-            handOffDragVelocityToSnapAnimation()
-            snapMiniPlayerToNearestHorizontalEdge()
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val currentSide = if (cancelled) null else edgeStashSide
         val releaseVelocity = if (cancelled) androidx.compose.ui.unit.Velocity.Zero else dragVelocityTracker.calculateVelocity()
         dragVelocityTracker.resetTracking()
@@ -763,10 +700,6 @@ private fun MiniPlayerSessionOverlay(
                 offsetX = decision.targetX
                 offsetY = decision.targetY
             }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         lastInteractionTime = System.currentTimeMillis()
     }
@@ -834,20 +767,6 @@ private fun MiniPlayerSessionOverlay(
             )
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val animatedOffsetYState = animateFloatAsState(
-        targetValue = targetOffsetY,
-        animationSpec = if (isDraggingPosition || isResizing || reduceMotion) {
-            snap()
-        } else {
-            spring(dampingRatio = 1f, stiffness = Spring.StiffnessMedium)
-        },
-        label = "offsetY"
-    )
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(
         targetOffsetY,
         isDraggingPosition,
@@ -868,23 +787,11 @@ private fun MiniPlayerSessionOverlay(
             )
         }
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 回报小窗屏幕边界，供 PIP sourceRectHint 做无缝过渡；使用 snapshotFlow 避免每帧重启协程与重组。
     LaunchedEffect(
         offsetXAnimatable,
-<<<<<<< HEAD
-<<<<<<< HEAD
-        animatedOffsetYState,
-=======
         offsetYAnimatable,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        offsetYAnimatable,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         miniPlayerWidthPx,
         miniPlayerHeightPx,
         suppressContentForPip
@@ -894,15 +801,7 @@ private fun MiniPlayerSessionOverlay(
             return@LaunchedEffect
         }
         snapshotFlow {
-<<<<<<< HEAD
-<<<<<<< HEAD
-            offsetXAnimatable.value.roundToInt() to animatedOffsetYState.value.roundToInt()
-=======
             offsetXAnimatable.value.roundToInt() to offsetYAnimatable.value.roundToInt()
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            offsetXAnimatable.value.roundToInt() to offsetYAnimatable.value.roundToInt()
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }.collect { (x, y) ->
             miniPlayerManager.miniPlayerSourceBoundsPx = android.graphics.Rect(
                 x,
@@ -996,15 +895,7 @@ private fun MiniPlayerSessionOverlay(
             // [新增] 贴边隐藏的小胶囊视图
             StashedMiniPlayerView(
                 modifier = Modifier
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    .offset { IntOffset(offsetXAnimatable.value.roundToInt(), animatedOffsetYState.value.roundToInt()) }
-=======
                     .offset { IntOffset(offsetXAnimatable.value.roundToInt(), offsetYAnimatable.value.roundToInt()) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    .offset { IntOffset(offsetXAnimatable.value.roundToInt(), offsetYAnimatable.value.roundToInt()) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .zIndex(101f)
                     .graphicsLayer { alpha = ((stashProgress.value - 0.35f) / 0.65f).coerceIn(0f, 1f) },
                 layoutPolicy = layoutPolicy,
@@ -1044,15 +935,7 @@ private fun MiniPlayerSessionOverlay(
             AppCard(
                 modifier = Modifier
                     .then(autoHide.focusModifier)
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    .offset { IntOffset(offsetXAnimatable.value.roundToInt(), animatedOffsetYState.value.roundToInt()) }
-=======
                     .offset { IntOffset(offsetXAnimatable.value.roundToInt(), offsetYAnimatable.value.roundToInt()) }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                    .offset { IntOffset(offsetXAnimatable.value.roundToInt(), offsetYAnimatable.value.roundToInt()) }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .width(miniPlayerWidth)
                     .height(miniPlayerHeight)
                     .onVisibilityChanged(minFractionVisible = 0f) { miniPlayerInViewport = it }
@@ -1104,22 +987,10 @@ private fun MiniPlayerSessionOverlay(
                                         isPinching = true
                                         isResizing = true
                                         showControls = true
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                        activePointers.forEach { it.consume() }
-                                    } else if (isPinching) {
-                                        activePointers.forEach { it.consume() }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         event.changes.forEach { it.consume() }
                                     } else if (isPinching) {
                                         // 抬指释放阶段也一并消费，防止松手事件漏传给单击/双击手势。
                                         event.changes.forEach { it.consume() }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 } while (event.changes.any { it.pressed })
 
@@ -1146,13 +1017,6 @@ private fun MiniPlayerSessionOverlay(
                     // 空白画面统一用于移动，进度由独立按钮控制，避免横拖误跳播。
                     .pointerInput(isStashed, dismissing) {
                         if (isStashed || dismissing) return@pointerInput
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        detectDragGestures(
-                            onDragStart = { latestBeginPositionDrag() },
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         var cumulativeDragX = 0f
                         var cumulativeDragY = 0f
                         detectDragGestures(
@@ -1161,20 +1025,10 @@ private fun MiniPlayerSessionOverlay(
                                 cumulativeDragY = 0f
                                 latestBeginPositionDrag()
                             },
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             onDragEnd = { latestFinishPositionDrag(false) },
                             onDragCancel = { latestFinishPositionDrag(true) },
                             onDrag = { change, dragAmount ->
                                 change.consume()
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                dragVelocityTracker.addPosition(change.uptimeMillis, change.position)
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 // 小窗自身随手指实时平移，必须用累计增量而非随容器移动的局部坐标计算甩动速度。
                                 cumulativeDragX += dragAmount.x
                                 cumulativeDragY += dragAmount.y
@@ -1182,10 +1036,6 @@ private fun MiniPlayerSessionOverlay(
                                     change.uptimeMillis,
                                     Offset(cumulativeDragX, cumulativeDragY),
                                 )
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 latestMoveMiniPlayer(dragAmount.x, dragAmount.y)
                             }
                         )

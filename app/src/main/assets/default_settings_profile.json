@@ -26,35 +26,6 @@
       "bottom_bar_liquid_glass_enabled": false,
       "liquid_glass_scenes_disabled": 0,
       "android_native_liquid_glass_enabled": false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "blur_intensity": "THICK",
-      "display_mode": 0,
-      "home_hero_carousel_enabled": false,
-      "ui_entrance_animation_enabled": false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "card_transition_enabled": false,
-=======
-      "card_transition_enabled": true,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-      "card_transition_enabled": true,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-      "card_transition_enabled": true,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-      "card_transition_enabled": true,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-      "card_removal_dissolve_enabled": true,
-      "card_removal_dissolve_quick": false,
-      "video_transition_mode": "system_preferred",
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "blur_intensity": "THIN",
       "display_mode": 0,
       "home_hero_carousel_enabled": false,
@@ -62,10 +33,6 @@
       "card_transition_enabled": true,
       "card_removal_dissolve_enabled": true,
       "card_removal_dissolve_quick": false,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "live_surface_card_transition_enabled": false,
       "skeleton_breathing_enabled": false,
       "video_transition_realtime_blur_enabled": false,
@@ -77,14 +44,7 @@
       "home_duration_style": 0,
       "liquid_glass_enabled": false,
       "card_animation_enabled": false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
       "video_card_long_press_action_enabled": true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-      "video_card_long_press_action_enabled": true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "grid_column_count": 0,
       "grid_column_count_compact": 0,
       "grid_column_customization_enabled": true,
@@ -95,38 +55,6 @@
       "comment_default_sort_mode": 3,
       "background_playback_enabled": false,
       "audio_focus_enabled": true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "video_ai_summary_entry_enabled": false,
-      "video_note_enabled": false,
-      "video_info_default_expanded": false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "video_detail_chrome_scroll_hide_enabled": false,
-=======
-      "video_detail_chrome_scroll_hide_enabled": true,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-      "video_detail_chrome_scroll_hide_enabled": true,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-      "video_detail_chrome_scroll_hide_enabled": true,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-      "video_detail_chrome_scroll_hide_enabled": true,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-      "click_to_play": true,
-      "space_played_video_locate_prompt_enabled": false,
-      "stop_playback_on_exit": true,
-      "bg_play": false,
-      "hw_decode": true,
-      "auto_play": false,
-      "playback_completion_behavior": 1,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "video_ai_summary_entry_enabled": true,
       "video_note_enabled": true,
       "video_info_default_expanded": false,
@@ -137,10 +65,6 @@
       "hw_decode": true,
       "auto_play": true,
       "playback_completion_behavior": 0,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "default_playback_speed": 1.0,
       "remember_last_playback_speed": false,
       "wifi_default_quality": 80,
@@ -150,70 +74,19 @@
       "live_mobile_quality": 250,
       "live_auto_mini_player_enabled": false,
       "resilient_video_buffer": false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "data_saver_mode": 1,
-      "auto_rotate_enabled": false,
-      "auto_portrait_fullscreen": false,
-      "resume_playback_prompt_enabled": false,
-      "end_screen_next_prompt_mode": 0,
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "data_saver_mode": 0,
       "auto_rotate_enabled": false,
       "auto_portrait_fullscreen": false,
       "resume_playback_prompt_enabled": true,
       "end_screen_next_prompt_mode": 2,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "completion_keepsake_prompt_enabled": false
     },
     "gesture": {
       "exp_double_tap_like": false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "swipe_hide_player": false,
-      "portrait_player_collapse_mode": 0,
-      "pause_on_player_collapse": true,
-=======
-      "swipe_hide_player": true,
-      "portrait_player_collapse_mode": 3,
-      "pause_on_player_collapse": false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-      "swipe_hide_player": true,
-      "portrait_player_collapse_mode": 3,
-      "pause_on_player_collapse": false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-      "swipe_hide_player": true,
-      "portrait_player_collapse_mode": 3,
-      "pause_on_player_collapse": false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-      "swipe_hide_player": true,
-      "portrait_player_collapse_mode": 3,
-      "pause_on_player_collapse": false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-      "portrait_swipe_to_fullscreen": false
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
       "swipe_hide_player": true,
       "portrait_player_collapse_mode": 7,
       "pause_on_player_collapse": false,
       "portrait_swipe_to_fullscreen": true
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     },
     "danmaku": {
       "danmaku_opacity": 0.8,
@@ -240,20 +113,9 @@
     "navigation": {
       "bottom_bar_order": "HOME,DYNAMIC,HISTORY,LISTEN_VIDEO,PROFILE",
       "bottom_bar_visible_tabs": "HOME,DYNAMIC,HISTORY,LISTEN_VIDEO,PROFILE",
-<<<<<<< HEAD
-<<<<<<< HEAD
-      "home_header_collapse_mode": 3,
-      "header_collapse_enabled": false
-=======
       "home_header_collapse_mode": 2,
       "header_collapse_enabled": true,
       "common_list_header_collapse_mode": 1
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-      "home_header_collapse_mode": 2,
-      "header_collapse_enabled": true,
-      "common_list_header_collapse_mode": 1
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
   },
   "deviceDebug": null

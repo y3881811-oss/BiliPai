@@ -133,17 +133,6 @@ class SponsorBlockClientPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun feedBadge_rechecksEmptyBucketAndRespectsServerAndResponseExpiry() = runTest {
         val bvid = "BV1bY4y1v7Mb"
         var time = 0L
@@ -251,16 +240,6 @@ class SponsorBlockClientPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun hashedSegments_shareOneRequestAcrossBadgePlaybackAndHashCollisions() = runTest {
         val bvid = "BV1bY4y1v7Mb"
         assertEquals("7520", sponsorBlockVideoHashPrefix(bvid))
@@ -298,22 +277,7 @@ class SponsorBlockClientPolicyTest {
         assertEquals(listOf("other-part", "sponsor"), badge.await().map { it.UUID })
         val matched = playback.await()
         assertEquals(listOf("sponsor", "voiceover"), matched.map { it.UUID })
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         assertTrue(loader.hasFeedBadge(bvid, PRIMARY))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertTrue(loader.hasFeedBadge(bvid, PRIMARY))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertTrue(loader.hasFeedBadge(bvid, PRIMARY))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertTrue(loader.hasFeedBadge(bvid, PRIMARY))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals("full", matched.last().actionType)
         assertEquals(listOf("other-video"), loader.load("BV0000107750", 564881041L, categories, PRIMARY).map { it.UUID })
         assertEquals(emptyList(), loader.load(bvid, 999L, categories, PRIMARY))
@@ -384,22 +348,7 @@ class SponsorBlockClientPolicyTest {
 
         assertEquals("legacy", loader.load(bvid, 42L, categories, CUSTOM).single().UUID)
         assertEquals("legacy", loader.load(bvid, 43L, categories, CUSTOM).single().UUID)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         assertNull(loader.peekFeedBadge(bvid, CUSTOM))
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        assertNull(loader.peekFeedBadge(bvid, CUSTOM))
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        assertNull(loader.peekFeedBadge(bvid, CUSTOM))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        assertNull(loader.peekFeedBadge(bvid, CUSTOM))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(emptyList(), loader.load(bvid, 42L, SponsorCategory.AIGC_CATEGORIES, CUSTOM))
         assertEquals(emptyList(), loader.load(bvid, 42L, categories, otherApi))
         upgraded = true
@@ -459,23 +408,7 @@ class SponsorBlockClientPolicyTest {
         val categories = listOf(SponsorCategory.SPONSOR)
 
         assertEquals(emptyList(), loader.load("BV1bY4y1v7Mb", 1L, categories, PRIMARY))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        time = 29_999L
-=======
         time = 119_999L
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        time = 119_999L
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        time = 119_999L
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        time = 119_999L
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(emptyList(), loader.load("BV1bY4y1v7Mb", 2L, categories, PRIMARY))
         assertEquals(1, requests)
         time++
@@ -657,27 +590,6 @@ class SponsorBlockClientPolicyTest {
         assertTrue(requests.last().cacheControl.noCache)
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    private fun segmentLoader(
-        nowMs: () -> Long = { 0L },
-        execute: suspend (Request) -> Response,
-    ) = SponsorBlockSegmentLoader(PRIMARY, BACKUP, Json { ignoreUnknownKeys = true }, nowMs, execute)
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun parseServerCatalog_ordersPrimaryFirstDeduplicatesAndSkipsInvalidEntries() {
         val raw = """
@@ -1018,22 +930,6 @@ class SponsorBlockClientPolicyTest {
         nowMs: () -> Long = { 0L },
         execute: suspend (Request) -> Response,
     ) = SponsorBlockSegmentLoader(PRIMARY, BACKUP, Json { ignoreUnknownKeys = true }, nowMs, execute = execute)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     private fun response(
         request: Request,

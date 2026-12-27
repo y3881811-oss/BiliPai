@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.home.components.miuix
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Path
@@ -22,30 +15,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import kotlinx.coroutines.CoroutineScope
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import kotlinx.coroutines.CoroutineStart
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import kotlinx.coroutines.CoroutineStart
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -56,14 +26,7 @@ class InteractiveHighlight(
     val pressProgressProvider: (() -> Float)? = null,
     /** Optional motion light, combined with the pointer light without replacing its lifetime. */
     val motionProgressProvider: (() -> Float)? = null,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     private val continuousCorners: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private val continuousCorners: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
 
     private val pressProgressAnimationSpec = interactiveHighlightPressSpec()
@@ -114,17 +77,8 @@ class InteractiveHighlight(
 
     // 轮廓只随绘制尺寸重建；按压进度和指尖位置仍在绘制阶段读取。
     private fun createClipPath(size: Size): Path = Path().apply {
-<<<<<<< HEAD
-<<<<<<< HEAD
-        addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
-=======
         if (continuousCorners) setGlassRoundRect(androidx.compose.ui.geometry.Rect(Offset.Zero, size), size.minDimension / 2f)
         else addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        if (continuousCorners) setGlassRoundRect(androidx.compose.ui.geometry.Rect(Offset.Zero, size), size.minDimension / 2f)
-        else addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private fun DrawScope.drawHighlight(pill: Path) {
@@ -150,43 +104,9 @@ class InteractiveHighlight(
     fun updatePosition(point: Offset) {
         requestedPosition = point
         positionJob?.cancel()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        positionJob = animationScope.launch { positionAnimation.snapTo(point) }
-=======
         positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
             positionAnimation.snapTo(point)
         }
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            positionAnimation.snapTo(point)
-        }
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            positionAnimation.snapTo(point)
-        }
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            positionAnimation.snapTo(point)
-        }
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            positionAnimation.snapTo(point)
-        }
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
-            positionAnimation.snapTo(point)
-        }
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun release() {

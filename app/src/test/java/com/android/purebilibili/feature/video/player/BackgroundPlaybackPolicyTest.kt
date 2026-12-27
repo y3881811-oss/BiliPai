@@ -14,26 +14,6 @@ import kotlin.test.assertTrue
 class BackgroundPlaybackPolicyTest {
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun sessionBackgroundOptInDoesNotOverrideBackNavigationOrPip() {
         fun continueAudio(leaving: Boolean, pip: Boolean) = shouldContinueBackgroundAudioByPolicy(
             backgroundPlaybackEnabled = false,
@@ -56,25 +36,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun inAppMiniPlayerShownOnlyWhenEligible() {
         assertTrue(
             shouldShowInAppMiniPlayerByPolicy(
@@ -175,11 +136,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun sessionOverrideAllowsOrDisablesSystemPipForCurrentVideo() {
         assertTrue(
             shouldEnterPipByPolicy(
@@ -202,10 +158,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun systemPipRequiresActivePlayback() {
         assertTrue(
             shouldEnterPipByPolicy(
@@ -806,8 +758,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-=======
     fun backgroundEntry_pausesActivePlaybackWhenBackgroundAudioDisabled() {
         assertTrue(
             shouldPausePlaybackOnEnterBackground(
@@ -833,7 +783,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun backgroundTrackSelectionDisablesVideoRendererWhenNeeded() {
         val current = TrackSelectionParameters.Builder().build()
 
@@ -1196,35 +1145,6 @@ class BackgroundPlaybackPolicyTest {
 
     @Test
     fun notificationIconShouldFollowSelectedAppIconKey() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("icon_blue_snow_maid"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_announcement_monochrome, resolveNotificationSmallIconRes("icon_blue_snow_maid_announcement"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_announcement_monochrome, resolveNotificationSmallIconRes("蓝雪女仆·喇叭"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_front_monochrome, resolveNotificationSmallIconRes("icon_blue_snow_maid_front"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("icon_telegram_blue"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("Dark"))
-        assertEquals(R.mipmap.ic_launcher_bilipai_monet_foreground, resolveNotificationSmallIconRes("icon_bilipai"))
-        assertEquals(R.mipmap.ic_launcher_bilipai_monet_foreground, resolveNotificationSmallIconRes("icon_bilipai_pink"))
-        assertEquals(R.mipmap.ic_launcher_bilipai_monet_foreground, resolveNotificationSmallIconRes("BiliPai White"))
-        assertEquals(R.mipmap.ic_launcher_bilipai_monet_foreground, resolveNotificationSmallIconRes("BiliPai Monet"))
-        assertEquals(R.drawable.ic_launcher_play_window_monochrome, resolveNotificationSmallIconRes("icon_3d"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("Flat Material"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("Neon"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("Pink"))
-        assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("unknown_key"))
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(R.drawable.ic_notif_blue_snow_maid, resolveNotificationSmallIconRes("icon_blue_snow_maid"))
         assertEquals(R.drawable.ic_notif_blue_snow_maid_announcement, resolveNotificationSmallIconRes("icon_blue_snow_maid_announcement"))
         assertEquals(R.drawable.ic_notif_blue_snow_maid_announcement, resolveNotificationSmallIconRes("蓝雪女仆·喇叭"))
@@ -1240,44 +1160,10 @@ class BackgroundPlaybackPolicyTest {
         assertEquals(R.drawable.ic_notif_blue_snow_maid, resolveNotificationSmallIconRes("Neon"))
         assertEquals(R.drawable.ic_notif_blue_snow_maid, resolveNotificationSmallIconRes("Pink"))
         assertEquals(R.drawable.ic_notif_blue_snow_maid, resolveNotificationSmallIconRes("unknown_key"))
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
     fun notificationIconShouldAlwaysUseFlatMonochromeResource() {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        // 自适应启动图标在部分系统上会被渲染成纯色圆形，small icon 必须始终走单色资源。
-        assertEquals(
-            R.mipmap.ic_launcher_bilipai_monet_foreground,
-            resolveNotificationIconRes("icon_bilipai")
-        )
-        assertEquals(
-            R.drawable.ic_launcher_play_window_monochrome,
-=======
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 自适应启动图标在部分系统上会被渲染成纯色圆形，small icon 必须始终走 24dp 单色资源。
         assertEquals(
             R.drawable.ic_notif_bilipai,
@@ -1285,19 +1171,6 @@ class BackgroundPlaybackPolicyTest {
         )
         assertEquals(
             R.drawable.ic_notif_play_window,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             resolveNotificationIconRes("icon_3d")
         )
     }
@@ -1378,178 +1251,40 @@ class BackgroundPlaybackPolicyTest {
             MediaControlType.PREVIOUS,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                action = android.view.KeyEvent.ACTION_DOWN
-=======
                 action = android.view.KeyEvent.ACTION_UP
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
             MediaControlType.PLAY_PAUSE,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                action = android.view.KeyEvent.ACTION_DOWN
-=======
                 action = android.view.KeyEvent.ACTION_UP
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
             MediaControlType.PLAY_PAUSE,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_HEADSETHOOK,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                action = android.view.KeyEvent.ACTION_DOWN
-=======
                 action = android.view.KeyEvent.ACTION_UP
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
             MediaControlType.PAUSE,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_STOP,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                action = android.view.KeyEvent.ACTION_DOWN
-=======
                 action = android.view.KeyEvent.ACTION_UP
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
             MediaControlType.NEXT,
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_NEXT,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                action = android.view.KeyEvent.ACTION_DOWN
-=======
                 action = android.view.KeyEvent.ACTION_UP
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                action = android.view.KeyEvent.ACTION_UP
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertNull(
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_NEXT,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                action = android.view.KeyEvent.ACTION_UP
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 action = android.view.KeyEvent.ACTION_DOWN
             )
         )
@@ -1587,22 +1322,6 @@ class BackgroundPlaybackPolicyTest {
                 downTime = downTime,
                 pendingKeyCode = keyCode,
                 pendingDownTime = downTime
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
     }
@@ -1764,23 +1483,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun onlyAnEstablishedBackgroundNotificationDelegatesPlaybackChangesToMedia3() {
         assertTrue(shouldDelegatePlaybackStateNotification(true, true, true, true))
         assertFalse(shouldDelegatePlaybackStateNotification(false, true, true, true))
@@ -1790,22 +1492,6 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pausedBackgroundSessionShouldKeepPlaybackNotificationVisible() {
         assertTrue(
             shouldKeepPlaybackNotificationVisible(
@@ -2020,23 +1706,6 @@ class BackgroundPlaybackPolicyTest {
             )
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun foregroundVideoTrackRestorationOnlyDefersForDetachedAudioBar() {
@@ -2077,20 +1746,4 @@ class BackgroundPlaybackPolicyTest {
             )
         )
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

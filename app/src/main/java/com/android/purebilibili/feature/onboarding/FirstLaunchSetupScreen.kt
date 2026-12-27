@@ -422,82 +422,15 @@ private fun FirstLaunchSetupContent(
         label = "setupEntranceOffset",
     ) { shown -> if (shown) 0f else 24f }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val backdropRecordingAllowed = com.android.purebilibili.core.ui.blur.LocalChromeBackdropRecordingAllowed.current
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     Box(modifier = Modifier.fillMaxSize()) {
         // 背景柔光层：位于 hazeSource 下保持静态柔光，避免每帧触发 Haze 模糊重算；流动感由选中态 Miuix 样机承担。
         Box(
             modifier = Modifier
                 .fillMaxSize()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-                .hazeSource(state = localHazeState)
-=======
                 .then(
                     if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
                 )
->>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
-=======
-                .then(
-                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
-                )
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-                .then(
-                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
-                )
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-                .then(
-                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
-                )
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-                .then(
-                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
-                )
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-                .then(
-                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
-                )
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                .then(
-                    if (backdropRecordingAllowed) Modifier.hazeSource(state = localHazeState) else Modifier
-                )
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ) {
             Crossfade(
                 targetState = useMiuixAmbient,

@@ -7,30 +7,7 @@ enum class PlayerErrorRecoveryAction {
     SWITCH_CDN,
     RETRY_NETWORK,
     RETRY_DECODER_FALLBACK,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     RETRY_PLAYER_TIMEOUT,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    RETRY_PLAYER_TIMEOUT,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    RETRY_PLAYER_TIMEOUT,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    RETRY_PLAYER_TIMEOUT,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    RETRY_PLAYER_TIMEOUT,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    RETRY_PLAYER_TIMEOUT,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     RETRY_NON_NETWORK,
     GIVE_UP
 }
@@ -43,58 +20,12 @@ fun decidePlayerErrorRecovery(
     cdnSwitchCount: Int,
     maxCdnSwitches: Int,
     isDecoderLikeFailure: Boolean,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    isPremiumAudioFailure: Boolean = false
-=======
     isPremiumAudioFailure: Boolean = false,
     isPlayerTimeoutFailure: Boolean = false,
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    isPremiumAudioFailure: Boolean = false,
-    isPlayerTimeoutFailure: Boolean = false,
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-    isPremiumAudioFailure: Boolean = false,
-    isPlayerTimeoutFailure: Boolean = false,
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-    isPremiumAudioFailure: Boolean = false,
-    isPlayerTimeoutFailure: Boolean = false,
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-    isPremiumAudioFailure: Boolean = false,
-    isPlayerTimeoutFailure: Boolean = false,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    isPremiumAudioFailure: Boolean = false,
-    isPlayerTimeoutFailure: Boolean = false,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): PlayerErrorRecoveryAction {
     if (isPremiumAudioFailure) {
         return PlayerErrorRecoveryAction.FALLBACK_PREMIUM_AUDIO
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (isPlayerTimeoutFailure || errorCode == PlaybackException.ERROR_CODE_TIMEOUT) {
         return if (retryCount < 1) {
             PlayerErrorRecoveryAction.RETRY_PLAYER_TIMEOUT
@@ -102,22 +33,6 @@ fun decidePlayerErrorRecovery(
             PlayerErrorRecoveryAction.GIVE_UP
         }
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return if (isNetworkPlaybackError(errorCode)) {
         when {
             hasCdnAlternatives && cdnSwitchCount < maxCdnSwitches -> PlayerErrorRecoveryAction.SWITCH_CDN
@@ -169,23 +84,6 @@ fun isDecoderLikeFailure(
         cause.contains("mediacodec") ||
         cause.contains("renderer")
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 fun isPlayerTimeoutFailure(
     errorMessage: String?,
@@ -205,19 +103,3 @@ fun isPlayerTimeoutFailure(
         message.contains("player release timed out") ||
         cause.contains("player release timed out")
 }
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8

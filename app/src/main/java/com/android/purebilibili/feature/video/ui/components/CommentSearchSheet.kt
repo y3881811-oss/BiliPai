@@ -1,13 +1,6 @@
 package com.android.purebilibili.feature.video.ui.components
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.app.StatusBarScrollableContent
 import com.android.purebilibili.core.ui.AppContentColors
@@ -535,14 +528,7 @@ private fun CommentSearchResultRow(
     val item = entry.reply
     val primaryColor = AppContentColors.accent()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val cardShape = AppShapes.container(ContainerLevel.Card).withGlassCorners(liquidGlassEnabled)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val cardShape = AppShapes.container(ContainerLevel.Card).withGlassCorners(liquidGlassEnabled)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     AppSurface(
         modifier = modifier
             .fillMaxWidth()
@@ -552,15 +538,7 @@ private fun CommentSearchResultRow(
                         backdrop = miuixBackdrop,
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                         pressProgress = 0f,
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        shape = AppShapes.container(ContainerLevel.Card),
-=======
                         shape = cardShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-                        shape = cardShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         enabled = miuixBackdrop != null,
                         blurEnabled = miuixBackdrop == null,
                     )
@@ -569,15 +547,7 @@ private fun CommentSearchResultRow(
                 }
             )
             .clickable(onClick = onClick),
-<<<<<<< HEAD
-<<<<<<< HEAD
-        shape = AppShapes.container(ContainerLevel.Card),
-=======
         shape = cardShape,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        shape = cardShape,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         color = if (liquidGlassEnabled) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {
         BoxWithConstraints(
@@ -779,11 +749,7 @@ private fun CommentSearchAvatar(item: ReplyItem, modifier: Modifier = Modifier) 
         ImageRequest.Builder(context)
             .data(FormatUtils.fixImageUrl(face))
             .size(144, 144)
-<<<<<<< HEAD
-            .crossfade(true)
-=======
             .crossfade(false)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .build()
     }
     Box(modifier = modifier) {

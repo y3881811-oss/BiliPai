@@ -6,17 +6,6 @@ import kotlinx.coroutines.flow.*
 
 private const val DEFAULT_HIDE_AI_REPLIES = true
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 enum class AiReplyEngineMode(val prefValue: String) {
     HEURISTIC("heuristic"),
     DUAL_ENGINE("dual_engine");
@@ -52,16 +41,6 @@ enum class AiReplyDisplayMode(val prefValue: String) {
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 enum class ContentFilterScope { VIDEO, COMMENT, DANMAKU, DYNAMIC }
 enum class ContentVideoSurface { RECOMMEND, POPULAR, RANK, SEARCH, RELATED, OTHER }
 
@@ -71,16 +50,8 @@ data class ContentVideoKeywordPolicy(
     val applyToPopular: Boolean = false,
     val applyToRank: Boolean = false,
     val applyToSearch: Boolean = false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val zonePattern: String = "",
     val zoneKeywords: List<String> = emptyList(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val zonePattern: String = "",
-    val zoneKeywords: List<String> = emptyList(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     fun applies(surface: ContentVideoSurface): Boolean = when (surface) {
         ContentVideoSurface.POPULAR -> applyToPopular
@@ -91,14 +62,7 @@ data class ContentVideoKeywordPolicy(
 }
 
 data class ContentFilterSnapshot(
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     val liveAreaBlocksRecommendOnly: Boolean = true,
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    val liveAreaBlocksRecommendOnly: Boolean = true,
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val keywords: List<String> = emptyList(),
     val scopes: Set<ContentFilterScope> = setOf(ContentFilterScope.COMMENT),
     val blockedMids: Set<Long> = emptySet(),
@@ -111,32 +75,6 @@ data class ContentFilterSnapshot(
     val danmakuFilteringEnabled: Boolean = false,
     val videoPolicy: ContentVideoKeywordPolicy = ContentVideoKeywordPolicy(),
     val hideAiReplies: Boolean = DEFAULT_HIDE_AI_REPLIES,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    val filterRepeatedReplies: Boolean = false,
-    val aiReplyAllowedMids: Set<Long> = emptySet(),
-    val aiReplyConfirmedMids: Set<Long> = emptySet(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    val commentBlockRules: CommentBlockRules = CommentBlockRules(),
-    val recommendationBlocks: RecommendationBlockRules = RecommendationBlockRules(),
-    val liveBlocks: LiveBlockRules = LiveBlockRules(),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    val commentBlockRules: CommentBlockRules = CommentBlockRules(),
-    val recommendationBlocks: RecommendationBlockRules = RecommendationBlockRules(),
-    val liveBlocks: LiveBlockRules = LiveBlockRules(),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val aiReplyDisplayMode: AiReplyDisplayMode = AiReplyDisplayMode.FOLD,
     val aiReplyEngineMode: AiReplyEngineMode = AiReplyEngineMode.HEURISTIC,
     val dualEngineAiThreshold: Float = com.android.purebilibili.data.repository.dualengine.DualEngineFilterConfig.DEFAULT_AI_THRESHOLD,
@@ -148,17 +86,6 @@ data class ContentFilterSnapshot(
     val commentBlockRules: CommentBlockRules = CommentBlockRules(),
     val recommendationBlocks: RecommendationBlockRules = RecommendationBlockRules(),
     val liveBlocks: LiveBlockRules = LiveBlockRules(),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-) {
-    private val titleRegex by lazy { compileContentTitlePattern(videoTitlePattern) }
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     private val titleRegex by lazy { compileContentTitlePattern(videoTitlePattern) }
     private val zoneRegex by lazy {
@@ -166,21 +93,12 @@ data class ContentFilterSnapshot(
             runCatching { Regex(it, RegexOption.IGNORE_CASE) }.getOrNull()
         }
     }
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val sharedKeywordMatcher by lazy { ContentKeywordMatcher.compile(keywords) }
 
     fun matchesSharedKeywords(text: String): Boolean = sharedKeywordMatcher.matches(text)
 
     fun firstMatchingSharedKeyword(text: String): String? = sharedKeywordMatcher.firstMatch(text)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun firstMatchingTitlePattern(title: String): String? {
         videoTitlePattern.lineSequence()
             .map(String::trim)
@@ -213,10 +131,6 @@ data class ContentFilterSnapshot(
     fun firstMatchingAdKeyword(title: String): String? =
         adVideoKeywords.firstOrNull { it.isNotBlank() && title.contains(it, ignoreCase = true) }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun blocksText(text: String, scope: ContentFilterScope): Boolean =
         (keywordFilteringEnabled && scope in scopes && matchesSharedKeywords(text)) ||
             (scope == ContentFilterScope.VIDEO && (
@@ -235,29 +149,13 @@ data class ContentFilterSnapshot(
     fun blocksVideo(
         title: String, mid: Long, followed: Boolean = false,
         surface: ContentVideoSurface = ContentVideoSurface.OTHER,
-<<<<<<< HEAD
-<<<<<<< HEAD
-    ): Boolean = videoFilterReason(title, mid, followed, surface) != null
-=======
         zoneNames: Collection<String> = emptyList(),
     ): Boolean = videoFilterReason(title, mid, followed, surface, zoneNames) != null
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        zoneNames: Collection<String> = emptyList(),
-    ): Boolean = videoFilterReason(title, mid, followed, surface, zoneNames) != null
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     fun videoFilterReason(
         title: String, mid: Long, followed: Boolean = false,
         surface: ContentVideoSurface = ContentVideoSurface.OTHER,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         zoneNames: Collection<String> = emptyList(),
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        zoneNames: Collection<String> = emptyList(),
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): ContentFilterReason? {
         val contentAllowed = keywordFilteringEnabled && mid !in videoPolicy.whitelist &&
             !(surface == ContentVideoSurface.RECOMMEND && followed && videoPolicy.exemptFollowed)
@@ -267,42 +165,15 @@ data class ContentFilterSnapshot(
                 ContentFilterReason.KEYWORD
             contentAllowed && videoPolicy.applies(surface) && titleRegex?.containsMatchIn(title) == true ->
                 ContentFilterReason.TITLE_PATTERN
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
             contentAllowed && videoPolicy.applies(surface) && zoneRegex != null &&
                 zoneNames.any { it.isNotBlank() && zoneRegex!!.containsMatchIn(it) } ->
                 ContentFilterReason.CATEGORY
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-            contentAllowed && videoPolicy.applies(surface) && zoneRegex != null &&
-                zoneNames.any { it.isNotBlank() && zoneRegex!!.containsMatchIn(it) } ->
-                ContentFilterReason.CATEGORY
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             adFilteringEnabled && adVideoKeywords.any { title.contains(it, true) } -> ContentFilterReason.AD_TITLE
             else -> null
         }
     }
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-/** 进程只订阅一份规则；页面按新增数据批次读取快照，绘制阶段不访问存储。 */
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun mergeCommentFilterSnapshots(
     shared: Flow<ContentFilterSnapshot?>,
     local: Flow<CommentBlockRules?>,
@@ -312,43 +183,10 @@ internal fun mergeCommentFilterSnapshots(
 }.filterNotNull().distinctUntilChanged()
 
 /** 设置由进程作用域读取，绘制阶段使用已发布的规则快照。 */
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 object ContentFilterRules {
     private val words = stringPreferencesKey("content.shared_keywords")
     private val scopeKey = stringSetPreferencesKey("content.shared_keyword_scopes")
     private val legacyWords = stringPreferencesKey(ContentDisplaySettings.COMMENT_BLOCKED_KEYWORDS)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val commentBlockEnabled = booleanPreferencesKey("content.local_comment_block_enabled")
     private val commentBlockMentionMode = intPreferencesKey("content.local_comment_block_mention_mode")
     private val commentBlockPureEmotionOnly = booleanPreferencesKey("content.local_comment_block_pure_emotion_only")
@@ -358,78 +196,23 @@ object ContentFilterRules {
         CommentBlockRuleType.EXACT_NICKNAME to stringSetPreferencesKey("content.local_comment_block_exact_nicknames"),
         CommentBlockRuleType.KEYWORD to stringSetPreferencesKey("content.local_comment_block_keywords"),
     )
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-    private val repeatedReplies = booleanPreferencesKey("content.filter_repeated_replies")
-    private val hideAiReplies = booleanPreferencesKey("content.hide_ai_replies")
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val repeatedReplies = booleanPreferencesKey("content.filter_repeated_replies")
     private val hideAiReplies = booleanPreferencesKey("content.hide_ai_replies")
     private val aiReplyDisplayMode = stringPreferencesKey("content.ai_reply_display_mode")
     private val aiReplyEngineMode = stringPreferencesKey("content.ai_reply_engine_mode")
     private val dualEngineAiThreshold = floatPreferencesKey("content.dual_engine_ai_threshold")
     private val dualEngineDownloadSource = stringPreferencesKey("content.dual_engine_download_source")
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val aiReplyAllowedMids = stringSetPreferencesKey("content.ai_reply_allowed_mids")
     private val aiReplyConfirmedMids = stringSetPreferencesKey("content.ai_reply_confirmed_mids")
     private val goods = booleanPreferencesKey(ContentDisplaySettings.BLOCK_GOODS_REPLY)
     private val videoPattern = stringPreferencesKey("content.video_title_pattern")
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
     private val liveAreaRecommendOnly = booleanPreferencesKey("content.live_area_blocks_recommend_only")
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-    private val liveAreaRecommendOnly = booleanPreferencesKey("content.live_area_blocks_recommend_only")
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val adWords = stringPreferencesKey("content.ad_video_keywords")
     private val danmakuWords = stringPreferencesKey("content.legacy_danmaku_keywords")
     private fun store(context: Context) = MultiProcessPreferences.get(context, "content_display_prefs")
 
     private val mutableCurrent = MutableStateFlow<ContentFilterSnapshot?>(null)
     val current = mutableCurrent.asStateFlow()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-    private val localCommentRules = MutableStateFlow<CommentBlockRules?>(null)
-    val commentSnapshots = mergeCommentFilterSnapshots(current, localCommentRules)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-    private val localCommentRules = MutableStateFlow<CommentBlockRules?>(null)
-    val commentSnapshots = mergeCommentFilterSnapshots(current, localCommentRules)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val localCommentRules = MutableStateFlow<CommentBlockRules?>(null)
     val commentSnapshots = kotlinx.coroutines.flow.combine(
         mergeCommentFilterSnapshots(current, localCommentRules),
@@ -437,16 +220,6 @@ object ContentFilterRules {
     ) { rules, revision ->
         rules.copy(dualEngineRevision = revision)
     }.distinctUntilChanged()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val enabled = MutableStateFlow(false)
     private val adEnabled = MutableStateFlow(false)
     private val danmakuEnabled = MutableStateFlow(false)
@@ -465,40 +238,10 @@ object ContentFilterRules {
             scopes = prefs[scopeKey]?.map { ContentFilterScope.valueOf(it) }?.toSet()
                 ?: setOf(ContentFilterScope.COMMENT),
             blockGoodsReplies = prefs[goods] ?: false,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-            commentBlockRules = prefs.readCommentBlockRules(),
-            recommendationBlocks = RecommendationBlockRules.read(prefs),
-            liveBlocks = LiveBlockRules.read(prefs),
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-            commentBlockRules = prefs.readCommentBlockRules(),
-            recommendationBlocks = RecommendationBlockRules.read(prefs),
-            liveBlocks = LiveBlockRules.read(prefs),
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-            hideAiReplies = prefs[hideAiReplies] ?: DEFAULT_HIDE_AI_REPLIES,
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-            commentBlockRules = prefs.readCommentBlockRules(),
-            recommendationBlocks = RecommendationBlockRules.read(prefs),
-            liveBlocks = LiveBlockRules.read(prefs),
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             commentBlockRules = prefs.readCommentBlockRules(),
             recommendationBlocks = RecommendationBlockRules.read(prefs),
             liveBlocks = LiveBlockRules.read(prefs),
             liveAreaBlocksRecommendOnly = prefs[liveAreaRecommendOnly] ?: true,
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             hideAiReplies = prefs[hideAiReplies] ?: DEFAULT_HIDE_AI_REPLIES,
             aiReplyDisplayMode = AiReplyDisplayMode.fromPref(prefs[aiReplyDisplayMode]),
             aiReplyEngineMode = AiReplyEngineMode.fromPref(prefs[aiReplyEngineMode]),
@@ -507,16 +250,6 @@ object ContentFilterRules {
                     ?: com.android.purebilibili.data.repository.dualengine.DualEngineFilterConfig.DEFAULT_AI_THRESHOLD,
             ),
             dualEngineDownloadSource = DualEngineDownloadSource.fromPref(prefs[dualEngineDownloadSource]),
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             filterRepeatedReplies = prefs[repeatedReplies] ?: false,
             aiReplyAllowedMids = prefs[aiReplyAllowedMids].orEmpty().mapNotNull(String::toLongOrNull).toSet(),
             aiReplyConfirmedMids = prefs[aiReplyConfirmedMids].orEmpty().mapNotNull(String::toLongOrNull).toSet(),
@@ -526,23 +259,6 @@ object ContentFilterRules {
         )
     }.distinctUntilChanged()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun Preferences.readCommentBlockRules() = CommentBlockRules(
         enabled = this[commentBlockEnabled] ?: true,
         mentionMode = CommentBlockMentionMode.fromValue(this[commentBlockMentionMode] ?: 0),
@@ -559,23 +275,6 @@ object ContentFilterRules {
     }
 
     suspend fun commentSnapshot(context: Context): ContentFilterSnapshot =
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        if (processCollectorPrepared) commentSnapshots.first() else snapshot(context)
-
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (processCollectorPrepared) {
             commentSnapshots.first()
         } else {
@@ -584,16 +283,6 @@ object ContentFilterRules {
             )
         }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 由 Application 的进程作用域持有，取消与异常均交还调用方。 */
     suspend fun collect(context: Context, blockedMids: Flow<Set<Long>>) {
         combine(observeSettings(context), blockedMids.distinctUntilChanged(), enabled, adEnabled, danmakuEnabled) { rules, users, active, adActive, dmActive ->
@@ -634,23 +323,6 @@ object ContentFilterRules {
         store(context).edit { it[adWords] = parseCommentKeywords(text).joinToString("\n") }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun updateRecommendationBlocks(
         context: Context,
         field: RecommendationBlockField,
@@ -665,11 +337,6 @@ object ContentFilterRules {
         removed: Set<String> = emptySet(),
     ): Boolean = store(context).editLiveBlocks(field, added, removed)
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun observeLiveAreaBlocksRecommendOnly(context: Context): Flow<Boolean> =
         store(context).data.map { prefs -> prefs[liveAreaRecommendOnly] ?: true }.distinctUntilChanged()
 
@@ -677,10 +344,6 @@ object ContentFilterRules {
         store(context).edit { prefs -> prefs[liveAreaRecommendOnly] = enabled }
     }
 
-<<<<<<< HEAD
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setCommentBlockEnabled(context: Context, enabled: Boolean) {
         store(context).edit { it[commentBlockEnabled] = enabled }
     }
@@ -772,22 +435,6 @@ object ContentFilterRules {
         return changed
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun saveRepeatedReplyFilter(context: Context, enabled: Boolean) {
         store(context).edit { it[repeatedReplies] = enabled }
     }
@@ -796,17 +443,6 @@ object ContentFilterRules {
         store(context).edit { it[hideAiReplies] = enabled }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setAiReplyDisplayMode(context: Context, mode: AiReplyDisplayMode) {
         store(context).edit { it[aiReplyDisplayMode] = mode.prefValue }
     }
@@ -824,16 +460,6 @@ object ContentFilterRules {
         store(context).edit { it[dualEngineDownloadSource] = source.prefValue }
     }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun updateAiReplyAllowlist(context: Context, addedMids: Set<Long>, removedMids: Set<Long> = emptySet()) {
         store(context).edit { prefs ->
             val added = addedMids.map(Long::toString).toSet()

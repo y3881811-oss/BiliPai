@@ -42,76 +42,15 @@ suspend fun PointerInputScope.inspectDragGestures(
     onDrag: (change: PointerInputChange, dragAmount: Offset) -> Unit
 ) {
     awaitEachGesture {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        val initialDown = awaitFirstDown(false, PointerEventPass.Initial)
-=======
         awaitFirstDown(false, PointerEventPass.Initial)
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
-        awaitFirstDown(false, PointerEventPass.Initial)
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
-        awaitFirstDown(false, PointerEventPass.Initial)
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
-        awaitFirstDown(false, PointerEventPass.Initial)
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
-        awaitFirstDown(false, PointerEventPass.Initial)
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
-        awaitFirstDown(false, PointerEventPass.Initial)
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         val down = awaitFirstDown(false)
 
         onDragStart(down)
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-        onDrag(initialDown, Offset.Zero)
-        val upEvent =
-            drag(
-                pointerId = initialDown.id,
-=======
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onDrag(down, Offset.Zero)
         val upEvent =
             drag(
                 pointerId = down.id,
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
->>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
-=======
->>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
-=======
->>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
-=======
->>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
-=======
->>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
-=======
->>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onDrag = { onDrag(it, it.positionChange()) }
             )
         if (upEvent == null) {
