@@ -57,6 +57,7 @@ internal fun resolveSearchEmptyStateCopy(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -65,6 +66,8 @@ internal fun resolveSearchEmptyStateCopy(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 enum class SearchEmptyPrimaryAction {
     RETRY_SEARCH,
@@ -83,7 +86,10 @@ internal fun resolveSearchEmptyPrimaryAction(
         SearchEmptyPrimaryAction.RETRY_SEARCH
     }
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: SearchType, query: String): String? {
     if (reason != SearchEmptyStateReason.NO_RESULTS || query.isBlank() ||
@@ -92,6 +98,7 @@ internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: Search
     val encoded = java.net.URLEncoder.encode("site:www.bilibili.com/video/ ${query.trim()}", "UTF-8")
     return "https://www.bing.com/search?q=$encoded"
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -105,3 +112,5 @@ internal fun externalVideoSearchUrl(reason: SearchEmptyStateReason, type: Search
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

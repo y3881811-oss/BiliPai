@@ -5,6 +5,7 @@ package com.android.purebilibili.navigation3
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
@@ -25,6 +26,10 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.animation.core.TargetBasedAnimation
+import androidx.compose.animation.core.VectorConverter
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import org.junit.Assert.assertEquals
@@ -34,6 +39,7 @@ import org.junit.Assert.assertNull
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import org.junit.Assert.assertTrue
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -49,6 +55,9 @@ import org.junit.Assert.assertTrue
 =======
 import org.junit.Assert.assertTrue
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import org.junit.Assert.assertTrue
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Test
 
 class SystemWindowControlNeighborMotionTest {
@@ -128,6 +137,7 @@ class SystemWindowControlNeighborMotionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -137,6 +147,8 @@ class SystemWindowControlNeighborMotionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun sharedNeighborPressurePeaksAtMidpointAndClearsSmoothlyAtBothEndpoints() {
@@ -166,6 +178,7 @@ class SystemWindowControlNeighborMotionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -175,4 +188,6 @@ class SystemWindowControlNeighborMotionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

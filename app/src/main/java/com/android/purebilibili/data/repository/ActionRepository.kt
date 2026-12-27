@@ -13,6 +13,7 @@ import com.android.purebilibili.core.store.TokenManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.WatchLaterDestination
 import com.android.purebilibili.data.model.response.FavFolder
@@ -38,6 +39,11 @@ import com.android.purebilibili.core.store.WatchLaterDestination
 import com.android.purebilibili.data.model.response.FavFolder
 import com.android.purebilibili.data.model.response.FavFolderSource
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.store.WatchLaterDestination
+import com.android.purebilibili.data.model.response.FavFolder
+import com.android.purebilibili.data.model.response.FavFolderSource
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.IdUtils
 import com.android.purebilibili.data.model.response.FollowingUser
 import com.android.purebilibili.data.model.response.RecommendationFeedbackMetadata
@@ -62,6 +68,7 @@ private const val COLLECTION_SUBSCRIPTION_PLATFORM = "web"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -71,11 +78,14 @@ private const val COLLECTION_SUBSCRIPTION_PLATFORM = "web"
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun FavFolder.matchesWatchLaterDestination(mid: Long?, folderId: Long): Boolean =
     mid != null && mid > 0L && source == FavFolderSource.OWNED &&
         (this.mid == 0L || this.mid == mid) && folderId > 0L &&
         (id.takeIf { it > 0L } ?: fid) == folderId
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -89,6 +99,8 @@ internal fun FavFolder.matchesWatchLaterDestination(mid: Long?, folderId: Long):
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun isWatchLaterAid(items: List<WatchLaterItem>, aid: Long): Boolean {
     return aid > 0L && items.any { it.aid == aid }
 }
@@ -110,6 +122,7 @@ internal data class RecommendationFeedbackRequest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -119,12 +132,15 @@ internal data class RecommendationFeedbackRequest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val trackId: String = "",
     val spmid: String = "tm.recommend.0.0",
     val creatorMid: Long = 0L,
     val rid: Long = 0L,
     val tagId: Long = 0L,
     val reportData: String = "",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -138,6 +154,8 @@ internal data class RecommendationFeedbackRequest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 internal fun buildRecommendationFeedbackRequest(
@@ -158,6 +176,7 @@ internal fun buildRecommendationFeedbackRequest(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -167,12 +186,15 @@ internal fun buildRecommendationFeedbackRequest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         trackId = metadata.trackId,
         spmid = metadata.spmid,
         creatorMid = metadata.creatorMid,
         rid = metadata.rid,
         tagId = metadata.tagId,
         reportData = metadata.reportData,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -186,6 +208,8 @@ internal fun buildRecommendationFeedbackRequest(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
@@ -208,6 +232,7 @@ internal fun buildRecommendationFeedbackParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         put("build", "1")
         put("mobi_app", "android")
 =======
@@ -219,6 +244,8 @@ internal fun buildRecommendationFeedbackParams(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 官方 /x/feed/dislike 的归因字段。
         request.spmid.takeIf { it.isNotBlank() }?.let { put("spmid", it) }
         request.trackId.takeIf { it.isNotBlank() }?.let { put("track_id", it) }
@@ -232,6 +259,7 @@ internal fun buildRecommendationFeedbackParams(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -241,6 +269,8 @@ internal fun buildRecommendationFeedbackParams(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         put("access_key", accessToken)
         put("appkey", when (tokenPlatform) {
             TokenManager.ACCESS_TOKEN_PLATFORM_TV -> AppSignUtils.TV_APP_KEY
@@ -1465,6 +1495,7 @@ object ActionRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun toggleWatchLater(aid: Long, add: Boolean): Result<Boolean> {
 =======
 =======
@@ -1475,6 +1506,8 @@ object ActionRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun toggleWatchLater(
         aid: Long,
         add: Boolean? = null,
@@ -1524,6 +1557,7 @@ object ActionRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1533,6 +1567,8 @@ object ActionRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val result = if (add) WatchLaterRepository.add(aid) else WatchLaterRepository.remove(aid)
         return result.rethrowCancellation().onSuccess {
             WatchLaterRepository.invalidateWatchLaterListCache()
@@ -1551,6 +1587,7 @@ object ActionRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1560,6 +1597,8 @@ object ActionRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val identity = TokenManager.accountIdentity.value
             val folderId = WatchLaterDestination.read(identity)
             if (session != interactionSession()) return@withContext false
@@ -1573,6 +1612,7 @@ object ActionRepository {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1582,6 +1622,8 @@ object ActionRepository {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val items = WatchLaterRepository.getWatchLaterItems(session).rethrowCancellation().getOrNull()
                 ?: return@withContext false
             isWatchLaterAid(items, aid)

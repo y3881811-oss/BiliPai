@@ -95,6 +95,7 @@ internal fun resolvePlayerPresentationPolicy(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val isOrientationDriven = !prefersManualFullscreen &&
         !effectiveHorizontalAdaptation &&
         !usesInWindowFullscreen &&
@@ -109,11 +110,14 @@ internal fun resolvePlayerPresentationPolicy(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isTabletopPosture = displayContext.foldPosture == AppFoldPosture.Tabletop
     val isOrientationDriven = !prefersManualFullscreen &&
         !effectiveHorizontalAdaptation &&
         !usesInWindowFullscreen &&
         !isTabletopPosture &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -130,6 +134,8 @@ internal fun resolvePlayerPresentationPolicy(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         shouldUsePhonePlayerOrientation(displayContext)
     val isFullscreen = if (!isOrientationDriven) {
         userFullscreenIntent
@@ -146,6 +152,7 @@ internal fun resolvePlayerPresentationPolicy(
         isOrientationDriven = isOrientationDriven,
         isFullscreen = isFullscreen,
         shouldHandleBackAsExitFullscreen = isFullscreen,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -171,6 +178,9 @@ internal fun resolvePlayerPresentationPolicy(
 =======
         shouldSuppressAxisOrientationRequest = usesInWindowFullscreen || isTabletopPosture,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        shouldSuppressAxisOrientationRequest = usesInWindowFullscreen || isTabletopPosture,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         foldableDisplayRole = displayContext.foldableDisplayRole,
     )
 }

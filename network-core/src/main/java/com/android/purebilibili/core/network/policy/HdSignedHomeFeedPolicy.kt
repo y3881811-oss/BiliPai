@@ -9,6 +9,7 @@ private const val APP_FEED_PATH = "/x/v2/feed/index"
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_i"
 =======
 const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_hd"
@@ -25,6 +26,9 @@ const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_hd"
 =======
 const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_hd"
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+const val HD_SIGNED_HOME_FEED_MOBI_APP = "android_hd"
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 仅给对应的首页推荐请求注入这套客户端与账号请求头。 */
 fun isHdSignedHomeFeedRequest(

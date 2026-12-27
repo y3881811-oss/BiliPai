@@ -40,6 +40,7 @@ import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -55,6 +56,9 @@ import com.android.purebilibili.core.ui.rememberPlatformIcon
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.rememberAppBackIcon
 import com.android.purebilibili.core.ui.rememberAppChevronForwardIcon
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
@@ -428,6 +432,7 @@ private fun AppCascadingActionMenuBody(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         AppIcon(icon, contentDescription = null)
                                     } else {
                                         AppIcon(icon, contentDescription = null, tint = action.iconTint)
@@ -440,6 +445,8 @@ private fun AppCascadingActionMenuBody(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         AppIcon(rememberPlatformIcon(icon), contentDescription = null)
                                     } else {
                                         AppIcon(
@@ -447,6 +454,7 @@ private fun AppCascadingActionMenuBody(
                                             contentDescription = null,
                                             tint = action.iconTint,
                                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -460,6 +468,8 @@ private fun AppCascadingActionMenuBody(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 }
                             },
@@ -512,6 +522,7 @@ private fun AppCascadingActionMenuBody(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         AppIcon(icon, contentDescription = null)
                                     } else {
                                         AppIcon(icon, contentDescription = null, tint = action.iconTint)
@@ -524,6 +535,8 @@ private fun AppCascadingActionMenuBody(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         AppIcon(rememberPlatformIcon(icon), contentDescription = null)
                                     } else {
                                         AppIcon(
@@ -531,6 +544,7 @@ private fun AppCascadingActionMenuBody(
                                             contentDescription = null,
                                             tint = action.iconTint,
                                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -544,6 +558,8 @@ private fun AppCascadingActionMenuBody(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     }
                                 }
                             },

@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.usecase
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.data.model.response.PlayUrlData
 import com.android.purebilibili.data.model.response.PlayerInfoData
 import com.android.purebilibili.data.model.response.ViewInfo
@@ -17,6 +18,8 @@ import com.android.purebilibili.data.model.response.ViewInfo
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.R
 import com.android.purebilibili.core.network.NetworkModule
 import com.android.purebilibili.data.model.response.PlayUrlData
@@ -24,6 +27,7 @@ import com.android.purebilibili.data.model.response.PlayerInfoData
 import com.android.purebilibili.data.model.response.ViewInfo
 import com.android.purebilibili.data.repository.VideoRepository.InitialPlayback
 import kotlinx.coroutines.Deferred
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -37,6 +41,8 @@ import kotlinx.coroutines.Deferred
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 
@@ -57,6 +63,7 @@ internal data class ConfirmedPlaybackData(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -66,12 +73,15 @@ internal data class ConfirmedPlaybackData(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val selection: PlaybackSelectionResult,
     val qualitySupplement: Deferred<PlayUrlData?>?,
 )
 
 internal class NoPlayableStreamException : Exception(
     NetworkModule.appContext?.getString(R.string.w10b_play_url_empty) ?: "播放地址为空",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -85,11 +95,14 @@ internal class NoPlayableStreamException : Exception(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 /** 详情已确认当前分 P；观看进度与该分 P 的取流并行，起播前仍等待进度确认。 */
 internal suspend fun loadConfirmedPlaybackData(
     info: ViewInfo,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -108,11 +121,14 @@ internal suspend fun loadConfirmedPlaybackData(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     loadPlayData: suspend () -> InitialPlayback?,
     loadHistory: suspend (ViewInfo) -> PlayerInfoData?,
     selectPlayback: suspend (PlayUrlData) -> PlaybackSelectionResult?,
     onStage: (PlaybackDataLoadStage) -> Unit = {},
     onPlaybackSelectionReady: suspend (Long, PlaybackSelectionResult) -> Unit = { _, _ -> },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -126,6 +142,8 @@ internal suspend fun loadConfirmedPlaybackData(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Result<ConfirmedPlaybackData> = coroutineScope {
     val historyDeferred = async {
         onStage(PlaybackDataLoadStage.HISTORY_REQUEST_STARTED)
@@ -133,6 +151,7 @@ internal suspend fun loadConfirmedPlaybackData(
             onStage(PlaybackDataLoadStage.HISTORY_REQUEST_FINISHED)
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -156,6 +175,8 @@ internal suspend fun loadConfirmedPlaybackData(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val initial = loadPlayData()
     if (initial == null) {
         historyDeferred.cancel()
@@ -177,6 +198,7 @@ internal suspend fun loadConfirmedPlaybackData(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -186,5 +208,7 @@ internal suspend fun loadConfirmedPlaybackData(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }

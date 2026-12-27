@@ -298,6 +298,7 @@ fun CollectionSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         Icon(
 =======
                         AppIcon(
@@ -314,6 +315,9 @@ fun CollectionSheet(
 =======
                         AppIcon(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        AppIcon(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             sortIcon,
                             contentDescription = stringResource(R.string.w10v_sort_mode_cd_fmt, mode.localizedLabel()),
                             tint = AppContentColors.secondaryText(),
@@ -525,7 +529,11 @@ internal fun CollectionEpisodeRow(
                         ImageRequest.Builder(coverContext)
                             .data(FormatUtils.resolveVideoCoverUrl(pic, useLowQuality = false))
                             .size(480, 300)
+<<<<<<< HEAD
                             .crossfade(true)
+=======
+                            .crossfade(false)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .build()
                     }
                     PageAwareAsyncImage(

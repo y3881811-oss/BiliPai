@@ -20,6 +20,7 @@ internal data class ContentImageSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val preferLowQualityCoverInDataSaver: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -35,6 +36,9 @@ internal data class ContentImageSettings(
 =======
     val preferLowQualityCoverInDataSaver: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val preferLowQualityCoverInDataSaver: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 internal enum class ScrollFeedbackPreset(val value: Int, private val defaultLabel: String) {
@@ -59,6 +63,7 @@ internal object ContentDisplayPreferences {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val previewRotateButtonVisibleKey = booleanPreferencesKey("content_preview_rotate_button_visible")
 =======
     val lowQualityCoverInDataSaverKey = booleanPreferencesKey("low_quality_home_cover_in_data_saver")
@@ -85,6 +90,11 @@ internal object ContentDisplayPreferences {
     val previewRotateButtonVisibleKey = booleanPreferencesKey("content_preview_rotate_button_visible")
     val profileSpacePullExpandFullImageKey = booleanPreferencesKey("profile_space_pull_expand_full_image")
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val lowQualityCoverInDataSaverKey = booleanPreferencesKey("low_quality_home_cover_in_data_saver")
+    val previewRotateButtonVisibleKey = booleanPreferencesKey("content_preview_rotate_button_visible")
+    val profileSpacePullExpandFullImageKey = booleanPreferencesKey("profile_space_pull_expand_full_image")
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val springKey = intPreferencesKey("scroll_feedback_preset")
     val rememberPlayerAdjustmentsKey = booleanPreferencesKey("remember_player_adjustments")
     val rotationSensitivityKey = intPreferencesKey("player_rotation_sensitivity")
@@ -119,6 +129,7 @@ internal object ContentDisplayPreferences {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             normalizeQuality(prefs[listQualityKey] ?: 0),
             normalizeQuality(prefs[previewQualityKey] ?: 0),
             normalizeDim(prefs[darkDimKey] ?: 0),
@@ -131,10 +142,13 @@ internal object ContentDisplayPreferences {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             listQuality = normalizeQuality(prefs[listQualityKey] ?: 0),
             previewQuality = normalizeQuality(prefs[previewQualityKey] ?: 0),
             darkDimPercent = normalizeDim(prefs[darkDimKey] ?: 0),
             preferLowQualityCoverInDataSaver = prefs[lowQualityCoverInDataSaverKey] ?: false,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -148,6 +162,8 @@ internal object ContentDisplayPreferences {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }.distinctUntilChanged()
 
@@ -166,6 +182,7 @@ internal object ContentDisplayPreferences {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -175,6 +192,8 @@ internal object ContentDisplayPreferences {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun profileSpacePullExpandFullImage(context: Context) = context.settingsDataStore.data
         .map { prefs -> prefs[profileSpacePullExpandFullImageKey] ?: true }
         .distinctUntilChanged()
@@ -183,6 +202,7 @@ internal object ContentDisplayPreferences {
         context.settingsDataStore.edit { it[profileSpacePullExpandFullImageKey] = enabled }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -196,6 +216,8 @@ internal object ContentDisplayPreferences {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun spring(context: Context) = context.settingsDataStore.data
         .map { ScrollFeedbackPreset.fromValue(it[springKey] ?: 0) }.distinctUntilChanged()
 

@@ -108,6 +108,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w9v_gesture_release_minimize">Release to go back</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -123,6 +124,9 @@
 =======
     <string name="w9v_gesture_release_minimize">Release to go back</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="w9v_gesture_release_minimize">Release to go back</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w9v_locked">Locked</string>
     <string name="w9v_unlocked">Unlocked</string>
     <string name="w9v_view_full_chapters">View all chapters</string>
@@ -367,12 +371,18 @@
     <string name="w9v_entry_mini_player">Mini Player</string>
     <string name="w9v_entry_audio_only">Audio only</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w9v_entry_mute">Mute</string>
     <string name="w9v_entry_unmute">Unmute</string>
     <string name="w9v_mute_state_on">Muted</string>
     <string name="w9v_mute_state_off">Unmuted</string>
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w9v_entry_lock">Lock screen</string>
     <string name="w9v_entry_screenshot">Screenshot</string>
     <string name="w9v_entry_sponsor_contribute">Submit segment</string>
@@ -722,6 +732,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="w9v_scrub_enable_question">Want finer control?</string>
     <string name="w9v_scrub_enable_action">Enable precision timeline</string>
@@ -747,6 +758,11 @@
     <string name="w9v_scrub_enable_action">Enable precision timeline</string>
     <string name="w9v_scrub_enabled">Enabled. Swipe up on your next seek to use it.</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="w9v_scrub_enable_question">Want finer control?</string>
+    <string name="w9v_scrub_enable_action">Enable precision timeline</string>
+    <string name="w9v_scrub_enabled">Enabled. Swipe up on your next seek to use it.</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="w9v_scrub_high_energy">Highlight</string>
     <string name="w9v_scrub_release_cancel">Release to cancel seek</string>
     <string name="w9v_scrub_jump_high_energy">Jump to highlight</string>

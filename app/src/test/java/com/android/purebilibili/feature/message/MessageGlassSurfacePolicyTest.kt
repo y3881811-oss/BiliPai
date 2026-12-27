@@ -67,6 +67,7 @@ class MessageGlassSurfacePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(0f, spec.containerColor.red)
         assertEquals(0f, spec.containerColor.green)
         assertEquals(1f, spec.containerColor.blue)
@@ -85,6 +86,9 @@ class MessageGlassSurfacePolicyTest {
 =======
         assertTrue(spec.containerColor.blue >= spec.containerColor.red)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertTrue(spec.containerColor.blue >= spec.containerColor.red)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(spec.containerColor.alpha < 1f)
     }
 
@@ -96,6 +100,7 @@ class MessageGlassSurfacePolicyTest {
             isDarkTheme = false,
             defaultContainerColor = Color.White,
             defaultBorderColor = Color.Black,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -114,12 +119,15 @@ class MessageGlassSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             wallpaperVisible = false,
             dynamicTintEnabled = false,
         )
         assertEquals(Color.White.red, spec.containerColor.red, 0.001f)
         assertEquals(Color.White.green, spec.containerColor.green, 0.001f)
         assertEquals(Color.White.blue, spec.containerColor.blue, 0.001f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -133,6 +141,8 @@ class MessageGlassSurfacePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(0f, spec.coverGlowAlpha)
     }
 }

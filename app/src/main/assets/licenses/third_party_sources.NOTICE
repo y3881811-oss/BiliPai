@@ -310,7 +310,10 @@ The receiver, cache-release orchestration and tests are implemented locally;
 no vendor SDK or sample source is bundled for this protocol.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 Liquid glass continuous corners:
 Miuix, revision 496f81ae9 (Apache-2.0).
 https://github.com/compose-miuix-ui/miuix/blob/496f81ae9/miuix-squircle/src/commonMain/kotlin/top/yukonga/miuix/kmp/squircle/SquirclePath.kt
@@ -327,7 +330,10 @@ GlassContourRim.kt adapts the edge light gates, color and stroke model to
 the shared continuous contour field and bevel normals.
 Apache-2.0 license text: design-system/src/main/assets/licenses/AndroidLiquidGlass.LICENSE.
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 Glass popup predictive-back interaction behavior reference:
 Miuix, version 0.9.4-b7a5f08f-SNAPSHOT (Apache-2.0).
 https://github.com/compose-miuix-ui/miuix

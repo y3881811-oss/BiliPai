@@ -35,6 +35,19 @@ class BiliPaiNavBackStackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun decodeBackStackRoutes_fallsBackToMainHostOnMalformedOrEmptyPayload() {
+        assertEquals(listOf(BiliPaiNavKey.MainHost), decodeBiliPaiNavBackStackRoutes("[]"))
+        assertEquals(listOf(BiliPaiNavKey.MainHost), decodeBiliPaiNavBackStackRoutes("not-json"))
+        assertEquals(
+            listOf(BiliPaiNavKey.MainHost),
+            decodeBiliPaiNavBackStackRoutes("""[{"type":"com.android.purebilibili.navigation3.RemovedRoute"}]"""),
+        )
+    }
+
+    @Test
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun initialBackStack_opensPortraitFeedOnStartupWhenEnabled() {
         assertEquals(
             listOf(BiliPaiNavKey.MainHost, BiliPaiNavKey.Story()),
@@ -256,7 +269,10 @@ class BiliPaiNavBackStackPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pushOrReplaceSettingsRootDestination_replacesDirectCategoryKeysOnTabletSwitch() {
         val initial = listOf(BiliPaiNavKey.MainHost, BiliPaiNavKey.Settings)
         val afterAppearance = pushOrReplaceSettingsRootDestinationNavKey(
@@ -286,7 +302,10 @@ class BiliPaiNavBackStackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pushOrReplaceSettingsCategory_pushesOnSettingsRoot() {
         val category = BiliPaiNavKey.SettingsCategory(
             com.android.purebilibili.feature.settings.SettingsRootCategory.SYSTEM_ABOUT
@@ -313,7 +332,10 @@ class BiliPaiNavBackStackPolicyTest {
         assertEquals("BV4", (stack[1] as BiliPaiNavKey.VideoDetail).bvid)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun popAudioModeToNowPlayingBackStack_skipsIntermediateVideoDetailsAndReturnsToHost() {
@@ -387,5 +409,8 @@ class BiliPaiNavBackStackPolicyTest {
         mutableStack.addAll(replacement)
         assertEquals(listOf<BiliPaiNavKey>(BiliPaiNavKey.MainHost), mutableStack.toList())
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

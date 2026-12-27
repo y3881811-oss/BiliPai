@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.settings.SettingsSharedContainerOrigin
 =======
 import com.android.purebilibili.core.ui.transition.VideoCardSharedIdentity
@@ -36,6 +37,8 @@ import com.android.purebilibili.feature.settings.resolveValidatedSharedSourceRec
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.adaptive.MotionTier
 import com.android.purebilibili.core.ui.transition.VideoCardSharedIdentity
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
@@ -51,6 +54,7 @@ import com.android.purebilibili.feature.settings.pressedSharedSourceRect
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -60,6 +64,8 @@ import com.android.purebilibili.feature.settings.pressedSharedSourceRect
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.nav.runtime.NavChange
 import top.yukonga.miuix.kmp.nav.transition.NavGesture
 import top.yukonga.miuix.kmp.nav.transition.NavRole
@@ -79,6 +85,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -88,6 +95,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun glassBackingThinsOnlyNearSourceAndRecoversBeforeHandoff() {
         fun opacity(p: Float) = sharedContainerBackingOpacity(p, true, false, MotionTier.Normal)
@@ -118,6 +127,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -127,6 +137,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val source = Rect(16f, 220f, 384f, 300f)
     private val page = Rect(0f, 0f, 400f, 900f)
 
@@ -156,6 +168,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(listOf(36f, 40f, 20f, 16f), halfway)
 =======
         // 顶部有 12dp 起始圆角走线性插值；底部 0dp 起始在离组浮起后迅速圆化到悬浮圆角（受目标角上限约束）。
@@ -177,6 +190,10 @@ class SettingsContainerMotionPolicyTest {
         // 顶部有 12dp 起始圆角走线性插值；底部 0dp 起始在离组浮起后迅速圆化到悬浮圆角（受目标角上限约束）。
         assertEquals(listOf(36f, 40f, 36f, 32f), halfway)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // 顶部有 12dp 起始圆角走线性插值；底部 0dp 起始在离组浮起后迅速圆化到悬浮圆角（受目标角上限约束）。
+        assertEquals(listOf(36f, 40f, 36f, 32f), halfway)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         open.floatValue = 1f
         assertEquals(listOf(48f, 56f, 40f, 32f), radii(LayoutDirection.Rtl))
         open.floatValue = 0.5f
@@ -311,6 +328,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertFalse(afterCapture.useSourceSnapshot)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -326,6 +344,9 @@ class SettingsContainerMotionPolicyTest {
 =======
         assertFalse(afterCapture.useSourceSnapshot)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertFalse(afterCapture.useSourceSnapshot)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
         bounds.resolveAlphas(expanded, 1f, sourceOverlayAvailable = true)
         val duringReturn = bounds.resolveAlphas(returning, 0.33f, sourceOverlayAvailable = true)
@@ -338,6 +359,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -349,6 +371,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun openedBounds(origin: SettingsSharedContainerOrigin): SettingsSharedContainerBounds {
         val expanded = containerScope(IntSize(400, 900), 0f, phase = null, gestureActive = false)
         return SettingsSharedContainerBounds(
@@ -369,6 +393,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -378,6 +403,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun layeredCoverDoesNotReappearAfterMissingItsEarlierHandoff() {
         val origin = SettingsSharedContainerOrigin(BiliPaiNavKey.MainHost, Color.Black)
         origin.coverFractionInSource = Rect(0f, 0f, 1f, 0.7f)
@@ -424,6 +451,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -433,6 +461,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun lateReturnSnapshotWaitsForTheNextGestureAfterCancellation() {
         val size = IntSize(400, 900)
         val bounds = openedBounds(SettingsSharedContainerOrigin(BiliPaiNavKey.MainHost, Color.Black))
@@ -532,6 +562,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -543,6 +574,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun shopWebContainerRequiresItsCapturedOwnerAndExactProduct() {
         val owner = BiliPaiNavKey.Space(123L)
@@ -640,6 +673,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(0f, resolveSettingsContainerFrame(source, page, -0.8f, false).contentAlpha, 0.0001f)
         assertEquals(0.5f, resolveSettingsContainerFrame(source, page, -0.7f, false).contentAlpha, 0.0001f)
         assertEquals(1f, resolveSettingsContainerFrame(source, page, -0.6f, false).contentAlpha, 0.0001f)
@@ -655,6 +689,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 展开 0.22..0.50 平滑切入（中点 open=0.36 即 depth=-0.64）；
         // 返回 0.45..0.75 平滑切出（中点 open=0.60 即 depth=-0.40）。
         assertEquals(0f, resolveSettingsContainerFrame(source, page, -0.78f, false).contentAlpha, 0.0001f)
@@ -663,6 +699,7 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(0f, resolveSettingsContainerFrame(source, page, -0.55f, true).contentAlpha, 0.0001f)
         assertEquals(0.5f, resolveSettingsContainerFrame(source, page, -0.40f, true).contentAlpha, 0.0001f)
         assertEquals(1f, resolveSettingsContainerFrame(source, page, -0.25f, true).contentAlpha, 0.0001f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -676,6 +713,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -849,6 +888,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -858,6 +898,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 relativeDepth = 0.25f, isRunning = true, isRemoving = true, gestureActive = true,
             ),
         )
@@ -872,6 +914,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -881,6 +924,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 relativeDepth = 0.4f,
                 isRunning = true,
                 isRemoving = false,
@@ -1034,6 +1079,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1043,6 +1089,8 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun landingImpulseDispatchesOnceOnCommittedReturnNearSlotAndNeverOnCancelOrUnavailableSource() {
@@ -1693,9 +1741,12 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(0f, resolveSharedContainerCornerRadiusPx(0f, 0f, open = 0.5f, floatingFloorPx = 54f, windowHasNoCorners = false), 0.01f)
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 自由跟手拖拽悬浮态：即使来源行是 0px 直角或拖远（open=0f），也始终保持至少悬浮圆角下限。
         assertEquals(54f, resolveSharedContainerCornerRadiusPx(0f, 80f, open = 0f, floatingFloorPx = 54f, windowHasNoCorners = false, freeDragActive = true), 0.01f)
         assertEquals(80f, resolveSharedContainerCornerRadiusPx(0f, 80f, open = 1f, floatingFloorPx = 54f, windowHasNoCorners = false, freeDragActive = true), 0.01f)
@@ -1703,9 +1754,12 @@ class SettingsContainerMotionPolicyTest {
         assertEquals(72f, resolveSharedContainerCornerRadiusPx(72f, 80f, open = 0f, floatingFloorPx = 54f, windowHasNoCorners = false, freeDragActive = true), 0.01f)
         assertEquals(54f, resolveSharedContainerCornerRadiusPx(0f, 0f, open = 0f, floatingFloorPx = 54f, windowHasNoCorners = true, freeDragActive = true), 0.01f)
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -2006,6 +2060,7 @@ class SettingsContainerMotionPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2015,4 +2070,6 @@ class SettingsContainerMotionPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

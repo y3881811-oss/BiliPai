@@ -37,6 +37,7 @@ import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
 =======
@@ -54,6 +55,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** Content-sized menu geometry, independent of the popup's native surface and positioning. */
 @Composable
@@ -212,6 +218,7 @@ fun AppCompactMenuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         MiuixIcons.Basic.NativeCheck
 =======
                                         MiuixIcons.Symbol.NativeCheck.toCachedImageVector()
@@ -222,6 +229,9 @@ fun AppCompactMenuItem(
 =======
                                         MiuixIcons.Symbol.NativeCheck.toCachedImageVector()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        MiuixIcons.Symbol.NativeCheck.toCachedImageVector()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     } else {
                                         Icons.Default.Check
                                     },

@@ -874,6 +874,7 @@ data class SpaceDynamicArchive(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Serializable(with = FlexibleBooleanSerializer::class)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -889,6 +890,9 @@ data class SpaceDynamicArchive(
 =======
     @Serializable(with = FlexibleBooleanSerializer::class)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @Serializable(with = FlexibleBooleanSerializer::class)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isChargingArc: Boolean = false,
     @SerialName("is_upower_exclusive")
     @Serializable(with = FlexibleBooleanSerializer::class)
@@ -902,6 +906,7 @@ data class SpaceDynamicArchive(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val elecArcType: Int = 0,
     @SerialName("is_ugcpay")
     val isUgcpay: Boolean = false,
@@ -917,6 +922,8 @@ data class SpaceDynamicArchive(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Serializable(with = FlexibleIntSerializer::class)
     val elecArcType: Int = 0,
     @SerialName("is_ugcpay")
@@ -931,6 +938,7 @@ data class SpaceDynamicArchive(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -940,6 +948,8 @@ data class SpaceDynamicArchive(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val ugcPayPreview: Int = 0
 )
 

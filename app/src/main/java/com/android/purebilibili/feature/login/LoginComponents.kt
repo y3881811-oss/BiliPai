@@ -65,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 =======
@@ -72,15 +73,24 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.drawscope.translate
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.drawscope.translate
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
@@ -273,6 +283,7 @@ fun LoginBackground() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 // lambda 版 offset 在放置阶段求值，drift 变化不再触发重组与重新测量
@@ -393,6 +404,8 @@ fun GlassCard(
         )
         content()
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 用单层缓存径向渐变光晕替代 4 个 72-115dp 超大离屏高斯模糊圆，
         // 视觉柔焦近似一致，省去每帧 4 块离屏目标和多 Pass 卷积，低预算下也能保留氛围光。
         Spacer(
@@ -441,7 +454,10 @@ fun GlassCard(
                     }
                 }
         )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

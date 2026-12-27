@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.screen
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.animation.core.Animatable
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -20,6 +21,9 @@ import androidx.compose.animation.core.Animatable
 =======
 import androidx.compose.animation.core.Animatable
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.animation.core.Animatable
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import com.android.purebilibili.core.ui.transition.VideoCardSourceLayout
@@ -104,6 +108,7 @@ class LargeScreenVideoReturnPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun inWindowFullscreenEnterAndExitMorphUniformlyBetweenInlineSlotAndWindow() {
 =======
     fun inWindowFullscreenEnterAndExitMatchActualInlineAndWindowBounds() {
@@ -120,6 +125,9 @@ class LargeScreenVideoReturnPolicyTest {
 =======
     fun inWindowFullscreenEnterAndExitMatchActualInlineAndWindowBounds() {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun inWindowFullscreenEnterAndExitMatchActualInlineAndWindowBounds() {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val windowSize = Size(1280f, 800f)
         val inlineBounds = Rect(0f, 0f, 800f, 450f)
 
@@ -129,6 +137,7 @@ class LargeScreenVideoReturnPolicyTest {
             progress = 0f,
             reducedMotion = false,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -144,10 +153,13 @@ class LargeScreenVideoReturnPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(800f / 1280f, enterStart.scaleX, 0.001f)
         assertEquals(450f / 800f, enterStart.scaleY, 0.001f)
         assertEquals(inlineBounds.width, windowSize.width * enterStart.scaleX, 0.001f)
         assertEquals(inlineBounds.height, windowSize.height * enterStart.scaleY, 0.001f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -161,6 +173,8 @@ class LargeScreenVideoReturnPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(inlineBounds.center.x - 640f, enterStart.translationXPx, 0.001f)
         assertEquals(inlineBounds.center.y - 400f, enterStart.translationYPx, 0.001f)
         assertTrue(enterStart.clip && enterStart.cornerRadiusDp > 0f)
@@ -188,6 +202,7 @@ class LargeScreenVideoReturnPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(1280f / 800f, exitStart.scale, 0.001f)
 =======
 =======
@@ -198,10 +213,13 @@ class LargeScreenVideoReturnPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(1280f / 800f, exitStart.scaleX, 0.001f)
         assertEquals(800f / 450f, exitStart.scaleY, 0.001f)
         assertEquals(windowSize.width, inlineBounds.width * exitStart.scaleX, 0.001f)
         assertEquals(windowSize.height, inlineBounds.height * exitStart.scaleY, 0.001f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -215,6 +233,8 @@ class LargeScreenVideoReturnPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(640f - inlineBounds.center.x, exitStart.translationXPx, 0.001f)
         assertEquals(400f - inlineBounds.center.y, exitStart.translationYPx, 0.001f)
         assertEquals(
@@ -256,6 +276,7 @@ class LargeScreenVideoReturnPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -265,6 +286,8 @@ class LargeScreenVideoReturnPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test
     fun rapidFullscreenTogglesRestartInsteadOfReusingStaleAnimationDirection() {
         fun phase(
@@ -343,6 +366,7 @@ class LargeScreenVideoReturnPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -352,6 +376,8 @@ class LargeScreenVideoReturnPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun progress(
         phase: VideoCardTransitionBackgroundPhase,
         returning: Boolean = false,

@@ -77,6 +77,7 @@ internal fun shouldHidePausedInlinePlayerForComments(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean = collapseMode != PortraitPlayerCollapseMode.OFF &&
     collapseMode.enablesVideoOrientation(isVerticalVideo) &&
     isPlaybackPaused && (selectedTabIndex in 0..1 || isCommentThreadVisible)
@@ -100,11 +101,16 @@ internal fun shouldHidePausedInlinePlayerForComments(
 ): Boolean = isPlaybackPaused && collapseMode.allowsCollapse(isVerticalVideo, isPlaybackPaused) &&
     (selectedTabIndex in 0..1 || isCommentThreadVisible)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+): Boolean = isPlaybackPaused && collapseMode.allowsCollapse(isVerticalVideo, isPlaybackPaused) &&
+    (selectedTabIndex in 0..1 || isCommentThreadVisible)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** Restore the whole player before giving a downward comment drag to refresh. */
 internal fun shouldEnableCommentPullToRefresh(playerCollapseProgress: Float): Boolean =
     playerCollapseProgress <= 0f
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -126,12 +132,15 @@ internal fun shouldShowCollapsedPlayerPlayToolbar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 收向播放栏时随手势渐显。16:9 紧凑预览仍使用播放器控件。 */
 internal fun shouldShowCollapsedPlayerPlayToolbar(
     collapseProgress: Float,
     collapsedViewportHeightDp: Float,
     isFullscreen: Boolean,
 ): Boolean = !isFullscreen && collapseProgress > 0f &&
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -145,6 +154,8 @@ internal fun shouldShowCollapsedPlayerPlayToolbar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     collapsedViewportHeightDp in 0f..56.5f
 
 /** 渐显中的工具栏不抢暂停画面的点击与无障碍焦点。 */
@@ -158,6 +169,7 @@ internal fun shouldEnableInlinePortraitScrollTransform(
     isPlaybackPaused: Boolean = false,
     isCommentThreadVisible: Boolean = false,
 ): Boolean {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -196,6 +208,9 @@ internal fun shouldEnableInlinePortraitScrollTransform(
 =======
     return collapseMode.allowsCollapse(isVerticalVideo, isPlaybackPaused)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    return collapseMode.allowsCollapse(isVerticalVideo, isPlaybackPaused)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 /**
@@ -280,6 +295,7 @@ internal fun shouldUseCompactInlinePortraitPlayerForIntroScroll(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (!collapseMode.enablesVideoOrientation(isVerticalVideo)) return false
     if (collapseMode == PortraitPlayerCollapseMode.PAUSED_ONLY && !isPlaybackPaused) return false
     if (!collapseMode.enablesIntro) return false
@@ -298,6 +314,9 @@ internal fun shouldUseCompactInlinePortraitPlayerForIntroScroll(
 =======
     if (!collapseMode.allowsCollapse(isVerticalVideo, isPlaybackPaused)) return false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (!collapseMode.allowsCollapse(isVerticalVideo, isPlaybackPaused)) return false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (selectedTabIndex != 0) return false
     return isVideoDetailIntroScrollPastCollapseThreshold(
         firstVisibleItemIndex = firstVisibleItemIndex,
@@ -338,6 +357,7 @@ internal fun resolveInlinePortraitPlayerCommentCollapseDurationMillis(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -347,6 +367,8 @@ internal fun resolveInlinePortraitPlayerCommentCollapseDurationMillis(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 // 只按单栏播放器占用的高度分组，不改变视频方向、全屏旋转或分栏策略。
 internal fun usesTallPlayerCollapseRule(
     isVerticalVideo: Boolean,
@@ -368,6 +390,7 @@ internal fun resolvePlayingCollapseHeightDp(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -377,6 +400,8 @@ internal fun resolvePlayingCollapseHeightDp(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 暂停浏览详情时收起画面，可保留固定高度的恢复播放工具栏。 */
 internal fun resolveInlinePlayerCollapsedViewportHeightDp(
     standardCollapsedHeightDp: Float,
@@ -422,6 +447,7 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val collapsedHeight = if (
         isFoldableCoverWindow &&
         screenHeightDp > 0f &&
@@ -444,6 +470,8 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isWideOrShortSingleColumnWindow = !isFoldableCoverWindow &&
         screenHeightDp > 0f &&
         screenWidthDp >= screenHeightDp
@@ -464,6 +492,7 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -475,6 +504,8 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     if (isCollapsed) {
         return PortraitInlinePlayerLayoutSpec(
@@ -486,6 +517,7 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
     val shortestSide = min(screenWidthDp, screenHeightDp)
     val longestSide = max(screenWidthDp, screenHeightDp)
     val isWidePortraitWindow = screenWidthDp >= 600f && screenHeightDp > screenWidthDp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -508,6 +540,8 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val expandedHeight = when {
         isWidePortraitWindow -> {
             // 折叠屏内屏竖屏窗口不能按手机竖屏体验撑满首屏，否则详情区入口会被播放器挤出。
@@ -525,6 +559,7 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -536,6 +571,8 @@ internal fun resolvePortraitInlinePlayerLayoutSpec(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val coverExpandedHeightLimit = if (
         isFoldableCoverWindow &&

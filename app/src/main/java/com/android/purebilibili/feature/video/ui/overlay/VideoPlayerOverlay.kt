@@ -5,6 +5,7 @@ package com.android.purebilibili.feature.video.ui.overlay
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
@@ -25,6 +26,11 @@ import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
 import com.android.purebilibili.core.plugin.bpx.bpxVideoAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.bpxVideoAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.CoroutineScope
 import androidx.compose.ui.unit.Dp
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
@@ -77,6 +83,7 @@ import com.android.purebilibili.feature.video.player.rememberPiliVideoContentAct
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.screen.findActivity
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -92,6 +99,9 @@ import com.android.purebilibili.feature.video.screen.findActivity
 =======
 import com.android.purebilibili.feature.video.screen.findActivity
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.screen.findActivity
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.draw.clip
@@ -192,6 +202,7 @@ import com.android.purebilibili.core.store.SettingsManager
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -207,6 +218,9 @@ import com.android.purebilibili.core.store.VideoDetailSettingsCache
 =======
 import com.android.purebilibili.core.store.VideoDetailSettingsCache
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.store.VideoDetailSettingsCache
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.video.screen.resolveVideoDetailSystemBarsVisibilityPolicy
 import com.android.purebilibili.core.store.player.PlayerSettingsStore
 import com.android.purebilibili.core.ui.adaptive.MotionTier
@@ -249,6 +263,10 @@ import com.android.purebilibili.plugin.sdk.CastPluginMediaRequest
 import com.android.purebilibili.plugin.sdk.CastPluginRoute
 import com.android.purebilibili.plugin.sdk.CastPluginPlaybackState
 import com.android.purebilibili.feature.cast.LocalProxyServer
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.core.util.toUserFriendlyMessage
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -273,6 +291,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -288,6 +307,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun shouldShowEpisodeEntryFromVideoData(
     relatedVideosCount: Int,
@@ -370,7 +392,11 @@ internal suspend fun resolveCastPlayUrl(
             qn = currentQuality,
             epId = currentEpId,
         )
+<<<<<<< HEAD
     }.getOrNull()
+=======
+    }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     if (tvData != null) {
         val durlUrl = tvData.durl.orEmpty().firstOrNull { it.url.isNotBlank() }?.url
@@ -404,7 +430,11 @@ internal suspend fun resolveCastPlayUrl(
                 )
                 val manifestUrl = runCatching {
                     LocalProxyServer.registerDashManifest(context, manifest)
+<<<<<<< HEAD
                 }.getOrNull()
+=======
+                }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (!manifestUrl.isNullOrBlank()) {
                     return@withContext CastMediaResolution(url = manifestUrl, contentType = LocalProxyServer.DASH_CONTENT_TYPE)
                 }
@@ -419,7 +449,68 @@ internal suspend fun resolveCastPlayUrl(
             url = LocalProxyServer.getProxyUrl(context, currentVideoUrl),
             contentType = "video/mp4"
         )
+<<<<<<< HEAD
     }.getOrNull()
+=======
+    }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
+}
+
+private fun VideoPlayerOverlayState.ownsCastRequest(current: VideoPlayerOverlayState): Boolean =
+    current.player === player && current.bvid == bvid && current.cid == cid &&
+        current.currentAid == currentAid && current.currentEpId == currentEpId &&
+        current.currentQuality == currentQuality
+
+@Composable
+private fun PlayerOutputHandoffEffect(state: VideoPlayerOverlayState) {
+    val context = LocalContext.current
+    val latest by rememberUpdatedState(state)
+    DisposableEffect(context) {
+        val unregister = com.android.purebilibili.feature.cast.OutputSwitcherRouteBridge
+            .registerDlnaHandoffHandler { dlnaTarget ->
+                val source = latest
+                LocalProxyServer.preparingCast {
+                    val resolution = resolveCastPlayUrl(
+                        context = context,
+                        currentAid = source.currentAid,
+                        cid = source.cid,
+                        currentQuality = source.currentQuality,
+                        currentVideoUrl = source.currentVideoUrl,
+                        currentEpId = source.currentEpId,
+                        currentAudioUrl = source.currentAudioUrl,
+                    ) ?: return@preparingCast Result.failure(
+                        IllegalStateException(context.getString(R.string.vp_ov_cast_url_failed))
+                    )
+                    val startPositionMs = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                        if (source.ownsCastRequest(latest)) source.player.currentPosition.coerceAtLeast(0L) else null
+                    } ?: return@preparingCast Result.failure(
+                        IllegalStateException(context.getString(R.string.vp_ov_cast_url_failed))
+                    )
+                    val device = com.android.purebilibili.feature.cast.SsdpDiscovery.SsdpDevice(
+                        location = dlnaTarget.location,
+                        server = dlnaTarget.friendlyName,
+                        usn = dlnaTarget.usn,
+                        st = "urn:schemas-upnp-org:service:AVTransport:1",
+                    )
+                    val castResult = com.android.purebilibili.feature.cast.SsdpCastClient.cast(
+                        device = device,
+                        mediaUrl = resolution.url,
+                        title = source.videoTitle,
+                        creator = source.videoOwnerName,
+                        startPositionMs = startPositionMs,
+                        autoplay = true,
+                        contentType = resolution.contentType,
+                    )
+                    if (castResult.isSuccess) {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                            if (source.ownsCastRequest(latest)) source.player.pause()
+                        }
+                    }
+                    castResult
+                }
+            }
+        onDispose(unregister)
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun resolveInlineVideoOverlayProgressPollingIntervalMs(
@@ -551,6 +642,7 @@ internal fun shouldCancelSeekScrubWhenControlsHidden(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     isSeekScrubbing: Boolean
 ): Boolean {
     return !controlsVisible && isSeekScrubbing
@@ -563,10 +655,13 @@ internal fun shouldCancelSeekScrubWhenControlsHidden(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isSeekScrubbing: Boolean,
     tabletopControlsVisible: Boolean = false,
 ): Boolean {
     return !controlsVisible && !tabletopControlsVisible && isSeekScrubbing
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -580,6 +675,8 @@ internal fun shouldCancelSeekScrubWhenControlsHidden(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun resolveDisplayedOnlineCount(
@@ -623,7 +720,10 @@ private fun VideoPlayerOverlayContent(
     val levelGestureActive = LocalPlayerLevelGestureActive.current
     val player = state.player
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val playerMuted by com.android.purebilibili.core.player.PlayerVolumeController.isMuted
         .collectAsStateWithLifecycle()
     val appliedMuteRef = remember(player) { object { var lastMuted: Boolean? = null } }
@@ -639,7 +739,10 @@ private fun VideoPlayerOverlayContent(
     val onMuteToggle: () -> Unit = {
         com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(player)
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val title = state.title
     val isVisible = state.isVisible
     val onToggleVisible = actions.onToggleVisible
@@ -667,6 +770,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoOwnerMid = state.videoOwnerMid
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -682,6 +786,9 @@ private fun VideoPlayerOverlayContent(
 =======
     val videoOwnerMid = state.videoOwnerMid
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val videoOwnerMid = state.videoOwnerMid
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val videoDuration = state.videoDuration
     val videoTitle = state.videoTitle
     val currentAid = state.currentAid
@@ -692,11 +799,17 @@ private fun VideoPlayerOverlayContent(
     val isScreenLocked = state.isScreenLocked
     val onLockToggle = actions.onLockToggle
     val insightMode = state.insightMode
+<<<<<<< HEAD
     val debugInfo = state.debugInfo
     val playerViewportSize = state.playerViewportSize
     val viewportWidthDpOverride = state.viewportWidthDpOverride
     val diagnosticEvents = state.diagnosticEvents
     val pendingUserAction = state.pendingUserAction
+=======
+    val playerViewportSize = state.playerViewportSize
+    val viewportWidthDpOverride = state.viewportWidthDpOverride
+    val diagnosticEvents = state.diagnosticEvents
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val hasPendingSeekResume = state.hasPendingSeekResume
     val playerDiagnosticLoggingEnabled = state.playerDiagnosticLoggingEnabled
     val realResolution = state.realResolution
@@ -1025,6 +1138,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val viewportIsLandscape = playerBoundsInWindow?.let { it.width > it.height }
         ?: (configuration.screenWidthDp > configuration.screenHeightDp)
     // 竖屏页面的内嵌视频与竖屏全屏共用精简策略；宽屏视频视口不能代表页面方向。
@@ -1044,6 +1158,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val density = androidx.compose.ui.platform.LocalDensity.current
     val displayContext = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current.displayContext
     val hostActivity = remember(context) { context.findActivity() }
@@ -1087,6 +1203,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1096,6 +1213,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else null
     val bottomControlPlacements = fullscreenMenuConfiguration?.bottomControlPlacements.orEmpty()
     val qualityOnlyInMore = bottomControlPlacements[FullscreenMoreMenuEntry.QUALITY.id] == PlayerBottomControlPlacement.MORE_MENU
@@ -1142,6 +1261,7 @@ private fun VideoPlayerOverlayContent(
             consumeMoreMenuRequest()
         }
     }
+<<<<<<< HEAD
     val insightDiagnosticState = rememberVideoPlayerOverlayInsightAndDiagnosticState(
         context = context,
         state = state,
@@ -1184,10 +1304,17 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val showInsightDetailsState = remember(player, bvid, cid) { mutableStateOf(false) }
+    var showInsightDetails by showInsightDetailsState
+    val visualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
+    var progressInViewport by remember { mutableStateOf(false) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val overlaySettings = chromeSettings?.overlay ?: remember { SettingsManager.PlayerOverlaySettings() }
     val chromeReady = chromeSettings != null
     val showFullscreenLockButton = chromeReady && overlaySettings.showFullscreenLockButton
     val showFullscreenScreenshotButton = chromeReady && overlaySettings.showFullscreenScreenshotButton
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1201,6 +1328,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val showFullscreenBatteryLevel = overlaySettings.showFullscreenBatteryLevel
     val showFullscreenTime = overlaySettings.showFullscreenTime
     val showFullscreenActionItems = overlaySettings.showFullscreenActionItems
@@ -1291,6 +1420,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val overlayVisualPolicy = remember(
         configuration.screenWidthDp,
         playerControlVisibility.compactPlayerChrome
@@ -1308,6 +1438,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val windowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
     val effectiveOverlayWidthDp = windowSizeClass.widthDp.value.toInt().takeIf { it > 0 }
         ?: configuration.screenWidthDp
@@ -1317,6 +1449,7 @@ private fun VideoPlayerOverlayContent(
     ) {
         resolveVideoPlayerOverlayVisualPolicy(
             widthDp = effectiveOverlayWidthDp,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1333,10 +1466,13 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             compact = playerControlVisibility.compactPlayerChrome
         ).copy(lockButtonSizeDp = PlayerChromeLayout.CircularButtonSizeDp, lockIconSizeDp = 20)
     }
     val landscapeCommentReservedWidth = if (landscapeCommentPanelVisible && !state.landscapeCommentViewportAlreadyReserved) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1362,6 +1498,9 @@ private fun VideoPlayerOverlayContent(
 =======
         resolveLandscapeEndDrawerLayoutPolicy(effectiveOverlayWidthDp).drawerWidthDp.dp
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        resolveLandscapeEndDrawerLayoutPolicy(effectiveOverlayWidthDp).drawerWidthDp.dp
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else {
         0.dp
     }
@@ -1384,6 +1523,7 @@ private fun VideoPlayerOverlayContent(
     var clipStudioInitialPositionMs by remember(bvid, cid) { mutableLongStateOf(0L) }
     var clipStudioInitialDurationMs by remember(bvid, cid) { mutableLongStateOf(0L) }
 
+<<<<<<< HEAD
     val latestCastAid by rememberUpdatedState(currentAid)
     val latestCastEpId by rememberUpdatedState(currentEpId)
     val latestCastCid by rememberUpdatedState(cid)
@@ -1434,10 +1574,14 @@ private fun VideoPlayerOverlayContent(
             }
         onDispose(unregister)
     }
+=======
+    PlayerOutputHandoffEffect(state)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val progressSamplingActive = com.android.purebilibili.feature.video.ui.overlay
         .rememberPlayerProgressSamplingActive()
     // 无任何可见进度消费者（控条隐藏且底条/常驻章节/缓冲/诊断均关闭）时停止周期轮询，仅待交互唤起。
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1454,11 +1598,14 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val detailControls = LocalTabletopDetailControls.current?.takeIf {
         !isFullscreen && !isScreenLocked && !danmakuComposerVisible && !state.suppressTransientOverlaysForTransition
     }
     val hasVisibleProgressConsumer =
         detailControls != null || (isVisible && !isScreenLocked && !danmakuComposerVisible) ||
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1472,6 +1619,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             (!danmakuComposerVisible && shouldShowPersistentBottomProgressBar(
                 controlsVisible = isVisible,
                 isFullscreen = isFullscreen,
@@ -1496,6 +1645,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         controlsVisible = isVisible,
 =======
         controlsVisible = isVisible || detailControls != null,
@@ -1512,6 +1662,9 @@ private fun VideoPlayerOverlayContent(
 =======
         controlsVisible = isVisible || detailControls != null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        controlsVisible = isVisible || detailControls != null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         samplingActive = progressSamplingActive && progressInViewport &&
             state.progressSamplingActive && hasVisibleProgressConsumer,
         hasPendingSeekResume = hasPendingSeekResume,
@@ -1545,8 +1698,13 @@ private fun VideoPlayerOverlayContent(
         player.playbackState,
         player.playWhenReady,
         player.isPlaying,
+<<<<<<< HEAD
         debugInfo.bandwidthEstimate
     ) {
+=======
+    ) {
+        val currentDebugInfo = state.debugInfoFlow?.value ?: state.debugInfo
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resolveCenterLoadingUiState(
             isBuffering = isBuffering,
             isQualitySwitching = isQualitySwitching,
@@ -1556,7 +1714,11 @@ private fun VideoPlayerOverlayContent(
             playWhenReady = player.playWhenReady,
             isPlaying = player.isPlaying,
             playbackState = player.playbackState,
+<<<<<<< HEAD
             bandwidthEstimate = debugInfo.bandwidthEstimate
+=======
+            bandwidthEstimate = currentDebugInfo.bandwidthEstimate
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
     val themePrimary = AppContentColors.accent()
@@ -1565,6 +1727,7 @@ private fun VideoPlayerOverlayContent(
             themePrimary = themePrimary
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1585,6 +1748,8 @@ private fun VideoPlayerOverlayContent(
 =======
     val playbackNetworkSpeedBytesPerSecond = rememberPlaybackNetworkSpeed(player)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val playerMenuVisible = showPortraitMore || showPortraitMoreEditor || showPortraitAiSummarySheet || portraitControlMenuRequest != null || pendingVideoShare != null || bottomControlFloatingPanelVisible || showQualityMenu ||
         showSpeedMenu || showRatioMenu || showEpisodeMenu || showEpisodeSourceMenu ||
@@ -1636,6 +1801,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(isVisible, isSeekScrubbing) {
         if (
             shouldCancelSeekScrubWhenControlsHidden(
@@ -1649,11 +1815,14 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(isVisible, isSeekScrubbing, detailControls) {
         if (
             shouldCancelSeekScrubWhenControlsHidden(
                 controlsVisible = isVisible,
                 tabletopControlsVisible = detailControls != null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1667,6 +1836,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isSeekScrubbing = isSeekScrubbing
             )
         ) {
@@ -1735,6 +1906,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             applyPlaybackButtonUserAction(
                 player = player,
                 isShowingPauseIcon = isPlaying
@@ -1754,6 +1926,9 @@ private fun VideoPlayerOverlayContent(
 =======
             applyPlaybackButtonUserAction(player = player)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            applyPlaybackButtonUserAction(player = player)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             isPlaying = resolveOverlayPlaybackButtonPlayingState(
                 isPlaying = player.isPlaying,
                 playWhenReady = player.playWhenReady,
@@ -1810,6 +1985,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1819,6 +1995,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val openEpisodeSelection: () -> Unit = {
         showCollectionOnly = false
         if (hasExternalPlaylist && pages.size > 1) {
@@ -1846,10 +2024,15 @@ private fun VideoPlayerOverlayContent(
                     isPlaying = effectiveIsPlaying,
                     onPlayPauseClick = { togglePlayPause() },
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     isMuted = playerMuted,
                     onMuteToggle = onMuteToggle,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    isMuted = playerMuted,
+                    onMuteToggle = onMuteToggle,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     // 竖向窄栏保留播放、进度和退出键，其余工具由全屏菜单承接。
                     simplifiedPortrait = simplifiedPortraitChrome || (isFullscreen && !viewportIsLandscape),
                     portraitFullscreenChrome = portraitFullscreenChrome,
@@ -1906,11 +2089,17 @@ private fun VideoPlayerOverlayContent(
                     }) else null,
                     videoshotData = videoshotData,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     videoAspectRatio = player?.videoSize?.let { vs ->
                         if (vs.width > 0 && vs.height > 0) vs.width.toFloat() / vs.height.toFloat() else null
                     },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    videoAspectRatio = player?.videoSize?.let { vs ->
+                        if (vs.width > 0 && vs.height > 0) vs.width.toFloat() / vs.height.toFloat() else null
+                    },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     viewPoints = viewPoints,
                     sponsorMarkers = sponsorMarkers,
                     pbpRidgeSamples = pbpRidgeSamples,
@@ -1936,6 +2125,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1945,6 +2135,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     Box(
         modifier = Modifier
             .then(autoHide?.focusModifier ?: Modifier)
@@ -1952,6 +2144,7 @@ private fun VideoPlayerOverlayContent(
             .onVisibilityChanged(minFractionVisible = 0f) { progressInViewport = it }
             .playerActionBounds { playerBoundsInWindow = it },
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1973,6 +2166,9 @@ private fun VideoPlayerOverlayContent(
 =======
         val subtitleChromeHeightSeed = if (detailControls != null) 0 else with(androidx.compose.ui.platform.LocalDensity.current) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val subtitleChromeHeightSeed = if (detailControls != null) 0 else with(androidx.compose.ui.platform.LocalDensity.current) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             piliPlayerBottomControlsHeightDp(
                 hasChapters = showViewPointMarkers && viewPoints.isNotEmpty(),
                 compactInline = !isFullscreen && configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT,
@@ -1993,14 +2189,22 @@ private fun VideoPlayerOverlayContent(
             isPortrait = isFullscreen && state.isVerticalVideo,
         )
         if (showPlayerInformation) {
+<<<<<<< HEAD
             PiliPlaybackInformationDialog(
                 player = player,
                 debugInfo = debugInfo,
+=======
+            val infoDialogDebugInfo = state.debugInfoFlow?.collectAsStateWithLifecycle()?.value ?: state.debugInfo
+            PiliPlaybackInformationDialog(
+                player = player,
+                debugInfo = infoDialogDebugInfo,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 videoUrl = currentVideoUrl,
                 audioUrl = currentAudioUrl,
                 onDismiss = { showPlayerInformation = false },
             )
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2018,10 +2222,13 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val tabletopUpperHeight = com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp.current
         val tabletopLowerTop = com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp.current
             ?: tabletopUpperHeight
         val tabletopDeckActive = isFullscreen && !simplifiedPortraitChrome && tabletopUpperHeight != null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2050,6 +2257,10 @@ private fun VideoPlayerOverlayContent(
         val showUpperPlayerChrome = chromeReady && isVisible && !isScreenLocked && !danmakuComposerVisible
         val showLowerPlayerChrome = chromeReady && (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val showUpperPlayerChrome = chromeReady && isVisible && !isScreenLocked && !danmakuComposerVisible
+        val showLowerPlayerChrome = chromeReady && (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // --- 1. 顶部渐变遮罩 ---
         AnimatedVisibility(
             visible = isVisible,
@@ -2094,6 +2305,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             visible = isVisible,
 =======
             visible = isVisible && !tabletopDeckActive,
@@ -2113,6 +2325,9 @@ private fun VideoPlayerOverlayContent(
 =======
             visible = isVisible && !tabletopDeckActive && detailControls == null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            visible = isVisible && !tabletopDeckActive && detailControls == null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             enter = fadeIn(OverlayChromeFadeSpec),
             exit = fadeOut(OverlayChromeFadeSpec),
             modifier = Modifier
@@ -2136,6 +2351,7 @@ private fun VideoPlayerOverlayContent(
         }
 
         // 控件隐藏时保留底部细进度条，便于持续感知当前播放进度
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2173,6 +2389,11 @@ private fun VideoPlayerOverlayContent(
             shouldShowPersistentBottomProgressBar(
                 controlsVisible = isVisible || showLowerPlayerChrome,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (detailControls == null && !danmakuComposerVisible &&
+            shouldShowPersistentBottomProgressBar(
+                controlsVisible = isVisible || showLowerPlayerChrome,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isFullscreen = isFullscreen,
                 behavior = bottomProgressBehavior
             )
@@ -2202,6 +2423,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 controlsVisible = isVisible,
 =======
                 controlsVisible = isVisible || showLowerPlayerChrome,
@@ -2221,6 +2443,9 @@ private fun VideoPlayerOverlayContent(
 =======
                 controlsVisible = isVisible || showLowerPlayerChrome,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                controlsVisible = isVisible || showLowerPlayerChrome,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isScreenLocked = isScreenLocked,
                 danmakuComposerVisible = danmakuComposerVisible,
                 showViewPointMarkers = showViewPointMarkers,
@@ -2246,6 +2471,7 @@ private fun VideoPlayerOverlayContent(
             )
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2286,6 +2512,11 @@ private fun VideoPlayerOverlayContent(
         AnimatedVisibility(
             visible = showLowerPlayerChrome,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // --- 3. 控制栏内容 (锁定时隐藏；Tabletop 下半屏操控台常驻、上半屏标题栏随 isVisible 自动隐藏) ---
+        AnimatedVisibility(
+            visible = showLowerPlayerChrome,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             enter = fadeIn(OverlayChromeFadeSpec),
             exit = fadeOut(OverlayChromeFadeSpec),
             //  [修复] 确保 AnimatedVisibility 填充整个父容器
@@ -2303,6 +2534,7 @@ private fun VideoPlayerOverlayContent(
                         .onSizeChanged { topChromeHeightPx = it.height },
                 ) {
                 TopControlBar(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2327,11 +2559,15 @@ private fun VideoPlayerOverlayContent(
 =======
                     showUpperBar = showUpperPlayerChrome,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    showUpperBar = showUpperPlayerChrome,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     extraActions = topBarExtraActions,
                     topShortcut = shortcutContent,
                     onTopShortcutCapacityChanged = if (customizeFullscreenMoreMenu) ({ topShortcutFits = it }) else null,
                     simplifiedPortrait = simplifiedPortraitChrome,
                     authorKey = bvid,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2353,6 +2589,9 @@ private fun VideoPlayerOverlayContent(
 =======
                     authorName = if (simplifiedPortraitChrome) "" else videoOwnerName,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    authorName = if (simplifiedPortraitChrome) "" else videoOwnerName,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     authorFace = state.videoOwnerFace,
                     isFollowing = state.isFollowed,
                     followStatusKnown = state.followStatusKnown,
@@ -2441,6 +2680,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val showPortraitEngagementRail = isFullscreen && simplifiedPortraitChrome && bvid.isNotBlank()
 =======
                 val showPortraitEngagementRail = portraitFullscreenChrome && bvid.isNotBlank()
@@ -2457,6 +2697,9 @@ private fun VideoPlayerOverlayContent(
 =======
                 val showPortraitEngagementRail = portraitFullscreenChrome && bvid.isNotBlank()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val showPortraitEngagementRail = portraitFullscreenChrome && bvid.isNotBlank()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (showPortraitEngagementRail) {
                     Box(
                         modifier = Modifier.fillMaxSize().layout { measurable, constraints ->
@@ -2503,6 +2746,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 val openEpisodeSelection: () -> Unit = {
                     showCollectionOnly = false
                     if (hasExternalPlaylist && pages.size > 1) {
@@ -2532,6 +2776,9 @@ private fun VideoPlayerOverlayContent(
 =======
                 if (detailControls == null) Column(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (detailControls == null) Column(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.align(Alignment.BottomStart)
                         .onSizeChanged {
                             subtitleChromeHeightPx = it.height
@@ -2555,6 +2802,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 authorMid = videoOwnerMid,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2570,6 +2818,9 @@ private fun VideoPlayerOverlayContent(
 =======
                                 authorMid = videoOwnerMid,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                authorMid = videoOwnerMid,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 isFollowing = state.isFollowed,
                                 followStatusKnown = state.followStatusKnown,
                                 onFollowClick = actions.onToggleFollow,
@@ -2591,6 +2842,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 onOpenLiveRoom = actions.onOpenLiveRoom,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2606,6 +2858,9 @@ private fun VideoPlayerOverlayContent(
 =======
                                 onOpenLiveRoom = actions.onOpenLiveRoom,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                onOpenLiveRoom = actions.onOpenLiveRoom,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 onOpenDetails = actions.onOpenVideoDetails,
                                 modifier = Modifier
                                     .windowInsetsPadding(playerControlHorizontalInsets(true, true))
@@ -2621,6 +2876,7 @@ private fun VideoPlayerOverlayContent(
                     Box(
                         modifier = Modifier.onSizeChanged { bottomControlBarHeightPx = it.height },
                     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2722,6 +2978,9 @@ private fun VideoPlayerOverlayContent(
 =======
                         bottomControls()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        bottomControls()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             }
@@ -2743,6 +3002,7 @@ private fun VideoPlayerOverlayContent(
             )
         }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2783,11 +3043,20 @@ private fun VideoPlayerOverlayContent(
         val sideButtonsHostModifier = if (tabletopLowerTop != null) {
             Modifier.fillMaxSize().padding(top = tabletopLowerTop, bottom = 72.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // 悬停态将左右锁屏与截图键下沉到铰链下缘以下的下半屏触控区，避开物理铰链并与居中播放键同轴。
+        val sideButtonsHostModifier = if (tabletopLowerTop != null) {
+            Modifier.fillMaxSize().padding(top = tabletopLowerTop, bottom = 72.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } else {
             Modifier.fillMaxSize()
         }
         OverlaySideAndCenterIndicatorsHost(
             context = context,
+<<<<<<< HEAD
+=======
+            configuration = configuration,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             state = state,
             actions = actions,
             sideButtonsHostModifier = sideButtonsHostModifier,
@@ -2806,9 +3075,12 @@ private fun VideoPlayerOverlayContent(
             overlayVisualPolicy = overlayVisualPolicy,
             bvid = bvid,
             cid = cid,
+<<<<<<< HEAD
             debugInfo = debugInfo,
             effectiveDebugInfo = effectiveDebugInfo,
             debugRowsEmpty = debugRows.isEmpty(),
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             currentQuality = currentQuality,
             qualityIds = qualityIds,
             qualityLabels = qualityLabels,
@@ -2819,11 +3091,15 @@ private fun VideoPlayerOverlayContent(
             isSeekScrubbing = isSeekScrubbing,
             isQualitySwitching = isQualitySwitching,
             insightMode = insightMode,
+<<<<<<< HEAD
             insightPresentation = insightPresentation,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             showInsightDetailsState = showInsightDetailsState,
             diagnosticEvents = diagnosticEvents,
             playerDiagnosticLoggingEnabled = playerDiagnosticLoggingEnabled,
             drawerHazeState = drawerHazeState,
+<<<<<<< HEAD
             insightPanelLayoutPolicy = insightPanelLayoutPolicy,
             progressState = progressState,
             exportDiagnosticReport = exportDiagnosticReport,
@@ -2832,6 +3108,9 @@ private fun VideoPlayerOverlayContent(
                 dismissedPlaybackIssueTypes = dismissedPlaybackIssueTypes + signal.type
                 playbackIssueSignal = null
             },
+=======
+            progressState = progressState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             visualWorkActive = visualWorkActive,
             progressInViewport = progressInViewport,
             isBuffering = isBuffering,
@@ -2840,6 +3119,7 @@ private fun VideoPlayerOverlayContent(
             pluginPlaybackActive = pluginPlaybackStatus.first,
             hideCenterPlayback = hideCenterPlayback,
             portraitFullscreenChrome = portraitFullscreenChrome,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2865,11 +3145,15 @@ private fun VideoPlayerOverlayContent(
 =======
             showPlayerChrome = showLowerPlayerChrome,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            showPlayerChrome = showLowerPlayerChrome,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             endDrawerVisible = endDrawerVisible,
             landscapeCommentPanelVisible = landscapeCommentPanelVisible,
             effectiveIsPlaying = effectiveIsPlaying,
             onPlayPause = { togglePlayPause() },
             tabletopUpperHeight = tabletopUpperHeight,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2891,10 +3175,13 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             tabletopLowerTop = tabletopLowerTop,
             tabletopDeckActive = tabletopDeckActive,
             statusBarBackdropHeight = statusBarBackdropHeight,
             centerLoadingVisualState = centerLoadingVisualState,
+<<<<<<< HEAD
             networkSpeedBytesPerSecond = playbackNetworkSpeedBytesPerSecond,
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2909,6 +3196,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             progressProvider = progressProvider,
         )
 
@@ -2983,6 +3272,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (showPortraitMore || showPortraitMoreEditor) {
             OverlayPortraitMoreMenuHost(
 =======
@@ -2992,6 +3282,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val bpxMenu = if ((showPortraitMore || showVideoSettings) && !isScreenLocked && bvid.isNotBlank()) {
             rememberBpxMenu(BpxActionTarget.PLAYER, bvid to cid, onComplete = {
                 showPortraitMore = false
@@ -3013,6 +3305,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -3020,6 +3313,8 @@ private fun VideoPlayerOverlayContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 state = state,
                 actions = actions,
                 settingsUiStyle = settingsUiStyle,
@@ -3071,6 +3366,7 @@ private fun VideoPlayerOverlayContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (showVideoSettings) {
             OverlayVideoSettingsPanelHost(
 =======
@@ -3093,6 +3389,11 @@ private fun VideoPlayerOverlayContent(
             OverlayVideoSettingsPanelHost(
                 onBpxActions = bpxMenu?.showPicker,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (showVideoSettings && bpxMenu?.showing != true) {
+            OverlayVideoSettingsPanelHost(
+                onBpxActions = bpxMenu?.showPicker,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 context = context,
                 scope = scope,
                 state = state,
@@ -3316,6 +3617,10 @@ private fun OverlayQualitySpeedRatioMenus(
 @Composable
 private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     context: android.content.Context,
+<<<<<<< HEAD
+=======
+    configuration: android.content.res.Configuration,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     state: VideoPlayerOverlayState,
     actions: VideoPlayerOverlayActions,
     sideButtonsHostModifier: Modifier,
@@ -3334,9 +3639,12 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     overlayVisualPolicy: VideoPlayerOverlayVisualPolicy,
     bvid: String,
     cid: Long,
+<<<<<<< HEAD
     debugInfo: PlaybackDebugInfo,
     effectiveDebugInfo: PlaybackDebugInfo,
     debugRowsEmpty: Boolean,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     currentQuality: Int,
     qualityIds: List<Int>,
     qualityLabels: List<String>,
@@ -3347,6 +3655,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     isSeekScrubbing: Boolean,
     isQualitySwitching: Boolean,
     insightMode: com.android.purebilibili.core.store.player.PlayerSettingsStore.PlayerInsightMode,
+<<<<<<< HEAD
     insightPresentation: PlaybackInsightPresentation,
     showInsightDetailsState: MutableState<Boolean>,
     diagnosticEvents: List<String>,
@@ -3357,6 +3666,13 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     exportDiagnosticReport: (PlaybackIssueSignal?) -> String,
     playbackIssueSignal: PlaybackIssueSignal?,
     onDismissIssue: (PlaybackIssueSignal) -> Unit,
+=======
+    showInsightDetailsState: MutableState<Boolean>,
+    diagnosticEvents: kotlinx.coroutines.flow.StateFlow<List<String>>?,
+    playerDiagnosticLoggingEnabled: Boolean,
+    drawerHazeState: HazeState?,
+    progressState: State<PlayerProgress>,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     visualWorkActive: Boolean,
     progressInViewport: Boolean,
     isBuffering: Boolean,
@@ -3371,6 +3687,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     effectiveIsPlaying: Boolean,
     onPlayPause: () -> Unit,
     tabletopUpperHeight: Dp?,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3392,10 +3709,13 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     tabletopLowerTop: Dp? = tabletopUpperHeight,
     tabletopDeckActive: Boolean = false,
     statusBarBackdropHeight: Dp,
     centerLoadingVisualState: CenterLoadingVisualState,
+<<<<<<< HEAD
     networkSpeedBytesPerSecond: Long?,
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3410,11 +3730,14 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     progressProvider: () -> PlayerProgress,
 ) {
     Box(modifier = sideButtonsHostModifier) {
         if (isFullscreen && (showFullscreenLockButton || isScreenLocked) && (!simplifiedPortraitChrome || isScreenLocked)) {
             AnimatedVisibility(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3440,10 +3763,14 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 =======
                 visible = (isVisible || tabletopDeckActive) && !danmakuComposerVisible,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                visible = (isVisible || tabletopDeckActive) && !danmakuComposerVisible,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 enter = fadeIn(OverlayControlFadeSpec),
                 exit = fadeOut(OverlayControlFadeSpec),
                 modifier = Modifier
                     .align(Alignment.CenterStart)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3465,6 +3792,9 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 =======
                     .playerLockSafeArea(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    .playerLockSafeArea(playerControlHorizontalInsets(isFullscreen, !viewportIsLandscape))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .padding(start = 4.dp),
             ) {
                 FullscreenLockButton(
@@ -3478,6 +3808,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 
         if (isFullscreen && showFullscreenScreenshotButton && !simplifiedPortraitChrome) {
             AnimatedVisibility(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3503,6 +3834,9 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 =======
                 visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                visible = (isVisible || tabletopDeckActive) && !isScreenLocked && !danmakuComposerVisible,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 enter = fadeIn(OverlayControlFadeSpec),
                 exit = fadeOut(OverlayControlFadeSpec),
                 modifier = Modifier
@@ -3520,15 +3854,27 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
     }
 
     val topSecondaryOverlayPaddingTop = overlayVisualPolicy.statsTopPaddingDp.dp
+<<<<<<< HEAD
     var softwareOverloadBannerVisible by softwareOverloadBannerVisibleState
     SoftwareDecodeOverloadOverlayHost(
         bvid = bvid,
         cid = cid,
         debugInfo = debugInfo,
+=======
+    OverlayDiagnosticsAndInsightHost(
+        context = context,
+        configuration = configuration,
+        state = state,
+        actions = actions,
+        softwareOverloadBannerVisibleState = softwareOverloadBannerVisibleState,
+        bvid = bvid,
+        cid = cid,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         currentQuality = currentQuality,
         qualityIds = qualityIds,
         qualityLabels = qualityLabels,
         switchableQualityIds = switchableQualityIds,
+<<<<<<< HEAD
         isScreenLocked = isScreenLocked,
         suppressTransientOverlays = suppressTransientOverlaysForTransition,
         onQualitySelected = onQualitySelected,
@@ -3594,6 +3940,25 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         exportDiagnosticReport = exportDiagnosticReport,
         onOpenDetails = { showInsightDetailsState.value = true },
         onDismissIssue = onDismissIssue,
+=======
+        isFullscreen = isFullscreen,
+        isVisible = isVisible,
+        isScreenLocked = isScreenLocked,
+        suppressTransientOverlaysForTransition = suppressTransientOverlaysForTransition,
+        onQualitySelected = onQualitySelected,
+        player = player,
+        isSeekScrubbing = isSeekScrubbing,
+        isQualitySwitching = isQualitySwitching,
+        insightMode = insightMode,
+        showInsightDetailsState = showInsightDetailsState,
+        diagnosticEvents = diagnosticEvents,
+        playerDiagnosticLoggingEnabled = playerDiagnosticLoggingEnabled,
+        drawerHazeState = drawerHazeState,
+        progressState = progressState,
+        visualWorkActive = visualWorkActive,
+        topSecondaryOverlayPaddingTop = topSecondaryOverlayPaddingTop,
+        overlayVisualPolicy = overlayVisualPolicy,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 
     val loadingIndicatorsActive = visualWorkActive && progressInViewport
@@ -3626,6 +3991,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = if (tabletopUpperHeight != null) {
             Modifier.padding(top = tabletopUpperHeight, bottom = 72.dp)
 =======
@@ -3652,6 +4018,10 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
         modifier = if (tabletopLowerTop != null) {
             Modifier.padding(top = tabletopLowerTop, bottom = 72.dp)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        modifier = if (tabletopLowerTop != null) {
+            Modifier.padding(top = tabletopLowerTop, bottom = 72.dp)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } else {
             Modifier
         },
@@ -3685,10 +4055,15 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
             if (!loadingIndicatorsActive || showCenterPlaybackControl || state.startupLoadingActive || !hasRenderedFirstFrame) {
                 return@AnimatedVisibility
             }
+<<<<<<< HEAD
+=======
+            val networkSpeedBytesPerSecond = rememberPlaybackNetworkSpeed(state.player)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             when (val activeSlot = centerBufferingSlot ?: lastCenterBufferingSlot ?: return@AnimatedVisibility) {
                 CenterBufferingSlotState.Rebuffering -> {
                     BiliTvBufferingIndicator(
                         tint = centerLoadingVisualState.indicatorColor,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3709,6 +4084,9 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 =======
                         networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        networkSpeedBytesPerSecond = networkSpeedBytesPerSecond,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         bufferedProvider = { progressProvider().buffered },
                     )
                 }
@@ -3743,6 +4121,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3752,6 +4131,8 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             formatPlaybackNetworkSpeed(networkSpeedBytesPerSecond)?.let { speedLabel ->
                                 Spacer(modifier = Modifier.height(6.dp))
                                 AppText(
@@ -3760,6 +4141,7 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
                                     style = MaterialTheme.typography.labelSmall,
                                 )
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3773,6 +4155,8 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }
@@ -3787,6 +4171,7 @@ private fun OverlayPortraitMoreMenuHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onBpxActions: (() -> Unit)?,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3799,6 +4184,9 @@ private fun OverlayPortraitMoreMenuHost(
 =======
     onBpxActions: (() -> Unit)?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onBpxActions: (() -> Unit)?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     state: VideoPlayerOverlayState,
     actions: VideoPlayerOverlayActions,
     settingsUiStyle: com.android.purebilibili.core.theme.AppUiStyle,
@@ -3869,6 +4257,7 @@ private fun OverlayPortraitMoreMenuHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (!state.isFullscreen) {
 =======
             if (!portraitFullscreenChrome) {
@@ -3885,6 +4274,9 @@ private fun OverlayPortraitMoreMenuHost(
 =======
             if (!portraitFullscreenChrome) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            if (!portraitFullscreenChrome) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 add(
                     PortraitMoreMenuEntry.COIN,
                     currentValue = stringResource(R.string.vp_ov_coined).takeIf { state.isCoined },
@@ -3987,6 +4379,7 @@ private fun OverlayPortraitMoreMenuHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val optionCount = entries.size + 1
 =======
         val optionCount = entries.size + if (onBpxActions == null) 1 else 2
@@ -4000,6 +4393,9 @@ private fun OverlayPortraitMoreMenuHost(
 =======
         val optionCount = entries.size + if (onBpxActions == null) 1 else 2
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val optionCount = entries.size + if (onBpxActions == null) 1 else 2
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         com.android.purebilibili.feature.video.ui.components.PlayerSelectionPopup(
             title = stringResource(R.string.common_more),
             showTitle = false,
@@ -4043,6 +4439,7 @@ private fun OverlayPortraitMoreMenuHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -4050,6 +4447,8 @@ private fun OverlayPortraitMoreMenuHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (onBpxActions != null) {
                 com.android.purebilibili.feature.video.ui.components.PlayerSelectionItem(
                     text = stringResource(R.string.bpx_actions),
@@ -4062,6 +4461,7 @@ private fun OverlayPortraitMoreMenuHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -4069,6 +4469,8 @@ private fun OverlayPortraitMoreMenuHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }
@@ -4142,6 +4544,7 @@ private fun OverlayVideoSettingsPanelHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onBpxActions: (() -> Unit)?,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4154,6 +4557,9 @@ private fun OverlayVideoSettingsPanelHost(
 =======
     onBpxActions: (() -> Unit)?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onBpxActions: (() -> Unit)?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     context: android.content.Context,
     scope: kotlinx.coroutines.CoroutineScope,
     state: VideoPlayerOverlayState,
@@ -4195,6 +4601,7 @@ private fun OverlayVideoSettingsPanelHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             onBpxActions = onBpxActions,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4207,6 +4614,9 @@ private fun OverlayVideoSettingsPanelHost(
 =======
             onBpxActions = onBpxActions,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            onBpxActions = onBpxActions,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             uiStyle = settingsUiStyle,
             customizeFullscreenMoreMenu = customizeFullscreenMoreMenu,
             menuConfiguration = fullscreenMenuConfiguration,
@@ -4344,6 +4754,7 @@ private fun OverlayVideoSettingsPanelHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -4353,11 +4764,14 @@ private fun OverlayVideoSettingsPanelHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ) &&
                 !com.android.purebilibili.core.ui.adaptive.shouldSkipAdjacentSelfRelaunch(
                     isCallerAdjacentWindow = (context.findActivity() as? com.android.purebilibili.feature.video.VideoActivity)?.isAdjacentWindow == true,
                     callerBvid = (context.findActivity() as? com.android.purebilibili.feature.video.VideoActivity)?.currentOwnedVideoBvid,
                     targetBvid = state.bvid,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4371,6 +4785,8 @@ private fun OverlayVideoSettingsPanelHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
             ) {
                 {
@@ -4383,6 +4799,7 @@ private fun OverlayVideoSettingsPanelHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                         title = state.title,
                         coverUrl = state.coverUrl,
@@ -4408,6 +4825,11 @@ private fun OverlayVideoSettingsPanelHost(
                         coverUrl = state.coverUrl,
                         resumePositionMs = effectiveProgressState.value.current.coerceAtLeast(0L),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        title = state.title,
+                        coverUrl = state.coverUrl,
+                        resumePositionMs = effectiveProgressState.value.current.coerceAtLeast(0L),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     )
                 }
             } else null,
@@ -4591,6 +5013,7 @@ private fun OverlaySecondarySheetsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -4607,6 +5030,9 @@ private fun OverlaySecondarySheetsHost(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     enabled = !enablingSponsorPlugin,
                     onClick = {
                         onEnablingSponsorPluginChange(true)
@@ -4635,6 +5061,7 @@ private fun OverlaySecondarySheetsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
 =======
                 AppDialogAction(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
@@ -4651,6 +5078,9 @@ private fun OverlaySecondarySheetsHost(
 =======
                 AppDialogAction(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(enabled = !enablingSponsorPlugin, onClick = onDismissEnableSponsorPlugin) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.pb_pip_perm_later))
                 }
             },
@@ -4720,6 +5150,7 @@ private fun BoxScope.OverlayEndDrawerAndAiSummaryHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             isFollowed = state.isFollowed,
             followStatusKnown = state.followStatusKnown,
             onToggleFollow = actions.onToggleFollow,
@@ -4732,11 +5163,14 @@ private fun BoxScope.OverlayEndDrawerAndAiSummaryHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ownerMid = state.videoOwnerMid,
             isFollowed = state.isFollowed,
             followStatusKnown = state.followStatusKnown,
             onToggleFollow = actions.onToggleFollow,
             onOpenLiveRoom = actions.onOpenLiveRoom,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4750,6 +5184,8 @@ private fun BoxScope.OverlayEndDrawerAndAiSummaryHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onVideoClick = { vid, options ->
                 actions.onDismissEndDrawer()
                 actions.onDrawerVideoClick(vid, options)
@@ -5054,6 +5490,7 @@ fun LandscapeEndDrawer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     ownerMid: Long = 0L,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5069,6 +5506,9 @@ fun LandscapeEndDrawer(
 =======
     ownerMid: Long = 0L,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    ownerMid: Long = 0L,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // Interaction States
     isFollowed: Boolean,
     followStatusKnown: Boolean,
@@ -5079,6 +5519,7 @@ fun LandscapeEndDrawer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -5094,6 +5535,9 @@ fun LandscapeEndDrawer(
 =======
     onOpenLiveRoom: ((String) -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onOpenLiveRoom: ((String) -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onVideoClick: (String, android.os.Bundle?) -> Unit,
     hazeState: HazeState? = null,
     modifier: Modifier = Modifier,
@@ -5107,6 +5551,7 @@ fun LandscapeEndDrawer(
     ) {
         val context = LocalContext.current
         val configuration = LocalConfiguration.current
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5129,10 +5574,13 @@ fun LandscapeEndDrawer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val drawerWindowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
         val drawerEffectiveWidthDp = drawerWindowSizeClass.widthDp.value.toInt().takeIf { it > 0 }
             ?: configuration.screenWidthDp
         val widthSizeClass = drawerWindowSizeClass.widthSizeClass
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5149,6 +5597,8 @@ fun LandscapeEndDrawer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val foldPosture = com.android.purebilibili.core.util.LocalAppWindowAdaptiveInfo.current.posture
         val deviceUiProfile = remember(widthSizeClass, foldPosture) {
             resolveDeviceUiProfile(
@@ -5163,6 +5613,7 @@ fun LandscapeEndDrawer(
             baseTier = deviceUiProfile.motionTier,
             animationEnabled = cardAnimationEnabled
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5202,6 +5653,11 @@ fun LandscapeEndDrawer(
             resolveLandscapeEndDrawerLayoutPolicy(
                 widthDp = drawerEffectiveWidthDp
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val layoutPolicy = remember(drawerEffectiveWidthDp) {
+            resolveLandscapeEndDrawerLayoutPolicy(
+                widthDp = drawerEffectiveWidthDp
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         val useDarkDrawerOverlay = MaterialTheme.colorScheme.surface.luminance() < 0.5f
@@ -5301,6 +5757,7 @@ fun LandscapeEndDrawer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -5310,6 +5767,8 @@ fun LandscapeEndDrawer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             if (ownerMid > 0L) {
                                 com.android.purebilibili.feature.video.ui.section.VideoOwnerLiveBadge(
                                     ownerMid = ownerMid,
@@ -5318,6 +5777,7 @@ fun LandscapeEndDrawer(
                                 )
                             }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5331,6 +5791,8 @@ fun LandscapeEndDrawer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             Spacer(modifier = Modifier.width(layoutPolicy.headerSpacingDp.dp))
 
                             // 关注按钮 (放在右上角)
@@ -5761,6 +6223,7 @@ private fun LandscapeVideoItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Box(
             modifier = Modifier
                 .aspectRatio(16f / 9f)
@@ -5786,17 +6249,23 @@ private fun LandscapeVideoItem(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
         Box(
             modifier = Modifier
                 .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .fillMaxHeight()
                 .clip(AppShapes.container(ContainerLevel.Tag))
         ) {
              PageAwareAsyncImage(
                 model = video.pic,
                 contentDescription = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5818,6 +6287,9 @@ private fun LandscapeVideoItem(
 =======
                 contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 modifier = Modifier.fillMaxSize()
             )
             com.android.purebilibili.feature.home.components.cards.VideoCardCoverDurationText(
@@ -5879,6 +6351,7 @@ private fun LandscapeEpisodeItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Box(
                 modifier = Modifier
                     .aspectRatio(16f / 9f)
@@ -5904,11 +6377,16 @@ private fun LandscapeEpisodeItem(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val coverAspectRatio = com.android.purebilibili.core.ui.nonGridVideoCardCoverAspectRatio()
             Box(
                 modifier = Modifier
                     .aspectRatio(coverAspectRatio)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .fillMaxHeight()
                     .clip(AppShapes.container(ContainerLevel.Tag))
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest)
@@ -5916,6 +6394,7 @@ private fun LandscapeEpisodeItem(
                 PageAwareAsyncImage(
                     model = checkedEpisodeArc.pic,
                     contentDescription = null,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5937,6 +6416,9 @@ private fun LandscapeEpisodeItem(
 =======
                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(coverAspectRatio),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.fillMaxSize()
                 )
                 com.android.purebilibili.feature.video.ui.components.CollectionAccessBadge(
@@ -6048,7 +6530,11 @@ internal fun BoxScope.PlaybackInsightOverlay(
     insightDetailsState: MutableState<Boolean>,
     topSecondaryOverlayPaddingTop: Dp,
     overlayVisualPolicy: VideoPlayerOverlayVisualPolicy,
+<<<<<<< HEAD
     diagnosticEvents: List<String>,
+=======
+    diagnosticEvents: kotlinx.coroutines.flow.StateFlow<List<String>>?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     playerDiagnosticLoggingEnabled: Boolean,
     drawerHazeState: HazeState?,
     insightPanelLayoutPolicy: PlaybackInsightPanelLayoutPolicy,
@@ -6128,7 +6614,13 @@ internal fun BoxScope.PlaybackInsightOverlay(
         PlaybackInsightPanel(
             presentation = insightPresentation,
             presentationProvider = presentationProvider,
+<<<<<<< HEAD
             diagnosticEvents = diagnosticEvents,
+=======
+            diagnosticEvents = if (playerDiagnosticLoggingEnabled) {
+                diagnosticEvents?.collectAsStateWithLifecycle()?.value.orEmpty()
+            } else emptyList(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onCopyReport = if (playerDiagnosticLoggingEnabled) {
                 {
                     val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
@@ -6305,6 +6797,11 @@ internal fun PlayerCastPlaybackHost(
     val currentCastSignature = remember(currentAid, cid, currentQuality, currentVideoUrl, currentAudioUrl) {
         buildCastMediaSourceSignature(currentAid, cid, currentQuality, currentVideoUrl, currentAudioUrl)
     }
+<<<<<<< HEAD
+=======
+    val latestSignature by rememberUpdatedState(currentCastSignature)
+    val latestPlayer by rememberUpdatedState(player)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (showCastDialog) {
         CastDevicePicker(nativePickerTheme) {
             DeviceListDialog(
@@ -6316,6 +6813,7 @@ internal fun PlayerCastPlaybackHost(
                         replaceKey = "cast_session",
                     )
                     scope.launch {
+<<<<<<< HEAD
                         val resolution = resolveCastPlayUrl(
                             context = context,
                             currentAid = currentAid,
@@ -6368,6 +6866,62 @@ internal fun PlayerCastPlaybackHost(
                             message = message,
                             replaceKey = "cast_session",
                         )
+=======
+                        LocalProxyServer.preparingCast {
+                            val resolution = resolveCastPlayUrl(
+                                context = context,
+                                currentAid = currentAid,
+                                cid = cid,
+                                currentQuality = currentQuality,
+                                currentVideoUrl = currentVideoUrl,
+                                currentEpId = currentEpId,
+                                currentAudioUrl = currentAudioUrl,
+                            )
+                            if (resolution == null || currentCastSignature != latestSignature || player !== latestPlayer) {
+                                showCastDialog = false
+                                AppStatusPillBus.showOrToast(
+                                    context = context,
+                                    message = context.getString(R.string.vp_ov_cast_url_failed),
+                                    replaceKey = "cast_session",
+                                )
+                                return@preparingCast
+                            }
+                            val pluginCastUrl = resolution.url
+                            val mediaRequest = CastPluginMediaRequest(
+                                url = pluginCastUrl,
+                                title = videoTitle,
+                                creator = videoOwnerName,
+                                contentType = resolution.contentType,
+                                startPositionMs = player.currentPosition.coerceAtLeast(0L),
+                            )
+                            val result = plugin.cast(context, route, mediaRequest)
+                            if (result.isSuccess) {
+                                val state = plugin.playbackState.value
+                                if (shouldActivatePluginPlaybackAfterCast(state)) {
+                                    if (currentCastSignature == latestSignature && player === latestPlayer) player.pause()
+                                    activeCastPlugin = plugin
+                                    activeCastRoute = route
+                                    lastCastMediaSignature = currentCastSignature
+                                    lastCastMediaUrl = pluginCastUrl
+                                } else {
+                                    activeCastPlugin = null
+                                    activeCastRoute = null
+                                    lastCastMediaSignature = null
+                                    lastCastMediaUrl = null
+                                }
+                            }
+                            val message = if (result.isSuccess) {
+                                context.getString(R.string.vp_ov_cast_sent)
+                            } else {
+                                context.getString(R.string.vp_ov_cast_failed, result.exceptionOrNull()?.toUserFriendlyMessage() ?: context.getString(R.string.plug_unknown_error))
+                            }
+                            AppStatusPillBus.showOrToast(
+                                context = context,
+                                message = message,
+                                replaceKey = "cast_session",
+                            )
+                        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     }
                 }
             )
@@ -6388,6 +6942,7 @@ internal fun PlayerCastPlaybackHost(
             return@LaunchedEffect
         }
 
+<<<<<<< HEAD
         val resolution = resolveCastPlayUrl(
             context = context,
             currentAid = currentAid,
@@ -6424,6 +6979,46 @@ internal fun PlayerCastPlaybackHost(
             AppStatusPillBus.showOrToast(
                 context,
                 context.getString(R.string.vp_ov_cast_quality_failed, result.exceptionOrNull()?.message ?: context.getString(R.string.plug_unknown_error)))
+=======
+        LocalProxyServer.preparingCast {
+            val resolution = resolveCastPlayUrl(
+                context = context,
+                currentAid = currentAid,
+                cid = cid,
+                currentQuality = currentQuality,
+                currentVideoUrl = currentVideoUrl,
+                currentEpId = currentEpId,
+                currentAudioUrl = currentAudioUrl,
+            )
+            if (resolution == null) {
+                AppStatusPillBus.showOrToast(context, context.getString(R.string.vp_ov_cast_url_failed))
+                return@preparingCast
+            }
+
+            if (resolution.url == lastCastMediaUrl) {
+                lastCastMediaSignature = currentCastSignature
+                return@preparingCast
+            }
+
+            val request = CastPluginMediaRequest(
+                url = resolution.url,
+                title = videoTitle,
+                creator = videoOwnerName,
+                contentType = resolution.contentType,
+                startPositionMs = pluginPlaybackState.value.currentPositionMs.coerceAtLeast(0L),
+                autoplay = pluginPlaybackState.value.isPlaying
+            )
+
+            val result = plugin.cast(context, route, request)
+            if (result.isSuccess) {
+                lastCastMediaSignature = currentCastSignature
+                lastCastMediaUrl = resolution.url
+            } else {
+                AppStatusPillBus.showOrToast(
+                    context,
+                    context.getString(R.string.vp_ov_cast_quality_failed, result.exceptionOrNull()?.toUserFriendlyMessage() ?: context.getString(R.string.plug_unknown_error)))
+            }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }
@@ -6458,15 +7053,165 @@ private class VideoPlayerOverlayInsightAndDiagnosticState(
 )
 
 @Composable
+<<<<<<< HEAD
+=======
+private fun BoxScope.OverlayDiagnosticsAndInsightHost(
+    context: android.content.Context,
+    configuration: android.content.res.Configuration,
+    state: VideoPlayerOverlayState,
+    actions: VideoPlayerOverlayActions,
+    softwareOverloadBannerVisibleState: MutableState<Boolean>,
+    bvid: String,
+    cid: Long,
+    currentQuality: Int,
+    qualityIds: List<Int>,
+    qualityLabels: List<String>,
+    switchableQualityIds: List<Int>,
+    isFullscreen: Boolean,
+    isVisible: Boolean,
+    isScreenLocked: Boolean,
+    suppressTransientOverlaysForTransition: Boolean,
+    onQualitySelected: (Int) -> Unit,
+    player: Player,
+    isSeekScrubbing: Boolean,
+    isQualitySwitching: Boolean,
+    insightMode: com.android.purebilibili.core.store.player.PlayerSettingsStore.PlayerInsightMode,
+    showInsightDetailsState: MutableState<Boolean>,
+    diagnosticEvents: kotlinx.coroutines.flow.StateFlow<List<String>>?,
+    playerDiagnosticLoggingEnabled: Boolean,
+    drawerHazeState: HazeState?,
+    progressState: State<PlayerProgress>,
+    visualWorkActive: Boolean,
+    topSecondaryOverlayPaddingTop: Dp,
+    overlayVisualPolicy: VideoPlayerOverlayVisualPolicy,
+) {
+    // Isolate high-frequency debugInfo and pendingUserAction subscriptions inside this
+    // restart scope so playback/seek/diagnostic ticks never recompose controls, subtitles,
+    // playlist drawers, or the danmaku composer in VideoPlayerOverlayContent.
+    val collectDebugFlow = state.debugInfoFlow != null &&
+        (insightMode != PlayerSettingsStore.PlayerInsightMode.OFF || showInsightDetailsState.value)
+    val debugInfo = if (collectDebugFlow) {
+        state.debugInfoFlow!!.collectAsStateWithLifecycle().value
+    } else {
+        state.debugInfo
+    }
+    val pendingUserAction = if (playerDiagnosticLoggingEnabled && state.pendingUserActionFlow != null) {
+        state.pendingUserActionFlow.collectAsStateWithLifecycle().value
+    } else {
+        state.pendingUserAction
+    }
+    val insightDiagnosticState = rememberVideoPlayerOverlayInsightAndDiagnosticState(
+        context = context,
+        state = state,
+        configuration = configuration,
+        showInsightDetailsState = showInsightDetailsState,
+        visualWorkActive = visualWorkActive,
+        debugInfo = debugInfo,
+        pendingUserAction = pendingUserAction,
+    )
+    var playbackIssueSignal by insightDiagnosticState.playbackIssueSignalState
+    var dismissedPlaybackIssueTypes by insightDiagnosticState.dismissedPlaybackIssueTypesState
+    var softwareOverloadBannerVisible by softwareOverloadBannerVisibleState
+    SoftwareDecodeOverloadOverlayHost(
+        bvid = bvid,
+        cid = cid,
+        debugInfo = debugInfo,
+        currentQuality = currentQuality,
+        qualityIds = qualityIds,
+        qualityLabels = qualityLabels,
+        switchableQualityIds = switchableQualityIds,
+        isScreenLocked = isScreenLocked,
+        suppressTransientOverlays = suppressTransientOverlaysForTransition,
+        onQualitySelected = onQualitySelected,
+        onReloadVideo = actions.onReloadVideo,
+        onVisibilityChanged = { softwareOverloadBannerVisible = it },
+        modifier = Modifier
+            .align(Alignment.TopStart)
+            .padding(
+                top = topSecondaryOverlayPaddingTop,
+                start = 12.dp,
+                end = 12.dp,
+            ),
+    )
+    WeakNetworkDegradeOverlayHost(
+        player = player,
+        mediaKey = "$bvid:$cid",
+        currentQuality = currentQuality,
+        qualityIds = qualityIds,
+        qualityLabels = qualityLabels,
+        switchableQualityIds = switchableQualityIds,
+        isScreenLocked = isScreenLocked,
+        suppressTransientOverlays = suppressTransientOverlaysForTransition,
+        suppressedByHigherPriorityBanner = softwareOverloadBannerVisible,
+        isBufferingSuppressed = isSeekScrubbing || isQualitySwitching,
+        onSelectLowerQuality = { target -> onQualitySelected(target.index) },
+        modifier = Modifier
+            .align(Alignment.TopStart)
+            .padding(
+                top = topSecondaryOverlayPaddingTop,
+                start = 12.dp,
+                end = 12.dp,
+            ),
+    )
+
+    PlaybackInsightOverlay(
+        insightMode = insightMode,
+        hasMeasuredData = insightDiagnosticState.debugRows.isNotEmpty(),
+        isVisible = isVisible,
+        isScreenLocked = isScreenLocked,
+        insightPresentation = insightDiagnosticState.insightPresentation,
+        isFullscreen = isFullscreen,
+        insightDetailsState = showInsightDetailsState,
+        topSecondaryOverlayPaddingTop = topSecondaryOverlayPaddingTop,
+        overlayVisualPolicy = overlayVisualPolicy,
+        diagnosticEvents = diagnosticEvents,
+        playerDiagnosticLoggingEnabled = playerDiagnosticLoggingEnabled,
+        drawerHazeState = drawerHazeState,
+        insightPanelLayoutPolicy = insightDiagnosticState.insightPanelLayoutPolicy,
+        presentationProvider = {
+            val localProgress = progressState.value
+            resolvePlaybackInsightPresentation(
+                insightDiagnosticState.effectiveDebugInfo.copy(
+                    forwardBuffer = "${(localProgress.buffered - localProgress.current).coerceAtLeast(0L)} ms",
+                ),
+                context,
+            )
+        },
+        exportDiagnosticReport = insightDiagnosticState.exportDiagnosticReport,
+    )
+
+    PlaybackIssueBanner(
+        playbackIssueSignal = if (playerDiagnosticLoggingEnabled) playbackIssueSignal else null,
+        exportDiagnosticReport = insightDiagnosticState.exportDiagnosticReport,
+        onOpenDetails = { showInsightDetailsState.value = true },
+        onDismissIssue = { signal ->
+            dismissedPlaybackIssueTypes = dismissedPlaybackIssueTypes + signal.type
+            playbackIssueSignal = null
+        },
+    )
+}
+
+@Composable
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun rememberVideoPlayerOverlayInsightAndDiagnosticState(
     context: android.content.Context,
     state: VideoPlayerOverlayState,
     configuration: android.content.res.Configuration,
+<<<<<<< HEAD
+=======
+    showInsightDetailsState: MutableState<Boolean>,
+    visualWorkActive: Boolean,
+    debugInfo: PlaybackDebugInfo,
+    pendingUserAction: com.android.purebilibili.feature.video.playback.session.PendingPlaybackUserAction?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): VideoPlayerOverlayInsightAndDiagnosticState {
     val player = state.player
     val bvid = state.bvid
     val cid = state.cid
+<<<<<<< HEAD
     val debugInfo = state.debugInfo
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val insightMode = state.insightMode
     val isVisible = state.isVisible
     val isScreenLocked = state.isScreenLocked
@@ -6479,11 +7224,16 @@ private fun rememberVideoPlayerOverlayInsightAndDiagnosticState(
     val title = state.title
     val videoTitle = state.videoTitle
     val diagnosticEvents = state.diagnosticEvents
+<<<<<<< HEAD
     val pendingUserAction = state.pendingUserAction
     val hasRenderedFirstFrame = state.hasRenderedFirstFrame
 
     val showInsightDetailsState = remember(player, bvid, cid) { mutableStateOf(false) }
     val visualWorkActive = com.android.purebilibili.core.ui.rememberVisualWorkActive()
+=======
+    val hasRenderedFirstFrame = state.hasRenderedFirstFrame
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val progressInViewportState = remember { mutableStateOf(false) }
     val insightLevel = remember(debugInfo) {
         resolvePlaybackInsightLevel(debugInfo)
@@ -6592,7 +7342,11 @@ private fun rememberVideoPlayerOverlayInsightAndDiagnosticState(
                             "pendingUserAction=${action.type} ageMs=${System.currentTimeMillis() - action.requestedAtMs}"
                         )
                     }
+<<<<<<< HEAD
                     addAll(diagnosticEvents)
+=======
+                    addAll(diagnosticEvents?.value.orEmpty())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 },
             )
         }

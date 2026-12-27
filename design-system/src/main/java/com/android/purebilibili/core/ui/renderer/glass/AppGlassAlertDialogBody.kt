@@ -11,10 +11,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.shape.CircleShape
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -30,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.AppContentColors
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -55,6 +60,10 @@ import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
 import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogActionTone
+import com.android.purebilibili.core.ui.ProvideAppButtonSlotPalette
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.ProvideAppTextStyle
 import com.android.purebilibili.core.ui.components.ProvideAppActionContentColor
 import com.android.purebilibili.core.ui.isAppInDarkTheme
@@ -173,6 +182,7 @@ internal fun AppGlassDialogPillAction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     enabled: Boolean = true,
     tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
@@ -193,10 +203,15 @@ internal fun AppGlassDialogPillAction(
     enabled: Boolean = true,
     tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    enabled: Boolean = true,
+    tone: AppDialogActionTone = AppDialogActionTone.DEFAULT,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     content: @Composable () -> Unit,
 ) {
     val dark = isAppInDarkTheme()
     val accent = liquidControlThemeColor()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -229,6 +244,8 @@ internal fun AppGlassDialogPillAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isDestructive = tone == AppDialogActionTone.DESTRUCTIVE
     val baseContainerColor = when {
         isDestructive -> MaterialTheme.colorScheme.error.copy(alpha = if (dark) 0.88f else 0.92f)
@@ -259,6 +276,7 @@ internal fun AppGlassDialogPillAction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -268,12 +286,15 @@ internal fun AppGlassDialogPillAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = AppGlassTokens.DialogActionHeight)
+<<<<<<< HEAD
 <<<<<<< HEAD
             .clip(CircleShape)
             .background(containerColor)
@@ -296,16 +317,22 @@ internal fun AppGlassDialogPillAction(
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .clip(GlassCapsuleShape)
             .background(containerColor)
             .border(AppGlassTokens.SpecularBorderWidth, borderColor, GlassCapsuleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         ProvideAppTextStyle(
             MaterialTheme.typography.labelLarge.copy(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -328,6 +355,8 @@ internal fun AppGlassDialogPillAction(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 fontWeight = if (isConfirm || isDestructive) FontWeight.SemiBold else FontWeight.Medium,
                 color = contentColor,
             )
@@ -357,6 +386,7 @@ internal fun resolveGlassDialogActionContentColor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -366,3 +396,5 @@ internal fun resolveGlassDialogActionContentColor(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.CompositionLocalProvider
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -28,6 +29,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 =======
 import androidx.compose.runtime.CompositionLocalProvider
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.CompositionLocalProvider
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsEnabled
@@ -43,6 +47,7 @@ import androidx.compose.ui.test.performTouchInput
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.layout.onSizeChanged
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -58,11 +63,15 @@ import androidx.compose.ui.layout.onSizeChanged
 =======
 import androidx.compose.ui.layout.onSizeChanged
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.layout.onSizeChanged
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.purebilibili.core.ui.components.AppIcon
 import com.android.purebilibili.core.ui.components.AppWindowActionMenu
 import com.android.purebilibili.data.model.response.FavFolder
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -77,6 +86,8 @@ import com.android.purebilibili.data.model.response.FavFolder
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSourceTrackingEnabled
 import com.android.purebilibili.core.ui.transition.VideoCardSourceInstances
@@ -91,6 +102,7 @@ import org.junit.Assert.assertTrue
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -100,6 +112,8 @@ import org.junit.Assert.assertTrue
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -114,6 +128,7 @@ class FavoriteFolderManagementUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -123,6 +138,8 @@ class FavoriteFolderManagementUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test fun folderClickCapturesTheTappedRowAndSelectionDoesNotReplaceIt() {
         val folders = listOf(
             FavFolder(id = 1L, mid = 101L, title = "默认收藏夹"),
@@ -183,6 +200,7 @@ class FavoriteFolderManagementUiRegressionTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -192,6 +210,8 @@ class FavoriteFolderManagementUiRegressionTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     @Test fun overviewMenuOnlyOffersCreationAndExplicitBatchEntry() {
         rule.setContent {
             MaterialTheme {

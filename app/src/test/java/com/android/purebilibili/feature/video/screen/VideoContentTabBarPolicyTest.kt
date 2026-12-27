@@ -6,6 +6,7 @@ import com.android.purebilibili.core.ui.AppTopTabPresentation
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -21,6 +22,9 @@ import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
 =======
 import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.policy.reduceVideoDetailPreScroll
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -35,6 +39,7 @@ class VideoContentTabBarPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -44,6 +49,8 @@ class VideoContentTabBarPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `native header follows the first comment in both directions without jumping at the top`() {
         val offsets = listOf(0, 1, 21, 57, 68, 80, 68, 42, 4, 0)
         assertEquals(
@@ -74,6 +81,7 @@ class VideoContentTabBarPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -83,6 +91,8 @@ class VideoContentTabBarPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `shared top material follows visible comment fraction continuously through pager settle`() {
         val pagePositions = listOf(0f, 0.25f, 0.5f, 0.75f, 1f, 0.75f, 0.5f, 0.25f, 0f)
         for (position in pagePositions) {

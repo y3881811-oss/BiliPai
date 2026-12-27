@@ -84,6 +84,7 @@ private class RegularItemScope(val scope: LazyGridItemScope) : HomeFeedItemScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     override fun animateItemModifier(): Modifier = with(scope) { Modifier.animateItem() }
 =======
     override fun animateItemModifier(): Modifier = with(scope) {
@@ -110,6 +111,11 @@ private class RegularItemScope(val scope: LazyGridItemScope) : HomeFeedItemScope
         Modifier.animateItem(placementSpec = null)
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    override fun animateItemModifier(): Modifier = with(scope) {
+        Modifier.animateItem(placementSpec = null)
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private class WaterfallItemScope(val scope: LazyStaggeredGridItemScope) : HomeFeedItemScope {
@@ -125,6 +131,7 @@ private class WaterfallItemScope(val scope: LazyStaggeredGridItemScope) : HomeFe
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     override fun animateItemModifier(): Modifier = with(scope) { Modifier.animateItem() }
 =======
     override fun animateItemModifier(): Modifier = with(scope) {
@@ -151,6 +158,11 @@ private class WaterfallItemScope(val scope: LazyStaggeredGridItemScope) : HomeFe
         Modifier.animateItem(placementSpec = null)
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    override fun animateItemModifier(): Modifier = with(scope) {
+        Modifier.animateItem(placementSpec = null)
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private class RegularGridScope(val scope: LazyGridScope) : HomeFeedGridScope {

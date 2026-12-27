@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.items
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.lazy.rememberLazyListState
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -34,6 +35,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress // [New]
 import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
@@ -95,6 +98,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -110,6 +114,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  *  底栏项目配置
@@ -201,6 +208,7 @@ fun BottomBarSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val screenTitle = stringResource(R.string.bottom_bar_management_title)
 =======
     val navigation = rememberDetailNavigation(SettingsSearchTarget.BOTTOM_BAR, onBack, navigationDetails)
@@ -222,11 +230,16 @@ fun BottomBarSettingsScreen(
     val navigation = rememberDetailNavigation(SettingsSearchTarget.BOTTOM_BAR, onBack, navigationDetails)
     val screenTitle = stringResource(navigation.page?.title ?: R.string.bottom_bar_management_title)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val navigation = rememberDetailNavigation(SettingsSearchTarget.BOTTOM_BAR, onBack, navigationDetails)
+    val screenTitle = stringResource(navigation.page?.title ?: R.string.bottom_bar_management_title)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val backLabel = stringResource(R.string.common_back)
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     SettingsPageScaffold(
         title = screenTitle,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -248,11 +261,15 @@ fun BottomBarSettingsScreen(
 =======
         onBack = navigation.back,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        onBack = navigation.back,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         backContentDescription = backLabel,
         bottomContentPadding = bottomContentPadding,
         scrollHost = SettingsPageScrollHost.External,
     ) {
         CompositionLocalProvider(LocalSettingsLiquidGlassEnabled provides androidLiquidGlassEnabled) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -274,11 +291,15 @@ fun BottomBarSettingsScreen(
 =======
             BottomBarSettingsContent(navigation = navigation, viewModel = viewModel)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            BottomBarSettingsContent(navigation = navigation, viewModel = viewModel)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -305,6 +326,10 @@ private fun BottomBarSettingsContent(
 private fun BottomBarSettingsContent(
     navigation: DetailNavigation,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+private fun BottomBarSettingsContent(
+    navigation: DetailNavigation,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = viewModel(),
 ) {
@@ -323,6 +348,7 @@ private fun BottomBarSettingsContent(
     val videoCompanionEnabled by remember(context) {
         SettingsManager.getVideoCompanionEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -367,6 +393,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val listState = navigation.list
     val page = navigation.page
     StatusBarScrollableContent(listState)
@@ -375,6 +403,7 @@ private fun BottomBarSettingsContent(
         target = SettingsSearchTarget.BOTTOM_BAR,
         sectionKeys = page?.keys ?: listOf("navigation_intro", "navigation_links", "navigation_hint"),
         legacyKeys = bottomBarLegacyKeys,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -388,6 +417,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val homeConfiguration = rememberSettingsHomeConfiguration()
     val navigationConfiguration = rememberSettingsNavigationConfiguration()
@@ -530,6 +561,7 @@ private fun BottomBarSettingsContent(
             extraBottom = bottomInset,
         ),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -976,6 +1008,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (page == null) {
                 // 说明文字
                 item(key = "navigation_intro") {
@@ -1043,6 +1077,7 @@ private fun BottomBarSettingsContent(
                         AppPreferenceGroup {
                             SettingsItemAnchor("navigation.visibility_mode") {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 SettingsSingleChoicePreference(
                                     icon = rememberSettingsVector(R.drawable.ph_eye_24, R.drawable.ms_visibility_24),
                                     iconTint = AppContentColors.secondaryText(),
@@ -1057,6 +1092,8 @@ private fun BottomBarSettingsContent(
                                     },
                                 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 SettingsItemAnchor("navigation.bottom_bar_scroll_compact_enabled") {
                                     SettingsItemAnchor("navigation.linked_dock_merge_on_scroll_enabled") {
                                         val currentScrollDisplayMode = resolveBottomBarScrollDisplayMode(
@@ -1084,7 +1121,10 @@ private fun BottomBarSettingsContent(
                                         )
                                     }
                                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
                             AppPreferenceDivider()
                             SettingsSingleChoicePreference(
@@ -1252,6 +1292,7 @@ private fun BottomBarSettingsContent(
                             AppPreferenceDivider()
                             SettingsItemAnchor("navigation.is_bottom_bar_floating") {
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 AppSwitchPreference(
                                     icon = rememberSettingsSemanticIcon(SettingsIconRole.FLOATING_BOTTOM_BAR),
                                     title = settingItemTitle("navigation.is_bottom_bar_floating"),
@@ -1265,6 +1306,8 @@ private fun BottomBarSettingsContent(
                                     checked = isBottomBarFloating || isVerticalDock,
                                     enabled = !isVerticalDock,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 val uiSkinState = com.android.purebilibili.core.plugin.skin.LocalUiSkinState.current
                                 val skinRestrictions = remember(uiSkinState) {
                                     com.android.purebilibili.core.plugin.skin.resolveUiSkinSettingRestrictions(uiSkinState)
@@ -1280,7 +1323,10 @@ private fun BottomBarSettingsContent(
                                     },
                                     checked = if (lockedBySkin) false else (isBottomBarFloating || isVerticalDock),
                                     enabled = !isVerticalDock && !lockedBySkin,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     onCheckedChange = { enabled ->
                                         scope.launch { SettingsManager.setBottomBarFloating(context, enabled) }
                                     },
@@ -1288,6 +1334,7 @@ private fun BottomBarSettingsContent(
                                 )
                             }
                             AppPreferenceDivider()
+<<<<<<< HEAD
 <<<<<<< HEAD
                             val scrollBarBehaviorEnabled =
                                 visibilityMode == SettingsManager.BottomBarVisibilityMode.ALWAYS_VISIBLE
@@ -1307,6 +1354,8 @@ private fun BottomBarSettingsContent(
                             AppPreferenceDivider()
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             SettingsItemAnchor("navigation.navigation_icon_cross_scale_enabled") {
                                 AppSwitchPreference(
                                     icon = rememberSettingsSemanticIcon(SettingsIconRole.NAV_ICON_CROSS_SCALE),
@@ -1335,6 +1384,7 @@ private fun BottomBarSettingsContent(
                                 )
                             }
 <<<<<<< HEAD
+<<<<<<< HEAD
                             AppPreferenceDivider()
                             SettingsItemAnchor("navigation.linked_dock_merge_on_scroll_enabled") {
                                 AppSwitchPreference(
@@ -1353,6 +1403,8 @@ private fun BottomBarSettingsContent(
                             }
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             if (bottomBarSearchEnabled) {
                                 AppPreferenceDivider()
                                 SettingsItemAnchor("navigation.bottom_bar_search_inside_dock") {
@@ -1649,6 +1701,7 @@ private fun BottomBarSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1658,12 +1711,15 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         AppText(
                                             text = tab.label,
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = AppContentColors.primaryText(),
                                             modifier = Modifier.weight(1f)
                                         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1706,6 +1762,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         AppAdaptiveSwitch(
                                             checked = isVisibleTab,
                                             onCheckedChange = { checked ->
@@ -1725,6 +1783,7 @@ private fun BottomBarSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1734,10 +1793,13 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         )
                                     }
                                 }
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1894,10 +1956,13 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
                         }
                     }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1991,6 +2056,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
                 // 首页分区
                 item(key = "navigation_partition_title") {
@@ -2127,6 +2194,7 @@ private fun BottomBarSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2136,10 +2204,13 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     },
                                     iconTint = AppContentColors.secondaryText(),
                                 )
                             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2311,6 +2382,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             AppPreferenceDivider()
                             SettingsItemAnchor("navigation.tablet_use_sidebar") {
                                 AppSwitchPreference(
@@ -2373,6 +2446,7 @@ private fun BottomBarSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2382,6 +2456,8 @@ private fun BottomBarSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                     }
                 }
@@ -2418,6 +2494,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2427,6 +2504,8 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val dockGlassDecision = com.android.purebilibili.core.ui.liquidglass.policy.currentLiquidGlassDecision(
         scene = com.android.purebilibili.core.ui.AppLiquidGlassScene.BOTTOM_DOCK,
     )
@@ -2440,6 +2519,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2449,12 +2529,15 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2482,6 +2565,9 @@ private fun BottomBarPreview(
 =======
     val previewDockContent: @Composable () -> Unit = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val previewDockContent: @Composable () -> Unit = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
@@ -2519,6 +2605,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 draggingItemIndex = null
 =======
 =======
@@ -2531,10 +2618,13 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 if (draggingItemIndex != null) {
                                     draggingItemIndex = null
                                     onDragEnd()
                                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2551,6 +2641,8 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             },
                             onDrag = { change, dragAmount ->
                                 if (draggingItemIndex == null) return@detectDragGesturesAfterLongPress
@@ -2663,6 +2755,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (showDetachedSearch) {
         AppSurface(
             modifier = Modifier
@@ -2681,6 +2774,8 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (dockGlassDecision.useGlassSurface) {
         com.android.purebilibili.core.ui.liquidglass.primitives.GlassSurface(
             modifier = Modifier.weight(1f),
@@ -2713,6 +2808,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2722,6 +2818,8 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppIcon(
                     imageVector = searchPreviewIcon,
                     contentDescription = stringResource(R.string.common_search),
@@ -2734,6 +2832,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2743,6 +2842,8 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } else {
             AppSurface(
                 modifier = Modifier
@@ -2764,6 +2865,7 @@ private fun BottomBarPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2773,6 +2875,8 @@ private fun BottomBarPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     }
@@ -2867,6 +2971,7 @@ private fun BottomBarTabItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -2883,6 +2988,9 @@ private fun BottomBarTabItem(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         onLabelChange(labelDraft)
                         showLabelEditor = false
@@ -2897,6 +3005,7 @@ private fun BottomBarTabItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -2913,6 +3022,9 @@ private fun BottomBarTabItem(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         onLabelChange("")
                         showLabelEditor = false
@@ -2924,6 +3036,7 @@ private fun BottomBarTabItem(
         )
     }
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2967,3 +3080,5 @@ private val bottomBarLegacyKeys = mapOf(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

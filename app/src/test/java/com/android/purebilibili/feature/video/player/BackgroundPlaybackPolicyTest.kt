@@ -20,6 +20,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -31,6 +32,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun sessionBackgroundOptInDoesNotOverrideBackNavigationOrPip() {
         fun continueAudio(leaving: Boolean, pip: Boolean) = shouldContinueBackgroundAudioByPolicy(
             backgroundPlaybackEnabled = false,
@@ -58,6 +61,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -69,6 +73,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun inAppMiniPlayerShownOnlyWhenEligible() {
         assertTrue(
             shouldShowInAppMiniPlayerByPolicy(
@@ -170,7 +176,10 @@ class BackgroundPlaybackPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun sessionOverrideAllowsOrDisablesSystemPipForCurrentVideo() {
         assertTrue(
             shouldEnterPipByPolicy(
@@ -193,7 +202,10 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun systemPipRequiresActivePlayback() {
         assertTrue(
             shouldEnterPipByPolicy(
@@ -794,6 +806,34 @@ class BackgroundPlaybackPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun backgroundEntry_pausesActivePlaybackWhenBackgroundAudioDisabled() {
+        assertTrue(
+            shouldPausePlaybackOnEnterBackground(
+                shouldPauseBuffering = false,
+                shouldContinueBackgroundAudio = false,
+                isPlaybackActive = true,
+            )
+        )
+        assertFalse(
+            shouldPausePlaybackOnEnterBackground(
+                shouldPauseBuffering = false,
+                shouldContinueBackgroundAudio = true,
+                isPlaybackActive = true,
+            )
+        )
+        assertTrue(
+            shouldPausePlaybackOnEnterBackground(
+                shouldPauseBuffering = true,
+                shouldContinueBackgroundAudio = false,
+                isPlaybackActive = false,
+            )
+        )
+    }
+
+    @Test
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun backgroundTrackSelectionDisablesVideoRendererWhenNeeded() {
         val current = TrackSelectionParameters.Builder().build()
 
@@ -1160,6 +1200,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(R.mipmap.ic_launcher_blue_snow_maid_monochrome, resolveNotificationSmallIconRes("icon_blue_snow_maid"))
         assertEquals(R.mipmap.ic_launcher_blue_snow_maid_announcement_monochrome, resolveNotificationSmallIconRes("icon_blue_snow_maid_announcement"))
         assertEquals(R.mipmap.ic_launcher_blue_snow_maid_announcement_monochrome, resolveNotificationSmallIconRes("蓝雪女仆·喇叭"))
@@ -1182,6 +1223,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(R.drawable.ic_notif_blue_snow_maid, resolveNotificationSmallIconRes("icon_blue_snow_maid"))
         assertEquals(R.drawable.ic_notif_blue_snow_maid_announcement, resolveNotificationSmallIconRes("icon_blue_snow_maid_announcement"))
         assertEquals(R.drawable.ic_notif_blue_snow_maid_announcement, resolveNotificationSmallIconRes("蓝雪女仆·喇叭"))
@@ -1200,6 +1243,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -1207,10 +1251,13 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
     fun notificationIconShouldAlwaysUseFlatMonochromeResource() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1229,6 +1276,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 自适应启动图标在部分系统上会被渲染成纯色圆形，small icon 必须始终走 24dp 单色资源。
         assertEquals(
             R.drawable.ic_notif_bilipai,
@@ -1239,6 +1288,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -1246,6 +1296,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             resolveNotificationIconRes("icon_3d")
         )
     }
@@ -1331,6 +1383,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
 =======
                 action = android.view.KeyEvent.ACTION_UP
@@ -1347,6 +1400,9 @@ class BackgroundPlaybackPolicyTest {
 =======
                 action = android.view.KeyEvent.ACTION_UP
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
@@ -1358,6 +1414,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
 =======
                 action = android.view.KeyEvent.ACTION_UP
@@ -1374,6 +1431,9 @@ class BackgroundPlaybackPolicyTest {
 =======
                 action = android.view.KeyEvent.ACTION_UP
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
@@ -1385,6 +1445,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
 =======
                 action = android.view.KeyEvent.ACTION_UP
@@ -1401,6 +1462,9 @@ class BackgroundPlaybackPolicyTest {
 =======
                 action = android.view.KeyEvent.ACTION_UP
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
@@ -1412,6 +1476,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
 =======
                 action = android.view.KeyEvent.ACTION_UP
@@ -1428,6 +1493,9 @@ class BackgroundPlaybackPolicyTest {
 =======
                 action = android.view.KeyEvent.ACTION_UP
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertEquals(
@@ -1439,6 +1507,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 action = android.view.KeyEvent.ACTION_DOWN
 =======
                 action = android.view.KeyEvent.ACTION_UP
@@ -1455,11 +1524,15 @@ class BackgroundPlaybackPolicyTest {
 =======
                 action = android.view.KeyEvent.ACTION_UP
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                action = android.view.KeyEvent.ACTION_UP
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
         assertNull(
             resolveMediaButtonControlType(
                 keyCode = android.view.KeyEvent.KEYCODE_MEDIA_NEXT,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1475,6 +1548,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 action = android.view.KeyEvent.ACTION_DOWN
             )
         )
@@ -1516,6 +1591,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1525,6 +1601,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         )
     }
@@ -1691,6 +1769,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1700,6 +1779,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun onlyAnEstablishedBackgroundNotificationDelegatesPlaybackChangesToMedia3() {
         assertTrue(shouldDelegatePlaybackStateNotification(true, true, true, true))
         assertFalse(shouldDelegatePlaybackStateNotification(false, true, true, true))
@@ -1713,6 +1794,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1722,6 +1804,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pausedBackgroundSessionShouldKeepPlaybackNotificationVisible() {
         assertTrue(
             shouldKeepPlaybackNotificationVisible(
@@ -1941,6 +2025,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1950,6 +2035,8 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun foregroundVideoTrackRestorationOnlyDefersForDetachedAudioBar() {
@@ -1994,6 +2081,7 @@ class BackgroundPlaybackPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2003,4 +2091,6 @@ class BackgroundPlaybackPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

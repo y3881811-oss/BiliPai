@@ -23,6 +23,7 @@ import kotlin.math.sqrt
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val SPACE_BANNER_FULL_PREVIEW_PULL_FRACTION = 0.62f
 =======
@@ -50,6 +51,11 @@ internal const val SPACE_BANNER_PULL_RUBBER_COEFFICIENT = 0.78f
 internal const val SPACE_BANNER_FULL_PREVIEW_PULL_FRACTION = 0.50f
 private const val SPACE_BANNER_FULL_PREVIEW_HANDOFF_HOLD_MS = 220L
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal const val SPACE_BANNER_PULL_RUBBER_COEFFICIENT = 0.78f
+internal const val SPACE_BANNER_FULL_PREVIEW_PULL_FRACTION = 0.50f
+private const val SPACE_BANNER_FULL_PREVIEW_HANDOFF_HOLD_MS = 220L
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** UP 主空间轮播头图下拉超过阈值后，松手直接展开为全图预览。 */
 internal fun shouldExpandSpaceBannerToFullPreview(
@@ -66,6 +72,7 @@ internal fun shouldExpandSpaceBannerToFullPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -77,6 +84,8 @@ internal fun shouldExpandSpaceBannerToFullPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal class SpaceBannerPullConnection(
     private val scope: CoroutineScope,
     private val maxPullPx: Float,
@@ -87,6 +96,7 @@ internal class SpaceBannerPullConnection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val onThresholdReached: (() -> Unit)? = null,
     private val onExpandToFullPreview: (() -> Unit)? = null,
@@ -111,6 +121,10 @@ internal class SpaceBannerPullConnection(
     private val onThresholdReached: (() -> Unit)? = null,
     private val onExpandToFullPreview: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private val onThresholdReached: (() -> Unit)? = null,
+    private val onExpandToFullPreview: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val canPull: () -> Boolean,
 ) : NestedScrollConnection {
     var offsetPx by mutableFloatStateOf(0f)
@@ -120,6 +134,7 @@ internal class SpaceBannerPullConnection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private var settleJob: Job? = null
 <<<<<<< HEAD
 =======
@@ -134,10 +149,13 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var holdingForFullPreview: Boolean = false
         private set
     private var settleJob: Job? = null
     private var thresholdNotified = false
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -151,12 +169,15 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
         if (source != NestedScrollSource.UserInput || available.y >= 0f || offsetPx <= 0f) {
             return Offset.Zero
         }
         settleJob?.cancel()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -179,12 +200,15 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         holdingForFullPreview = false
         val step = resolveElasticPullStep(offsetPx, available.y, maxPullPx, SPACE_BANNER_PULL_RUBBER_COEFFICIENT)
         offsetPx = step.offsetPx
         if (!shouldExpandSpaceBannerToFullPreview(offsetPx, maxPullPx)) {
             thresholdNotified = false
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -198,6 +222,8 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return Offset(0f, step.consumedDragPx)
     }
 
@@ -211,6 +237,7 @@ internal class SpaceBannerPullConnection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val step = resolveElasticPullStep(offsetPx, available.y, maxPullPx)
         offsetPx = step.offsetPx
 <<<<<<< HEAD
@@ -240,6 +267,11 @@ internal class SpaceBannerPullConnection(
         val step = resolveElasticPullStep(offsetPx, available.y, maxPullPx, SPACE_BANNER_PULL_RUBBER_COEFFICIENT)
         offsetPx = step.offsetPx
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        holdingForFullPreview = false
+        val step = resolveElasticPullStep(offsetPx, available.y, maxPullPx, SPACE_BANNER_PULL_RUBBER_COEFFICIENT)
+        offsetPx = step.offsetPx
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (
             onExpandToFullPreview != null &&
             shouldExpandSpaceBannerToFullPreview(offsetPx, maxPullPx) &&
@@ -248,6 +280,7 @@ internal class SpaceBannerPullConnection(
             thresholdNotified = true
             onThresholdReached?.invoke()
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -264,11 +297,14 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return Offset(0f, step.consumedDragPx)
     }
 
     override suspend fun onPreFling(available: Velocity): Velocity {
         if (offsetPx <= 0f) return Velocity.Zero
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -287,10 +323,13 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val shouldExpand = onExpandToFullPreview != null &&
             shouldExpandSpaceBannerToFullPreview(offsetPx, maxPullPx)
         thresholdNotified = false
         if (shouldExpand) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -311,12 +350,15 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 保持当前拉伸位置直到全图预览接管屏幕，避免松手瞬间轮播图反向回弹与展开动画冲突。
             holdForFullPreview()
             onExpandToFullPreview?.invoke()
         } else {
             settle(available.y.coerceAtLeast(0f))
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -330,10 +372,13 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 已经拉伸时，只有向下的速度交给封面，向上甩动仍由列表处理。
         return Velocity(0f, available.y.coerceAtLeast(0f))
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -348,6 +393,8 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun holdForFullPreview() {
         settleJob?.cancel()
         holdingForFullPreview = true
@@ -367,6 +414,7 @@ internal class SpaceBannerPullConnection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -376,6 +424,8 @@ internal class SpaceBannerPullConnection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
         if (settleJob?.isActive == true || available.y < 420f * density || !canPull()) {
             return Velocity.Zero
@@ -389,6 +439,7 @@ internal class SpaceBannerPullConnection(
         val initialOffset = offsetPx
         // 到顶惯性按当前拉伸张力切线斜率折算初速度，避免快速甩动拉满整个封面行程。
         val maxVelocity = (maxPullPx - initialOffset) * sqrt(Spring.StiffnessMediumLow) * 0.55f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -410,6 +461,9 @@ internal class SpaceBannerPullConnection(
 =======
         val tangentSlope = rubberBandSlopeAtOffset(initialOffset, maxPullPx, SPACE_BANNER_PULL_RUBBER_COEFFICIENT)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val tangentSlope = rubberBandSlopeAtOffset(initialOffset, maxPullPx, SPACE_BANNER_PULL_RUBBER_COEFFICIENT)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         settleJob = scope.launch {
             animate(
                 initialValue = initialOffset,
@@ -433,6 +487,7 @@ internal class SpaceBannerPullConnection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         thresholdNotified = false
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -456,6 +511,10 @@ internal class SpaceBannerPullConnection(
         thresholdNotified = false
         holdingForFullPreview = false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        thresholdNotified = false
+        holdingForFullPreview = false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         offsetPx = 0f
     }
 }

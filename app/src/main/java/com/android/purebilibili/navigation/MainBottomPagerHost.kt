@@ -44,6 +44,7 @@ internal fun MainBottomPagerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val transform = if (state.reduceMotion) {
 =======
             val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
@@ -60,6 +61,9 @@ internal fun MainBottomPagerHost(
 =======
             val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val transform = if (state.reduceMotion || state.shouldSnapTo(targetState)) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 EnterTransition.None togetherWith ExitTransition.None
             } else {
                 slideIntoContainer(direction, iosMorphTween(AppTabIndicatorMotion.DurationMillis)) togetherWith

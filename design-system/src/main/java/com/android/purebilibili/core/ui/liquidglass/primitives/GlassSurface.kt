@@ -11,21 +11,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.liquidglass.backdrop.AcquireBackdropConsumer
@@ -42,6 +48,7 @@ import top.yukonga.miuix.kmp.blur.blur
 import top.yukonga.miuix.kmp.blur.drawBackdrop
 import top.yukonga.miuix.kmp.material.EdgeStrokes
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.material.drawEdgeStroke
 
 /**
@@ -52,6 +59,11 @@ import com.android.purebilibili.core.ui.liquidglass.optical.drawGlassEdgeStroke
 
 /**
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.optical.drawGlassEdgeStroke
+
+/**
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 在玻璃内容之上绘制纯 `SrcOver` 边缘高光描边，避免通过 `drawBackdrop(onDrawFront = ...)`
  * 触发 `miuix-blur 0.9.5-rc06` 强制分配 `CompositingStrategy.Offscreen` 离屏纹理。
  */
@@ -63,9 +75,12 @@ fun Modifier.drawGlassFrontRim(onDrawRim: (DrawScope.() -> Unit)?): Modifier =
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 统一液态玻璃静态/滚动响应壳层原语：
  * - 自动按活跃状态占用 [backdropSource] 引用计数，隐藏或退至 `T0_SAFE` 时停止背景录制；
  * - 嵌套在已有玻璃壳内时以 [GlassNestingRole.SUB_SURFACE] 继承材质，不重复磨砂与边缘折射；
@@ -87,9 +102,13 @@ fun GlassSurface(
     content: @Composable BoxScope.() -> Unit,
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val contour = androidx.compose.runtime.remember(shape) { shape.withGlassCorners() }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val contour = androidx.compose.runtime.remember(shape) { shape.withGlassCorners() }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val parentNesting = LocalGlassNestingState.current
     val inheritedSubSurface = nestingRole == GlassNestingRole.SUB_SURFACE ||
         (parentNesting != null && nestingRole == GlassNestingRole.SHELL)
@@ -105,6 +124,7 @@ fun GlassSurface(
         val fallbackAlpha = (containerColor.alpha + 0.16f).coerceIn(0.62f, 0.92f)
         modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
             .clip(shape)
             .background(containerColor.copy(alpha = fallbackAlpha), shape)
             .border(0.5.dp, Color.White.copy(alpha = rimHighlightAlpha * 0.65f), shape)
@@ -113,6 +133,8 @@ fun GlassSurface(
             backdrop = resolvedBackdrop,
             shape = { shape },
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .clip(contour)
             .background(containerColor.copy(alpha = fallbackAlpha), contour)
             .border(0.5.dp, Color.White.copy(alpha = rimHighlightAlpha * 0.65f), contour)
@@ -120,7 +142,10 @@ fun GlassSurface(
         modifier.drawBackdrop(
             backdrop = resolvedBackdrop,
             shape = { contour },
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             effects = {
                 val tier = qualityTierState.value
                 if (!tier.allowsRealtimeBackdrop) return@drawBackdrop
@@ -162,6 +187,7 @@ fun GlassSurface(
             },
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onDrawFront = {
                 if (rimHighlightAlpha > 0.001f) {
                     drawEdgeStroke(shape, EdgeStrokes.MiddleLight, rimHighlightAlpha)
@@ -174,11 +200,16 @@ fun GlassSurface(
             } else null,
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ).drawGlassFrontRim(
             if (rimHighlightAlpha > 0.001f) {
                 { drawGlassEdgeStroke(contour, EdgeStrokes.MiddleLight, rimHighlightAlpha) }
             } else null,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 

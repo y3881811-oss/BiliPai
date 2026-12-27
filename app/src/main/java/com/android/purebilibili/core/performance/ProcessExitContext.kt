@@ -10,6 +10,7 @@ import com.android.purebilibili.core.util.LogCollector
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
@@ -21,6 +22,8 @@ import java.util.concurrent.TimeUnit
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.describeStartupStage
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
@@ -102,11 +105,14 @@ private fun expandProcessStageLabel(compactStage: String): String = when (compac
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Versioned, ASCII-only state; never store content IDs, titles, URLs or input here. */
 internal data class ProcessExitContext(
     val versionCode: Int,
@@ -137,6 +143,7 @@ internal data class ProcessExitContext(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun describe(): String = "app=$versionName($versionCode), commit=$commit, " +
         "screen=$screen, event=$event, stage=$stage, foreground=${foreground ?: "unknown"}, " +
         "updatedAtMs=$updatedAtMillis, processAgeMs=$processAgeMillis"
@@ -145,6 +152,8 @@ internal data class ProcessExitContext(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun describe(): String {
         val foregroundLabel = when (foreground) {
             true -> "前台"
@@ -164,11 +173,14 @@ internal data class ProcessExitContext(
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     companion object {
         private fun token(value: String, limit: Int): String =
@@ -245,6 +257,7 @@ internal object ProcessExitContextRecorder {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun stage(name: String) = update { copy(stage = name.takeIf {
         it.length <= 24 && it.all { c -> c in 'a'..'z' || c == '_' }
     } ?: "other") }
@@ -257,6 +270,8 @@ internal object ProcessExitContextRecorder {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun stage(name: String) = update(logRuntimeContext = false) {
         copy(stage = compactProcessStageId(name))
     }
@@ -269,16 +284,20 @@ internal object ProcessExitContextRecorder {
     ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         synchronized(lock) {
             val next = state.change()
             if (next == state) return
             state = next.copy(updatedAtMillis = System.currentTimeMillis(),
                 processAgeMillis = SystemClock.elapsedRealtime() - startedAt)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -290,6 +309,8 @@ internal object ProcessExitContextRecorder {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (logRuntimeContext) {
                 val foregroundLabel = when (state.foreground) {
                     true -> "前台"
@@ -308,11 +329,14 @@ internal object ProcessExitContextRecorder {
             }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             scheduleLocked()
         }
     }

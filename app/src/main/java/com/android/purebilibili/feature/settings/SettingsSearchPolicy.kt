@@ -86,11 +86,14 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
             "动态颜色", "语言", "应用字体", "本地字体", "导入字体", "自定义字体", "ttf", "otf",
             "界面缩放", "自定义壁纸", "相册壁纸", "material", "android", "安卓", "原生",
 <<<<<<< HEAD
+<<<<<<< HEAD
             "透明底栏", "磨砂玻璃", "毛玻璃", "液态玻璃", "改图标颜色", "夜间纯黑", "护眼黑", "改字体", "风格配方",
         ),
     ),
     SettingsSearchEntry(
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             "透明底栏", "磨砂玻璃", "毛玻璃", "液态玻璃", "改图标颜色", "夜间纯黑", "护眼黑", "改字体", "风格配方", "主题皮肤", "装扮",
         ),
     ),
@@ -103,7 +106,10 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
         aliases = listOf("主题皮肤", "皮肤", "装扮", "在线皮肤库", "导入皮肤", "剪贴板导入", "Skins", "Theme Skins", "佈景"),
     ),
     SettingsSearchEntry(
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         settingId = "legacy.002",
         target = SettingsSearchTarget.HOME_FEED,
         title = localizedString(R.string.settings_search_legacy_002_title, "首页与推荐"),
@@ -697,6 +703,7 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         focusId = SettingsSearchFocusIds.APPEARANCE_THEME
 =======
         focusId = "appearance_theme_color",
@@ -713,6 +720,9 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
 =======
         focusId = "appearance_theme_color",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        focusId = "appearance_theme_color",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ),
     SettingsSearchEntry(
         settingId = "appearance.dark_theme_schedule",
@@ -766,6 +776,7 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         focusId = SettingsSearchFocusIds.ANIMATION_VISUAL_EFFECTS,
 =======
         focusId = "animation_glass_surfaces",
@@ -782,6 +793,9 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
 =======
         focusId = "animation_glass_surfaces",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        focusId = "animation_glass_surfaces",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ),
     SettingsSearchEntry(
         settingId = "legacy.041",
@@ -790,6 +804,7 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
         subtitle = localizedString(R.string.w16a_srch_card_tint_sub, "选择跟随取色或固定高斯模糊"),
         section = settingsDestinationCopy(SettingsSearchTarget.HOME_FEED).title,
         aliases = listOf("卡片跟随背景变色", "卡片动态取色", "壁纸取色", "封面取色", "固定高斯模糊"),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -811,6 +826,9 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
 =======
         focusId = "home_wallpaper",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        focusId = "home_wallpaper",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ),
     SettingsSearchEntry(
         settingId = "legacy.042",
@@ -819,6 +837,7 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
         subtitle = localizedString(R.string.w16a_srch_refresh_rate_sub, "跟随系统自动调节，或手动选择设备支持的显示模式"),
         section = settingsDestinationCopy(SettingsSearchTarget.APPEARANCE).title,
         aliases = listOf("屏幕帧率", "刷新率", "高刷新率", "高刷", "帧率", "显示模式", "自动帧率"),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -840,6 +859,9 @@ private fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
 =======
         focusId = "appearance_screen",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        focusId = "appearance_screen",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ),
     SettingsSearchEntry(
         settingId = "legacy.043",
@@ -1161,10 +1183,14 @@ private val MULTILINGUAL_SETTINGS_SEARCH_ALIASES: Map<String, List<String>> = ma
     "legacy.015" to listOf("Bottom Bar", "Dock", "底欄", "底列", "底部導航列"),
     "legacy.023" to listOf("Clear Cache", "Cache", "Storage", "清除快取", "快取"),
 <<<<<<< HEAD
+<<<<<<< HEAD
     "legacy.024" to listOf("SponsorBlock", "Plugins", "Extensions", "Skins", "空降助手", "外掛中心", "插件中心"),
 =======
     "legacy.024" to listOf("SponsorBlock", "Plugins", "Extensions", "空降助手", "外掛中心", "插件中心"),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    "legacy.024" to listOf("SponsorBlock", "Plugins", "Extensions", "空降助手", "外掛中心", "插件中心"),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     "legacy.037" to listOf("Theme Color", "Accent Color", "Custom Color", "Material You", "主題色", "自訂主題顏色"),
     "legacy.038" to listOf("Dark Mode", "Theme Style", "Material", "Miuix", "深色模式", "介面風格"),
     "legacy.039" to listOf("Liquid Glass", "Frosted Glass", "Blur", "液態玻璃", "毛玻璃"),
@@ -1236,11 +1262,14 @@ private var settingsSearchCatalogDocuments: List<PreparedSettingsSearchDocument>
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun listSettingsSearchCatalog(
     includeFoldableUnfoldSettings: Boolean = true,
     localizedAliasesBySettingId: Map<String, List<String>> = emptyMap(),
@@ -1249,11 +1278,14 @@ internal fun listSettingsSearchCatalog(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun settingsSearchCatalog(
     includeFoldableUnfoldSettings: Boolean,
     localizedAliasesBySettingId: Map<String, List<String>>,
@@ -1280,6 +1312,7 @@ private fun settingsSearchCatalog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1291,6 +1324,8 @@ private fun settingsSearchCatalog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal class LocalizedSettingsCache<T : Any>(private val build: () -> T) {
     @Volatile private var cached: Pair<String, T>? = null
 
@@ -1301,6 +1336,7 @@ internal class LocalizedSettingsCache<T : Any>(private val build: () -> T) {
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1317,6 +1353,8 @@ internal class LocalizedSettingsCache<T : Any>(private val build: () -> T) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun settingsSearchLocaleTag(): String =
     com.android.purebilibili.core.network.NetworkModule.appContext
         ?.resources?.configuration?.locales?.toLanguageTags().orEmpty()
@@ -1361,6 +1399,7 @@ private fun buildSettingsSearchCatalog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 "playback.listen_video_auto_resume" -> listOf("听视频", "自动播放", "自动跳转", "上次曲目", "续播")
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1376,6 +1415,9 @@ private fun buildSettingsSearchCatalog(
 =======
                 "playback.listen_video_auto_resume" -> listOf("听视频", "自动播放", "自动跳转", "上次曲目", "续播")
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                "playback.listen_video_auto_resume" -> listOf("听视频", "自动播放", "自动跳转", "上次曲目", "续播")
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 "playback.click_to_play_enabled", "playback.auto_play_enabled",
                 "playback.startup_auto_play_enabled", "playback.external_playlist_auto_continue_enabled" -> listOf("自动播放")
                 "playback.next_watch_hint_enabled" -> listOf("下一集", "相关推荐", "倒计时", "接下来观看", "接下来观看卡片", "片尾提示", "片尾推荐", "即将播放浮卡", "连播倒计时", "片尾即将播放倒计时")
@@ -1404,6 +1446,7 @@ private fun buildSettingsSearchCatalog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         entry.copy(
 =======
 =======
@@ -1414,12 +1457,15 @@ private fun buildSettingsSearchCatalog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val detail = entry.focusId?.let { settingsDetailFor(settingsFocusKey(null, it)) }
         entry.copy(
             path = detail?.let {
                 listOf(localizedString(R.string.settings_title, "设置"), entry.section, localizedString(it.title, it.fallback))
                     .distinct().joinToString(" / ")
             } ?: entry.path,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1433,6 +1479,8 @@ private fun buildSettingsSearchCatalog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             aliases = entry.aliases.filterNot { normalizeSettingsSearchText(it) in assignedTerms } +
                 localizedAliasesBySettingId[entry.settingId].orEmpty() +
                 MULTILINGUAL_SETTINGS_SEARCH_ALIASES[entry.settingId].orEmpty(),

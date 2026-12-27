@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlin.coroutines.suspendCoroutine
 import java.util.concurrent.Executor
 =======
@@ -37,11 +38,17 @@ import java.io.Closeable
 import java.util.concurrent.Executor
 import kotlin.coroutines.suspendCoroutine
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import java.io.Closeable
+import java.util.concurrent.Executor
+import kotlin.coroutines.suspendCoroutine
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 氛围光晕的 GPU 模糊路径（API 34+）。
  *
  * 用 RenderEffect + HardwareBufferRenderer 在采样帧上做高斯模糊，替代 CPU 逐像素
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -176,6 +183,8 @@ internal object AmbientGpuBlurPolicy {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 内核；任何一步失败返回 null，调用方锁定当前会话回退 [AmbientFrameAnalyzer.blur]。
  *
  * 语义与 CPU 内核对齐：
@@ -360,9 +369,12 @@ internal object AmbientGpuBlurPolicy {
         Session().use { it.glow(source, crop) }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

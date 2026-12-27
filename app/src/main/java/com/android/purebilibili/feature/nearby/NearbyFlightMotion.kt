@@ -15,13 +15,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.draw.drawBehind
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Rect
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -347,6 +353,7 @@ internal fun Modifier.nearbyCleanPulseRing(
     glassEnabled: Boolean,
     cornerRadiusDp: Dp = 20.dp,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Modifier = drawBehind {
     val alpha = haloAlphaProvider().coerceIn(0f, 1f)
     if (alpha <= 0.01f) return@drawBehind
@@ -372,6 +379,8 @@ internal fun Modifier.nearbyCleanPulseRing(
         style = Stroke(width = 1.dp.toPx()),
     )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Modifier = drawWithCache {
     val path = if (glassEnabled) Path() else null
     onDrawBehind {
@@ -409,5 +418,8 @@ internal fun Modifier.nearbyCleanPulseRing(
             style = Stroke(width = 1.dp.toPx()),
         )
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

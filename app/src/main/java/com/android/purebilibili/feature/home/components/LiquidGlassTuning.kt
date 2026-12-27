@@ -46,6 +46,7 @@ private const val UPSTREAM_INDICATOR_CHROMATIC_ABERRATION = 0.5f
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal const val LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE = 0.01f
 internal const val LIQUID_GLASS_CLEAR_SCROLL_DOWNSCALE_FACTOR = 1.5f
@@ -66,6 +67,10 @@ internal const val LIQUID_GLASS_CLEAR_SCROLL_DOWNSCALE_FACTOR = 1.5f
 internal const val LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE = 0.01f
 internal const val LIQUID_GLASS_CLEAR_SCROLL_DOWNSCALE_FACTOR = 1.5f
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal const val LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE = 0.01f
+internal const val LIQUID_GLASS_CLEAR_SCROLL_DOWNSCALE_FACTOR = 1.5f
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val BALANCED_CONTENT_DISTORTION = 0.45f
 private const val MAX_CONTENT_DISTORTION_SCALE = 1.8f
 internal const val LIQUID_GLASS_BALANCED_BACKDROP_BLUR_RADIUS_DP = 4f
@@ -100,6 +105,7 @@ internal fun resolveLiquidGlassTuning(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val shellChromaticAmount = if (chromaticControl > UPSTREAM_BALANCED_CHROMATIC_CONTROL) {
 =======
     // 与指示器一致应用 0.01 死区，避免滑块贴近默认锚点（如 0.5617）时因极微小数
@@ -126,12 +132,18 @@ internal fun resolveLiquidGlassTuning(
     // 意外将全屏外壳从 1-tap 折射切换为 7-tap 光谱色散着色器。
     val rawShellChromaticAmount = if (chromaticControl > UPSTREAM_BALANCED_CHROMATIC_CONTROL) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // 与指示器一致应用 0.01 死区，避免滑块贴近默认锚点（如 0.5617）时因极微小数
+    // 意外将全屏外壳从 1-tap 折射切换为 7-tap 光谱色散着色器。
+    val rawShellChromaticAmount = if (chromaticControl > UPSTREAM_BALANCED_CHROMATIC_CONTROL) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         (chromaticControl - UPSTREAM_BALANCED_CHROMATIC_CONTROL) /
             (1f - UPSTREAM_BALANCED_CHROMATIC_CONTROL) *
             UPSTREAM_INDICATOR_CHROMATIC_ABERRATION
     } else {
         0f
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -146,11 +158,14 @@ internal fun resolveLiquidGlassTuning(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val shellChromaticAmount = if (rawShellChromaticAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
         rawShellChromaticAmount
     } else {
         0f
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -164,6 +179,8 @@ internal fun resolveLiquidGlassTuning(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val indicatorChromaticAmount = (
         chromaticControl / UPSTREAM_BALANCED_CHROMATIC_CONTROL
     ).coerceIn(0f, 1f) * UPSTREAM_INDICATOR_CHROMATIC_ABERRATION
@@ -234,6 +251,7 @@ internal fun resolveLiquidGlassIndicatorChromaticAberration(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Float = if (tuning.indicatorChromaticAberrationAmount > 0.01f) {
 =======
 ): Float = if (tuning.indicatorChromaticAberrationAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
@@ -250,12 +268,16 @@ internal fun resolveLiquidGlassIndicatorChromaticAberration(
 =======
 ): Float = if (tuning.indicatorChromaticAberrationAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+): Float = if (tuning.indicatorChromaticAberrationAmount > LIQUID_GLASS_CHROMATIC_ABERRATION_DEADZONE) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     (tuning.indicatorChromaticAberrationAmount * tuning.indicatorChromaticBoost)
         .coerceIn(0f, UPSTREAM_INDICATOR_CHROMATIC_ABERRATION)
 } else {
     0f
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -270,6 +292,8 @@ internal fun resolveLiquidGlassIndicatorChromaticAberration(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 为液态玻璃外壳解析运行时降采样因子（除数语义：`1f` 全分辨率，`1.5f`/`2f`/`4f` 逐级减负）：
  * - 低预算/安全档遵循 [GlassQualityTier.blurDownscaleFactor]；
@@ -292,6 +316,7 @@ internal fun resolveLiquidGlassScrollDownscaleFactor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -301,6 +326,8 @@ internal fun resolveLiquidGlassScrollDownscaleFactor(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveLiquidGlassTuning(
     mode: LiquidGlassMode,
     strength: Float

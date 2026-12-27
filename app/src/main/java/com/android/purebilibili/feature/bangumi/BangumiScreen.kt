@@ -187,22 +187,32 @@ private fun BangumiHubScreen(
     // Recreating its graphics layers briefly exposes an empty/dark texture.
     val chromeSource = if (progressiveBlur || themeConfig.liquidGlassEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         rememberChromeBackdropSource(recordingBackground = MaterialTheme.colorScheme.background)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rememberChromeBackdropSource(
             progressiveTopBlur = progressiveBlur,
             recordingBackground = MaterialTheme.colorScheme.background,
         )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else {
         null
     }
     val chromeBackdrop = chromeSource?.takeIf {
 <<<<<<< HEAD
+<<<<<<< HEAD
         (progressiveBlur || shouldCaptureBangumiHubChrome(state)) && it.isReady
 =======
         (progressiveBlur || shouldCaptureBangumiHubChrome(state)) && it.canDrawTopChrome
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        (progressiveBlur || shouldCaptureBangumiHubChrome(state)) && it.canDrawTopChrome
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }?.backdrop
     val renderMode = resolveTopChromeRenderMode(
         headerBlurRequested = headerBlurRequested,
@@ -217,10 +227,15 @@ private fun BangumiHubScreen(
 
     AppScaffold(
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         topBarBlurHandledExternally = true,
         topBarIconBackdropSource = chromeSource,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        topBarBlurHandledExternally = true,
+        topBarIconBackdropSource = chromeSource,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),
         snackbarHost = {

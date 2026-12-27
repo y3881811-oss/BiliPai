@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import okhttp3.OkHttpClient
 =======
 import okhttp3.Call
@@ -39,6 +40,9 @@ import okhttp3.Call
 =======
 import okhttp3.Call
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import okhttp3.Call
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.io.File
 import java.io.FileOutputStream
 import java.io.EOFException
@@ -72,6 +76,7 @@ internal class ResumableAssetDownloader(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private val client: OkHttpClient
 =======
     private val client: Call.Factory
@@ -91,6 +96,9 @@ internal class ResumableAssetDownloader(
 =======
     private val client: Call.Factory
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private val client: Call.Factory
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     suspend fun download(
         request: HttpDownloadAssetRequest,

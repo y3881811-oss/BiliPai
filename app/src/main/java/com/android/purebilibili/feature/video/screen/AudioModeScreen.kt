@@ -85,6 +85,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -100,6 +101,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun resolveAudioPlayModeLabel(mode: PlayMode, context: android.content.Context? = null): String = when (mode) {
     PlayMode.SEQUENTIAL -> context?.getString(com.android.purebilibili.R.string.w10v_play_mode_seq) ?: "顺序播放"
@@ -289,9 +293,13 @@ fun AudioModeScreen(
         androidx.lifecycle.viewmodel.compose.viewModel(),
     onBack: () -> Unit,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onMinimizeToBar: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onMinimizeToBar: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onVideoModeClick: (String, Long) -> Unit,
     onUserClick: (Long) -> Unit = {},
     onOpenBilibiliLink: ((String) -> Unit)? = null,
@@ -313,9 +321,13 @@ fun AudioModeScreen(
     val latestAppOrientationPolicy = rememberUpdatedState(appOrientationPolicy)
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(isInPipMode || isLandscape)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    com.android.purebilibili.navigation3.SuppressPageFreeDragReturn(isInPipMode || isLandscape)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val orientationActionLabel = resolveAudioModeOrientationActionLabel(isLandscape)
     var previousDisplayRole by remember {
         mutableStateOf(displayContext.foldableDisplayRole)
@@ -486,9 +498,13 @@ fun AudioModeScreen(
         }
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     AudioModeAudioEffectEffect(context = context, player = player)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    AudioModeAudioEffectEffect(context = context, player = player)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     DisposableEffect(player, musicPlayerUiStyle, podcastVideoPreviewEnabled) {
         val audioModePlayer = player ?: return@DisposableEffect onDispose {}
         val style = musicPlayerUiStyle ?: return@DisposableEffect onDispose {}
@@ -547,9 +563,13 @@ fun AudioModeScreen(
         player = player,
         onBack = onBack,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         onMinimizeToBar = onMinimizeToBar,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        onMinimizeToBar = onMinimizeToBar,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onVideoModeClick = onVideoModeClick,
         isInPipMode = isInPipMode,
         showPipButton = shouldShowAudioModePipButton(Build.VERSION.SDK_INT),
@@ -751,6 +771,7 @@ internal fun AudioModeSleepTimerDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(
 =======
             AppDialogAction(
@@ -767,10 +788,14 @@ internal fun AudioModeSleepTimerDialog(
 =======
             AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onClick = { parsedCustomMinutes?.let(onConfirmCustom) },
                 enabled = parsedCustomMinutes != null
             ) { AppText(stringResource(R.string.w10v_apply)) }
         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -792,6 +817,9 @@ internal fun AudioModeSleepTimerDialog(
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
@@ -800,7 +828,10 @@ internal fun shouldEnablePodcastVideoTrack(
     podcastVideoPreviewEnabled: Boolean,
 ): Boolean = uiStyle == SettingsManager.MusicPlayerUiStyle.PODCAST && podcastVideoPreviewEnabled
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun AudioModeAudioEffectEffect(
@@ -854,4 +885,7 @@ private fun AudioModeAudioEffectEffect(
         )
     }
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

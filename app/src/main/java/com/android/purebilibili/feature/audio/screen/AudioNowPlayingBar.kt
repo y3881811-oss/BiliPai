@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.audio.screen
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.core.ui.AppContentColors
 
@@ -246,6 +250,7 @@ internal fun AudioNowPlayingBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(state.bvid)
         } else null
         val snapshotScope = key(state.bvid, sourceRoute) { rememberCoroutineScope() }
@@ -264,6 +269,8 @@ internal fun AudioNowPlayingBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             com.android.purebilibili.navigation3.rememberNavigationSharedContainerSource(
                 com.android.purebilibili.navigation3.NowPlayingSharedIdentity(state.bvid, state.cid),
             )
@@ -273,6 +280,7 @@ internal fun AudioNowPlayingBar(
         var captureInProgress by remember(state.bvid, state.cid, sourceRoute) { mutableStateOf(false) }
         var freezeSourceLayer by remember(state.bvid, state.cid, sourceRoute) { mutableStateOf(false) }
         var pendingSourceFrame by remember(state.bvid, state.cid, sourceRoute) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -289,6 +297,8 @@ internal fun AudioNowPlayingBar(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             mutableStateOf<CompletableDeferred<Unit>?>(null)
         }
         val barCoordsRef = remember { arrayOfNulls<LayoutCoordinates>(1) }
@@ -303,6 +313,7 @@ internal fun AudioNowPlayingBar(
         // 从窗口已绘制的像素截取横条，避免离屏重绘实时模糊/旋转图层。
         // 点按取消立即暂停；粒子首帧隐藏本体，消散完成后再关闭会话。
         val dismissAfterCancel by rememberUpdatedState(onDismiss)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -335,6 +346,10 @@ internal fun AudioNowPlayingBar(
         var cancelDissolving by remember(state.bvid, state.cid) { mutableStateOf(false) }
         var dissolveContentHidden by remember(state.bvid, state.cid) { mutableStateOf(false) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        var cancelDissolving by remember(state.bvid, state.cid) { mutableStateOf(false) }
+        var dissolveContentHidden by remember(state.bvid, state.cid) { mutableStateOf(false) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var dissolveEffectView by remember { mutableStateOf<ThanosEffectView?>(null) }
 
         fun finishCancelDissolveCleanup() {
@@ -410,6 +425,7 @@ internal fun AudioNowPlayingBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid) {
 =======
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
@@ -429,6 +445,9 @@ internal fun AudioNowPlayingBar(
 =======
         LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        LaunchedEffect(artworkGate.active, cancelDissolving, state.bvid, state.cid) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 关闭已开始而窗口不再呈现时，直接结束粒子和截图任务，不能在后台逐帧运行。
             if (!artworkGate.active && cancelDissolving) {
                 cancelCaptureJob[0]?.cancel()
@@ -436,6 +455,7 @@ internal fun AudioNowPlayingBar(
                 dismissAfterCancel()
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -461,6 +481,9 @@ internal fun AudioNowPlayingBar(
 =======
         DisposableEffect(state.bvid, state.cid) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        DisposableEffect(state.bvid, state.cid) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onDispose {
                 cancelCaptureJob[0]?.cancel()
                 dissolveEffectView?.dispose()
@@ -536,6 +559,7 @@ internal fun AudioNowPlayingBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -554,6 +578,9 @@ internal fun AudioNowPlayingBar(
 =======
             if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            if (!CardPositionManager.isActiveVideoCardPixelOwner(sourceOwner)) return
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (sharedBarSource != null && capturedBitmap != null &&
                 capturedBitmap.width > 1 && capturedBitmap.height > 1
             ) {
@@ -563,6 +590,7 @@ internal fun AudioNowPlayingBar(
                 sharedBarSource.origin.capturedSourceLayerWidth = capturedBitmap.width.toFloat()
                 sharedBarSource.origin.capturedSourceLayerHeight = capturedBitmap.height.toFloat()
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -590,6 +618,9 @@ internal fun AudioNowPlayingBar(
 =======
             onExpand(true)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            onExpand(true)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         val handleExpand = nowPlayingBarExpand@{
             if (onCompactClick != null) {
@@ -632,10 +663,14 @@ internal fun AudioNowPlayingBar(
             glassEnabled = glassEnabled
         )
 <<<<<<< HEAD
+<<<<<<< HEAD
         val shape = resolveSharedBottomBarCapsuleShape()
 =======
         val shape = resolveSharedBottomBarCapsuleShape().withGlassCorners(glassEnabled)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val shape = resolveSharedBottomBarCapsuleShape().withGlassCorners(glassEnabled)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val glassActive = glassEnabled && miuixBackdrop != null
         val immersiveBackdrop =
             com.android.purebilibili.feature.audio.player.AudioNowPlayingSession

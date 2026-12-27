@@ -14,6 +14,7 @@ class BiliPaiNavKeyMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -23,6 +24,8 @@ class BiliPaiNavKeyMappingPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun dynamicFolderAndWebLinkKeepDistinctNavigationTargets() {
         val url = "https://www.bilibili.com/medialist/detail/ml123"
         val folder = resolveDynamicCollectionTarget(123L, 45L, "收藏", url)
@@ -36,6 +39,7 @@ class BiliPaiNavKeyMappingPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -45,6 +49,8 @@ class BiliPaiNavKeyMappingPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun pluginCenterSubpagesRestoreTheirOwnDestinationAndContainerSource() {
         val owner = BiliPaiNavKey.PluginsSettings()
         val targets = listOf(
@@ -120,6 +126,18 @@ class BiliPaiNavKeyMappingPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
+=======
+    fun settingsCategoryLegacyRouteRestoresCategoryKey() {
+        val animationKey = legacyRouteToBiliPaiNavKey("settings_category/ANIMATION_HAPTICS")
+        assertEquals(
+            BiliPaiNavKey.SettingsCategory(com.android.purebilibili.feature.settings.SettingsRootCategory.ANIMATION_HAPTICS),
+            animationKey,
+        )
+    }
+
+    @Test
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun audioCollectionKeysPreserveSourceAndTitleAcrossRouteRestoration() {
         for (key in listOf(
             BiliPaiNavKey.AudioMode(collectionMediaId = 42L, collectionTitle = "默认收藏夹 + 100% & 音乐"),

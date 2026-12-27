@@ -24,6 +24,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.gestures.detectTapGestures
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -39,6 +40,9 @@ import androidx.compose.foundation.gestures.detectTapGestures
 =======
 import androidx.compose.foundation.gestures.detectTapGestures
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.gestures.detectTapGestures
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +59,7 @@ import androidx.compose.material.icons.outlined.Close
 import com.android.purebilibili.core.ui.AppSemanticIconFamily
 import com.android.purebilibili.core.ui.currentAppSemanticIconFamily
 import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -75,6 +80,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Close1 as NativeClose
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Close1 as NativeClose
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -148,6 +158,7 @@ data class AppBulletinSpec(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val compact: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -163,6 +174,9 @@ data class AppBulletinSpec(
 =======
     val compact: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val compact: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 /**
@@ -191,6 +205,7 @@ class AppBulletinController {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         compact: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -206,6 +221,9 @@ class AppBulletinController {
 =======
         compact: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        compact: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ): Long {
         val previous = current
         val id = nextId++
@@ -225,6 +243,7 @@ class AppBulletinController {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             compact = compact,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -240,6 +259,9 @@ class AppBulletinController {
 =======
             compact = compact,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            compact = compact,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         previous?.onDismiss?.invoke()
         return id
@@ -279,6 +301,7 @@ fun AppBulletinController?.showOrToast(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     compact: Boolean = false,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -294,6 +317,9 @@ fun AppBulletinController?.showOrToast(
 =======
     compact: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    compact: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     if (this != null) {
         show(
@@ -307,6 +333,7 @@ fun AppBulletinController?.showOrToast(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             compact = compact,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -322,6 +349,9 @@ fun AppBulletinController?.showOrToast(
 =======
             compact = compact,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            compact = compact,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     } else {
         com.android.purebilibili.core.ui.AppStatusPillBus.showOrToast(context, message)
@@ -422,6 +452,7 @@ private fun AppFloatingBulletinCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -431,6 +462,8 @@ private fun AppFloatingBulletinCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val compactModifier = if (spec.compact) {
         Modifier
             .widthIn(min = 0.dp, max = 220.dp)
@@ -445,6 +478,7 @@ private fun AppFloatingBulletinCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -454,6 +488,8 @@ private fun AppFloatingBulletinCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val progressActive = spec.showUndoProgress &&
@@ -493,6 +529,7 @@ private fun AppFloatingBulletinCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .widthIn(min = 180.dp, max = 460.dp)
 =======
         .then(compactModifier)
@@ -509,6 +546,9 @@ private fun AppFloatingBulletinCard(
 =======
         .then(compactModifier)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        .then(compactModifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .graphicsLayer {
             val offsetX = dragX.value
             val offsetY = dragY.value
@@ -636,6 +676,7 @@ private fun AppFloatingBulletinCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         MiuixIcons.Basic.NativeClose
 =======
                         MiuixIcons.Symbol.NativeClose.toCachedImageVector()
@@ -646,6 +687,9 @@ private fun AppFloatingBulletinCard(
 =======
                         MiuixIcons.Symbol.NativeClose.toCachedImageVector()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        MiuixIcons.Symbol.NativeClose.toCachedImageVector()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     } else {
                         Icons.Outlined.Close
                     },
@@ -657,6 +701,7 @@ private fun AppFloatingBulletinCard(
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -688,6 +733,10 @@ private fun AppFloatingBulletinCard(
     val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
     if (glassEnabled && backdrop != null && !lowBlurBudgetForced) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val lowBlurBudgetForced = com.android.purebilibili.core.ui.blur.LocalAppLowBlurBudgetForced.current.value
+    if (glassEnabled && backdrop != null && !lowBlurBudgetForced) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val blurPx = with(density) { 12.dp.toPx() }
         Box(
             modifier = containerModifier

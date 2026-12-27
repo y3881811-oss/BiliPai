@@ -41,11 +41,15 @@ internal fun ImmersiveAppScaffold(
     preferProgressiveTopBlur: Boolean = false,
     /**
 <<<<<<< HEAD
+<<<<<<< HEAD
      * Optional source owned by a wallpaper host. The host must attach its modifier to the
      * wallpaper layer so the top chrome samples the same visual background as the screen.
 =======
      * 同窗外部源须挂在包含背景和正文、不含顶栏的容器上，供顶栏和图标共同采样。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+     * 同窗外部源须挂在包含背景和正文、不含顶栏的容器上，供顶栏和图标共同采样。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
      */
     chromeBackdropSource: ChromeBackdropSource? = null,
     /** Optional Haze state whose source is owned by the surrounding wallpaper host. */
@@ -78,18 +82,24 @@ internal fun ImmersiveAppScaffold(
     // making chrome briefly fall back while a new source records its first frame.
     val source = chromeBackdropSource ?: if (progressive) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         rememberChromeBackdropSource()
     } else {
         null
     }
     val backdrop = source?.takeIf { blurContentReady && it.isReady }?.backdrop
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rememberChromeBackdropSource(progressiveTopBlur = true)
     } else {
         null
     }
     val backdrop = source?.takeIf { blurContentReady && it.canDrawTopChrome }?.backdrop
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val renderMode = resolveTopChromeRenderMode(
         headerBlurRequested = headerRequested,
         progressiveBlurRequested = progressiveRequested,
@@ -106,12 +116,17 @@ internal fun ImmersiveAppScaffold(
         modifier = modifier,
         topBarBlurHandledExternally = true,
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 外部源可能仅含壁纸；只复用本框架录制的完整页面内容。
         topBarIconBackdropSource = source.takeIf { chromeBackdropSource == null },
 =======
         contentBackdropEnabled = topBar != null,
         topBarIconBackdropSource = source,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        contentBackdropEnabled = topBar != null,
+        topBarIconBackdropSource = source,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         topBar = {
             if (topBar != null) {
                 BiliPaiImmersiveTopBar(

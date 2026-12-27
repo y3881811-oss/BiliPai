@@ -2,23 +2,34 @@ package com.android.purebilibili.core.ui.popup
 
 import androidx.compose.foundation.ScrollState
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.layer.GraphicsLayer
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.dp
 import com.android.purebilibili.core.ui.components.AppGlassMenuPlacement
 import com.android.purebilibili.core.ui.components.AppGlassMenuRequest
 import com.android.purebilibili.core.ui.components.AppSingleChoicePopupRequest
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import io.mockk.every
 import io.mockk.mockk
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import io.mockk.every
+import io.mockk.mockk
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -43,7 +54,10 @@ class AppGlassPopupInterruptionTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun scrollingDuringMenuReturnMovesOnlyTheSourceAndReopeningUsesCurrentPlacement() {
         for (placement in listOf(AppGlassMenuPlacement.ANCHOR_END, AppGlassMenuPlacement.CENTER)) {
             val controller = controller()
@@ -78,7 +92,10 @@ class AppGlassPopupInterruptionTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun anchoredPredictivePreviewContinuesFromTheSameFrameInBothMotionStyles() {
         for (style in com.android.purebilibili.core.store.home.GlassMotionStyle.entries) {
             val morph = PopupMorphState()

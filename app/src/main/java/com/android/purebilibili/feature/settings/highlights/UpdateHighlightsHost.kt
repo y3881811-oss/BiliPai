@@ -6,6 +6,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -15,12 +16,15 @@ import android.content.Context
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.TokenManager
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_URL
 import com.android.purebilibili.feature.web.annualReportAvailable
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.rememberSystemWindowNavigationControl
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -34,6 +38,8 @@ import com.android.purebilibili.navigation3.rememberSystemWindowNavigationContro
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -48,6 +54,7 @@ import androidx.compose.foundation.layout.Spacer
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -60,6 +67,8 @@ import androidx.compose.foundation.layout.size
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -71,6 +80,7 @@ import androidx.compose.foundation.layout.widthIn
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -78,6 +88,8 @@ import androidx.compose.foundation.layout.widthIn
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithCache
@@ -185,6 +197,7 @@ internal fun UpdateHighlightsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onAnnualReport: ((BiliPaiNavKey.Web) -> Unit)? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -200,6 +213,9 @@ internal fun UpdateHighlightsHost(
 =======
     onAnnualReport: ((BiliPaiNavKey.Web) -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onAnnualReport: ((BiliPaiNavKey.Web) -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onNavigateToHighlight: ((UpdateHighlightAction) -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -253,6 +269,7 @@ internal fun UpdateHighlightsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     LaunchedEffect(initialized, canShowAutomatically, pending, manualOpen) {
 =======
 =======
@@ -263,6 +280,8 @@ internal fun UpdateHighlightsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val account by TokenManager.accountIdentity.collectAsStateWithLifecycle()
     var reportHandled by rememberSaveable { mutableStateOf(false) }
     val invite = !manualOpen && onAnnualReport != null && !reportHandled &&
@@ -290,6 +309,7 @@ internal fun UpdateHighlightsHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -299,12 +319,15 @@ internal fun UpdateHighlightsHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (!initialized || !canShowAutomatically || manualOpen || automaticIds.isNotEmpty() || pending.isEmpty()) {
             return@LaunchedEffect
         }
         delay(1_200)
         // Only record the pending batch locally until the user actually dismisses or acts on the sheet,
         // so a transient pause/route jitter right after reveal cannot permanently swallow the highlights.
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -326,6 +349,9 @@ internal fun UpdateHighlightsHost(
 =======
         pendingBatchIds = history.pendingIds - ANNUAL_REPORT_INVITE
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        pendingBatchIds = history.pendingIds - ANNUAL_REPORT_INVITE
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         automaticIds = pending.joinToString(",") { it.id }
     }
     // Already enabled features need no invitation if the user later switches away again.
@@ -455,9 +481,13 @@ internal fun UpdateHighlightsHost(
 
     val displayVersionName = remember { formatDisplayVersionName(BuildConfig.VERSION_NAME) }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val editionLabel = remember(displayVersionName) { resolveReleaseEditionLabel(displayVersionName) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val editionLabel = remember(displayVersionName) { resolveReleaseEditionLabel(displayVersionName) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val maxScrollHeight = (LocalConfiguration.current.screenHeightDp * 0.56f).dp
     val entranceEnabled = LocalAppThemeConfig.current.uiEntranceAnimationEnabled
     val listScrollState = rememberScrollState()
@@ -509,6 +539,7 @@ internal fun UpdateHighlightsHost(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppText(
                     text = localizedString(R.string.w16a_hl_sheet_title, "更新内容"),
                     style = MaterialTheme.typography.titleLarge,
@@ -517,6 +548,8 @@ internal fun UpdateHighlightsHost(
                     modifier = Modifier.weight(1f),
                 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -535,7 +568,10 @@ internal fun UpdateHighlightsHost(
                         )
                     }
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(
                     text = "v$displayVersionName · ${BuildConfig.VERSION_CODE}",
                     style = com.android.purebilibili.core.ui.appCompactChipBaseTextStyle(),
@@ -876,6 +912,7 @@ private fun CmfComparison(settings: AppThemeSettings, glassEnabled: Boolean, mod
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -885,12 +922,15 @@ private fun CmfComparison(settings: AppThemeSettings, glassEnabled: Boolean, mod
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
     val title = stringResource(R.string.annual_report_title)
     val report = BiliPaiNavKey.Web(ANNUAL_REPORT_URL, title)
     val dismiss = { onChoice(null) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -921,6 +961,8 @@ private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val accent = MaterialTheme.colorScheme.primary
     val accentContainer = MaterialTheme.colorScheme.primaryContainer
     val onAccentContainer = MaterialTheme.colorScheme.onPrimaryContainer
@@ -956,12 +998,17 @@ private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
                 ),
                 modifier = Modifier
 <<<<<<< HEAD
+<<<<<<< HEAD
                     .fillMaxWidth()
                     .widthIn(max = 520.dp),
 =======
                     .widthIn(max = 520.dp)
                     .fillMaxWidth(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    .widthIn(max = 520.dp)
+                    .fillMaxWidth(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 Row(
                     modifier = Modifier
@@ -1043,6 +1090,7 @@ private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -1050,3 +1098,5 @@ private fun AnnualReportInvitation(onChoice: (BiliPaiNavKey.Web?) -> Unit) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

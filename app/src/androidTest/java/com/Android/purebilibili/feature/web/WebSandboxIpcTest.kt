@@ -37,6 +37,7 @@ class WebSandboxIpcTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 allowStorage = false,
                 slot = "detail.companion",
@@ -53,6 +54,10 @@ class WebSandboxIpcTest {
                 allowStorage = false,
                 slot = "detail.companion",
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                allowStorage = false,
+                slot = "detail.companion",
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 script = script,
                 entryFunction = "open",
                 arg1Json = "{}",

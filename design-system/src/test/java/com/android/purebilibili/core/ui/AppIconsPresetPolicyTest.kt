@@ -54,6 +54,7 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.extended.Back as MiuixBack
 import top.yukonga.miuix.kmp.icon.extended.ChevronForward as MiuixChevronForward
 import top.yukonga.miuix.kmp.icon.extended.Close as MiuixClose
@@ -90,6 +91,8 @@ import top.yukonga.miuix.kmp.icon.extended.Tune as MiuixTune
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.icon.symbol.Back as MiuixBack
 import top.yukonga.miuix.kmp.icon.symbol.ChevronForward as MiuixChevronForward
 import top.yukonga.miuix.kmp.icon.symbol.Close1 as MiuixClose
@@ -123,11 +126,14 @@ import top.yukonga.miuix.kmp.icon.symbol.Show as MiuixShow
 import top.yukonga.miuix.kmp.icon.symbol.Tune as MiuixTune
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -193,6 +199,7 @@ class AppIconsPresetPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(MiuixIcons.MiuixHome, resolvePlatformIcon(Icons.Outlined.Home, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.MiuixClose, resolvePlatformIcon(Icons.Outlined.Close, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.MiuixOk, resolvePlatformIcon(Icons.Rounded.Check, AppSemanticIconFamily.MIUIX))
@@ -209,6 +216,8 @@ class AppIconsPresetPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(MiuixIcons.Symbol.MiuixHome.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.Home, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.Symbol.MiuixClose.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.Close, AppSemanticIconFamily.MIUIX))
         assertEquals(MiuixIcons.Symbol.MiuixOk.toCachedImageVector(), resolvePlatformIcon(Icons.Rounded.Check, AppSemanticIconFamily.MIUIX))
@@ -222,16 +231,20 @@ class AppIconsPresetPolicyTest {
         assertEquals(MiuixIcons.Symbol.MiuixReport.toCachedImageVector(), resolvePlatformIcon(Icons.Outlined.ErrorOutline, AppSemanticIconFamily.MIUIX))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
     fun `miuix icon family resolves semantic helpers to native miuix glyphs`() {
         val miuix = AppSemanticIconFamily.MIUIX
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -263,6 +276,8 @@ class AppIconsPresetPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(MiuixIcons.Symbol.MiuixBack.toCachedImageVector(), resolveAppBackIcon(miuix))
         assertEquals(MiuixIcons.Symbol.MiuixSettings.toCachedImageVector(), resolveAppSettingsIcon(miuix))
         assertEquals(MiuixIcons.Symbol.MiuixMore.toCachedImageVector(), resolveAppMoreIcon(miuix))
@@ -288,11 +303,14 @@ class AppIconsPresetPolicyTest {
         assertEquals(MiuixIcons.Symbol.MiuixGridView.toCachedImageVector(), resolveAppGridLayoutIcon(miuix))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -304,6 +322,7 @@ class AppIconsPresetPolicyTest {
         assertEquals(Icons.Outlined.ThumbUpOffAlt, resolveAppLikeIcon(miuix))
         assertEquals(AppIcons.BiliCoin, resolveAppCoinIcon(miuix))
         assertEquals(Icons.Outlined.Bolt, resolvePlatformIcon(Icons.Outlined.Bolt, miuix))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -320,6 +339,10 @@ class AppIconsPresetPolicyTest {
         val miuixSearch = MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()
         assertEquals(miuixSearch, resolvePlatformIcon(miuixSearch, miuix))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val miuixSearch = MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()
+        assertEquals(miuixSearch, resolvePlatformIcon(miuixSearch, miuix))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -345,6 +368,7 @@ class AppIconsPresetPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals(null, resolveMaterialIconCanonicalKey(MiuixIcons.MiuixSearch))
 =======
         assertEquals(null, resolveMaterialIconCanonicalKey(MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()))
@@ -355,6 +379,9 @@ class AppIconsPresetPolicyTest {
 =======
         assertEquals(null, resolveMaterialIconCanonicalKey(MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(null, resolveMaterialIconCanonicalKey(MiuixIcons.Symbol.MiuixSearch.toCachedImageVector()))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(null, resolveMaterialIconCanonicalKey(AppIcons.BiliCoin))
     }
 }

@@ -6,6 +6,7 @@ import android.util.Base64
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.plugin.kotlinpkg.ExternalKotlinPluginInstallStore
 =======
 =======
@@ -14,10 +15,13 @@ import com.android.purebilibili.core.plugin.kotlinpkg.ExternalKotlinPluginInstal
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.bpx.BpxInstaller
 import com.android.purebilibili.core.plugin.bpx.BpxOfflineCodec
 import com.android.purebilibili.core.plugin.bpx.BpxSettingsPolicy
 import com.android.purebilibili.core.plugin.bpx.BpxTrustStatus
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -28,6 +32,8 @@ import com.android.purebilibili.core.plugin.bpx.BpxTrustStatus
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.js.BiliPaiJsPluginInstallStore
 import com.android.purebilibili.core.plugin.skin.UiSkinInstallStore
 import com.android.purebilibili.core.store.SettingsManager
@@ -37,6 +43,7 @@ import java.io.StringReader
 import java.io.StringWriter
 import android.util.Xml
 import org.xmlpull.v1.XmlPullParser
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -52,6 +59,8 @@ import com.android.purebilibili.core.plugin.kotlinpkg.ExternalKotlinPluginPackag
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.plugin.sdk.PluginCapability
 import com.android.purebilibili.core.plugin.json.JsonPluginManager
 import com.android.purebilibili.feature.personal.CompletionKeepsakeStore
@@ -70,6 +79,7 @@ data class BiliPaiTransferContentSelection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val skinIds: Set<String> = emptySet(),
     val kotlinPluginIds: Set<String> = emptySet(),
 ) {
@@ -82,11 +92,14 @@ data class BiliPaiTransferContentSelection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val bpxExtensionIds: Set<String> = emptySet(),
     val skinIds: Set<String> = emptySet(),
 ) {
     fun isNothingSelected(): Boolean = !settings && !jsonRules && !keepsakes && jsPluginIds.isEmpty() &&
         bpxExtensionIds.isEmpty() && skinIds.isEmpty()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -97,6 +110,8 @@ data class BiliPaiTransferContentSelection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 data class BiliPaiTransferContentItem(val id: String, val name: String, val bytes: Long)
@@ -105,6 +120,7 @@ data class BiliPaiTransferContentInventory(
     val settingCount: Int,
     val jsPlugins: List<BiliPaiTransferContentItem>,
     val skins: List<BiliPaiTransferContentItem>,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -132,6 +148,11 @@ data class BiliPaiTransferContentInventory(
     val keepsakeCount: Int = 0,
     val bpxExtensions: List<BiliPaiTransferContentItem> = emptyList(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val hasJsonRules: Boolean,
+    val keepsakeCount: Int = 0,
+    val bpxExtensions: List<BiliPaiTransferContentItem> = emptyList(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 data class BiliPaiTransferImportItemResult(val name: String, val success: Boolean, val message: String? = null)
@@ -160,6 +181,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val kotlinStore = ExternalKotlinPluginInstallStore.createDefault(context)
         val keepsakeCount = CompletionKeepsakeStore.loadRecords(context).size
 =======
@@ -178,6 +200,10 @@ object BiliPaiTransferContent {
         val keepsakeCount = CompletionKeepsakeStore.loadRecords(context).size
         val bpxInstalled = BpxInstaller.listInstalledSync(context)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val keepsakeCount = CompletionKeepsakeStore.loadRecords(context).size
+        val bpxInstalled = BpxInstaller.listInstalledSync(context)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return BiliPaiTransferContentInventory(
             settingCount = SettingsManager.getShareableSettingsEntryDefinitions().size,
             jsPlugins = jsStore.listInstalledPlugins().map {
@@ -187,6 +213,7 @@ object BiliPaiTransferContent {
             skins = skinStore.listInstalledPackages().map {
                 BiliPaiTransferContentItem(it.skinId, it.displayName, fileBytes(File(it.packagePath)))
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -204,12 +231,15 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             hasJsonRules = jsonRuleFiles(context).isNotEmpty() || jsonRulePrefsXml(context) != null,
             keepsakeCount = keepsakeCount,
             bpxExtensions = bpxInstalled.map { rec ->
                 val bytes = BpxInstaller.readScriptSource(context, rec)?.toByteArray(Charsets.UTF_8)?.size?.toLong() ?: 0L
                 BiliPaiTransferContentItem(rec.manifest.id, rec.manifest.name, bytes)
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -220,6 +250,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
@@ -239,6 +271,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val kotlin = ExternalKotlinPluginInstallStore.createDefault(context)
         // Resolve every selected ID. A disappeared or unreadable item must never become a silent omission.
         val jsById = js.listInstalledPlugins().associateBy { it.manifest.id }
@@ -251,10 +284,13 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // Resolve every selected ID. A disappeared or unreadable item must never become a silent omission.
         val jsById = js.listInstalledPlugins().associateBy { it.manifest.id }
         val bpxById = BpxInstaller.listInstalledSync(context).associateBy { it.manifest.id }
         val skinsById = skins.listInstalledPackages().associateBy { it.skinId }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -265,6 +301,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BiliPaiTransferPayload(
             session = if (contentOnly) BiliPaiSessionBundle(mid = 0L, sessData = "") else session,
             contentOnly = contentOnly,
@@ -286,6 +324,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -293,6 +332,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             bpxExtensions = selection.bpxExtensionIds.sorted().map { id ->
                 val installed = bpxById[id] ?: error("所选 BPX 扩展已不存在：$id，请重新选择")
                 val source = BpxInstaller.readScriptSource(context, installed)
@@ -311,6 +352,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -318,10 +360,13 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             skins = selection.skinIds.sorted().map { id ->
                 val installed = skinsById[id] ?: error(localizedString(R.string.w14_tr_skin_missing_fmt, "所选皮肤已不存在：$id，请重新选择", id))
                 BiliPaiTransferredPackage(installed.displayName, encode64(readPackage(File(installed.packagePath), installed.displayName)))
             },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -339,6 +384,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             keepsakes = if (selection.keepsakes) {
                 CompletionKeepsakeStore.loadRecords(context, accountMid = session.mid.takeIf { it > 0L })
             } else {
@@ -353,6 +400,7 @@ object BiliPaiTransferContent {
             payload.jsPlugins.mapIndexed { index, plugin ->
                 BiliPaiTransferPluginApproval("js:$index", plugin.manifest.title,
                     plugin.grantedCapabilities.intersect(plugin.manifest.permissions))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -372,6 +420,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } + payload.bpxExtensions.mapIndexed { index, ext ->
                 val parsed = transferCatching { BpxOfflineCodec.parseBpxSource(ext.source).getOrThrow() }
                 val caps = buildSet {
@@ -401,6 +451,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -408,6 +459,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
 
@@ -451,6 +504,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -458,6 +512,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         payload.bpxExtensions.forEachIndexed { index, ext ->
             val label = "BPX 扩展：${ext.name}"
             if ("bpx:$index" !in approvedPluginKeys) {
@@ -485,6 +541,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -492,6 +549,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         payload.skins.forEach { skin ->
             results += transferCatching {
                 val store = UiSkinInstallStore.createDefault(context)
@@ -503,6 +562,7 @@ object BiliPaiTransferContent {
                 onFailure = { BiliPaiTransferImportItemResult(localizedString(R.string.w14_tr_item_skin_fmt, "皮肤：${skin.name}", skin.name), false, it.message) },
             )
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -528,11 +588,14 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         payload.kotlinPlugins.forEach { plugin ->
             results += BiliPaiTransferImportItemResult(
                 localizedString(R.string.w14_tr_item_pkg_fmt, "插件包：${plugin.name}", plugin.name),
                 false,
                 "旧版 .bpplugin 格式已移除，已跳过",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -543,6 +606,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         if (payload.keepsakes.isNotEmpty()) {
@@ -563,6 +628,7 @@ object BiliPaiTransferContent {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun checkKotlinInstallPolicy(preview: ExternalKotlinPluginPackagePreview) {
         val decision = evaluateExternalPluginInstall(preview.descriptor, trustedSignerSha256 = emptySet())
         if (decision is ExternalPluginInstallDecision.Rejected) error(decision.reason)
@@ -576,6 +642,8 @@ object BiliPaiTransferContent {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private suspend fun applyJsonRules(
         context: Context,
         rules: BiliPaiTransferredJsonRules,

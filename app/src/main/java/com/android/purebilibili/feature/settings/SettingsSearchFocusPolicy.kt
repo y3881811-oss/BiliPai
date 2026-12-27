@@ -55,6 +55,7 @@ internal fun resolveSettingsItemScrollKey(settingId: String?): String? =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     settingId?.let { id -> settingsItemDirectory.firstOrNull { it.settingId == id }?.sectionKey }
 =======
     settingId?.let { id -> settingsItemById(id)?.sectionKey }
@@ -74,6 +75,9 @@ internal fun resolveSettingsItemScrollKey(settingId: String?): String? =
 =======
     settingId?.let { id -> settingsItemById(id)?.sectionKey }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    settingId?.let { id -> settingsItemById(id)?.sectionKey }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal const val HOME_LIST_CARD_ITEMS = "home_list_card_items"
 internal const val HOME_LIST_REFRESH_ITEMS = "home_list_refresh_items"
@@ -81,6 +85,7 @@ internal const val ANIMATION_GLASS_PREVIEW = "animation_glass_preview"
 internal const val ANIMATION_GLASS_HEADER = "animation_glass_header"
 internal const val ANIMATION_GLASS_SURFACES = "animation_glass_surfaces"
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -115,11 +120,14 @@ internal fun animationSettingsScrollItemKeys(advancedOnly: Boolean): List<String
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveSettingsSectionFocusIndex(
     sectionKeys: List<String>,
     settingId: String?,
     fallbackKey: String,
 ): Int? {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -135,6 +143,8 @@ internal fun resolveSettingsSectionFocusIndex(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val itemKey = settingsFocusKey(settingId, fallbackKey)
     return sectionKeys.indexOf(itemKey).takeIf { it >= 0 }
 }
@@ -178,13 +188,18 @@ internal fun settingsFocusKey(
             settingId == "animation.haptic_feedback_enabled" -> "animation_switches"
             settingId == HAPTIC_TEXTURE_SETTING_ID || settingId == HAPTIC_SCENES_SETTING_ID ||
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 settingId == OFFICIAL_VIBRATION_TRACK_SETTING_ID ||
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                settingId == OFFICIAL_VIBRATION_TRACK_SETTING_ID ||
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 settingId?.startsWith("animation.haptic_scene.") == true -> "animation_touch"
             settingId?.startsWith("animation.foldable_unfold_") == true -> "animation_fold"
             else -> sectionKey
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -198,6 +213,8 @@ internal fun settingsFocusKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         "home_list" -> when (settingId) {
             "appearance.full_video_card_content_visible",
             "appearance.home_feed_card_style",
@@ -205,6 +222,7 @@ internal fun settingsFocusKey(
             "appearance.home_duration_style",
             "appearance.home_publish_time_visible",
             "appearance.home_up_avatars_visible",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -231,12 +249,17 @@ internal fun settingsFocusKey(
             "appearance.home_up_badges_visible",
             "appearance.show_online_count" -> HOME_LIST_CARD_ITEMS
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            "appearance.home_up_badges_visible",
+            "appearance.show_online_count" -> HOME_LIST_CARD_ITEMS
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ContentDisplaySetting.KEEP_RECOMMEND,
             ContentDisplaySetting.HOME_BACKGROUND_AUTO_REFRESH,
             "appearance.home_refresh_count",
             "appearance.home_refresh_tip_visible",
             "appearance.refresh_locator_button_visible",
             "appearance.refresh_locator_duration",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -256,11 +279,14 @@ internal fun settingsFocusKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             "appearance.home_refresh_undo_visible" -> HOME_LIST_REFRESH_ITEMS
             else -> sectionKey
         }
         "animation_glass" -> when (settingId) {
             "appearance.effective_liquid_glass_enabled" -> "animation_switches"
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -274,19 +300,25 @@ internal fun settingsFocusKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             "animation.header_blur_enabled",
             "animation.progressive_top_blur_enabled",
             PROGRESSIVE_BLUR_RENDERER_SETTING_ID,
             "animation.progressive_top_fade_enabled" -> ANIMATION_GLASS_HEADER
             "animation.bottom_bar_blur_enabled",
 <<<<<<< HEAD
+<<<<<<< HEAD
             "appearance.home_card_frosted_glass_enabled",
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             "animation.video_transition_realtime_blur_enabled",
             "animation.blur_intensity" -> ANIMATION_GLASS_SURFACES
             else -> if (settingId?.startsWith("glass.") == true) ANIMATION_GLASS_PREVIEW else sectionKey
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -315,6 +347,10 @@ internal fun settingsFocusKey(
         else -> sectionKey
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        else -> sectionKey
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun isLiquidGlassAdvancedSetting(settingId: String?): Boolean = when (settingId) {
@@ -415,6 +451,7 @@ internal fun resolvePlaybackSettingsItemScrollIndex(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Int? {
     val sections = when (page) {
 =======
@@ -442,6 +479,11 @@ internal fun resolvePlaybackSettingsItemScrollIndex(
 ): Int? {
     val sections = visibleSection?.let { listOf(it) } ?: when (page) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    visibleSection: String? = null,
+): Int? {
+    val sections = visibleSection?.let { listOf(it) } ?: when (page) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         PlaybackSettingsPage.PLAYBACK -> playbackSettingsSectionKeys
         PlaybackSettingsPage.FULLSCREEN -> listOf(SettingsSearchFocusIds.PLAYBACK_FULLSCREEN)
         PlaybackSettingsPage.COMMENTS -> listOf(SettingsSearchFocusIds.PLAYBACK_COMMENTS)
@@ -574,6 +616,7 @@ internal fun resolveSettingsSceneDetailFocus(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -583,6 +626,8 @@ internal fun resolveSettingsSceneDetailFocus(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal val bottomBarLegacyKeys = mapOf(
     SettingsSearchFocusIds.BOTTOM_BAR_START to "navigation_intro",
@@ -598,6 +643,7 @@ internal val bottomBarLegacyKeys = mapOf(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -607,3 +653,5 @@ internal val bottomBarLegacyKeys = mapOf(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

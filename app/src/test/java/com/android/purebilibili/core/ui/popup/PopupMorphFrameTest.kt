@@ -2,9 +2,13 @@ package com.android.purebilibili.core.ui.popup
 
 import androidx.compose.runtime.BroadcastFrameClock
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.mutableStateOf
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.mutableStateOf
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import com.android.purebilibili.core.store.home.GlassMotionStyle
@@ -50,7 +54,10 @@ class PopupMorphFrameTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun closingTextTracksScrollAndLabelResizeWithoutMovingTheMenu() {
         for (style in GlassMotionStyle.entries) {
             val bounds = mutableStateOf(anchor)
@@ -78,7 +85,10 @@ class PopupMorphFrameTest {
     }
 
     @Test
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun predictiveBackAndSourceDetachmentUpdateWithoutAdvancingTheClock() {
         for (style in GlassMotionStyle.entries) {
             val state = state(style)

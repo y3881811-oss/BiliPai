@@ -823,6 +823,7 @@ private fun VideoShareSheetItemView(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     Icon(
 =======
                     AppIcon(
@@ -839,6 +840,9 @@ private fun VideoShareSheetItemView(
 =======
                     AppIcon(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    AppIcon(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         imageVector = item.iconVector,
                         contentDescription = null,
                         modifier = Modifier.size(24.dp),

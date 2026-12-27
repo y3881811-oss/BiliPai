@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.home.components.miuix
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Path
@@ -18,6 +22,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import kotlinx.coroutines.CoroutineScope
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -38,6 +43,9 @@ import kotlinx.coroutines.CoroutineStart
 =======
 import kotlinx.coroutines.CoroutineStart
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlinx.coroutines.CoroutineStart
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -49,9 +57,13 @@ class InteractiveHighlight(
     /** Optional motion light, combined with the pointer light without replacing its lifetime. */
     val motionProgressProvider: (() -> Float)? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val continuousCorners: Boolean = false,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private val continuousCorners: Boolean = false,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
 
     private val pressProgressAnimationSpec = interactiveHighlightPressSpec()
@@ -103,11 +115,16 @@ class InteractiveHighlight(
     // 轮廓只随绘制尺寸重建；按压进度和指尖位置仍在绘制阶段读取。
     private fun createClipPath(size: Size): Path = Path().apply {
 <<<<<<< HEAD
+<<<<<<< HEAD
         addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
 =======
         if (continuousCorners) setGlassRoundRect(androidx.compose.ui.geometry.Rect(Offset.Zero, size), size.minDimension / 2f)
         else addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (continuousCorners) setGlassRoundRect(androidx.compose.ui.geometry.Rect(Offset.Zero, size), size.minDimension / 2f)
+        else addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(size.minDimension / 2f)))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     private fun DrawScope.drawHighlight(pill: Path) {
@@ -133,6 +150,7 @@ class InteractiveHighlight(
     fun updatePosition(point: Offset) {
         requestedPosition = point
         positionJob?.cancel()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -164,6 +182,11 @@ class InteractiveHighlight(
             positionAnimation.snapTo(point)
         }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        positionJob = animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            positionAnimation.snapTo(point)
+        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     fun release() {

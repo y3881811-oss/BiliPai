@@ -63,6 +63,7 @@ import com.mohamedrejeb.richeditor.model.rememberRichTextState
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -78,6 +79,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 文章（RSS）笔记编辑器：复用视频笔记编辑器的构件（工具栏/编辑区/HTML 往返/实时预览），
@@ -304,6 +308,7 @@ internal fun ArticleNoteEditorSheet(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -320,6 +325,9 @@ internal fun ArticleNoteEditorSheet(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     confirmDelete = false
                     onDelete()
                 }) {
@@ -327,6 +335,7 @@ internal fun ArticleNoteEditorSheet(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -348,6 +357,9 @@ internal fun ArticleNoteEditorSheet(
 =======
                 AppDialogAction(onClick = { confirmDelete = false }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { confirmDelete = false }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.w8h_cancel))
                 }
             }

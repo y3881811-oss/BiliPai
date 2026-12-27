@@ -27,6 +27,7 @@ import com.android.purebilibili.core.ui.components.AppText
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
@@ -47,6 +48,10 @@ import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 import com.android.purebilibili.core.ui.components.asyncListItemMotion
 import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.components.asyncListItemMotion
+import com.android.purebilibili.core.ui.components.rememberAsyncListMotionPhase
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.appCombinedClickable
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -361,6 +366,7 @@ fun LikeMeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -370,11 +376,14 @@ fun LikeMeScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val listMotionPhase = rememberAsyncListMotionPhase(
                     scopeKey = Unit,
                     showSkeleton = uiState.isLoading,
                     contentAvailable = uiState.latestItems.isNotEmpty() || uiState.totalItems.isNotEmpty(),
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -388,6 +397,8 @@ fun LikeMeScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 LazyColumn(
                     state = rememberStatusBarLazyListState(),
                     modifier = Modifier.fillMaxSize().responsiveContentWidth(),
@@ -403,6 +414,7 @@ fun LikeMeScreen(
                             ) { index ->
                                 MessageFeedCardSkeleton(
                                     slotIndex = index,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -431,6 +443,10 @@ fun LikeMeScreen(
                                     modifier = asyncListItemMotion(listMotionPhase)
                                         .padding(horizontal = 16.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    modifier = asyncListItemMotion(listMotionPhase)
+                                        .padding(horizontal = 16.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 )
                             }
                         }
@@ -473,6 +489,7 @@ fun LikeMeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         modifier = Modifier
                                             .padding(horizontal = 16.dp)
                                             .animateItem(),
@@ -496,6 +513,10 @@ fun LikeMeScreen(
                                         modifier = asyncListItemMotion(listMotionPhase)
                                             .padding(horizontal = 16.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        modifier = asyncListItemMotion(listMotionPhase)
+                                            .padding(horizontal = 16.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         onClick = {
                                             val link = item.item?.let { content ->
                                                 buildMessageFeedCommentNavigationLink(
@@ -539,6 +560,7 @@ fun LikeMeScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         modifier = Modifier
                                             .padding(horizontal = 16.dp)
                                             .animateItem(),
@@ -562,6 +584,10 @@ fun LikeMeScreen(
                                         modifier = asyncListItemMotion(listMotionPhase)
                                             .padding(horizontal = 16.dp),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        modifier = asyncListItemMotion(listMotionPhase)
+                                            .padding(horizontal = 16.dp),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         onClick = {
                                             val link = item.item?.let { content ->
                                                 buildMessageFeedCommentNavigationLink(

@@ -127,10 +127,21 @@ internal fun TimedLyricText(
             pronunciation = pronunciation
         )
     }
+<<<<<<< HEAD
     if (timedWords.isEmpty()) {
         val textModifier = Modifier
             .fillMaxWidth()
             .then(if (singleLine && statusBarMarquee) Modifier.basicMarquee() else Modifier)
+=======
+    val marqueeActive = singleLine &&
+        statusBarMarquee &&
+        !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current &&
+        com.android.purebilibili.core.ui.rememberVisualWorkActive()
+    if (timedWords.isEmpty()) {
+        val textModifier = Modifier
+            .fillMaxWidth()
+            .then(if (marqueeActive) Modifier.basicMarquee() else Modifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val textGlow = if (glowColor != null && glowRadius > 0f) {
             Shadow(
                 color = glowColor.copy(alpha = glowColor.alpha * lyricStyle.color.alpha),
@@ -164,7 +175,11 @@ internal fun TimedLyricText(
                 maxLines = if (singleLine) 1 else Int.MAX_VALUE,
                 softWrap = !singleLine,
                 overflow = TextOverflow.Clip,
+<<<<<<< HEAD
                 modifier = modifier.then(if (singleLine && statusBarMarquee) Modifier.basicMarquee() else Modifier)
+=======
+                modifier = modifier.then(if (marqueeActive) Modifier.basicMarquee() else Modifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
         }
         return
@@ -223,7 +238,11 @@ internal fun TimedLyricText(
             )
         } else {
             Row(
+<<<<<<< HEAD
                 modifier = modifier.then(if (statusBarMarquee) Modifier.basicMarquee() else Modifier),
+=======
+                modifier = modifier.then(if (marqueeActive) Modifier.basicMarquee() else Modifier),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 horizontalArrangement = horizontalArrangement,
                 verticalAlignment = if (rubyBelow) Alignment.Top else Alignment.Bottom
             ) {

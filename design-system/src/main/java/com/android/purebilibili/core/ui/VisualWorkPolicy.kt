@@ -2,18 +2,25 @@ package com.android.purebilibili.core.ui
 
 import androidx.compose.runtime.Composable
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +33,44 @@ val LocalVisualWorkAllowed = compositionLocalOf { true }
 
 <<<<<<< HEAD
 =======
+=======
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** Visual work only; never gates audio, downloads, casting or persistence. */
+object LocalVisualWorkAllowed {
+    private val allowed = androidx.compose.runtime.mutableStateOf(true)
+    private val blocked = androidx.compose.runtime.mutableStateOf(false)
+    private val local = compositionLocalOf<androidx.compose.runtime.State<Boolean>> { allowed }
+
+    val state: androidx.compose.runtime.State<Boolean>
+        @Composable @androidx.compose.runtime.ReadOnlyComposable get() = local.current
+    val current: Boolean
+        @Composable @androidx.compose.runtime.ReadOnlyComposable get() = state.value
+
+    infix fun provides(enabled: Boolean) = local provides (if (enabled) allowed else blocked)
+    infix fun provides(enabled: androidx.compose.runtime.State<Boolean>) = local provides enabled
+}
+
+/** For checks made only on press, avoid subscribing an idle card to every pager transition. */
+@Composable
+fun rememberVisualWorkActiveState(): androidx.compose.runtime.State<Boolean> {
+    val permission = LocalVisualWorkAllowed.state
+    val lifecycle = LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val window = LocalWindowInfo.current
+    return remember(permission, lifecycle, window) {
+        androidx.compose.runtime.derivedStateOf {
+            shouldRunVisualWork(
+                pageActive = permission.value,
+                resumed = lifecycle.value.isAtLeast(Lifecycle.State.RESUMED),
+                focused = window.isWindowFocused,
+            )
+        }
+    }
+}
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 引用计数式高优动画降载锁。
  *
@@ -79,7 +124,10 @@ fun HighPriorityMotionScope(
     }
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 fun shouldRunVisualWork(pageActive: Boolean, resumed: Boolean, focused: Boolean): Boolean =
     pageActive && resumed && focused
 
@@ -97,6 +145,7 @@ fun rememberVisualWorkActive(): Boolean {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -106,6 +155,8 @@ fun rememberVisualWorkActive(): Boolean {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 仅供导航已提交、可见的落位交接使用。手势收尾期间来源页仍为 STARTED。 */
 @Composable
@@ -114,6 +165,7 @@ fun rememberNavigationLandingAllowed(): Boolean {
     return lifecycle.isAtLeast(Lifecycle.State.STARTED) && LocalWindowInfo.current.isWindowFocused &&
         LocalComponentMotionEnabled.current && !LocalSystemReduceMotion.current
 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -127,3 +179,5 @@ fun rememberNavigationLandingAllowed(): Boolean {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

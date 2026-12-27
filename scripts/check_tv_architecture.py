@@ -17,8 +17,14 @@ def require(condition, message):
 
 settings = (ROOT / 'settings.gradle.kts').read_text()
 allowed_dependencies = {
+<<<<<<< HEAD
     'app-tv': {'core-data', 'core-player', 'network-core', 'settings-core', 'danmaku-engine', 'design-tokens', 'brand-motion'},
     'design-tokens': set(),
+=======
+    'app-tv': {'core-data', 'core-player', 'network-core', 'settings-core', 'danmaku-engine', 'design-tokens', 'brand-motion', 'material-icons'},
+    'design-tokens': set(),
+    'material-icons': set(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     'brand-motion': set(),
     'core-data': {'network-core', 'settings-core'},
     'core-player': {'core-data', 'network-core', 'settings-core', 'danmaku-engine', 'dolby-ffmpeg-decoder'},
@@ -56,7 +62,11 @@ for resource in (ROOT / 'app-tv/src/main').rglob('*.xml'):
 
 # Migrated top-level models must not remain in both app and a shared module.
 symbols = {}
+<<<<<<< HEAD
 for module in ('app', 'core-data', 'core-player', 'app-tv', 'brand-motion'):
+=======
+for module in ('app', 'core-data', 'core-player', 'app-tv', 'brand-motion', 'material-icons'):
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     for source in (ROOT / module / 'src/main/java').rglob('*.kt'):
         text = source.read_text()
         package = re.search(r'^package\s+([\w.]+)', text, re.M)

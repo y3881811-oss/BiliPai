@@ -1,12 +1,43 @@
 package com.android.purebilibili.feature.cast
 
 import org.junit.Assert.assertEquals
+<<<<<<< HEAD
+=======
+import org.junit.Assert.assertFalse
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SsdpCastClientTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun preparedAndPausedSessionsSurviveTransientStops() {
+        val monitor = CastTransportMonitor()
+        assertFalse(monitor.ended("STOPPED", true, 0))
+        assertFalse(monitor.ended("STOPPED", true, 1000))
+        assertFalse(monitor.ended("PLAYING", true, 2000))
+        assertFalse(monitor.ended("STOPPED", true, 3000))
+        assertFalse(monitor.ended("PAUSED_PLAYBACK", true, 4000))
+        assertFalse(monitor.ended("STOPPED", true, 5000))
+        assertTrue(monitor.ended("STOPPED", true, 6000))
+    }
+
+    @Test
+    fun positionResponseBreaksDisconnectAndReceiverWithoutMediaEndsSession() {
+        val monitor = CastTransportMonitor()
+        assertFalse(monitor.ended(null, false, 0))
+        assertFalse(monitor.ended(null, true, 25000))
+        assertFalse(monitor.ended(null, false, 31000))
+        assertTrue(monitor.ended(null, false, 61000))
+        val empty = CastTransportMonitor()
+        assertFalse(empty.ended("NO_MEDIA_PRESENT", false, 0))
+        assertTrue(empty.ended("NO_MEDIA_PRESENT", false, 1000))
+    }
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `device URLBase resolves relative control paths`() {

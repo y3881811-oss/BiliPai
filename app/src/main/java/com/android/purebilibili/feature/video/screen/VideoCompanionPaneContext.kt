@@ -9,6 +9,7 @@ internal val LocalVideoCompanionPane = compositionLocalOf { false }
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -18,6 +19,8 @@ internal val LocalVideoCompanionPane = compositionLocalOf { false }
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** 仅在来源页与视频可分栏时提供外层实际采用的占屏模式。手动单栏无需等待展开。 */
 internal val LocalCompanionVideoFillsWindow = compositionLocalOf<Boolean?> { null }
@@ -50,6 +53,7 @@ internal fun shouldReuseCompanionVideoDetailHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -59,3 +63,5 @@ internal fun shouldReuseCompanionVideoDetailHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

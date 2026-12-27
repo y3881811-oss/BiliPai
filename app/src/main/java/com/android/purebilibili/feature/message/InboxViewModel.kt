@@ -134,6 +134,7 @@ class InboxViewModel : ViewModel() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun rememberSessionUsers(items: List<SessionItem>): ImmutableMap<Long, UserBasicInfo> =
         items.mapNotNull { item ->
             val user = InboxUserInfoResolver.sessionUserInfo(item) ?: return@mapNotNull null
@@ -146,11 +147,14 @@ class InboxViewModel : ViewModel() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun rememberSessionUsers(entries: Collection<ImSession>): ImmutableMap<Long, UserBasicInfo> =
         entries.mapNotNull { entry ->
             val item = entry.item
             val user = InboxUserInfoResolver.sessionUserInfo(item, profileMid = entry.profileMid)
                 ?: return@mapNotNull null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -164,6 +168,8 @@ class InboxViewModel : ViewModel() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             MessageUserInfoLoader.remember(user)?.let { item.talker_id to it }
         }.toMap().toImmutableMap()
 
@@ -229,6 +235,7 @@ class InboxViewModel : ViewModel() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     val userMap = rememberSessionUsers(items)
 =======
                     val userMap = rememberSessionUsers(entries)
@@ -245,6 +252,9 @@ class InboxViewModel : ViewModel() {
 =======
                     val userMap = rememberSessionUsers(entries)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    val userMap = rememberSessionUsers(entries)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val menuItems = data.menu.toImmutableList()
                     val outsideItems = data.outside.toImmutableList()
                     _uiState.update { it.copy(
@@ -287,6 +297,7 @@ class InboxViewModel : ViewModel() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         userInfoMap = rememberSessionUsers(items),
 =======
                         userInfoMap = rememberSessionUsers(entries.values),
@@ -303,6 +314,9 @@ class InboxViewModel : ViewModel() {
 =======
                         userInfoMap = rememberSessionUsers(entries.values),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        userInfoMap = rememberSessionUsers(entries.values),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         hasMore = data.hasMore && advanced, page = state.page + 1, endTs = state.endTs + 1,
                     )
                 }

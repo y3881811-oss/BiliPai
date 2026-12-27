@@ -20,6 +20,7 @@ internal data class PlaybackPreferencesSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val listenVideoAutoResume: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -35,6 +36,9 @@ internal data class PlaybackPreferencesSettings(
 =======
     val listenVideoAutoResume: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val listenVideoAutoResume: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val wifiQuality: Int,
     val mobileQuality: Int,
     val autoHighestQualityEnabled: Boolean,
@@ -45,7 +49,10 @@ internal data class PlaybackPreferencesSettings(
     val superIslandMediaShareEnabled: Boolean = true,
 )
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal data class ResolvedPlaybackExitPreferences(
     val miniPlayerMode: SettingsManager.MiniPlayerMode,
@@ -73,4 +80,7 @@ internal fun resolveStoredPlaybackExitPreferences(
         backgroundPlaybackEnabled = rawBackgroundPlaybackEnabled ?: impliesLegacyBackgroundActive,
     )
 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

@@ -7,7 +7,10 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+<<<<<<< HEAD
 import androidx.compose.foundation.Image
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +29,10 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
+<<<<<<< HEAD
 import androidx.compose.ui.layout.ContentScale
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
@@ -37,6 +43,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+<<<<<<< HEAD
 /**
  * Apple-Music-style "flowing" cover background, ported from LunaBeat's dynamic background.
  *
@@ -51,6 +58,9 @@ import kotlin.math.roundToInt
  *  - regeneration is quantized to [FRAME_INTERVAL_MS] buckets and runs on [Dispatchers.Default];
  *  - the animation clock freezes while the player surface is hidden (via [LocalPlayerSurfaceActive]).
  */
+=======
+/** Render the cover on a downsampled worker canvas. Only the draw pass reads each published frame. */
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val FRAME_INTERVAL_MS = 32L
 
 /** Reuse the pixel buffers and transform matrix between renders on the same worker. */
@@ -100,10 +110,25 @@ internal fun AppleCoverFlowBackground(
 
     var viewportSize by remember { mutableStateOf(IntSize.Zero) }
 
+<<<<<<< HEAD
     // 只累计可见且正在播放的时间，暂停、遮挡和换封面都延续当前相位。
     val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate()
     val surfaceActive = animationGate.active && LocalPlayerSurfaceActive.current
     val flowAnimating = sourceBitmap != null && animate && isPlaying && !reduceMotion && surfaceActive
+=======
+    // 只累计可见且正在播放的时间，暂停、遮挡、热降级和换封面都延续当前相位。
+    val animationGate = com.android.purebilibili.core.ui.rememberDecorativeAnimationGate()
+    val lowBlurBudgetForced = com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
+    val glassQualityTier = com.android.purebilibili.core.ui.liquidglass.policy.LocalGlassQualityTier.current
+    val surfaceActive = animationGate.active && LocalPlayerSurfaceActive.current
+    val flowAnimating = sourceBitmap != null &&
+        animate &&
+        isPlaying &&
+        !reduceMotion &&
+        surfaceActive &&
+        !lowBlurBudgetForced &&
+        glassQualityTier.value.allowsRealtimeBackdrop
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val phaseClock = remember { longArrayOf(0L) }
 
     val normalizedBlur = blur.coerceIn(30f, 100f)
@@ -155,12 +180,20 @@ internal fun AppleCoverFlowBackground(
             return@LaunchedEffect
         }
         var lastFrameTimeMs: Long? = null
+<<<<<<< HEAD
+=======
+        val work = AppleFlowCanvas()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         suspend fun renderCurrentPhaseFrame() {
             val frameTimeMs = (scaledAppleFlowTimeMs(phaseClock[0], speed) / FRAME_INTERVAL_MS) * FRAME_INTERVAL_MS
             if (frameTimeMs == lastFrameTimeMs) return
             val next = withContext(Dispatchers.Default) {
                 createAppleFlowFrameBitmap(
+<<<<<<< HEAD
                     cover, w, h, frameTimeMs, densityDpi, normalizedBlur, washPrimary, washSecondary
+=======
+                    cover, w, h, frameTimeMs, densityDpi, normalizedBlur, washPrimary, washSecondary, work
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ).asImageBitmap()
             }
             if (renderedSource !== cover) {
@@ -210,6 +243,7 @@ internal fun AppleCoverFlowBackground(
                     scaleY = 1f + energy * 0.035f
                 }
                 .drawWithContent {
+<<<<<<< HEAD
                     drawContent()
                     val energy = audioEnergyProvider().coerceIn(0f, 1f)
                     if (energy > 0f) drawRect(Color.White.copy(alpha = energy * 0.035f))
@@ -232,6 +266,17 @@ internal fun AppleCoverFlowBackground(
                 )
             }
         }
+=======
+                    val target = IntSize(size.width.roundToInt(), size.height.roundToInt())
+                    if (target.width > 0 && target.height > 0) {
+                        previousFrame?.let { drawImage(it, dstSize = target) }
+                        frameBitmap?.let { drawImage(it, dstSize = target, alpha = artworkReveal.value) }
+                    }
+                    val energy = audioEnergyProvider().coerceIn(0f, 1f)
+                    if (energy > 0f) drawRect(Color.White.copy(alpha = energy * 0.035f))
+                }
+        )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // Soft scrim so foreground text stays legible.
         Box(
             modifier = Modifier
@@ -264,6 +309,23 @@ internal fun Bitmap.scaledForFlowSource(maxDimension: Int = 256): Bitmap {
 
 private fun appleFlowDownsampleFactor(densityDpi: Int): Float = if (densityDpi >= 420) 24f else 16f
 
+<<<<<<< HEAD
+=======
+/** Private to one animation coroutine. The UI only receives the independently cropped output. */
+internal class AppleFlowCanvas {
+    private var buffer: Bitmap? = null
+
+    fun acquire(width: Int, height: Int): Bitmap {
+        val previous = buffer
+        if (previous != null && previous.width == width && previous.height == height) {
+            previous.eraseColor(android.graphics.Color.TRANSPARENT)
+            return previous
+        }
+        return Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { buffer = it }
+    }
+}
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * Renders one flow frame into a tiny bitmap. All heavy work is confined to this ~1/16-scale canvas.
  */
@@ -275,12 +337,21 @@ internal fun createAppleFlowFrameBitmap(
     densityDpi: Int,
     blur: Float,
     washPrimaryArgb: Int,
+<<<<<<< HEAD
     washSecondaryArgb: Int
+=======
+    washSecondaryArgb: Int,
+    work: AppleFlowCanvas = AppleFlowCanvas(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): Bitmap {
     val downsample = appleFlowDownsampleFactor(densityDpi)
     val w = ((viewportW * 1.3f) / downsample).roundToInt().coerceAtLeast(1)
     val h = ((viewportH * 1.3f) / downsample).roundToInt().coerceAtLeast(1)
+<<<<<<< HEAD
     val frame = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+=======
+    val frame = work.acquire(w, h)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val canvas = Canvas(frame)
 
     // Oversize the drawn cover so rotation never exposes canvas edges; the excess is cropped later.
@@ -329,8 +400,12 @@ internal fun createAppleFlowFrameBitmap(
         cropW,
         cropH
     )
+<<<<<<< HEAD
     if (result !== frame) frame.recycle()
     return result
+=======
+    return if (result === frame) checkNotNull(frame.copy(Bitmap.Config.ARGB_8888, false)) else result
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private fun drawFlowLayer(

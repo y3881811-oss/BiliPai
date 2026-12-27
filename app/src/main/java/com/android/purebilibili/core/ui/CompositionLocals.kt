@@ -42,11 +42,17 @@ val LocalCommentReplyPreviewVisible = compositionLocalOf { true }
 val LocalCommentHideSearchKeywords = compositionLocalOf { true }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 /** 评论图片右上角官方角标（如大会员专属）显示开关，由应用根层收集偏好，默认开启。 */
 val LocalCommentPictureBadgeEnabled = compositionLocalOf { true }
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+/** 评论图片右上角官方角标（如大会员专属）显示开关，由应用根层收集偏好，默认开启。 */
+val LocalCommentPictureBadgeEnabled = compositionLocalOf { true }
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * App-shell Haze state for the bottom bar (wallpaper + page content as source).
  * Must not be used by nodes that live *inside* that source tree (causes prepareTree SO).

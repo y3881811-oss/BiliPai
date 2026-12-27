@@ -8,6 +8,7 @@ import android.os.Looper
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.os.Message
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -20,6 +21,9 @@ import android.os.Message
 =======
 import android.os.Message
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import android.os.Message
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -29,6 +33,7 @@ import android.webkit.RenderProcessGoneDetail
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import android.webkit.WebChromeClient
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -41,6 +46,9 @@ import android.webkit.WebChromeClient
 =======
 import android.webkit.WebChromeClient
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import android.webkit.WebChromeClient
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -56,6 +64,7 @@ import androidx.activity.ComponentActivity
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.activity.OnBackPressedCallback
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -68,6 +77,9 @@ import androidx.activity.OnBackPressedCallback
 =======
 import androidx.activity.OnBackPressedCallback
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.activity.OnBackPressedCallback
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -114,6 +126,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -121,6 +134,8 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val profileName = "annual-report-2026-$mid"
     private var child: BrowserWebView? = null
     private val childBack = object : OnBackPressedCallback(false) {
@@ -132,6 +147,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -139,6 +155,8 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var loading: Job? = null
     private var cookieManager: android.webkit.CookieManager? = null
 
@@ -156,6 +174,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         host.onBackPressedDispatcher.addCallback(host, childBack)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -168,6 +187,9 @@ internal class AnnualReportWindow(
 =======
         host.onBackPressedDispatcher.addCallback(host, childBack)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        host.onBackPressedDispatcher.addCallback(host, childBack)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         host.lifecycle.addObserver(this)
         host.lifecycleScope.launch {
             val resolver = host.contentResolver
@@ -237,6 +259,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 WebViewCompat.setProfile(view, "annual-report-2026-$mid")
 =======
                 WebViewCompat.setProfile(view, profileName)
@@ -250,6 +273,9 @@ internal class AnnualReportWindow(
 =======
                 WebViewCompat.setProfile(view, profileName)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                WebViewCompat.setProfile(view, profileName)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val manager = WebViewCompat.getProfile(view).cookieManager
                 if (cookieManager == null) {
                     cookieManager = manager
@@ -285,6 +311,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -292,6 +319,8 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             setSupportMultipleWindows(true)
         }
         view.webChromeClient = object : WebChromeClient() {
@@ -307,6 +336,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -314,12 +344,15 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         view.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
                 request.isForMainFrame || request.url.scheme != "https"
 
             override fun onPageFinished(view: WebView, url: String?) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -337,6 +370,9 @@ internal class AnnualReportWindow(
 =======
                 if (view === browser && child == null) progress.visibility = View.GONE
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (view === browser && child == null) progress.visibility = View.GONE
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -367,6 +403,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -374,6 +411,8 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun openChild(parent: WebView, transport: WebView.WebViewTransport, result: Message): Boolean {
         val page = BrowserWebView(browserThemeContext(host, dark))
         try {
@@ -432,6 +471,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -439,6 +479,8 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun failAfterCallback(view: WebView) {
         frame.post { if (view === browser) failed() }
     }
@@ -459,6 +501,7 @@ internal class AnnualReportWindow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         closeChild(rendererGone)
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -471,6 +514,9 @@ internal class AnnualReportWindow(
 =======
         closeChild(rendererGone)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        closeChild(rendererGone)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (rendererGone) WebViewProcessTimerBudget.discard(this) else WebViewProcessTimerBudget.deactivate(this)
         view.release(rendererGone)
     }
@@ -482,6 +528,7 @@ internal class AnnualReportWindow(
     override fun onResume(owner: LifecycleOwner) {
         browser?.let {
             verifySession()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -498,11 +545,14 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             (child ?: it).onResume()
         }
     }
 
     override fun onPause(owner: LifecycleOwner) { (child ?: browser)?.onPause() }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -513,6 +563,8 @@ internal class AnnualReportWindow(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     override fun onStop(owner: LifecycleOwner) { WebViewProcessTimerBudget.deactivate(this) }
     override fun onDestroy(owner: LifecycleOwner) {
         release()

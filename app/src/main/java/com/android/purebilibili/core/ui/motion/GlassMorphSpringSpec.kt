@@ -17,6 +17,7 @@ internal data class GlassMorphSpringSpec(val dampingRatio: Float, val response: 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun <T> asComposeSpring(): SpringSpec<T> = spring(dampingRatio = dampingRatio, stiffness = stiffness)
 =======
 =======
@@ -27,11 +28,14 @@ internal data class GlassMorphSpringSpec(val dampingRatio: Float, val response: 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun <T> asComposeSpring(visibilityThreshold: T? = null): SpringSpec<T> = spring(
         dampingRatio = dampingRatio,
         stiffness = stiffness,
         visibilityThreshold = visibilityThreshold,
     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -45,6 +49,8 @@ internal data class GlassMorphSpringSpec(val dampingRatio: Float, val response: 
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     data class Sample(val value: Float, val velocity: Float)
 

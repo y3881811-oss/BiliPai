@@ -4,6 +4,7 @@ package com.android.purebilibili.feature.home.components
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -19,12 +20,16 @@ import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
 import com.android.purebilibili.core.plugin.bpx.cardActionContext
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -35,10 +40,13 @@ import com.android.purebilibili.R
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.RecommendationBlockField
 import com.android.purebilibili.feature.home.actionLabel
 import com.android.purebilibili.feature.home.prefill
 import com.android.purebilibili.feature.home.components.BlockCreatorMode
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -52,6 +60,8 @@ import com.android.purebilibili.feature.home.components.BlockCreatorMode
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.player.withAppVideoDecoderDiagnostics
 import com.android.purebilibili.core.player.withAppVideoDecoderPreference
 import com.android.purebilibili.core.player.withDynamicScheduling
@@ -158,6 +168,7 @@ internal fun shouldShowBlockCreatorAction(creatorMid: Long): Boolean = creatorMi
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 /** 屏蔽账号动作模式：仅本地生效，或本地保存并同时调用 B 站拉黑。 */
 enum class BlockCreatorMode { LOCAL_ONLY, LOCAL_AND_REMOTE }
@@ -183,6 +194,11 @@ enum class BlockCreatorMode { LOCAL_ONLY, LOCAL_AND_REMOTE }
 enum class BlockCreatorMode { LOCAL_ONLY, LOCAL_AND_REMOTE }
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+/** 屏蔽账号动作模式：仅本地生效，或本地保存并同时调用 B 站拉黑。 */
+enum class BlockCreatorMode { LOCAL_ONLY, LOCAL_AND_REMOTE }
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * iOS 3D Touch style Preview Dialog
  */
@@ -205,6 +221,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onBlockCreator: (() -> Unit)? = null,
 =======
     onBlockCreator: ((BlockCreatorMode) -> Unit)? = null,
@@ -221,11 +238,15 @@ fun VideoPreviewDialog(
 =======
     onBlockCreator: ((BlockCreatorMode) -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onBlockCreator: ((BlockCreatorMode) -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onGetPreviewUrl: suspend (String, Long) -> String? = { _, _ -> null }, // [New] Fetch Url
     hazeState: dev.chrisbanes.haze.HazeState? = null,
     miuixBackdrop: Backdrop? = null,
     backgroundBlurEnabled: Boolean = true,
     modifier: Modifier = Modifier,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -248,6 +269,11 @@ fun VideoPreviewDialog(
     onZoneBlock: (() -> Unit)? = null,
     onTagBlock: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onRecommendationBlock: ((RecommendationBlockField) -> Unit)? = null,
+    onZoneBlock: (() -> Unit)? = null,
+    onTagBlock: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) {
     val lfmtContext = androidx.compose.ui.platform.LocalContext.current
     val haptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.VIDEO_ACTIONS)
@@ -329,6 +355,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val nowPlayingPadding = if (rememberNowPlayingBarOverlayVisible()) {
         NowPlayingBarOverlayAvoidancePadding
     } else {
@@ -346,6 +373,10 @@ fun VideoPreviewDialog(
     // LocalBottomBarContentPadding 已统一包含悬浮播放条避让高度。
     val nowPlayingPadding = AppSpacingTokens.None
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // LocalBottomBarContentPadding 已统一包含悬浮播放条避让高度。
+    val nowPlayingPadding = AppSpacingTokens.None
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val allowBackgroundBlur = backgroundBlurEnabled &&
         shouldAllowRenderEffectBackedHazeEffect(android.os.Build.VERSION.SDK_INT) &&
         !isLowBlurBudgetForced()
@@ -399,6 +430,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     AppDialogPredictiveBackHandler(
         state = previewBackState,
         enabled = !isNotInterestedDissolving,
@@ -409,12 +441,15 @@ fun VideoPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val extensions = if (video.bvid.isNotBlank() && !isNotInterestedDissolving) {
         rememberBpxMenu(BpxActionTarget.CARD, video.bvid to video.cid, onDismiss) { video.cardActionContext() }
     } else null
     AppDialogPredictiveBackHandler(
         state = previewBackState,
         enabled = !isNotInterestedDissolving && extensions?.showing != true,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -425,6 +460,8 @@ fun VideoPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         windowScoped = false,
         onBackCompleted = {
             if (!isNotInterestedDissolving) {
@@ -521,6 +558,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -534,11 +572,14 @@ fun VideoPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val previewCoverAspectRatio = com.android.purebilibili.core.ui.videoCardCoverAspectRatio()
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .aspectRatio(previewCoverAspectRatio)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -552,6 +593,8 @@ fun VideoPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     .background(MediaContrastPalette.Scrim)
                                     .clickable { // Toggle Play/Pause
                                         haptic(HapticType.MEDIUM)
@@ -567,6 +610,7 @@ fun VideoPreviewDialog(
                                         .build(),
                                     contentDescription = null,
                                     modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -599,6 +643,10 @@ fun VideoPreviewDialog(
                                     contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(previewCoverAspectRatio)
                                 )
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    contentScale = com.android.purebilibili.feature.home.resolveHomeFeedCoverContentScale(previewCoverAspectRatio)
+                                )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 // Video Player (Visible when playing)
                                 if (isPlaying) {
                                     videoUrl?.let { url ->
@@ -636,11 +684,14 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 FeedVideoStatusBadges(
                                     bvid = video.bvid,
                                     labels = video.statusLabels,
@@ -650,11 +701,14 @@ fun VideoPreviewDialog(
                                 )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             }
 
                             // 2. Title & Info
@@ -707,6 +761,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -718,6 +773,8 @@ fun VideoPreviewDialog(
                                 val fields = remember(video.title, video.owner.name) {
                                     RecommendationBlockField.entries.filter { it.prefill(video).isNotBlank() }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val canBlockZone = onZoneBlock != null && (
                                 com.android.purebilibili.feature.plugin.zoneNamesForVideo(video).isNotEmpty() ||
                                     video.bvid.isNotBlank() || video.aid > 0L
@@ -727,7 +784,10 @@ fun VideoPreviewDialog(
                                 val fields = remember(video.title, video.owner.name, onRecommendationBlock) {
                                     if (onRecommendationBlock == null) emptyList()
                                     else RecommendationBlockField.entries.filter { it.prefill(video).isNotBlank() }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 }
                                 if (fields.isNotEmpty()) {
                                     Row(Modifier.fillMaxWidth()) {
@@ -744,14 +804,19 @@ fun VideoPreviewDialog(
                                                     haptic(HapticType.LIGHT)
                                                     onDismiss()
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                     onRecommendationBlock(field)
 =======
                                                     onRecommendationBlock?.invoke(field)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                                    onRecommendationBlock?.invoke(field)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                                 },
                                             )
                                         }
                                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
                                     MenuDivider()
                                 }
@@ -767,6 +832,8 @@ fun VideoPreviewDialog(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 }
                                 if (canBlockZone || canBlockTag) {
                                     if (fields.isNotEmpty()) MenuDivider()
@@ -809,7 +876,10 @@ fun VideoPreviewDialog(
                                     MenuDivider()
                                 }
                             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             PreviewMenuItem(
                                 itemId = "play",
                                 text = stringResource(
@@ -904,6 +974,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -911,6 +982,8 @@ fun VideoPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             if (extensions != null) {
                                 MenuDivider()
                                 PreviewMenuItem(
@@ -926,6 +999,7 @@ fun VideoPreviewDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -933,10 +1007,13 @@ fun VideoPreviewDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             if (onBlockCreator != null && shouldShowBlockCreatorAction(video.owner.mid)) {
                                 MenuDivider()
                                 PreviewMenuItem(
                                     itemId = "block_creator",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -968,12 +1045,18 @@ fun VideoPreviewDialog(
                                         if (onRecommendationBlock != null) R.string.rec_block_uid else R.string.space_block_user,
                                     ),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    text = stringResource(
+                                        if (onRecommendationBlock != null) R.string.rec_block_uid else R.string.space_block_user,
+                                    ),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     icon = blockCreatorIcon,
                                     isDestructive = true,
                                     isHovered = hoveredMenuId == "block_creator",
                                     onRegisterAnchor = registerMenuAnchor,
                                     onClick = {
                                         haptic(HapticType.HEAVY)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -995,6 +1078,9 @@ fun VideoPreviewDialog(
 =======
                                         onBlockCreator(BlockCreatorMode.LOCAL_AND_REMOTE)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        onBlockCreator(BlockCreatorMode.LOCAL_AND_REMOTE)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         onDismiss()
                                     }
                                 )
@@ -1118,6 +1204,7 @@ private fun PreviewMenuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     icon: androidx.compose.ui.graphics.vector.ImageVector,
 =======
     icon: androidx.compose.ui.graphics.vector.ImageVector?,
@@ -1139,6 +1226,10 @@ private fun PreviewMenuItem(
     icon: androidx.compose.ui.graphics.vector.ImageVector?,
     modifier: Modifier = Modifier,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    icon: androidx.compose.ui.graphics.vector.ImageVector?,
+    modifier: Modifier = Modifier,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isDestructive: Boolean = false,
     isHovered: Boolean = false,
     onRegisterAnchor: (id: String, coordinates: LayoutCoordinates?, onTrigger: () -> Unit) -> Unit = { _, _, _ -> },
@@ -1165,6 +1256,7 @@ private fun PreviewMenuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = Modifier
 =======
         modifier = modifier
@@ -1181,6 +1273,9 @@ private fun PreviewMenuItem(
 =======
         modifier = modifier
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        modifier = modifier
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .fillMaxWidth()
             .heightIn(min = AppChromeSizeTokens.MinimumTouchTarget)
             .onGloballyPositioned { coords ->
@@ -1191,6 +1286,7 @@ private fun PreviewMenuItem(
             .background(hoverBgColor)
             .clickable(onClick = onClick)
             .padding(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1212,6 +1308,9 @@ private fun PreviewMenuItem(
 =======
                 horizontal = if (icon == null) AppSpacingTokens.Small else AppSpacingTokens.Large + AppSpacingTokens.ExtraSmall,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                horizontal = if (icon == null) AppSpacingTokens.Small else AppSpacingTokens.Large + AppSpacingTokens.ExtraSmall,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 vertical = AppSpacingTokens.ExtraSmall,
             ),
         verticalAlignment = Alignment.CenterVertically,
@@ -1220,6 +1319,7 @@ private fun PreviewMenuItem(
         AppText(
             text = text,
             modifier = Modifier.weight(1f),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1239,6 +1339,8 @@ private fun PreviewMenuItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             fontSize = if (icon == null) MaterialTheme.typography.labelLarge.fontSize else MaterialTheme.typography.titleMedium.fontSize,
             fontWeight = if (icon == null) FontWeight.SemiBold else FontWeight.Normal,
             textAlign = if (icon == null) androidx.compose.ui.text.style.TextAlign.Center else androidx.compose.ui.text.style.TextAlign.Start,
@@ -1253,6 +1355,7 @@ private fun PreviewMenuItem(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1262,6 +1365,8 @@ private fun PreviewMenuItem(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             imageVector = icon,
             contentDescription = null,
             tint = if (isDestructive) AppContentColors.error() else AppContentColors.accent(),

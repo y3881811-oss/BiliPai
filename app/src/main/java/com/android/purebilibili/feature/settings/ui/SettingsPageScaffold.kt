@@ -54,6 +54,7 @@ import com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalDensity
 =======
 import androidx.compose.ui.platform.LocalConfiguration
@@ -80,6 +81,11 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -100,17 +106,24 @@ import com.android.purebilibili.core.theme.AppUiStyle
 import com.android.purebilibili.core.theme.LocalAppUiStyle
 import com.android.purebilibili.core.ui.LocalBottomBarContentPadding
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalSetBottomBarVisible
 =======
 import com.android.purebilibili.core.ui.LocalBottomBarVisible
 import com.android.purebilibili.core.ui.LocalSetBottomBarVisible
 import com.android.purebilibili.core.ui.rememberStickyBottomBarContentPadding
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.LocalBottomBarVisible
+import com.android.purebilibili.core.ui.LocalSetBottomBarVisible
+import com.android.purebilibili.core.ui.rememberStickyBottomBarContentPadding
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.appTopBarNestedScroll
 import com.android.purebilibili.core.ui.isMiuixNonGlassEnabled
 import com.android.purebilibili.core.ui.rememberAppTopBarCollapseBehavior
 import com.android.purebilibili.R
 import com.android.purebilibili.feature.settings.rememberSettingsVector
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -126,12 +139,15 @@ import com.android.purebilibili.core.ui.components.AppIconButton
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule
 import com.android.purebilibili.core.ui.transition.LocalNavBackButtonAutoLabel
 import com.android.purebilibili.core.ui.transition.NavBackButtonLabelSpec
 import com.android.purebilibili.feature.settings.LocalSettingsContainerOwner
 import com.android.purebilibili.feature.settings.screen.settingsHasPersistentPanes
 import com.android.purebilibili.navigation3.BiliPaiNavKey
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -145,6 +161,8 @@ import com.android.purebilibili.navigation3.BiliPaiNavKey
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppPreferenceIconTreatment
 import com.android.purebilibili.core.ui.components.AppPreferenceGroupPresentation
 import com.android.purebilibili.core.ui.components.LocalAppPreferenceIconTreatment
@@ -160,6 +178,7 @@ internal val LocalSettingsTopContentPadding = staticCompositionLocalOf { 0.dp }
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 internal val LocalSettingsBottomContentPadding = staticCompositionLocalOf { 0.dp }
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -169,6 +188,9 @@ internal val LocalSettingsBottomContentPadding = staticCompositionLocalOf { 0.dp
 =======
 internal val LocalSettingsBottomContentPadding = staticCompositionLocalOf { 0.dp }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal val LocalSettingsBottomContentPadding = staticCompositionLocalOf { 0.dp }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 internal fun settingsScrollContentPadding(
@@ -226,6 +248,7 @@ internal fun SettingsBottomBarScrollEffect(listState: LazyListState) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     DisposableEffect(setBottomBarVisible) {
         onDispose { setBottomBarVisible(true) }
     }
@@ -240,6 +263,8 @@ internal fun SettingsBottomBarScrollEffect(listState: LazyListState) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val feedScrollInProgress = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
     LaunchedEffect(listState, feedScrollInProgress) {
         snapshotFlow { listState.isScrollInProgress }
@@ -270,6 +295,7 @@ internal fun resolveSettingsSubpageBackLabel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -279,6 +305,8 @@ internal fun resolveSettingsSubpageBackLabel(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SettingsPageScaffold(
@@ -299,6 +327,7 @@ internal fun SettingsPageScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     backLabel: NavBackButtonLabelSpec? = null,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -314,6 +343,9 @@ internal fun SettingsPageScaffold(
 =======
     backLabel: NavBackButtonLabelSpec? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    backLabel: NavBackButtonLabelSpec? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     actions: @Composable RowScope.() -> Unit = {},
     header: (@Composable () -> Unit)? = null,
     glassSearchHeader: (@Composable (Backdrop?) -> Unit)? = null,
@@ -324,11 +356,14 @@ internal fun SettingsPageScaffold(
         SettingsBottomBarScrollEffect(listState)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
     val resolvedBottomContentPadding = maxOf(
         bottomContentPadding,
         LocalBottomBarContentPadding.current,
     )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 底栏滚动隐藏期间钉住已预留的底部空间，避免 contentPadding 骤降把滚动偏移 clamp 回顶部引发抽动震荡。
     val liveBottomContentPadding = maxOf(
         bottomContentPadding,
@@ -339,7 +374,10 @@ internal fun SettingsPageScaffold(
         liveBottomPadding = liveBottomContentPadding,
         isBottomBarVisible = LocalBottomBarVisible.current,
     )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val appThemeConfig = LocalAppThemeConfig.current
     // 设置页导航槽补足窗口边距；大标题沿用顶栏自身的原生边距。
     val navigationStartInset = when {
@@ -379,17 +417,23 @@ internal fun SettingsPageScaffold(
     val chromeSource = if (progressiveBlurEnabled || glassSearchHeader != null) {
         rememberChromeBackdropSource(
 <<<<<<< HEAD
+<<<<<<< HEAD
             recordingEnabled = LocalChromeBackdropRecordingAllowed.current && !lowBlurBudget,
         )
     } else null
     val backdrop = chromeSource?.takeIf { it.isReady }?.backdrop
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             progressiveTopBlur = progressiveBlurEnabled,
             recordingEnabled = com.android.purebilibili.core.ui.blur.chromeBackdropAllowed(progressiveBlurEnabled) && !lowBlurBudget,
         )
     } else null
     val backdrop = chromeSource?.takeIf { it.canDrawTopChrome }?.backdrop
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val hazeState = if (
         headerBlurEnabled && !lowBlurBudget &&
         shouldAllowRenderEffectBackedHazeEffect(android.os.Build.VERSION.SDK_INT)
@@ -402,6 +446,7 @@ internal fun SettingsPageScaffold(
         AppUiStyle.MIUIX -> AppSurfaceTokens.chromeBackground()
         AppUiStyle.MATERIAL3 -> AppSurfaceTokens.groupedListContainer()
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -420,10 +465,13 @@ internal fun SettingsPageScaffold(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val wallpaperPage = LocalGlobalWallpaperBackdropVisible.current && pageBackgroundModifier == null
     val miuixWallpaperPage = LocalAppUiStyle.current == AppUiStyle.MIUIX && wallpaperPage
     val showsRootMovingWallpaper = LocalGlobalWallpaperBackdropVisible.current && LocalRootOwnsMovingWallpaper.current
     val usesTransparentChrome = pageBackgroundModifier != null || wallpaperPage
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -437,6 +485,8 @@ internal fun SettingsPageScaffold(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val headerMaterial = if (hazeState != null) {
         Modifier
             .unifiedBlur(hazeState = hazeState, surfaceType = BlurSurfaceType.HEADER)
@@ -451,6 +501,7 @@ internal fun SettingsPageScaffold(
         // Settings-only Miuix icons; shared defaults and MD3 remain unchanged in both glass states.
         com.android.purebilibili.core.ui.components.LocalAppPreferenceIconColors provides
             com.android.purebilibili.feature.settings.settingsIconColors(),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -472,6 +523,9 @@ internal fun SettingsPageScaffold(
 =======
         LocalAppPreferenceGroupPresentation provides if (LocalAppUiStyle.current == AppUiStyle.MIUIX || wallpaperPage) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        LocalAppPreferenceGroupPresentation provides if (LocalAppUiStyle.current == AppUiStyle.MIUIX || wallpaperPage) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             AppPreferenceGroupPresentation.CARD
         } else {
             AppPreferenceGroupPresentation.FLAT
@@ -493,6 +547,7 @@ internal fun SettingsPageScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     fadeEnabled = (fadeActive && pageBackgroundModifier == null) || miuixWallpaperPage,
 =======
                     fadeEnabled = (fadeActive && pageBackgroundModifier == null) || wallpaperPage,
@@ -509,6 +564,9 @@ internal fun SettingsPageScaffold(
 =======
                     fadeEnabled = (fadeActive && pageBackgroundModifier == null) || wallpaperPage,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    fadeEnabled = (fadeActive && pageBackgroundModifier == null) || wallpaperPage,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     opaqueBackgroundFallback = !usesTransparentChrome,
                 ) {
                     AppTopBar(
@@ -518,6 +576,7 @@ internal fun SettingsPageScaffold(
                             settingsContentWidth
                         } else headerMaterial,
                         navigationIcon = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -533,6 +592,8 @@ internal fun SettingsPageScaffold(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val currentOwner = LocalSettingsContainerOwner.current
                             val hasPersistentPanes = settingsHasPersistentPanes()
                             val screenWidthDp = LocalConfiguration.current.screenWidthDp
@@ -554,6 +615,7 @@ internal fun SettingsPageScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -563,11 +625,14 @@ internal fun SettingsPageScaffold(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             Box(modifier = Modifier.padding(start = navigationStartInset)) {
                                 AdaptivePlainTooltipBox(
                                     text = backContentDescription,
                                     enabled = true,
                                 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -588,12 +653,15 @@ internal fun SettingsPageScaffold(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     AppTopBarBackCapsule(
                                         onClick = onBack,
                                         contentDescription = backContentDescription,
                                         label = resolvedBackLabel,
                                         icon = backIcon,
                                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -607,6 +675,8 @@ internal fun SettingsPageScaffold(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 }
                             }
                         },
@@ -706,12 +776,15 @@ internal fun SettingsPageScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             CompositionLocalProvider(LocalSettingsTopContentPadding provides contentTop) {
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             val externalNowPlayingAvoidance = if (
                                 com.android.purebilibili.core.ui.rememberNowPlayingBarOverlayVisible()
                             ) {
@@ -725,11 +798,14 @@ internal fun SettingsPageScaffold(
                             ) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 Box(
                                     modifier = scrollModifier,
                                     contentAlignment = Alignment.TopCenter
@@ -750,6 +826,7 @@ internal fun SettingsPageScaffold(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                 .fillMaxSize(),
 =======
                                                 .fillMaxSize()
@@ -763,6 +840,10 @@ internal fun SettingsPageScaffold(
                                                 .fillMaxSize()
                                                 .padding(bottom = externalNowPlayingAvoidance),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                                .fillMaxSize()
+                                                .padding(bottom = externalNowPlayingAvoidance),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         ) {
                                             content()
                                         }

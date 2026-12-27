@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.plugin.js
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.home.alignedVideoRows
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import com.android.purebilibili.feature.home.rememberFeedGridColumnPreference
 import com.android.purebilibili.feature.home.effectiveGridColumnCountForWindow
@@ -429,6 +433,16 @@ private fun PluginContent(
     val activeItems = if (inDetailView) detailItems else mediaItems
     val flattenedItems = remember(activeItems) { flattenMediaItems(activeItems) }
     val showPosters = isGridLayout && !inDetailView
+<<<<<<< HEAD
+=======
+    val posterKeys = remember(flattenedItems, showPosters) {
+        if (showPosters) {
+            flattenedItems.mapIndexed { index, item -> "js_grid_${index}_${item.id}" }
+        } else {
+            emptyList()
+        }
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val columns = if (showPosters) gridColumns.coerceAtLeast(1) else 1
     AppLazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Fixed(columns),
@@ -538,6 +552,7 @@ private fun PluginContent(
             }
         }
         if (showPosters) {
+<<<<<<< HEAD
             val posterKeys = flattenedItems.mapIndexed { index, item -> "js_grid_${index}_${item.id}" }
             val posterRows = com.android.purebilibili.feature.home.resolveHomeFeedAlignedRows(flattenedItems.size, columns)
             posterRows.forEach { row ->
@@ -563,6 +578,27 @@ private fun PluginContent(
                         )
                     }
                 }
+=======
+            alignedVideoRows(
+                itemKeys = posterKeys,
+                columns = columns,
+                keyPrefix = "js_poster_row_",
+                contentType = "js_poster_row",
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) { index, cardModifier ->
+                val rowItem = flattenedItems[index]
+                BiliPaiJsPosterCard(
+                    item = rowItem,
+                    modifier = cardModifier,
+                    onPlay = { onPlayItem(rowItem) },
+                    onOpen = {
+                        rowItem.link?.takeIf { it.isNotBlank() }?.let { link ->
+                            onOpenLink(BiliPaiJsDetailEntry(link = link, title = rowItem.title))
+                        }
+                    },
+                    onPreviewImage = onPreviewImage,
+                )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         } else {
             items(
@@ -922,6 +958,7 @@ private fun EmptyState(
     text: String
 ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         AppText(
             text = text,
@@ -930,11 +967,16 @@ private fun EmptyState(
         )
     }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     com.android.purebilibili.core.ui.components.AppEmptyState(
         title = text,
         modifier = modifier,
     )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private fun buildBiliPaiJsModuleParamsJson(

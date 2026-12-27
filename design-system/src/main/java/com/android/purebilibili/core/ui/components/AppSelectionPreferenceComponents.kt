@@ -23,9 +23,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.State
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.State
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -41,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 =======
@@ -48,6 +53,11 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onPlaced
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onPlaced
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -80,6 +90,7 @@ import top.yukonga.miuix.kmp.basic.DropdownItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.ArrowUpDown
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
@@ -88,6 +99,8 @@ import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.CallOutMenu
@@ -95,11 +108,14 @@ import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import top.yukonga.miuix.kmp.preference.WindowSpinnerPreference
 
 enum class AppSingleChoicePresentation(val storageValue: String) {
@@ -139,10 +155,15 @@ data class AppSingleChoicePopupRequest(
     val carriedPress: AppSingleChoicePopupPress? = null,
     val menu: AppGlassMenuRequest? = null,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     /** 菜单定位沿用打开时的快照，文字形变跟随列表中的控件。 */
     val liveControlBounds: State<androidx.compose.ui.geometry.Rect?>? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    /** 菜单定位沿用打开时的快照，文字形变跟随列表中的控件。 */
+    val liveControlBounds: State<androidx.compose.ui.geometry.Rect?>? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 )
 
 /**
@@ -196,17 +217,23 @@ fun <T> AppSingleChoicePreference(
     }
     if (glassPresenter != null) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         var anchorBounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
         val selectedLabel = options.firstOrNull { it.value == selectedValue }?.label
         var controlBounds by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 仅持有 LayoutCoordinates 引用，滚动期不遍历坐标树也不回写快照状态；
         // 仅在点击/按住打开弹窗或弹窗展示期间更新控制区边界。
         val anchorCoords = remember { arrayOfNulls<LayoutCoordinates>(1) }
         val controlCoords = remember { arrayOfNulls<LayoutCoordinates>(1) }
         val selectedLabel = options.firstOrNull { it.value == selectedValue }?.label
         val controlBounds = remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var sourceVisible by remember { mutableStateOf(true) }
         val controlLayer = androidx.compose.ui.graphics.rememberGraphicsLayer()
         val selectWithFeedback = appValueChangeWithFeedback<Any?> { value ->
@@ -217,11 +244,17 @@ fun <T> AppSingleChoicePreference(
         }
         val presentChoice: (AppSingleChoicePopupPress?) -> Unit = { press ->
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             val currentAnchor = anchorCoords[0]?.takeIf { it.isAttached }?.boundsInWindow()
             val currentControl = controlCoords[0]?.takeIf { it.isAttached }?.boundsInWindow(clipBounds = false)
             controlBounds.value = currentControl
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val currentAnchor = anchorCoords[0]?.takeIf { it.isAttached }?.boundsInWindow()
+            val currentControl = controlCoords[0]?.takeIf { it.isAttached }?.boundsInWindow(clipBounds = false)
+            controlBounds.value = currentControl
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             @Suppress("UNCHECKED_CAST")
             glassPresenter.present(
                 request = AppSingleChoicePopupRequest(
@@ -230,15 +263,21 @@ fun <T> AppSingleChoicePreference(
                     options = options as List<AppChoiceOption<Any>>,
                     selectedValue = selectedValue as Any?,
 <<<<<<< HEAD
+<<<<<<< HEAD
                     anchorBoundsInWindow = anchorBounds,
                     centered = presentation == AppSingleChoicePresentation.CENTERED_DIALOG,
                     controlBoundsInWindow = controlBounds,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     anchorBoundsInWindow = currentAnchor,
                     centered = presentation == AppSingleChoicePresentation.CENTERED_DIALOG,
                     controlBoundsInWindow = currentControl,
                     liveControlBounds = controlBounds,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     sourceLayer = controlLayer,
                     onSourceVisibilityChange = { visible -> sourceVisible = visible },
                     optionLeading = if (optionLeading != null) {
@@ -253,25 +292,35 @@ fun <T> AppSingleChoicePreference(
         val pressModifier = rememberChoicePopupPressModifier(
             enabled = enabled && presentation == AppSingleChoicePresentation.WINDOW_POPUP,
 <<<<<<< HEAD
+<<<<<<< HEAD
             toWindow = { local -> (controlBounds?.topLeft ?: androidx.compose.ui.geometry.Offset.Zero) + local },
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             toWindow = { local ->
                 val currentTopLeft = controlCoords[0]?.takeIf { it.isAttached }
                     ?.boundsInWindow(clipBounds = false)?.topLeft
                     ?: androidx.compose.ui.geometry.Offset.Zero
                 currentTopLeft + local
             },
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             onOpen = { presentChoice(it) },
         )
         Box(
             modifier = modifier
                 .alpha(if (enabled) 1f else 0.6f)
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .onGloballyPositioned { anchorBounds = it.boundsInWindow() },
 =======
                 .onPlaced { anchorCoords[0] = it },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                .onPlaced { anchorCoords[0] = it },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ) {
             AppPreference(
                 icon = icon,
@@ -286,15 +335,21 @@ fun <T> AppSingleChoicePreference(
                             .heightIn(min = 32.dp)
                             .then(pressModifier)
 <<<<<<< HEAD
+<<<<<<< HEAD
                             .onGloballyPositioned { controlBounds = it.boundsInWindow() }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .onPlaced {
                                 controlCoords[0] = it
                                 if (!sourceVisible) {
                                     controlBounds.value = it.boundsInWindow(clipBounds = false)
                                 }
                             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .drawWithContent {
                                 controlLayer.record { this@drawWithContent.drawContent() }
                                 if (sourceVisible) drawLayer(controlLayer)
@@ -321,6 +376,7 @@ fun <T> AppSingleChoicePreference(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     ?: if (useMiuixIcons) MiuixIcons.Basic.ArrowUpDown else Icons.Default.UnfoldMore,
 =======
                                     ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
@@ -331,6 +387,9 @@ fun <T> AppSingleChoicePreference(
 =======
                                     ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    ?: if (useMiuixIcons) MiuixIcons.Symbol.CallOutMenu.toCachedImageVector(SymbolWeights.Light) else Icons.Default.UnfoldMore,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 contentDescription = null,
                                 tint = AppContentColors.secondaryText(),
                                 modifier = if (useMiuixIcons) Modifier.size(width = 10.dp, height = 16.dp) else Modifier.size(16.dp),
@@ -465,6 +524,7 @@ fun <T> AppSingleChoicePreference(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                                 ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
 =======
                                                 ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
@@ -475,6 +535,9 @@ fun <T> AppSingleChoicePreference(
 =======
                                                 ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                                ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                             contentDescription = null,
                                             tint = AppContentColors.link(),
                                             modifier = if (useMiuixIcons || phosphorCheck != null) Modifier.size(20.dp) else Modifier,

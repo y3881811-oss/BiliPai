@@ -6,6 +6,7 @@ import android.content.Context
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.annualReportAvailable
@@ -26,6 +27,10 @@ import com.android.purebilibili.feature.web.annualReportAvailable
 import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
 import com.android.purebilibili.feature.web.annualReportAvailable
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.web.ANNUAL_REPORT_INVITE
+import com.android.purebilibili.feature.web.annualReportAvailable
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -53,6 +58,7 @@ internal object UpdateHighlightsStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             preferences[pending] = next.pendingIds
 =======
 =======
@@ -63,6 +69,8 @@ internal object UpdateHighlightsStore {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val invite = existingInstall && currentVersion > old.lastVersionCode &&
                 annualReportAvailable() && ANNUAL_REPORT_INVITE !in next.handledIds
             preferences[pending] = when {
@@ -70,6 +78,7 @@ internal object UpdateHighlightsStore {
                 !annualReportAvailable() -> next.pendingIds - ANNUAL_REPORT_INVITE
                 else -> next.pendingIds
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -83,6 +92,8 @@ internal object UpdateHighlightsStore {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             preferences[handled] = next.handledIds
         }
     }

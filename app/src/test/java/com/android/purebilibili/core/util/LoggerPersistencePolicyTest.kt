@@ -165,6 +165,7 @@ class LoggerPersistencePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertTrue(file.length() <= 128)
             assertTrue(file.readText().contains("故障线索-29"))
             assertFalse(file.readText().contains('\uFFFD'))
@@ -173,6 +174,8 @@ class LoggerPersistencePolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val content = file.readText()
             assertTrue(file.length() <= 128)
             assertTrue(content.contains("故障线索-29"))
@@ -181,11 +184,14 @@ class LoggerPersistencePolicyTest {
             assertTrue(content.lines().filter(String::isNotEmpty).all { it.startsWith("故障线索-") })
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             appendRollingDiagnosticLog(file, "异常".repeat(200) + "END", 128)
             assertTrue(file.length() <= 128)
             assertTrue(file.readText().endsWith("END"))
@@ -199,11 +205,14 @@ class LoggerPersistencePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun dropLeadingOrphanedLogLinesRemovesBrokenFragmentsBeforeFirstTimestamp() {
         val cleaned = dropLeadingOrphanedLogLines(
             listOf(
@@ -221,11 +230,14 @@ class LoggerPersistencePolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun exportMergesLogSourcesChronologicallyWithoutSplittingExceptionStacks() {
         val basic = groupDiagnosticLogLines(
             listOf(
@@ -311,6 +323,7 @@ class LoggerPersistencePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 "Authorization: Bearer super-secret"
 =======
                 "Authorization: Bearer super-secret " +
@@ -327,6 +340,11 @@ class LoggerPersistencePolicyTest {
                 "title=这是一个秘密视频标题, aid=115000000000000, auth_key=abc-def-123, " +
                 "w_rid=0123456789abcdef0123456789abcdef"
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                "Authorization: Bearer super-secret " +
+                "title=这是一个秘密视频标题, aid=115000000000000, auth_key=abc-def-123, " +
+                "w_rid=0123456789abcdef0123456789abcdef"
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
 
         assertFalse(sanitized.contains("secret"))
@@ -338,12 +356,15 @@ class LoggerPersistencePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(sanitized.contains("content=***"))
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(sanitized.contains("秘密视频标题"))
         assertFalse(sanitized.contains("115000000000000"))
         assertFalse(sanitized.contains("abc-def-123"))
@@ -412,11 +433,14 @@ class LoggerPersistencePolicyTest {
         assertTrue(content.contains("2026-12-17 09:02:33.000 ~ 2026-12-17 15:24:00.000"))
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test

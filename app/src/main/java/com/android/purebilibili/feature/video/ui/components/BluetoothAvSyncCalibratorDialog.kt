@@ -49,6 +49,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -64,6 +65,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 internal fun BluetoothAvSyncCalibratorDialog(
@@ -167,6 +171,7 @@ internal fun BluetoothAvSyncCalibratorDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         dismissButton = { AppTextButton(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } },
         confirmButton = {
             AppTextButton(onClick = { onApplyOffsetMs(offsetMs); onDismiss() }) { AppText(stringResource(R.string.w10v_av_apply_offset)) }
@@ -195,6 +200,11 @@ internal fun BluetoothAvSyncCalibratorDialog(
         confirmButton = {
             AppDialogAction(onClick = { onApplyOffsetMs(offsetMs); onDismiss() }) { AppText(stringResource(R.string.w10v_av_apply_offset)) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w10v_cancel)) } },
+        confirmButton = {
+            AppDialogAction(onClick = { onApplyOffsetMs(offsetMs); onDismiss() }) { AppText(stringResource(R.string.w10v_av_apply_offset)) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         },
     )
 }

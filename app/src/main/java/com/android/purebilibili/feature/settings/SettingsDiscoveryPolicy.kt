@@ -8,6 +8,7 @@ import com.android.purebilibili.R
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -26,6 +27,9 @@ import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 =======
 import com.android.purebilibili.core.store.PlaybackCompletionBehavior
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.store.PlaybackCompletionBehavior
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.localizedString
 
 enum class AppearanceSceneRecipe(
@@ -250,6 +254,7 @@ internal fun collectCustomizedAppearanceSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     dynamicColorEnabled: Boolean,
     focusViewingHideStatsEnabled: Boolean,
 =======
@@ -282,10 +287,16 @@ internal fun collectCustomizedAppearanceSettings(
     focusViewingHideStatsEnabled: Boolean,
     scheduleEnabled: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    colorSource: Md3ColorSource,
+    focusViewingHideStatsEnabled: Boolean,
+    scheduleEnabled: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): List<CustomizedSettingSummary> = buildList {
     if (!isDefaultUiStyle) add(CustomizedSettingSummary(localizedString(R.string.appearance_ui_preset_title, "界面风格"), uiStyleLabel, "Material 3"))
     if (!isFollowSystemTheme) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_theme_mode, "深浅主题"), themeModeLabel, localizedString(R.string.w15_ob_follow_sys, "跟随系统")))
     if (amoledDarkEnabled) add(CustomizedSettingSummary(localizedString(R.string.w16a_disc_dark_style, "深色模式风格"), localizedString(R.string.w16a_dark_amoled_spaced, "AMOLED 纯黑"), localizedString(R.string.dark_theme_style_default, "普通黑")))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -311,6 +322,8 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (liquidGlassEnabled) add(enabledSetting(localizedString(R.string.w15_ob_step_glass, "液态玻璃")))
     if (scheduleEnabled) add(enabledSetting(localizedString(R.string.appearance_dark_schedule_title, "定时深色模式")))
     if (colorSource != Md3ColorSource.FOLLOW_WALLPAPER) {
@@ -341,6 +354,7 @@ internal fun collectCustomizedPlaybackSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -352,11 +366,14 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     loudnessEnabled: Boolean,
     sleepFadeEnabled: Boolean,
     sleepFadeDurationSec: Int,
     longPressSpeedLockEnabled: Boolean,
     twoFingerVerticalSpeedEnabled: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -393,6 +410,8 @@ internal fun collectCustomizedPlaybackSettings(
     }
     if (autoPlayEnabled) add(enabledSetting(localizedString(R.string.w9v_auto_play_next, "自动连播")))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     twoFingerHorizontalSpeedEnabled: Boolean = false,
 ): List<CustomizedSettingSummary> = buildList {
     if (completion != PlaybackCompletionBehavior.CONTINUE_CURRENT_LOGIC) {
@@ -402,7 +421,10 @@ internal fun collectCustomizedPlaybackSettings(
         ))
     }
     if (!autoPlayEnabled) add(disabledSetting(localizedString(R.string.w9v_auto_play_next, "自动连播")))
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (bgPlayEnabled) add(enabledSetting(localizedString(R.string.w12_live_ctrl_bg_play, "后台播放")))
     if (!stopOnExit) add(disabledSetting(localizedString(R.string.pb_title_stop_playback_on_exit, "离开播放页后停止")))
     if (ambientEnabled) add(enabledSetting(localizedString(R.string.pb_title_video_ambient_settings_enabled, "动态环境光")))
@@ -426,6 +448,7 @@ internal fun collectCustomizedPlaybackSettings(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -437,4 +460,6 @@ internal fun collectCustomizedPlaybackSettings(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

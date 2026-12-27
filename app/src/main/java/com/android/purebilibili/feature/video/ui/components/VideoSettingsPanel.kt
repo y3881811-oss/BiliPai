@@ -394,6 +394,7 @@ internal fun VideoSettingsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     onBpxActions: (() -> Unit)? = null,
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -406,6 +407,9 @@ internal fun VideoSettingsPanel(
 =======
     onBpxActions: (() -> Unit)? = null,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onBpxActions: (() -> Unit)? = null,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 关闭面板
     onDismiss: () -> Unit
 ) {
@@ -476,6 +480,7 @@ internal fun VideoSettingsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val twoFingerVerticalSpeedEnabled by com.android.purebilibili.core.store.SettingsManager
         .getTwoFingerVerticalSpeedEnabled(context)
         .collectAsStateWithLifecycle(initialValue = false
@@ -496,6 +501,8 @@ internal fun VideoSettingsPanel(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val defaultPlaybackSpeed by com.android.purebilibili.core.store.SettingsManager
         .getDefaultPlaybackSpeed(context)
         .collectAsStateWithLifecycle(initialValue = 1.0f
@@ -807,6 +814,7 @@ internal fun VideoSettingsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -814,11 +822,14 @@ internal fun VideoSettingsPanel(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (onBpxActions != null) {
                     item(key = "bpx_actions", contentType = "bpx_actions") {
                         PlayerSettingsRow(stringResource(R.string.bpx_actions), onClick = onBpxActions)
                     }
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -829,6 +840,8 @@ internal fun VideoSettingsPanel(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } else if (page == "playbackSettings") {
                 item {
                     PlayerSettingsRow(stringResource(R.string.w9v_back)) { page = "main" }
@@ -1634,6 +1647,7 @@ internal fun VideoSettingsPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 Column(modifier = Modifier.fillMaxWidth()) {
                     VideoSettingsSwitchRow(
                         icon = flipVerticalIcon,
@@ -1679,6 +1693,9 @@ internal fun VideoSettingsPanel(
 =======
                 PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                PlayerTwoFingerSpeedRows(context, scope, flipVerticalIcon, flipHorizontalIcon)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 SettingsDivider()
             }
 
@@ -1888,6 +1905,7 @@ private fun SeekSecondsOptions(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1899,6 +1917,8 @@ private fun SeekSecondsOptions(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun PlayerTwoFingerSpeedRows(
@@ -1946,6 +1966,7 @@ private fun PlayerTwoFingerSpeedRows(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1957,3 +1978,5 @@ private fun PlayerTwoFingerSpeedRows(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

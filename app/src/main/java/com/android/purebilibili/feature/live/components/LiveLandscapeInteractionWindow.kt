@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.unit.DpOffset
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -31,6 +32,8 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.platform.LocalConfiguration
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppGlassMenu
 import com.android.purebilibili.core.ui.components.AppGlassMenuSource
 import com.android.purebilibili.core.ui.components.LocalAppGlassPanelDismissAction
@@ -74,12 +77,15 @@ internal fun LiveLandscapeInteractionWindow(
     DisposableEffect(roomKey) { onDispose { latestCollapsedChange(false) } }
     val density = LocalDensity.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val configuration = LocalConfiguration.current
     val glassPanel = glass && appGlassMenuAvailable() && source?.isAvailable == true
     if (glassPanel) {
         val panelHeight = if (collapsed) 48.dp else minOf(280.dp, (configuration.screenHeightDp * 0.6f).dp)
         val panelWidth = minOf(260.dp, (configuration.screenWidthDp * 0.32f).dp)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val windowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
     val windowWidthDp = windowSizeClass.widthDp.value
     val windowHeightDp = windowSizeClass.heightDp.value
@@ -87,7 +93,10 @@ internal fun LiveLandscapeInteractionWindow(
     if (glassPanel) {
         val panelHeight = if (collapsed) 48.dp else minOf(280.dp, (windowHeightDp * 0.6f).dp)
         val panelWidth = minOf(260.dp, (windowWidthDp * 0.32f).dp)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         var glassDragX by rememberSaveable(roomKey) { mutableFloatStateOf(0f) }
         var glassDragY by rememberSaveable(roomKey) { mutableFloatStateOf(0f) }
         CompositionLocalProvider(
@@ -100,14 +109,19 @@ internal fun LiveLandscapeInteractionWindow(
                     // 布局锚点放在右上安全边距；形变仍捕获真实按钮来源。
                     anchorBounds = with(density) {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         val right = configuration.screenWidthDp.dp.toPx() - 16.dp.toPx()
 =======
                         val right = windowWidthDp.dp.toPx() - 16.dp.toPx()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        val right = windowWidthDp.dp.toPx() - 16.dp.toPx()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val top = 56.dp.toPx()
                         Rect(right, top, right, top)
                     },
                     onDismissRequest = onClose,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -130,11 +144,16 @@ internal fun LiveLandscapeInteractionWindow(
                     maxWidth = panelWidth,
                     maxHeight = (configuration.screenHeightDp * 0.85f).dp,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     dragOffsetPx = { with(density) { androidx.compose.ui.geometry.Offset(glassDragX.dp.toPx(), glassDragY.dp.toPx()) } },
                     minWidth = panelWidth,
                     maxWidth = panelWidth,
                     maxHeight = (windowHeightDp * 0.85f).dp,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     interactiveContent = true,
                     useAvailableHeight = true,
                     content = {
@@ -148,6 +167,7 @@ internal fun LiveLandscapeInteractionWindow(
                                     // 宿主夹紧面板边界；限制累计位移，避免拖到边缘后积累空行程。
                                     glassDragX = (glassDragX + with(density) { amount.x.toDp().value })
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         .coerceIn(-configuration.screenWidthDp * 0.5f, 0f)
                                     glassDragY = (glassDragY + with(density) { amount.y.toDp().value })
                                         .coerceIn(-configuration.screenHeightDp * 0.5f, configuration.screenHeightDp * 0.5f)
@@ -156,6 +176,11 @@ internal fun LiveLandscapeInteractionWindow(
                                     glassDragY = (glassDragY + with(density) { amount.y.toDp().value })
                                         .coerceIn(-windowHeightDp * 0.5f, windowHeightDp * 0.5f)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        .coerceIn(-windowWidthDp * 0.5f, 0f)
+                                    glassDragY = (glassDragY + with(density) { amount.y.toDp().value })
+                                        .coerceIn(-windowHeightDp * 0.5f, windowHeightDp * 0.5f)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 },
                                 headerAction = headerAction,
                                 content = content,

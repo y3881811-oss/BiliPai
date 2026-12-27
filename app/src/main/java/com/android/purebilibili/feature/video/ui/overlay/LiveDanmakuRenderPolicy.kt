@@ -2,7 +2,10 @@ package com.android.purebilibili.feature.video.ui.overlay
 
 import androidx.lifecycle.Lifecycle
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.DanmakuSettings
 import com.android.purebilibili.danmaku.engine.DanmakuRenderConfig
 import com.android.purebilibili.feature.video.danmaku.resolveDanmakuPinnedDurationMillis
@@ -12,7 +15,10 @@ import com.android.purebilibili.feature.video.danmaku.resolveDanmakuTextSizePx
 import com.android.purebilibili.feature.video.danmaku.resolveDanmakuTypeface
 import com.android.purebilibili.feature.video.danmaku.resolveDanmakuVisibleLineCount
 import com.android.purebilibili.feature.video.ui.section.shouldRunDanmakuRenderWork
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 internal fun shouldKeepLiveDanmakuActiveInMultiWindow(
     pageActive: Boolean,
@@ -21,7 +27,10 @@ internal fun shouldKeepLiveDanmakuActiveInMultiWindow(
 ): Boolean = pageActive && inMultiWindowPlayback && lifecycleState.isAtLeast(Lifecycle.State.STARTED)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun shouldRunLiveDanmakuRenderWork(
     pageActive: Boolean,
     lifecycleState: Lifecycle.State,
@@ -92,7 +101,10 @@ internal fun resolveLiveDanmakuRenderConfig(
     )
 }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal inline fun <T> appendLiveDanmakuBatch(
     batch: List<T>,
     append: (List<T>) -> Unit

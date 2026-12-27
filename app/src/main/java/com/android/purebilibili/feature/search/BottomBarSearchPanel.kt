@@ -2,6 +2,10 @@
 
 package com.android.purebilibili.feature.search
 
+<<<<<<< HEAD
+=======
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+<<<<<<< HEAD
 import androidx.compose.runtime.collectAsState
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -99,11 +106,15 @@ internal class BottomBarSearchPanelViewModel(
         suggestJob?.cancel()
         val trimmed = rawQuery.trim()
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 临时真机诊断：只记长度/空白态，不把用户输入原文写进日志。
         Logger.w(BOTTOM_SUGGEST_DIAG_TAG) {
 =======
         Logger.d(BOTTOM_SUGGEST_DIAG_TAG) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        Logger.d(BOTTOM_SUGGEST_DIAG_TAG) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             "stage=input, gen=$nextGeneration, qLen=${rawQuery.length}, " +
                 "trimLen=${trimmed.length}, qBlank=${trimmed.isEmpty()}"
         }
@@ -113,6 +124,7 @@ internal class BottomBarSearchPanelViewModel(
         suggestJob = viewModelScope.launch {
             delay(BOTTOM_BAR_SUGGEST_DEBOUNCE_MS)
             val loaded = runCatching { suggestionLoader(trimmed) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -137,15 +149,22 @@ internal class BottomBarSearchPanelViewModel(
 =======
             (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            (loaded.exceptionOrNull() as? kotlinx.coroutines.CancellationException)?.let { throw it }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val models = loaded.getOrDefault(emptyList())
             val stale = nextGeneration != generation
             // 过期结果依旧不能覆盖较新输入的结果，诊断只额外记录是否被采用。
             if (!stale) _suggestions.value = models
 <<<<<<< HEAD
+<<<<<<< HEAD
             Logger.w(BOTTOM_SUGGEST_DIAG_TAG) {
 =======
             Logger.d(BOTTOM_SUGGEST_DIAG_TAG) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            Logger.d(BOTTOM_SUGGEST_DIAG_TAG) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 "stage=result, ok=${loaded.isSuccess}, gen=$nextGeneration, stale=$stale, " +
                     "raw=${models.size}, applied=${!stale}, " +
                     "err=${loaded.exceptionOrNull()?.javaClass?.simpleName ?: "-"}, " +
@@ -182,7 +201,11 @@ fun BottomBarSearchPanel(
     val suggestionConfig = LocalBottomBarSuggestionConfig.current
     // 面板正文由 AppModalBottomSheet 挂在独立 Dialog 窗口；用 lifecycle 版本收集会受该窗口
     // 生命周期状态影响（IME/焦点切换时可能停在 STARTED 以下而停止收集），这里直接收集。
+<<<<<<< HEAD
     val suggestions by viewModel.suggestions.collectAsState()
+=======
+    val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var query by rememberSaveable { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current

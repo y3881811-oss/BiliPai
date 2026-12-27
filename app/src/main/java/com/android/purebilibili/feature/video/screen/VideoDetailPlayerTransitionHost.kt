@@ -1,5 +1,10 @@
 package com.android.purebilibili.feature.video.screen
 
+<<<<<<< HEAD
+=======
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -190,9 +195,13 @@ internal fun PortraitInlineVideoPlayerHost(
     transitionChromeAlphaProvider: () -> Float,
     danmakuHostActive: Boolean,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     keepScreenOnEnabled: Boolean = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    keepScreenOnEnabled: Boolean = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onToggleFullscreen: () -> Unit,
     playbackActions: VideoDetailPlaybackActions,
     onDoubleTapLike: () -> Unit,
@@ -278,9 +287,13 @@ internal fun PortraitInlineVideoPlayerHost(
                 transitionChromeAlphaProvider = transitionChromeAlphaProvider,
                 danmakuHostActive = danmakuHostActive,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 keepScreenOnEnabled = keepScreenOnEnabled,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                keepScreenOnEnabled = keepScreenOnEnabled,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 suppressTransientOverlaysForTransition = suppressTransientOverlaysForTransition,
                 endDrawerRequestKey = endDrawerRequestKey,
                 moreMenuRequested = moreMenuRequested,
@@ -310,15 +323,28 @@ internal fun PortraitInlineVideoPlayerHost(
                 sponsorContributionState = sponsorContributionState,
                 currentCdnIndex = successState?.currentCdnIndex ?: 0,
                 cdnCount = successState?.cdnCount ?: 1,
+<<<<<<< HEAD
                 cdnLineDiagnostics = successState?.cdnLineDiagnostics.orEmpty(),
+=======
+                cdnLineDiagnostics = remember(successState?.cdnLineDiagnostics) {
+                    successState?.cdnLineDiagnostics?.toImmutableList() ?: persistentListOf()
+                },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isCdnProbing = successState?.isCdnProbing ?: false,
                 isAudioOnly = false,
                 sleepTimerMinutes = sleepTimerMinutes,
                 videoshotData = successState?.videoshotData,
+<<<<<<< HEAD
                 viewPoints = viewPoints,
                 pbpProgressData = pbpProgressData,
                 sponsorMarkers = sponsorProgressMarkers,
                 sponsorSegmentInfo = sponsorSegmentInfo,
+=======
+                viewPoints = remember(viewPoints) { viewPoints.toImmutableList() },
+                pbpProgressData = pbpProgressData,
+                sponsorMarkers = remember(sponsorProgressMarkers) { sponsorProgressMarkers.toImmutableList() },
+                sponsorSegmentInfo = remember(sponsorSegmentInfo) { sponsorSegmentInfo.toImmutableList() },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 isVerticalVideo = isVerticalVideo,
                 isPortraitFullscreen = isPortraitFullscreen,
                 viewportWidthDpOverride = viewportWidthDpOverride,
@@ -327,7 +353,13 @@ internal fun PortraitInlineVideoPlayerHost(
                 currentAudioQuality = audioQualityPreference,
                 currentPlayMode = fullscreenExtras?.currentPlayMode
                     ?: com.android.purebilibili.feature.video.player.PlayMode.SEQUENTIAL,
+<<<<<<< HEAD
                 relatedVideos = fullscreenExtras?.relatedVideos.orEmpty(),
+=======
+                relatedVideos = remember(fullscreenExtras?.relatedVideos) {
+                    fullscreenExtras?.relatedVideos?.toImmutableList() ?: persistentListOf()
+                },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 ugcSeason = fullscreenExtras?.ugcSeason,
                 isFollowed = fullscreenExtras?.isFollowed ?: engagementState.isFollowing,
                 followStatusKnown = fullscreenExtras?.followStatusKnown ?: engagementState.followStatusKnown,
@@ -363,6 +395,7 @@ internal fun PortraitInlineVideoPlayerHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     playbackEnds = playbackActions.playbackEnds,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -381,6 +414,9 @@ internal fun PortraitInlineVideoPlayerHost(
 =======
                     playbackEnds = playbackActions.playbackEnds,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    playbackEnds = playbackActions.playbackEnds,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onSavePostcardToNote = playbackActions.openVideoNoteWithPostcard,
                 onToggleFullscreen = onToggleFullscreen,
                 onQualityChange = { qid -> playbackActions.changeQuality(qid) },

@@ -15,6 +15,7 @@ import com.android.purebilibili.core.ui.transition.navigationBlurBlend
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.resolveNavigationBlurBlendFrame
 import com.android.purebilibili.feature.settings.rememberSettingsNavigationConfiguration
 
@@ -47,6 +48,11 @@ import com.android.purebilibili.core.ui.transition.resolveQuantizedNavigationBlu
 import com.android.purebilibili.feature.settings.rememberSettingsNavigationConfiguration
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.transition.resolveQuantizedNavigationBlurBlendFrame
+import com.android.purebilibili.feature.settings.rememberSettingsNavigationConfiguration
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val COMMENT_THREAD_SCRIM_ALPHA_DARK = 0.22f
 private const val COMMENT_THREAD_SCRIM_ALPHA_LIGHT = 0.12f
 
@@ -58,6 +64,7 @@ internal fun resolveCommentThreadBlurFrame(
     sdkInt: Int = Build.VERSION.SDK_INT,
 ): NavigationBlurBlendFrame {
     val clamped = progress.coerceIn(0f, 1f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -82,6 +89,8 @@ internal fun resolveCommentThreadBlurFrame(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val maxScrim = if (isDarkTheme) COMMENT_THREAD_SCRIM_ALPHA_DARK else COMMENT_THREAD_SCRIM_ALPHA_LIGHT
     return resolveQuantizedNavigationBlurBlendFrame(
         progress = clamped,
@@ -89,6 +98,7 @@ internal fun resolveCommentThreadBlurFrame(
         motionTier = motionTier,
         isLightBackground = !isDarkTheme,
         sdkInt = sdkInt,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -107,6 +117,10 @@ internal fun resolveCommentThreadBlurFrame(
         scrimAlpha = maxScrim * clamped,
         fineRadiusSteps = true,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        scrimAlpha = maxScrim * clamped,
+        fineRadiusSteps = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
@@ -120,6 +134,7 @@ internal fun Modifier.commentThreadNavigationBlur(
     if (!enabled) return this
     val density = LocalDensity.current.density
     val isDarkTheme = isAppInDarkTheme()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -147,6 +162,11 @@ internal fun Modifier.commentThreadNavigationBlur(
     // 仅在绘制阶段读取连续权重，确保高分屏下楼中楼与主评论分层清晰。
     return navigationBlurBlend(freezeOpaqueSource = true) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // 玻璃与原生共用；按屏幕密度换算稳定半径并叠加轻度暗化，
+    // 仅在绘制阶段读取连续权重，确保高分屏下楼中楼与主评论分层清晰。
+    return navigationBlurBlend(freezeOpaqueSource = true) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resolveCommentThreadBlurFrame(
             progress = progress(),
             density = density,

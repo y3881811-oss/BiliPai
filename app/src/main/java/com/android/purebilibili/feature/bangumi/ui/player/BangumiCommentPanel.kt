@@ -107,6 +107,7 @@ internal fun BangumiCommentPanel(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val progressiveHeaderEnabled = themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
 =======
@@ -118,10 +119,13 @@ internal fun BangumiCommentPanel(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val progressiveHeaderEnabled = liquidGlassEnabled &&
         themeConfig.progressiveTopBlurEnabled && !themeConfig.headerBlurEnabled
     val solidHeaderEnabled = liquidGlassEnabled &&
         themeConfig.progressiveTopFadeEnabled && !themeConfig.headerBlurEnabled
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -137,12 +141,17 @@ internal fun BangumiCommentPanel(
     val backdropSource = if (liquidGlassEnabled || progressiveHeaderEnabled || commentBarGlassEnabled) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource()
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val floatingHeader = liquidGlassEnabled || progressiveHeaderEnabled || solidHeaderEnabled
     val backdropSource = if (liquidGlassEnabled || progressiveHeaderEnabled || commentBarGlassEnabled) {
         com.android.purebilibili.core.ui.blur.rememberChromeBackdropSource(
             progressiveTopBlur = progressiveHeaderEnabled,
         )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else null
     val backdrop = backdropSource?.backdrop
     val needsHaze = !liquidGlassEnabled && themeConfig.headerBlurEnabled
@@ -156,6 +165,7 @@ internal fun BangumiCommentPanel(
     }
     val hideSortDock by remember(context) {
         SettingsManager.getVideoDetailChromeScrollHideEnabled(context)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -177,6 +187,9 @@ internal fun BangumiCommentPanel(
 =======
     }.collectAsStateWithLifecycle(initialValue = true)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    }.collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val headerCollapsePx = remember(listState) { mutableFloatStateOf(0f) }
     val headerScroll = rememberVideoCommentHeaderScrollConnection(
         listState = listState,
@@ -301,24 +314,31 @@ internal fun BangumiCommentPanel(
             if (progressiveHeaderEnabled || solidHeaderEnabled) {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val surface = MaterialTheme.colorScheme.surface
                 val blurActive = com.android.purebilibili.feature.home.components.shouldUseBiliPaiProgressiveTopBlur(
                     enabled = progressiveHeaderEnabled,
                     hasBackdrop = backdrop != null,
                 ) && !com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // 渐变从标签顶部开始，延伸到排序栏的可见底边，整段只采样评论列表。
                 // 原生标签在分页外，传入的顶部占位为 0，渐变从排序栏开始。
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .videoContentHeight { topContentInsetPx() + visibleHeaderHeight() }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                         .biliPaiProgressiveTopBlur(
@@ -330,6 +350,8 @@ internal fun BangumiCommentPanel(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         .then(
                             if (!blurActive && !solidHeaderEnabled) Modifier.background(surface) else Modifier,
                         )
@@ -342,9 +364,12 @@ internal fun BangumiCommentPanel(
                             surfaceColor = surface,
                             fadeHeight = androidx.compose.ui.unit.Dp.Unspecified,
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             enabled = solidHeaderEnabled,
                         ),
                 )

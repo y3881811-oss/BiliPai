@@ -19,6 +19,7 @@ class AudioModeAutoPipSettingsPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -30,6 +31,8 @@ class AudioModeAutoPipSettingsPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `pip no danmaku toggle is enabled only for modes that support system pip`() {
@@ -38,6 +41,7 @@ class AudioModeAutoPipSettingsPolicyTest {
         assertTrue(SettingsManager.shouldEnablePipNoDanmakuToggle(SettingsManager.MiniPlayerMode.SYSTEM_PIP))
         assertTrue(SettingsManager.shouldEnablePipNoDanmakuToggle(SettingsManager.MiniPlayerMode.IN_APP_AND_SYSTEM_PIP))
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -54,4 +58,6 @@ class AudioModeAutoPipSettingsPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

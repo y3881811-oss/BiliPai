@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.*
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material3.Icon
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
@@ -44,6 +45,9 @@ import com.android.purebilibili.core.ui.components.AppIcon
 =======
 import com.android.purebilibili.core.ui.components.AppIcon
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.components.AppIcon
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppIconButton as IconButton
 import com.android.purebilibili.core.ui.components.appScrollBoundaryHaptics
 import com.android.purebilibili.core.ui.motion.AppMotionTokens
@@ -376,6 +380,7 @@ internal fun PanelAction(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         Icon(icon, contentDescription = label, modifier = Modifier.size(22.dp).then(iconModifier))
 =======
         AppIcon(icon, contentDescription = label, modifier = Modifier.size(22.dp).then(iconModifier))
@@ -392,6 +397,9 @@ internal fun PanelAction(
 =======
         AppIcon(icon, contentDescription = label, modifier = Modifier.size(22.dp).then(iconModifier))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        AppIcon(icon, contentDescription = label, modifier = Modifier.size(22.dp).then(iconModifier))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -561,6 +569,7 @@ internal fun PlayerPanelMediaRow(title: String, cover: String, durationSeconds: 
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             Icon(Icons.Default.Equalizer, contentDescription = stringResource(R.string.w9v_playing_now), tint = color, modifier = Modifier.size(16.dp))
 =======
             AppIcon(Icons.Default.Equalizer, contentDescription = stringResource(R.string.w9v_playing_now), tint = color, modifier = Modifier.size(16.dp))
@@ -577,6 +586,9 @@ internal fun PlayerPanelMediaRow(title: String, cover: String, durationSeconds: 
 =======
             AppIcon(Icons.Default.Equalizer, contentDescription = stringResource(R.string.w9v_playing_now), tint = color, modifier = Modifier.size(16.dp))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppIcon(Icons.Default.Equalizer, contentDescription = stringResource(R.string.w9v_playing_now), tint = color, modifier = Modifier.size(16.dp))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         Column(
             modifier = Modifier.weight(1f).then(if (episodePresentation) Modifier.height(100.dp) else Modifier),

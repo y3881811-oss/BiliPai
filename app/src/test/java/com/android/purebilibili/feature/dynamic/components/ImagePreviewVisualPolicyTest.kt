@@ -120,4 +120,22 @@ class ImagePreviewVisualPolicyTest {
         assertEquals("查看原图 (369K)", resolveCommentImageOriginalSizeLabel(369f))
         assertEquals("查看原图 (1.1M)", resolveCommentImageOriginalSizeLabel(1126f))
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun `pager key stays unique when preview images contain duplicate urls`() {
+        val images = listOf(
+            "https://example.com/banner.jpg",
+            "https://example.com/banner.jpg",
+            "",
+            "",
+        )
+        val keys = images.indices.map { page -> resolveImagePreviewPagerKey(page, images) }
+
+        assertEquals(images.size, keys.toSet().size)
+        assertEquals("0:https://example.com/banner.jpg", keys[0])
+        assertEquals("1:https://example.com/banner.jpg", keys[1])
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -19,6 +19,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -30,6 +31,8 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -38,6 +41,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.runtime.mutableFloatStateOf
 import com.android.purebilibili.core.ui.rememberDecorativeAnimationGate
 import com.android.purebilibili.core.ui.transition.cardMotionInnerScale
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -54,6 +58,8 @@ import com.android.purebilibili.core.ui.transition.cardMotionInnerScale
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -88,6 +94,7 @@ import androidx.compose.runtime.rememberUpdatedState
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -99,12 +106,15 @@ import androidx.compose.runtime.rememberUpdatedState
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.saveable.rememberSaveable
 import com.android.purebilibili.core.store.CardBezier
 import com.android.purebilibili.core.ui.transition.CardMotionTiming
 import com.android.purebilibili.core.ui.transition.LocalVideoTransitionAdaptiveInfo
 import com.android.purebilibili.core.ui.transition.VideoSharedTransitionSpeedSettings
 import com.android.purebilibili.core.ui.transition.resolveVideoSharedTransitionDurationMillis
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -121,6 +131,8 @@ import com.android.purebilibili.core.ui.transition.resolveVideoSharedTransitionD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -178,6 +190,7 @@ import com.android.purebilibili.core.ui.transition.VideoHeroMotionTokens
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.transition.resolveCardTransitionEnterEasing
 import com.android.purebilibili.core.ui.transition.resolveCardTransitionReturnEasing
 =======
@@ -192,6 +205,8 @@ import com.android.purebilibili.core.ui.transition.resolveCardTransitionReturnEa
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -214,6 +229,7 @@ internal fun cardTransitionMotionPresetLabel(preset: CardTransitionMotionPreset)
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     CardTransitionMotionPreset.LIVELY -> R.string.motion_lively
     CardTransitionMotionPreset.MINIMAL -> R.string.motion_minimal
@@ -238,6 +254,10 @@ internal fun cardTransitionMotionPresetLabel(preset: CardTransitionMotionPreset)
     CardTransitionMotionPreset.LIVELY -> R.string.motion_lively
     CardTransitionMotionPreset.MINIMAL -> R.string.motion_minimal
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    CardTransitionMotionPreset.LIVELY -> R.string.motion_lively
+    CardTransitionMotionPreset.MINIMAL -> R.string.motion_minimal
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     CardTransitionMotionPreset.CUSTOM -> R.string.animation_card_transition_motion_preset_custom
 }
 
@@ -253,6 +273,7 @@ internal fun cardTransitionMotionPresetDescription(preset: CardTransitionMotionP
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     CardTransitionMotionPreset.LIVELY -> R.string.motion_lively_desc
     CardTransitionMotionPreset.MINIMAL -> R.string.motion_minimal_desc
@@ -277,6 +298,10 @@ internal fun cardTransitionMotionPresetDescription(preset: CardTransitionMotionP
     CardTransitionMotionPreset.LIVELY -> R.string.motion_lively_desc
     CardTransitionMotionPreset.MINIMAL -> R.string.motion_minimal_desc
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    CardTransitionMotionPreset.LIVELY -> R.string.motion_lively_desc
+    CardTransitionMotionPreset.MINIMAL -> R.string.motion_minimal_desc
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     CardTransitionMotionPreset.CUSTOM -> R.string.animation_card_transition_motion_preset_custom_desc
 }
 
@@ -321,6 +346,7 @@ internal fun formatCardTransitionMotionSummary(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         context.getString(cardTransitionCurveLabel(safe.curve)),
     )
 }
@@ -336,6 +362,8 @@ internal fun formatCardTransitionMotionSummary(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         context.getString(if (safe.springEnabled) R.string.motion_spring else cardTransitionCurveLabel(safe.curve)),
     )
 }
@@ -374,6 +402,7 @@ private fun rememberCardMotionEditor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -385,10 +414,13 @@ private fun rememberCardMotionEditor(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CardTransitionMotionDialog(
     initialConfig: CardTransitionMotionConfig,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -418,6 +450,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     initialCustomConfig: CardTransitionMotionConfig?,
     usesSystemWindow: Boolean,
     onDismiss: () -> Unit,
@@ -454,6 +488,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -465,6 +500,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var showSaveDialog by remember { mutableStateOf(false) }
     var renamingPreset by remember { mutableStateOf<SavedCardTransitionPreset?>(null) }
     var showImportDialog by remember { mutableStateOf(false) }
@@ -500,6 +537,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     )
 
     val returnMillis = (draft.durationMillis * draft.returnDurationRatio)
@@ -516,6 +554,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         CardTransitionMotionPreset.LIVELY,
         CardTransitionMotionPreset.MINIMAL,
     )
@@ -546,6 +586,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -557,6 +598,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val selectedSavedPreset = savedPresets.firstOrNull { it.id == selectedSavedPresetId }
     val hasUnsavedChangesForSelected = selectedSavedPreset != null &&
         selectedSavedPreset.config.normalized() != draft.normalized()
@@ -572,6 +615,7 @@ internal fun CardTransitionMotionDialog(
             ) {
                 AppText(stringResource(R.string.animation_card_transition_motion_title))
                 AppTextButton(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -597,6 +641,9 @@ internal fun CardTransitionMotionDialog(
 =======
                     onClick = { scope.launch { contentScrollState.scrollTo(0) }; replayToken++ },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    onClick = { scope.launch { contentScrollState.scrollTo(0) }; replayToken++ },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier.heightIn(min = 36.dp),
                 ) {
                     AppText(stringResource(R.string.preview_replay), style = MaterialTheme.typography.labelLarge)
@@ -650,6 +697,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         replayToken = replayToken,
                         reduceMotion = reduceMotion,
                         onControlPointDrag = { handleIndex, nx, ny ->
@@ -682,6 +730,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         original = initialConfig,
                         editReturn = editingReturn,
                         replayToken = replayToken,
@@ -702,6 +752,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -713,6 +764,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         text = stringResource(R.string.animation_card_transition_motion_drag_hint),
                         style = MaterialTheme.typography.labelSmall,
                         color = AppContentColors.secondaryText(),
@@ -725,6 +778,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -736,6 +790,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     AppTextButton(onClick = { restore(true) }, enabled = editor.canUndo) {
                         AppText(stringResource(R.string.motion_undo))
@@ -753,6 +809,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -764,6 +821,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // Built-in presets
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(
@@ -779,6 +838,7 @@ internal fun CardTransitionMotionDialog(
                         AppTextButton(
                             onClick = {
                                 selectedSavedPresetId = null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -811,6 +871,10 @@ internal fun CardTransitionMotionDialog(
                                 editor.draft = CardTransitionMotionConfig.Standard
                                 finishEdit()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                editor.draft = CardTransitionMotionConfig.Standard
+                                finishEdit()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             },
                             modifier = Modifier.heightIn(min = 32.dp),
                         ) {
@@ -832,6 +896,7 @@ internal fun CardTransitionMotionDialog(
                                 selected = isSelected,
                                 onClick = {
                                     selectedSavedPresetId = null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -862,6 +927,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     editor.draft = CardTransitionMotionConfig.forPreset(preset).copy(
                                         blurRhythm = draft.blurRhythm,
                                         largeScreenDurationScalingEnabled = draft.largeScreenDurationScalingEnabled,
@@ -884,6 +951,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -895,6 +963,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             )
                         }
                     }
@@ -930,6 +1000,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     draft = saved.config.normalized()
                                     replayToken++
 =======
@@ -956,6 +1027,10 @@ internal fun CardTransitionMotionDialog(
                                     editor.draft = saved.config.normalized()
                                     finishEdit()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    editor.draft = saved.config.normalized()
+                                    finishEdit()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 },
                             )
                         }
@@ -968,6 +1043,7 @@ internal fun CardTransitionMotionDialog(
                                 label = stringResource(R.string.animation_card_transition_motion_overwrite_preset),
                                 onClick = {
                                     val target = selectedSavedPreset.copy(config = draft.normalized())
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -999,6 +1075,9 @@ internal fun CardTransitionMotionDialog(
 =======
                                     write { saveMotionPreset(context, target, R.string.animation_card_transition_motion_updated_toast) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    write { saveMotionPreset(context, target, R.string.animation_card_transition_motion_updated_toast) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 },
                             )
                         }
@@ -1033,6 +1112,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     selectedSavedPresetId = null
                                     scope.launch {
                                         SettingsManager.deleteCardTransitionPreset(context, target.id)
@@ -1052,12 +1132,15 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     write {
                                         SettingsManager.deleteCardTransitionPreset(context, target.id)
                                         if (selectedSavedPresetId == target.id) selectedSavedPresetId = null
                                         AppStatusPillBus.showOrToast(context,
                                             context.getString(R.string.animation_card_transition_motion_deleted_toast, target.name))
                                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1074,12 +1157,15 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 },
                             )
                         }
                     }
                 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1197,6 +1283,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 CardMotionCurveControls(
                     draft = draft,
                     editingReturn = editingReturn,
@@ -1205,6 +1293,7 @@ internal fun CardTransitionMotionDialog(
                     onChange = { editor.draft = it },
                     onFinish = ::finishEdit,
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1221,6 +1310,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
                 // Expand duration slider
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1255,6 +1346,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             draft = draft.copy(
 =======
                             editor.draft = draft.copy(
@@ -1274,10 +1366,14 @@ internal fun CardTransitionMotionDialog(
 =======
                             editor.draft = draft.copy(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            editor.draft = draft.copy(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 preset = CardTransitionMotionPreset.CUSTOM,
                                 durationMillis = snapped,
                             )
                         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1303,6 +1399,9 @@ internal fun CardTransitionMotionDialog(
 =======
                         onValueChangeFinished = { finishEdit() },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        onValueChangeFinished = { finishEdit() },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         valueRange = CardTransitionMotionConfig.MIN_DURATION_MILLIS.toFloat()..
                             CardTransitionMotionConfig.MAX_DURATION_MILLIS.toFloat(),
                         steps = (CardTransitionMotionConfig.MAX_DURATION_MILLIS -
@@ -1343,6 +1442,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             val snapped = ((raw * 20f).roundToInt() / 20f)
 =======
                             val snapped = ((raw * 100f).roundToInt() / 100f)
@@ -1362,10 +1462,14 @@ internal fun CardTransitionMotionDialog(
 =======
                             val snapped = ((raw * 100f).roundToInt() / 100f)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            val snapped = ((raw * 100f).roundToInt() / 100f)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 .coerceIn(
                                     CardTransitionMotionConfig.MIN_RETURN_RATIO,
                                     CardTransitionMotionConfig.MAX_RETURN_RATIO,
                                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1391,10 +1495,14 @@ internal fun CardTransitionMotionDialog(
 =======
                             editor.draft = draft.copy(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            editor.draft = draft.copy(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 preset = CardTransitionMotionPreset.CUSTOM,
                                 returnDurationRatio = snapped,
                             )
                         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1434,6 +1542,11 @@ internal fun CardTransitionMotionDialog(
                         valueRange = CardTransitionMotionConfig.MIN_RETURN_RATIO..CardTransitionMotionConfig.MAX_RETURN_RATIO,
                         steps = 54,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        onValueChangeFinished = { finishEdit() },
+                        valueRange = CardTransitionMotionConfig.MIN_RETURN_RATIO..CardTransitionMotionConfig.MAX_RETURN_RATIO,
+                        steps = 54,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -1452,6 +1565,7 @@ internal fun CardTransitionMotionDialog(
                             options = blurRhythmOptions,
                             presentation = AppSingleChoicePresentation.WINDOW_POPUP,
                             onValueChange = { nextRhythm ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1484,6 +1598,10 @@ internal fun CardTransitionMotionDialog(
                                 editor.draft = draft.copy(blurRhythm = nextRhythm)
                                 finishEdit()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                editor.draft = draft.copy(blurRhythm = nextRhythm)
+                                finishEdit()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             },
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -1508,6 +1626,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             draft = draft.copy(
                                 largeScreenDurationScalingEnabled = !draft.largeScreenDurationScalingEnabled,
                             )
@@ -1522,10 +1641,13 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             editor.draft = draft.copy(
                                 largeScreenDurationScalingEnabled = !draft.largeScreenDurationScalingEnabled,
                             )
                             finishEdit()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1542,6 +1664,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         }
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1574,6 +1698,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                             draft = draft.copy(largeScreenDurationScalingEnabled = enabled)
 =======
                             editor.draft = draft.copy(largeScreenDurationScalingEnabled = enabled)
@@ -1599,6 +1724,10 @@ internal fun CardTransitionMotionDialog(
                             editor.draft = draft.copy(largeScreenDurationScalingEnabled = enabled)
                             finishEdit()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                            editor.draft = draft.copy(largeScreenDurationScalingEnabled = enabled)
+                            finishEdit()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         },
                     )
                 }
@@ -1624,6 +1753,7 @@ internal fun CardTransitionMotionDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppDialogAction(onClick = { onConfirm(draft.normalized()) }) {
 =======
             AppDialogAction(onClick = { write { onConfirm(draft.normalized()) } }) {
@@ -1643,11 +1773,15 @@ internal fun CardTransitionMotionDialog(
 =======
             AppDialogAction(onClick = { write { onConfirm(draft.normalized()) } }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(onClick = { write { onConfirm(draft.normalized()) } }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(stringResource(R.string.common_confirm))
             }
         },
     )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1665,6 +1799,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (showExact) {
         CardMotionExactDialog(draft, editingReturn, onDismiss = { showExact = false }) {
             editor.draft = it
@@ -1672,6 +1808,7 @@ internal fun CardTransitionMotionDialog(
             finishEdit()
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1688,6 +1825,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (showSaveDialog) {
         SaveCardTransitionPresetDialog(
             title = stringResource(R.string.animation_card_transition_motion_save_dialog_title),
@@ -1701,6 +1840,7 @@ internal fun CardTransitionMotionDialog(
                         name = safeName,
                         config = draft.normalized(),
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1727,12 +1867,15 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     write {
                         if (saveMotionPreset(context, item, R.string.animation_card_transition_motion_saved_toast)) {
                             showSaveDialog = false
                             selectedSavedPresetId = item.id
                         }
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1749,6 +1892,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
         )
@@ -1764,6 +1909,7 @@ internal fun CardTransitionMotionDialog(
                 val safeName = CardTransitionPresetCodec.sanitizeName(newName)
                 if (safeName.isNotEmpty()) {
                     val renamed = pendingRename.copy(name = safeName)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1789,11 +1935,14 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     write {
                         if (saveMotionPreset(context, renamed, R.string.animation_card_transition_motion_renamed_toast)) {
                             renamingPreset = null
                         }
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1810,6 +1959,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
         )
@@ -1826,6 +1977,7 @@ internal fun CardTransitionMotionDialog(
                         context.getString(R.string.animation_card_transition_motion_import_invalid),
                     )
                 } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1854,6 +2006,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     // 分享文本不能指定本地预设的覆盖目标。
                     val imported = parsed.copy(id = UUID.randomUUID().toString())
                     write {
@@ -1864,6 +2018,7 @@ internal fun CardTransitionMotionDialog(
                             finishEdit()
                         }
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1880,12 +2035,15 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
             },
         )
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1903,6 +2061,8 @@ internal fun CardTransitionMotionDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private suspend fun saveMotionPreset(
     context: Context,
     preset: SavedCardTransitionPreset,
@@ -1923,6 +2083,7 @@ private suspend fun saveMotionPreset(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1934,6 +2095,8 @@ private suspend fun saveMotionPreset(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @Composable
 private fun SaveCardTransitionPresetDialog(
     title: String,
@@ -2131,6 +2294,7 @@ private fun BezierPointSliderRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 @Composable
 private fun CardTransitionMotionPreview(
     config: CardTransitionMotionConfig,
@@ -2145,6 +2309,8 @@ private fun CardTransitionMotionPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private enum class MotionPreviewMode(@StringRes val label: Int) {
     BOTH(R.string.motion_both), ENTER(R.string.motion_enter), EXIT(R.string.motion_exit), GESTURE(R.string.motion_gesture),
 }
@@ -2155,6 +2321,7 @@ private fun CardTransitionMotionPreview(
     config: CardTransitionMotionConfig,
     original: CardTransitionMotionConfig,
     editReturn: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2171,12 +2338,15 @@ private fun CardTransitionMotionPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     replayToken: Int,
     reduceMotion: Boolean,
     onControlPointDrag: (handleIndex: Int, nx: Float, ny: Float) -> Unit,
     onControlPointDragEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2226,6 +2396,8 @@ private fun CardTransitionMotionPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val adaptive = LocalVideoTransitionAdaptiveInfo.current
     val timing = remember(config, adaptive) {
         CardMotionTiming(config, resolveVideoSharedTransitionDurationMillis(
@@ -2313,6 +2485,7 @@ private fun CardTransitionMotionPreview(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2324,6 +2497,8 @@ private fun CardTransitionMotionPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val containerBg = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
     val accent = AppContentColors.accent()
     val gridColor = AppContentColors.secondaryText().copy(alpha = 0.18f)
@@ -2331,6 +2506,7 @@ private fun CardTransitionMotionPreview(
     val surfaceColor = MaterialTheme.colorScheme.surface
 
     BoxWithConstraints(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2356,10 +2532,14 @@ private fun CardTransitionMotionPreview(
 =======
         modifier = modifier.then(gate.modifier)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        modifier = modifier.then(gate.modifier)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .clip(RoundedCornerShape(14.dp))
             .background(containerBg)
             .padding(10.dp),
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2448,6 +2628,8 @@ private fun CardTransitionMotionPreview(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val graph: @Composable (Modifier) -> Unit = { slot ->
             CurveCanvas(
                 easing = curve, reference = reference, editable = graphEnabled,
@@ -2519,6 +2701,7 @@ private fun GesturePreviewSlider(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2530,10 +2713,13 @@ private fun GesturePreviewSlider(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
 private fun CurveCanvas(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2556,12 +2742,15 @@ private fun CurveCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     easing: androidx.compose.animation.core.Easing,
     reference: androidx.compose.animation.core.Easing,
     editable: Boolean,
     controlPoints: FloatArray,
     linearProgress: () -> Float,
     trace: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2578,6 +2767,8 @@ private fun CurveCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     accent: Color,
     gridColor: Color,
     onControlPointDrag: (handleIndex: Int, nx: Float, ny: Float) -> Unit,
@@ -2604,6 +2795,7 @@ private fun CurveCanvas(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 .pointerInput(padPx, hitRadiusPx) {
 =======
 =======
@@ -2616,6 +2808,8 @@ private fun CurveCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .drawWithCache {
                     val w = (size.width - padPx * 2f).coerceAtLeast(1f)
                     val h = (size.height - padPx * 2f).coerceAtLeast(1f)
@@ -2642,6 +2836,7 @@ private fun CurveCanvas(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2653,6 +2848,8 @@ private fun CurveCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         val w = (size.width - padPx * 2f).coerceAtLeast(1f)
@@ -2756,6 +2953,7 @@ private fun CurveCanvas(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)),
             )
 
@@ -2814,6 +3012,8 @@ private fun CurveCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             )
 
             if (editable) {
@@ -2848,6 +3048,7 @@ private fun CurveCanvas(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2859,6 +3060,8 @@ private fun CurveCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // 画布角落 P1 / P2 实时浮标标签
         val snapBadgeText = stringResource(R.string.animation_card_transition_motion_grid_snap_badge)
         val badgeText = when (activeHandle) {
@@ -2918,6 +3121,7 @@ private fun MorphMiniSceneCanvas(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     enterEasing: androidx.compose.animation.core.Easing,
     returnEasing: androidx.compose.animation.core.Easing,
     blurRadiusScale: Float,
@@ -2953,6 +3157,11 @@ private fun MorphMiniSceneCanvas(
     open: () -> Float,
     position: Int,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    config: CardTransitionMotionConfig,
+    open: () -> Float,
+    position: Int,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     accent: Color,
     cardGhostColor: Color,
     surfaceColor: Color,
@@ -2972,6 +3181,7 @@ private fun MorphMiniSceneCanvas(
             cornerRadius = CornerRadius(frameCorner, frameCorner),
         )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3009,10 +3219,15 @@ private fun MorphMiniSceneCanvas(
         val morph = open().coerceIn(0f, 1f)
         val blurRadiusScale = config.blurRhythm.blurRadiusScale
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val morph = open().coerceIn(0f, 1f)
+        val blurRadiusScale = config.blurRhythm.blurRadiusScale
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // Background feed ghost cards (soften proportionally to blurRadiusScale)
         val innerPad = 6.dp.toPx()
         val gap = 5.dp.toPx()
         val colW = ((frameW - innerPad * 2f - gap) / 2f).coerceAtLeast(4f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3055,6 +3270,8 @@ private fun MorphMiniSceneCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val cardH = ((frameH - innerPad * 2f - gap * 2f) / 3f).coerceAtLeast(4f)
         val bgAlpha = lerp(1f, (1f - 0.72f * blurRadiusScale).coerceIn(0.18f, 0.75f), morph)
         val ghostCorner = CornerRadius(6.dp.toPx(), 6.dp.toPx())
@@ -3074,6 +3291,7 @@ private fun MorphMiniSceneCanvas(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3085,6 +3303,8 @@ private fun MorphMiniSceneCanvas(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val curLeft = lerp(startLeft, pad, morph)
         val curTop = lerp(startTop, pad, morph)
         val curW = lerp(colW, frameW, morph)
@@ -3099,6 +3319,7 @@ private fun MorphMiniSceneCanvas(
         )
         if (morph > 0.25f) {
             val barAlpha = ((morph - 0.25f) / 0.75f).coerceIn(0f, 1f) * 0.35f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3124,6 +3345,9 @@ private fun MorphMiniSceneCanvas(
 =======
             val barH = (curH * 0.42f * cardMotionInnerScale(config, morph)).coerceAtLeast(2f)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val barH = (curH * 0.42f * cardMotionInnerScale(config, morph)).coerceAtLeast(2f)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             drawRoundRect(
                 color = surfaceColor.copy(alpha = barAlpha),
                 topLeft = Offset(curLeft, curTop + curH - barH),
@@ -3141,6 +3365,7 @@ private fun round2(value: Float): Float = (value * 100f).roundToInt() / 100f
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3152,6 +3377,8 @@ private fun round2(value: Float): Float = (value * 100f).roundToInt() / 100f
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun CardMotionCurveControls(
@@ -3308,6 +3535,7 @@ private fun CardMotionExactDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = valid, onClick = {
 =======
             AppDialogAction(enabled = valid, onClick = {
@@ -3324,6 +3552,9 @@ private fun CardMotionExactDialog(
 =======
             AppDialogAction(enabled = valid, onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(enabled = valid, onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (ms != null && points != null) {
                     val next = if (css == initial || draft.springEnabled) draft else draft.editedBezier(points, returning)
                     onApply(if (ms == draft.durationMillis && requested == null) next else next.copy(
@@ -3340,6 +3571,7 @@ private fun CardMotionExactDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3351,3 +3583,5 @@ private fun CardMotionExactDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

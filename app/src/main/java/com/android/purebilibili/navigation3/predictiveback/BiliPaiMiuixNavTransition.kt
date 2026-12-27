@@ -88,6 +88,7 @@ private fun realtimeCoveredBlurTransition(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             return transformed.navigationBlurBlend {
 =======
             return transformed.navigationBlurBlend(freezeOpaqueSource = true) {
@@ -101,6 +102,8 @@ private fun realtimeCoveredBlurTransition(
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             return transformed.navigationBlurBlend(
                 freezeOpaqueSource = true,
                 isSettledCoveredProvider = {
@@ -108,15 +111,19 @@ private fun realtimeCoveredBlurTransition(
                 },
             ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val progress = if (scope.gesture != null || scope.settle != null) {
                     val coveredDepth = if (progressControlEnabled && scope.relativeDepth > 0f) {
                         resolveMiuixPredictiveBackCoveredDepth(scope, maxPreviewFraction)
                     } else scope.relativeDepth
                     resolveMiuixNavCoveredBlurProgress(coveredDepth)
                 } else 0f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 resolveQuantizedNavigationBlurBlendFrame(
@@ -126,6 +133,9 @@ private fun realtimeCoveredBlurTransition(
 =======
                 resolveMiuixNavCoveredBlurFrame(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                resolveMiuixNavCoveredBlurFrame(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     progress = progress,
                     density = scope.density.density,
                     motionTier = motionTierProvider(),
@@ -138,9 +148,12 @@ private fun realtimeCoveredBlurTransition(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveMiuixNavCoveredBlurFrame(
     progress: Float,
     density: Float,
@@ -159,9 +172,12 @@ internal fun resolveMiuixNavCoveredBlurFrame(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** Depth 0 is fully revealed; depth 1 is fully covered by the current page. */
 internal fun resolveMiuixNavCoveredBlurProgress(relativeDepth: Float): Float {
     if (!relativeDepth.isFinite()) return 0f

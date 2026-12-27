@@ -13,6 +13,7 @@ import top.yukonga.miuix.kmp.blur.ProgressiveBlur
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** 非玻璃渐进顶栏使用轻量连续遮罩，分类区域柔和加强，尾部平滑归零。 */
 =======
 =======
@@ -23,6 +24,8 @@ import top.yukonga.miuix.kmp.blur.ProgressiveBlur
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal const val HOME_TOP_PROGRESSIVE_SCRIM_BASE_ALPHA = 0.52f
 internal const val HOME_TOP_PROGRESSIVE_SCRIM_TOP_EDGE_ALPHA = 0.84f
 internal const val HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA = 0.64f
@@ -37,6 +40,7 @@ internal const val HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA = 0.64f
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -46,6 +50,8 @@ internal const val HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA = 0.64f
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun homeTopReadabilityStops(
     contentBottom: Float,
     tabTop: Float,
@@ -66,6 +72,7 @@ internal fun homeTopReadabilityStops(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val peak = maxOf(base, 0.32f * tabVisibility.coerceIn(0f, 1f))
 =======
 =======
@@ -76,10 +83,13 @@ internal fun homeTopReadabilityStops(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val revealScale = (base / HOME_TOP_PROGRESSIVE_SCRIM_BASE_ALPHA).coerceIn(0f, 1f)
     val topEdgeAlpha = maxOf(base, HOME_TOP_PROGRESSIVE_SCRIM_TOP_EDGE_ALPHA * revealScale)
     val topEdgeFadeEnd = (contentEnd * 0.42f).coerceAtLeast(edge).coerceAtMost(contentEnd.coerceAtLeast(1f))
     val peak = maxOf(base, HOME_TOP_PROGRESSIVE_SCRIM_TAB_PEAK_ALPHA * revealScale * tabVisibility.coerceIn(0f, 1f))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -93,6 +103,8 @@ internal fun homeTopReadabilityStops(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val hasTabs = bottom > top && tabVisibility > 0f
     val tabCenter = (top + bottom) / 2f
     val tabFadeStart = (top - edge).coerceAtLeast(0f)
@@ -101,6 +113,7 @@ internal fun homeTopReadabilityStops(
         val t = value.coerceIn(0f, 1f)
         return t * t * (3f - 2f * t)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -134,6 +147,11 @@ internal fun homeTopReadabilityStops(
     val positions = (listOf(
         0f, topEdgeFadeEnd, tabFadeStart, top, tabCenter, bottom,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // 增加曲线采样，避免线性渐变在状态栏及分类上下沿形成明显折线和整条硬色带。
+    val positions = (listOf(
+        0f, topEdgeFadeEnd, tabFadeStart, top, tabCenter, bottom,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         (bottom + edge).coerceAtMost(end), contentEnd,
         contentEnd + (end - contentEnd) * 0.5f, end,
     ) + (0..32).map { end * it / 32f }).distinct().sorted()
@@ -141,6 +159,7 @@ internal fun homeTopReadabilityStops(
         val baseWeight = if (y <= contentEnd) 1f else {
             smoothWeight((end - y) / (end - contentEnd).coerceAtLeast(1f))
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -171,11 +190,17 @@ internal fun homeTopReadabilityStops(
             smoothWeight((topEdgeFadeEnd - y) / topEdgeFadeEnd.coerceAtLeast(1f))
         }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val topEdgeWeight = if (y >= topEdgeFadeEnd) 0f else {
+            smoothWeight((topEdgeFadeEnd - y) / topEdgeFadeEnd.coerceAtLeast(1f))
+        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val tabWeight = when {
             !hasTabs -> 0f
             y <= tabCenter -> smoothWeight((y - tabFadeStart) / (tabCenter - tabFadeStart).coerceAtLeast(1f))
             else -> smoothWeight((tabFadeEnd - y) / (tabFadeEnd - tabCenter).coerceAtLeast(1f))
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -191,11 +216,14 @@ internal fun homeTopReadabilityStops(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val regionAlpha = maxOf(
             base + (topEdgeAlpha - base) * topEdgeWeight,
             base + (peak - base) * tabWeight,
         )
         y / end to (regionAlpha * baseWeight).coerceIn(0f, 1f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -209,6 +237,8 @@ internal fun homeTopReadabilityStops(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 

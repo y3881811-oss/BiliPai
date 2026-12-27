@@ -40,6 +40,22 @@ class PlayUrlCachePolicyTest {
         assertEquals(nowMs + maxAgeMs, resolvePlayUrlCacheExpiresAt(nowMs, maxAgeMs, urls))
     }
 
+<<<<<<< HEAD
+=======
+    @Test
+    fun expiredDeadlineMarksThePlayUrlExpired() {
+        val urls = listOf("https://example.com/video?deadline=${nowMs / 1000L - 1L}")
+        assertTrue(isPlayUrlDeadlineExpired(urls, nowMs))
+    }
+
+    @Test
+    fun liveOrMissingDeadlineIsNotExpired() {
+        assertFalse(isPlayUrlDeadlineExpired(listOf("https://example.com/video?deadline=${nowMs / 1000L + 30L}"), nowMs))
+        assertFalse(isPlayUrlDeadlineExpired(listOf("https://example.com/video"), nowMs))
+        assertFalse(isPlayUrlDeadlineExpired(listOf("bad url", "https://example.com/video?deadline=invalid"), nowMs))
+    }
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /**
      * 双账号会让 `accountScope` 键空间翻倍（同一 bvid 的不同账号缓存必须隔离，不能互用）。
      *

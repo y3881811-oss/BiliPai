@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -29,6 +30,9 @@ import kotlinx.coroutines.flow.first
 =======
 import kotlinx.coroutines.flow.first
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import kotlinx.coroutines.flow.first
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableIntStateOf
@@ -198,6 +202,7 @@ fun WebViewScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         LaunchedEffect(active, launchRequest) {
             if (!active || launched) return@LaunchedEffect
 =======
@@ -209,6 +214,8 @@ fun WebViewScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val annualReport = isAnnualReportUrl(url)
         val transition = com.android.purebilibili.core.ui.LocalVideoDetailNavigationTransitionScope.current
         LaunchedEffect(active, launchRequest) {
@@ -217,6 +224,7 @@ fun WebViewScreen(
                 androidx.compose.runtime.snapshotFlow { transition.isRunning }.first { !it }
                 if (transition.isRemoving) return@LaunchedEffect
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -230,6 +238,8 @@ fun WebViewScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val component = if (sheetHeightFraction == null) {
                 IsolatedWebBrowserActivity::class.java
             } else IsolatedWebSheetActivity::class.java
@@ -252,6 +262,7 @@ fun WebViewScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -261,11 +272,14 @@ fun WebViewScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (annualReport) {
                     val session = com.android.purebilibili.core.store.TokenManager.accountIdentity.value
                     putExtra(WebHostBridgeProvider.REPORT_MID, session.mid ?: 0L)
                     putExtra(WebHostBridgeProvider.REPORT_GENERATION, session.generation)
                 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -279,6 +293,8 @@ fun WebViewScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 putExtra(EXTRA_TITLE, title)
                 putExtra(EXTRA_MOBILE_UA, mobileUserAgent)
                 putExtra(EXTRA_DARK_THEME, darkTheme)
@@ -300,6 +316,7 @@ fun WebViewScreen(
             launched = true
             if (sheetHost != null) WebSheetWindows.add(sheetHost, sheetToken)
             try {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -331,6 +348,11 @@ fun WebViewScreen(
                     launcher.launch(intent, androidx.core.app.ActivityOptionsCompat.makeCustomAnimation(context, 0, 0))
                 } else launcher.launch(intent)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (annualReport) {
+                    launcher.launch(intent, androidx.core.app.ActivityOptionsCompat.makeCustomAnimation(context, 0, 0))
+                } else launcher.launch(intent)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } catch (_: android.content.ActivityNotFoundException) {
                 if (sheetHost != null) WebSheetWindows.remove(sheetHost, sheetToken)
                 launched = false
@@ -341,6 +363,7 @@ fun WebViewScreen(
 
         if (sheetHeightFraction == null) {
             Box(Modifier.fillMaxSize().background(surface), contentAlignment = Alignment.Center) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -361,6 +384,9 @@ fun WebViewScreen(
 =======
                 if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                if (annualReport) AppText(stringResource(R.string.annual_report_title), color = text)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (active && !launched && resumeUrl != null) {
                     AppTextButton(onClick = { launchRequest++ }) {
                         AppText(stringResource(R.string.w15_web_open_orig))

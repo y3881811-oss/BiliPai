@@ -12,6 +12,7 @@ import com.android.purebilibili.core.util.localizedString
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
 =======
 internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
@@ -28,6 +29,9 @@ internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
 =======
 internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal const val TOP_RIGHT_LONG_PRESS_MILLIS = 600L
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val APP_SCREENSHOT_FILE_TIME_FORMAT: DateTimeFormatter =
     DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")
 private val ILLEGAL_FILE_CHAR_REGEX = Regex("[\\\\/:*?\"<>|\\p{Cntrl}]")

@@ -179,4 +179,71 @@ class FullscreenPlayerOverlayPolicyTest {
             )
         )
     }
+<<<<<<< HEAD
+=======
+
+    @Test
+    fun waitForLandscapeRotation_skipsOnLargeScreenApi36MultiWindowTabletopAndTimeout() {
+        assertTrue(
+            shouldWaitForFullscreenLandscapeRotation(
+                hasFullscreenExpansion = true,
+                orientation = android.content.res.Configuration.ORIENTATION_PORTRAIT,
+                isInMultiWindowMode = false,
+                usesInWindowFullscreen = false,
+                isTabletopPosture = false,
+                sdkInt = 35,
+                smallestScreenWidthDp = 411,
+                waitTimedOut = false,
+            )
+        )
+        assertFalse(
+            shouldWaitForFullscreenLandscapeRotation(
+                hasFullscreenExpansion = true,
+                orientation = android.content.res.Configuration.ORIENTATION_PORTRAIT,
+                isInMultiWindowMode = false,
+                usesInWindowFullscreen = false,
+                isTabletopPosture = false,
+                sdkInt = 36,
+                smallestScreenWidthDp = 600,
+                waitTimedOut = false,
+            )
+        )
+        assertFalse(
+            shouldWaitForFullscreenLandscapeRotation(
+                hasFullscreenExpansion = true,
+                orientation = android.content.res.Configuration.ORIENTATION_PORTRAIT,
+                isInMultiWindowMode = true,
+                usesInWindowFullscreen = false,
+                isTabletopPosture = false,
+                sdkInt = 35,
+                smallestScreenWidthDp = 411,
+                waitTimedOut = false,
+            )
+        )
+        assertFalse(
+            shouldWaitForFullscreenLandscapeRotation(
+                hasFullscreenExpansion = true,
+                orientation = android.content.res.Configuration.ORIENTATION_PORTRAIT,
+                isInMultiWindowMode = false,
+                usesInWindowFullscreen = false,
+                isTabletopPosture = true,
+                sdkInt = 35,
+                smallestScreenWidthDp = 411,
+                waitTimedOut = false,
+            )
+        )
+        assertFalse(
+            shouldWaitForFullscreenLandscapeRotation(
+                hasFullscreenExpansion = true,
+                orientation = android.content.res.Configuration.ORIENTATION_PORTRAIT,
+                isInMultiWindowMode = false,
+                usesInWindowFullscreen = false,
+                isTabletopPosture = false,
+                sdkInt = 35,
+                smallestScreenWidthDp = 411,
+                waitTimedOut = true,
+            )
+        )
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

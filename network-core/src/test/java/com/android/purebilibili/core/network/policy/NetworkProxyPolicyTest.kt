@@ -30,6 +30,7 @@ class NetworkProxyPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -41,6 +42,8 @@ class NetworkProxyPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `invalid configured proxy preserves system API route and direct media`() {
         val invalid = globalSettings.copy(portText = "0", proxyMediaEnabled = true)
         val host = "www.aicu.cc"
@@ -51,6 +54,7 @@ class NetworkProxyPolicyTest {
     }
 
     @Test
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -67,6 +71,8 @@ class NetworkProxyPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `global mode routes every host through the proxy`() {
         val proxies = selectAppHttpProxies(globalSettings, emptyList(), host = "api.bilibili.com")
         assertEquals(listOf(proxy), proxies)
@@ -123,6 +129,7 @@ class NetworkProxyPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(matchesProxyDomain(listOf("https://www.aicu.cc/feed"), "aicu.cc"))
 =======
         val rule = listOf("https://www.aicu.cc/feed")
@@ -154,6 +161,11 @@ class NetworkProxyPolicyTest {
         assertTrue(matchesProxyDomain(rule, "www.aicu.cc"))
         assertFalse(matchesProxyDomain(rule, "aicu.cc"))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val rule = listOf("https://www.aicu.cc/feed")
+        assertTrue(matchesProxyDomain(rule, "www.aicu.cc"))
+        assertFalse(matchesProxyDomain(rule, "aicu.cc"))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(matchesProxyDomain(listOf("http://aicu.cc:8080"), "aicu.cc"))
         assertTrue(matchesProxyDomain(listOf("*.aicu.cc"), "www.aicu.cc"))
         assertTrue(matchesProxyDomain(listOf(" aicu.cc "), "aicu.cc"))

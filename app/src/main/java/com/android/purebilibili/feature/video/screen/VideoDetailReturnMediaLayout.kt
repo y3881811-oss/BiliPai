@@ -633,6 +633,7 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnMediaInverseScaleProvider: () -> MiuixVideoCardInverseScale = {
 =======
 =======
@@ -643,6 +644,8 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val returnMediaInverseScaleProvider: () -> MiuixVideoCardInverseScale = provider@{
         if (!isCommittedCardReturn &&
             (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
@@ -650,6 +653,7 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         ) {
             return@provider MiuixVideoCardInverseScale(1f, 1f)
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -663,6 +667,8 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val landing = landingLayoutForMedia
         val frozenX = landing?.sourceScale ?: 1f
         if (!entryOwnsMiuixCardTransition || !miuixLandingState.enabled) {
@@ -698,6 +704,7 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val flyingSourceChromeAlphaProvider: () -> Float = {
 =======
 =======
@@ -708,6 +715,8 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val flyingSourceChromeAlphaProvider: () -> Float = provider@{
         if (!isCommittedCardReturn &&
             (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
@@ -715,6 +724,7 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         ) {
             return@provider 0f
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -728,6 +738,8 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         resolveVideoDetailFlyingSourceChromeAlpha(
             morphDepthProgress = miuixLandingState.progressProvider(),
             phase = videoCardDepthBackgroundState.phaseProvider(),
@@ -752,6 +764,7 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val returnMediaHandoffProgressProvider: () -> Float = {
 =======
 =======
@@ -762,6 +775,8 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val returnMediaHandoffProgressProvider: () -> Float = provider@{
         if (!isCommittedCardReturn &&
             (videoCardDepthBackgroundState.isReturnGestureInProgressProvider() ||
@@ -769,6 +784,7 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
         ) {
             return@provider 0f
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -782,6 +798,8 @@ internal fun resolveVideoDetailPhoneReturnGeometry(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (!entryOwnsMiuixCardTransition || !miuixLandingState.enabled) {
             0f
         } else if (isCommittedCardReturn &&

@@ -230,6 +230,7 @@ internal fun RenderAppSecondaryNavigationDestination(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 onLogin = { actions.onPushKey(BiliPaiNavKey.Login) },
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -245,6 +246,9 @@ internal fun RenderAppSecondaryNavigationDestination(
 =======
                 onLogin = { actions.onPushKey(BiliPaiNavKey.Login) },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                onLogin = { actions.onPushKey(BiliPaiNavKey.Login) },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onBack = actions.onBack,
                 onLiveClick = { roomId, title, uname ->
                     actions.onNavigateToSystemCardWindowOrPush(

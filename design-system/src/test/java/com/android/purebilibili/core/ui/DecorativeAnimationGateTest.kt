@@ -24,7 +24,10 @@ class DecorativeAnimationGateTest {
         assertTrue(gate.active)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         gate.motionLocked = true
         assertTrue(gate.interactiveVisible)
         assertFalse(gate.active)
@@ -32,7 +35,10 @@ class DecorativeAnimationGateTest {
         gate.motionLocked = false
         assertTrue(gate.active)
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         gate.pageActive = false
         assertFalse(gate.interactiveVisible)
 

@@ -51,6 +51,7 @@ class VideoCommentAppearancePolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         assertEquals(Color(0xFFE8EAF0).copy(alpha = 0.68f), appearance.subReplyPreviewBackgroundColor)
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -69,6 +70,9 @@ class VideoCommentAppearancePolicyTest {
 =======
         assertEquals(Color(0xFFE8EAF0).copy(alpha = 0.68f), appearance.subReplyPreviewBackgroundColor)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals(Color(0xFFE8EAF0).copy(alpha = 0.68f), appearance.subReplyPreviewBackgroundColor)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(Color(0xFFD9DCE3), appearance.dividerColor)
         assertEquals(Color(0xFF1B1C1F), appearance.primaryTextColor)
         assertEquals(Color(0xFF6A6F76), appearance.secondaryTextColor)

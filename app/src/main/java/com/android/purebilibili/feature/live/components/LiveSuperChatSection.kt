@@ -47,6 +47,7 @@ import androidx.compose.runtime.getValue
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableIntStateOf
 =======
 import androidx.compose.runtime.LongState
@@ -68,6 +69,10 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.LongState
 import androidx.compose.runtime.mutableLongStateOf
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.LongState
+import androidx.compose.runtime.mutableLongStateOf
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -106,6 +111,7 @@ fun LiveSuperChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     persistent: Boolean = false,
     listState: androidx.compose.foundation.lazy.LazyListState = androidx.compose.foundation.lazy.rememberLazyListState(),
     modifier: Modifier = Modifier,
@@ -119,11 +125,14 @@ fun LiveSuperChatSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     active: Boolean = true,
     persistent: Boolean = false,
     listState: androidx.compose.foundation.lazy.LazyListState = androidx.compose.foundation.lazy.rememberLazyListState(),
     modifier: Modifier = Modifier,
     remainingSeconds: (LiveDanmakuItem, Long) -> Int,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -137,6 +146,8 @@ fun LiveSuperChatSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     onUserClick: (Long) -> Unit = {},
     onReport: (LiveDanmakuItem) -> Unit = {},
     onCountdownPauseChange: (LiveDanmakuItem, Boolean) -> Unit = { _, _ -> },
@@ -147,6 +158,7 @@ fun LiveSuperChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val clock = rememberLiveSuperChatClock(!persistent && items.isNotEmpty() && active)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -162,6 +174,9 @@ fun LiveSuperChatSection(
 =======
     val clock = rememberLiveSuperChatClock(!persistent && items.isNotEmpty() && active)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val clock = rememberLiveSuperChatClock(!persistent && items.isNotEmpty() && active)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LazyColumn(
         state = listState,
         modifier = modifier,
@@ -181,6 +196,7 @@ fun LiveSuperChatSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 onCountdownPauseChange = { paused -> onCountdownPauseChange(item, paused) },
                 onExpired = { onExpired(item) },
 =======
@@ -192,10 +208,13 @@ fun LiveSuperChatSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 countdownClock = clock,
                 onCountdownPauseChange = { paused -> onCountdownPauseChange(item, paused) },
                 remainingSeconds = remainingSeconds,
                 onExpired = {},
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -209,6 +228,8 @@ fun LiveSuperChatSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onUserClick = { onUserClick(item.uid) },
                 onReport = { onReport(item) },
             )
@@ -241,6 +262,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onMenuWindowChanged: ((WindowInfo, Boolean) -> Unit)? = null,
 ) {
     val palette = rememberLiveChromePalette()
@@ -260,6 +282,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     countdownClock: LongState? = null,
     remainingSeconds: (LiveDanmakuItem, Long) -> Int = { message, now ->
         remainingLiveSuperChatSeconds(message.superChatEndTime, now)
@@ -281,6 +305,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -290,6 +315,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     androidx.compose.runtime.DisposableEffect(needsCaptureLayer, item.superChatId, graphicsContext) {
         if (needsCaptureLayer) {
             val layer = graphicsContext.createGraphicsLayer()
@@ -332,6 +359,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     androidx.compose.runtime.DisposableEffect(item.superChatId, menuExpanded, persistent, previewFiles.isNotEmpty()) {
         val holdsCountdown = (menuExpanded || previewFiles.isNotEmpty()) && !persistent
 =======
@@ -354,10 +382,15 @@ internal fun LiveSuperChatCard(
     androidx.compose.runtime.DisposableEffect(item.superChatId, menuExpanded || saving || previewFiles.isNotEmpty(), persistent) {
         val holdsCountdown = (menuExpanded || saving || previewFiles.isNotEmpty()) && !persistent
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    androidx.compose.runtime.DisposableEffect(item.superChatId, menuExpanded || saving || previewFiles.isNotEmpty(), persistent) {
+        val holdsCountdown = (menuExpanded || saving || previewFiles.isNotEmpty()) && !persistent
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val notifyPause = onCountdownPauseChange
         if (holdsCountdown) notifyPause(true)
         onDispose { if (holdsCountdown) notifyPause(false) }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -394,6 +427,9 @@ internal fun LiveSuperChatCard(
 =======
     val paused = menuExpanded || saving || previewFiles.isNotEmpty()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val paused = menuExpanded || saving || previewFiles.isNotEmpty()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     Box {
       val bottom = resolveLiveSuperChatColor(item.superChatBackgroundColor)
       val header = if (item.superChatHeaderColor != 0) Color(item.superChatHeaderColor) else Color.White
@@ -404,6 +440,7 @@ internal fun LiveSuperChatCard(
           color = bottom,
           border = BorderStroke(1.dp, bottom),
           modifier = Modifier.fillMaxWidth().drawWithContent {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -422,12 +459,15 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
               val captured = captureRequest
               val activeLayer = cardLayer
               if (captured != null && activeLayer != null && !activeLayer.isReleased && !captured.isCompleted) {
                   activeLayer.record { this@drawWithContent.drawContent() }
                   drawLayer(activeLayer)
                   captured.complete(activeLayer)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -441,6 +481,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
               } else {
                   drawContent()
               }
@@ -502,6 +544,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                   if (!persistent) AppText(remainingSec.toString(), color = Color.Gray, style = MaterialTheme.typography.bodyMedium)
 =======
                   if (!persistent) LiveSuperChatCountdown(item, paused, countdownClock, remainingSeconds, onExpired)
@@ -518,6 +561,9 @@ internal fun LiveSuperChatCard(
 =======
                   if (!persistent) LiveSuperChatCountdown(item, paused, countdownClock, remainingSeconds, onExpired)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                  if (!persistent) LiveSuperChatCountdown(item, paused, countdownClock, remainingSeconds, onExpired)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
               }
               }
               val message: @Composable () -> Unit = {
@@ -559,6 +605,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                   saving = true
                   scope.launch {
                       try {
@@ -572,6 +619,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                   val request = kotlinx.coroutines.CompletableDeferred<GraphicsLayer>()
                   captureRequest = request
                   scope.launch {
@@ -580,6 +629,7 @@ internal fun LiveSuperChatCard(
                               request.await()
                           } ?: error("Capture layer unavailable")
                           kotlinx.coroutines.yield()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -593,6 +643,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                           val bitmap = activeLayer.toImageBitmap().asAndroidBitmap()
                           val saved = com.android.purebilibili.feature.screenshot.saveAppScreenshotBitmapToGallery(
                               context, bitmap, "SC_${item.superChatId}_${System.currentTimeMillis()}.png",
@@ -602,6 +654,7 @@ internal fun LiveSuperChatCard(
                           throw cancelled
                       } catch (_: Exception) {
                           AppStatusPillBus.showOrToast(context, context.getString(R.string.w12_save_failed))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -623,6 +676,9 @@ internal fun LiveSuperChatCard(
 =======
                       } finally { captureRequest = null }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                      } finally { captureRequest = null }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                   }
               },
           )
@@ -630,6 +686,7 @@ internal fun LiveSuperChatCard(
               text = { AppText(stringResource(if (saving) R.string.w12_generating else R.string.w12_preview_share_image)) },
               enabled = !saving,
               onClick = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -652,6 +709,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                   val request = kotlinx.coroutines.CompletableDeferred<GraphicsLayer>()
                   captureRequest = request
                   scope.launch {
@@ -668,6 +727,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -677,6 +737,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                   }
               },
           )
@@ -692,6 +754,7 @@ internal fun LiveSuperChatCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -701,6 +764,8 @@ internal fun LiveSuperChatCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun rememberLiveSuperChatClock(enabled: Boolean): LongState {
@@ -742,6 +807,7 @@ private fun LiveSuperChatCountdown(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -751,3 +817,5 @@ private fun LiveSuperChatCountdown(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

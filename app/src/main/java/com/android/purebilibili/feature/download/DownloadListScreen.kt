@@ -15,6 +15,7 @@ import com.android.purebilibili.core.ui.AppContentColors
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -30,6 +31,9 @@ import com.android.purebilibili.core.ui.rememberPlatformIcon
 =======
 import com.android.purebilibili.core.ui.rememberPlatformIcon
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.rememberPlatformIcon
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.appElasticPress
 import com.android.purebilibili.R
 import androidx.activity.compose.BackHandler
@@ -79,6 +83,7 @@ import androidx.compose.material.icons.Icons
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.automirrored.outlined.Sort
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -90,6 +95,8 @@ import androidx.compose.material.icons.automirrored.outlined.Sort
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -103,6 +110,7 @@ import androidx.compose.ui.graphics.Color
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -118,6 +126,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 =======
 import androidx.compose.ui.graphics.vector.ImageVector
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -154,6 +165,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
@@ -174,10 +186,15 @@ import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  *  离线缓存列表页面
  */
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -192,6 +209,8 @@ import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private fun resolveDownloadSortIcon(order: DownloadListSortOrder): ImageVector = when (order) {
     DownloadListSortOrder.RECENT_FIRST -> Icons.Outlined.Schedule
     DownloadListSortOrder.OLDEST_FIRST -> Icons.Outlined.History
@@ -205,6 +224,7 @@ private fun resolveDownloadSortIcon(order: DownloadListSortOrder): ImageVector =
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -214,6 +234,8 @@ private fun resolveDownloadSortIcon(order: DownloadListSortOrder): ImageVector =
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DownloadListScreen(
@@ -497,6 +519,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         AppIconButton(onClick = {
                             if (selectionMode) {
                                 if (!deletingBatch) exitSelection()
@@ -516,6 +539,8 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         com.android.purebilibili.core.ui.transition.AppTopBarBackCapsule(
                             onClick = {
                                 if (selectionMode) {
@@ -531,6 +556,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -540,6 +566,8 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     },
                     actions = {
                         val hasActive = allTaskList.any(::shouldPauseAllInclude)
@@ -560,6 +588,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                                 icon = resolveDownloadSortIcon(order),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -575,6 +604,9 @@ fun DownloadListScreen(
 =======
                                                 icon = resolveDownloadSortIcon(order),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                                icon = resolveDownloadSortIcon(order),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                                 selected = sortOrder == order,
                                                 onClick = {
                                                     if (sortOrder != order) {
@@ -592,6 +624,7 @@ fun DownloadListScreen(
                                     ),
                                 ) {
                                     AppIcon(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -623,6 +656,11 @@ fun DownloadListScreen(
                                             resolveDownloadSortIcon(sortOrder)
                                         ),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        imageVector = rememberPlatformIcon(
+                                            resolveDownloadSortIcon(sortOrder)
+                                        ),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                         contentDescription = stringResource(R.string.sm_dl_sort_desc, localizedDownloadSortLabel(sortOrder)),
                                     )
                                 }
@@ -1012,7 +1050,10 @@ fun DownloadListScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+<<<<<<< HEAD
                 val entryKeys = displayEntries.map { it.key }
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (selectionMode) {
                     item(
                         key = "batch_management",
@@ -1395,6 +1436,7 @@ fun DownloadListScreen(
                         }
                     }
                 }
+<<<<<<< HEAD
                 if (!alignRows) {
                     itemsIndexed(
                         items = displayEntries,
@@ -1426,6 +1468,19 @@ fun DownloadListScreen(
                                 )
                             }
                         }
+=======
+                itemsIndexed(
+                    items = displayEntries,
+                    key = { _, entry -> entry.key },
+                    contentType = { _, entry ->
+                        when (entry) {
+                            is DownloadListEntry.MultiPartGroup -> "download_multipart_group"
+                            is DownloadListEntry.Single -> if (entry.task.isComplete) "download_complete" else "download_active"
+                        }
+                    },
+                ) { index, _ ->
+                    renderEntry(index, videoListItemModifier())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }
 
                 // [新增] 显示当前存储路径
@@ -1518,6 +1573,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(enabled = !deletingBatch, onClick = {
                     if (deletingBatch || pendingBatchDeleteIds.isEmpty()) return@AppTextButton
 =======
@@ -1540,6 +1596,10 @@ fun DownloadListScreen(
                 AppDialogAction(enabled = !deletingBatch, onClick = {
                     if (deletingBatch || pendingBatchDeleteIds.isEmpty()) return@AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(enabled = !deletingBatch, onClick = {
+                    if (deletingBatch || pendingBatchDeleteIds.isEmpty()) return@AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val idsToDelete = pendingBatchDeleteIds.toSet()
                     pendingBatchDeleteIds = emptySet()
                     deletingBatch = true
@@ -1576,6 +1636,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 }) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
@@ -1591,12 +1652,15 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }, tone = AppDialogActionTone.DESTRUCTIVE) {
                     AppText(stringResource(R.string.common_delete))
                 }
             },
             dismissButton = {
                 AppDialogAction(onClick = { pendingBatchDeleteIds = emptySet() }) { AppText(stringResource(R.string.common_cancel)) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1610,6 +1674,8 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
         )
     }
@@ -1700,6 +1766,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 TextButton(
 =======
                 AppDialogAction(
@@ -1716,6 +1783,9 @@ fun DownloadListScreen(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         val ids = groupToDelete.tasks.map { it.id }
                         pendingDeleteGroup = null
@@ -1746,6 +1816,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
@@ -1761,12 +1832,15 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                  tone = AppDialogActionTone.DESTRUCTIVE) {
                     AppText(stringResource(R.string.common_delete))
                 }
             },
             dismissButton = {
                     AppDialogAction(onClick = { pendingDeleteGroup = null }, modifier = Modifier.appElasticPress()) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1780,6 +1854,8 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_cancel))
                 }
             },
@@ -1825,6 +1901,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -1841,6 +1918,9 @@ fun DownloadListScreen(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     pendingClearFailedConfirm = false
                     actionScope.launch {
                         val removed = DownloadManager.removeFailedTasks()
@@ -1848,6 +1928,7 @@ fun DownloadListScreen(
                             AppStatusPillBus.showOrToast(context, context.getString(R.string.sm_dl_cleared_failed_toast, removed))
                         }
                     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1868,12 +1949,15 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 }, tone = AppDialogActionTone.DESTRUCTIVE) {
                     AppText(stringResource(R.string.sm_dl_clear_btn))
                 }
             },
             dismissButton = {
                 AppDialogAction(onClick = { pendingClearFailedConfirm = false }) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1887,6 +1971,8 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_cancel))
                 }
             },
@@ -1990,6 +2076,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { inspectingDetailTask = null }) {
 =======
                 AppDialogAction(onClick = { inspectingDetailTask = null }) {
@@ -2006,6 +2093,9 @@ fun DownloadListScreen(
 =======
                 AppDialogAction(onClick = { inspectingDetailTask = null }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { inspectingDetailTask = null }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_close))
                 }
             },
@@ -2036,6 +2126,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = {
 =======
                 AppDialogAction(onClick = {
@@ -2052,6 +2143,9 @@ fun DownloadListScreen(
 =======
                 AppDialogAction(onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     inspectingFailureTask = null
                     actionScope.launch {
                         DownloadManager.startDownload(failedTask.id)
@@ -2061,6 +2155,7 @@ fun DownloadListScreen(
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2082,6 +2177,9 @@ fun DownloadListScreen(
 =======
                 AppDialogAction(onClick = { inspectingFailureTask = null }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { inspectingFailureTask = null }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_close))
                 }
             },
@@ -2100,6 +2198,7 @@ fun DownloadListScreen(
                 )
             },
             confirmButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2133,6 +2232,11 @@ fun DownloadListScreen(
                     onClick = {
                         if (deletingTaskId != null) return@AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+                    onClick = {
+                        if (deletingTaskId != null) return@AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         val isSingleCardEntry = displayEntries.any {
                             it is DownloadListEntry.Single && it.task.id == taskToDelete.id
                         }
@@ -2162,6 +2266,7 @@ fun DownloadListScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 ) {
                     AppText(stringResource(R.string.common_delete), color = AppContentColors.error())
                 }
@@ -2177,12 +2282,15 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 , tone = AppDialogActionTone.DESTRUCTIVE) {
                     AppText(stringResource(R.string.common_delete))
                 }
             },
             dismissButton = {
                 AppDialogAction(onClick = { pendingDeleteTask = null }, modifier = Modifier.appElasticPress()) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2196,6 +2304,8 @@ fun DownloadListScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.common_cancel))
                 }
             }
@@ -2304,7 +2414,11 @@ internal fun DownloadTaskItem(
                         coil3.request.ImageRequest.Builder(coverContext)
                             .data(localCoverFile)
                             .size(480, 300)
+<<<<<<< HEAD
                             .crossfade(true)
+=======
+                            .crossfade(false)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .build()
                     } else {
                         val coverUrl = task.cover.let { url ->
@@ -2315,7 +2429,11 @@ internal fun DownloadTaskItem(
                             .data(coverUrl)
                             .size(480, 300)
                             .httpHeaders(NetworkHeaders.Builder().set("Referer", "https://www.bilibili.com").build())
+<<<<<<< HEAD
                             .crossfade(true)
+=======
+                            .crossfade(false)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             .build()
                     }
                 }

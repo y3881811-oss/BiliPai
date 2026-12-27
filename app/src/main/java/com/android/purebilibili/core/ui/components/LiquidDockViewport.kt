@@ -1,17 +1,24 @@
 package com.android.purebilibili.core.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.geometry.Rect
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.geometry.Rect
+import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
+import com.android.purebilibili.core.ui.liquidglass.primitives.GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -48,6 +55,11 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Path
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Path
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -86,6 +98,7 @@ internal fun Modifier.clipLiquidDockScrollContent(
             val rightInset = if (layoutDirection == LayoutDirection.Ltr) trailing else leading
             val radius = minOf(width, size.height) / 2f
 <<<<<<< HEAD
+<<<<<<< HEAD
             path.rewind()
             path.addRoundRect(RoundRect(
                 left = left,
@@ -97,6 +110,9 @@ internal fun Modifier.clipLiquidDockScrollContent(
 =======
             path.setGlassRoundRect(Rect(left, top - overflow, size.width - rightInset, top + size.height + overflow), radius)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            path.setGlassRoundRect(Rect(left, top - overflow, size.width - rightInset, top + size.height + overflow), radius)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             clipPath(path) { this@onDrawWithContent.drawContent() }
         }
     }
@@ -155,10 +171,14 @@ internal fun Modifier.liquidDockViewport(
     val liquidGlassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
     val shape = if (liquidGlassEnabled) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         CircleShape
 =======
         GlassCapsuleShape
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        GlassCapsuleShape
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     } else if (uiStyle == AppUiStyle.MIUIX) {
         AppShapes.container(ContainerLevel.Card)
     } else {
@@ -187,6 +207,7 @@ internal fun Modifier.liquidDockViewport(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             val outline = shape.createOutline(
                 Size(size.width, size.height + overflowPx * 2f),
                 layoutDirection,
@@ -206,11 +227,15 @@ internal fun Modifier.liquidDockViewport(
 =======
             val radius = if (liquidGlassEnabled || shape == CircleShape) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            val radius = if (liquidGlassEnabled || shape == CircleShape) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 minOf(size.width, size.height) / 2f
             } else {
                 miuixCardCornerDp.toPx()
             }
             val path = Path().apply {
+<<<<<<< HEAD
 <<<<<<< HEAD
                 addRoundRect(
                     RoundRect(
@@ -236,6 +261,11 @@ internal fun Modifier.liquidDockViewport(
                 if (liquidGlassEnabled) setGlassRoundRect(bounds, radius)
                 else addRoundRect(RoundRect(bounds, CornerRadius(radius)))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                val bounds = Rect(0f, -overflowPx, size.width, size.height + overflowPx)
+                if (liquidGlassEnabled) setGlassRoundRect(bounds, radius)
+                else addRoundRect(RoundRect(bounds, CornerRadius(radius)))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
             onDrawWithContent {
                 clipPath(path) { this@onDrawWithContent.drawContent() }
@@ -248,6 +278,7 @@ internal fun Modifier.liquidDockViewport(
                 val leftOverflow = if (layoutDirection == LayoutDirection.Ltr) leading else trailing
                 val rightOverflow = if (layoutDirection == LayoutDirection.Ltr) trailing else leading
                 val totalWidth = size.width + leftOverflow + rightOverflow
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -290,6 +321,8 @@ internal fun Modifier.liquidDockViewport(
                     )
                 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val radius = if (liquidGlassEnabled || shape == CircleShape) {
                     // 按壳体自身高度而非膨胀后总高计算圆角，避免大圆弧向内斜切靠边指示器的高光边缘。
                     minOf(totalWidth, size.height) / 2f
@@ -303,7 +336,10 @@ internal fun Modifier.liquidDockViewport(
                     path.rewind()
                     path.addRoundRect(RoundRect(bounds, CornerRadius(radius)))
                 }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 clipPath(path) { this@onDrawWithContent.drawContent() }
             }
         }

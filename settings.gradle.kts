@@ -40,6 +40,7 @@ providers.gradleProperty("bili.miuix.source").orNull?.let { sourcePath ->
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             substitute(module("top.yukonga.miuix.kmp:miuix-icons-android"))
                 .using(project(":miuix-icons"))
 =======
@@ -54,6 +55,10 @@ providers.gradleProperty("bili.miuix.source").orNull?.let { sourcePath ->
             substitute(module("top.yukonga.miuix.kmp:miuix-icons-symbol-android"))
                 .using(project(":miuix-icons-symbol"))
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            substitute(module("top.yukonga.miuix.kmp:miuix-icons-symbol-android"))
+                .using(project(":miuix-icons-symbol"))
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             substitute(module("top.yukonga.miuix.kmp:miuix-nav-android"))
                 .using(project(":miuix-nav"))
         }
@@ -63,6 +68,7 @@ providers.gradleProperty("bili.miuix.source").orNull?.let { sourcePath ->
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -82,6 +88,11 @@ dependencyResolutionManagement {
             content { excludeModule("org.jetbrains.kotlin", "compose-group-mapping") }
         }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        google {
+            content { excludeModule("org.jetbrains.kotlin", "compose-group-mapping") }
+        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         mavenCentral()
         maven {
             url = uri("https://jitpack.io")

@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -57,6 +58,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -122,6 +126,7 @@ internal fun DynamicDateTimeDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(enabled = !hourScrolling && !minuteScrolling, onClick = {
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
@@ -138,6 +143,9 @@ internal fun DynamicDateTimeDialog(
 =======
             AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(enabled = !hourScrolling && !minuteScrolling, onClick = {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 val y = year.toIntOrNull()
                 val m = month.toIntOrNull()
                 val d = day.toIntOrNull()
@@ -151,6 +159,7 @@ internal fun DynamicDateTimeDialog(
                 if (selected == null) error = context.getString(R.string.w11_enter_valid_date) else onConfirm(selected)
             }) { AppText(stringResource(R.string.w11_confirm)) }
         },
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -172,5 +181,8 @@ internal fun DynamicDateTimeDialog(
 =======
         dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        dismissButton = { AppDialogAction(onClick = onDismiss) { AppText(stringResource(R.string.w11_cancel)) } },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }

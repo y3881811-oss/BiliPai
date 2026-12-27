@@ -192,6 +192,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -201,10 +202,13 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="sm_bgm_collection">合集</string>
     <string name="sm_bgm_now_playing">正在播放：%1$s</string>
     <string name="sm_bgm_view_all">查看全部</string>
     <string name="sm_bgm_main_episodes">正片</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -218,6 +222,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="sm_bgm_episodes_count">選集 (%1$d)</string>
     <string name="sm_bgm_order_desc">倒序</string>
     <string name="sm_bgm_order_asc">正序</string>

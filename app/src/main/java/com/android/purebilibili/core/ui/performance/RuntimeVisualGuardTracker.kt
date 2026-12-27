@@ -39,6 +39,7 @@ internal class RuntimeVisualGuardTracker(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Volatile
     private var lowEndDevice: Boolean = false
@@ -49,6 +50,11 @@ internal class RuntimeVisualGuardTracker(
     private var lowEndDevice: Boolean = false
 
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @Volatile
+    private var lowEndDevice: Boolean = false
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val _decision = MutableStateFlow(normalDecision())
     val decision: StateFlow<RuntimeVisualGuardDecision> = _decision.asStateFlow()
 
@@ -108,9 +114,12 @@ internal class RuntimeVisualGuardTracker(
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 标记老旧 / 低端硬件基线：视觉守卫开启时直接以低模糊预算起步，无需等连续掉帧才降档。 */
     fun setLowEndDevice(value: Boolean) {
         if (lowEndDevice == value) return
@@ -119,9 +128,12 @@ internal class RuntimeVisualGuardTracker(
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** 仅切换会话所有权并清空采样窗口，保留降级记账（给需要跨会话保持降级的调用方）。 */
     fun activateSession(session: Any) {
         if (activeSession === session) return
@@ -424,6 +436,7 @@ internal class RuntimeVisualGuardTracker(
         }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val next = applyThermalTierToVisualGuardDecision(
 =======
         val thermalAdjusted = applyThermalTierToVisualGuardDecision(
@@ -431,15 +444,21 @@ internal class RuntimeVisualGuardTracker(
 =======
         val thermalAdjusted = applyThermalTierToVisualGuardDecision(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val thermalAdjusted = applyThermalTierToVisualGuardDecision(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             jankDecision = merged,
             thermalTier = thermalTier,
             enabled = enabled,
         )
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val next = if (lowEndDevice) {
             thermalAdjusted.copy(
                 effectiveMotionTier = MotionTier.Reduced,
@@ -449,9 +468,12 @@ internal class RuntimeVisualGuardTracker(
             thermalAdjusted
         }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (_decision.value != next) {
             _decision.value = next
         }

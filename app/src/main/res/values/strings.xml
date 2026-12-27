@@ -397,6 +397,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_back_style_none_summary">仅关闭返回手势预览，保留常规页面滑动</string>
     <string name="animation_page_instant_summary">关闭所有页面过渡动画，立即切换页面</string>
@@ -417,6 +418,10 @@
     <string name="animation_back_style_none_summary">仅关闭返回手势预览，保留常规页面滑动</string>
     <string name="animation_page_instant_summary">关闭所有页面过渡动画，立即切换页面</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="animation_back_style_none_summary">仅关闭返回手势预览，保留常规页面滑动</string>
+    <string name="animation_page_instant_summary">关闭所有页面过渡动画，立即切换页面</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="animation_back_style_scale">缩放</string>
     <string name="animation_back_style_classic">经典</string>
     <string name="animation_exit_follow_gesture">跟随手势</string>
@@ -536,6 +541,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="animation_card_transition_motion_title">一镜到底动效调节</string>
     <string name="animation_card_transition_motion_desc">调节一镜到底展开与返回的预设、动画曲线、时长及返回速度</string>
 =======
@@ -549,6 +555,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="motion_duplicate">已有同名预设，请换个名称或选择原预设后覆盖</string>
     <string name="motion_full">最多保存 %1$d 个预设，请先删除一个</string>
     <string name="motion_lively">灵动</string>
@@ -587,6 +595,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -598,6 +607,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="animation_card_transition_motion_preset_section">内置预设</string>
     <string name="animation_card_transition_motion_preset_standard">标准</string>
     <string name="animation_card_transition_motion_preset_elegant">优雅</string>
@@ -697,6 +708,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_video_free_drag_return_on">在播放器外横滑、滑到顶部后下拉或使用系统返回手势，可向任意方向拖动视频、直播或番剧页，松手确认返回时弹回原卡片</string>
     <string name="animation_video_free_drag_return_off">仅使用标准卡片缩放返回路径</string>
@@ -717,6 +729,10 @@
     <string name="animation_video_free_drag_return_on">在播放器外横滑、滑到顶部后下拉或使用系统返回手势，可向任意方向拖动视频、直播或番剧页，松手确认返回时弹回原卡片</string>
     <string name="animation_video_free_drag_return_off">仅使用标准卡片缩放返回路径</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="animation_video_free_drag_return_on">在播放器外横滑、滑到顶部后下拉或使用系统返回手势，可向任意方向拖动视频、直播或番剧页，松手确认返回时弹回原卡片</string>
+    <string name="animation_video_free_drag_return_off">仅使用标准卡片缩放返回路径</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="animation_video_speed_summary">进出详情页的转场速度</string>
     <string name="animation_custom_duration_title">自定义时长</string>
     <string name="animation_custom_duration_summary">数值越大，视频转场越慢</string>
@@ -763,6 +779,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="animation_title_video_free_drag_return">视频自由跟手返回</string>
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -778,6 +795,9 @@
 =======
     <string name="animation_title_video_free_drag_return">视频自由跟手返回</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="animation_title_video_free_drag_return">视频自由跟手返回</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="animation_title_video_speed">视频转场速度</string>
     <string name="animation_title_skeleton">加载占位动画</string>
     <string name="animation_title_header_blur">顶部栏磨砂</string>
@@ -1183,6 +1203,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_display_mode_single_desc">每行显示一个视频</string>
 =======
     <string name="home_settings_display_mode_single_desc">按窗口宽度自动显示一列或两列大封面视频</string>
@@ -1199,6 +1220,9 @@
 =======
     <string name="home_settings_display_mode_single_desc">按窗口宽度自动显示一列或两列大封面视频</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="home_settings_display_mode_single_desc">按窗口宽度自动显示一列或两列大封面视频</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="home_settings_single_column_style_title">单列样式</string>
     <string name="home_settings_single_column_style_horizontal">横向列表</string>
     <string name="home_settings_single_column_style_horizontal_desc">列数为 1 时封面在左，标题和信息在右</string>
@@ -1242,6 +1266,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="home_settings_card_ratio_horizontal_fixed">。横向列表固定 16:9。</string>
 =======
     <string name="home_settings_card_ratio_global_scope">。应用于全局视频卡片。</string>
@@ -1258,6 +1283,9 @@
 =======
     <string name="home_settings_card_ratio_global_scope">。4:3 仅用于首页等网格卡片，相关推荐与横向列表保持宽屏比例。</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="home_settings_card_ratio_global_scope">。4:3 仅用于首页等网格卡片，相关推荐与横向列表保持宽屏比例。</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="home_settings_search_full_card_title">完整显示标题</string>
     <string name="home_settings_search_card_ratio_title">卡片封面比例</string>
 
@@ -1266,6 +1294,7 @@
     <string name="appearance_wallpaper_effect_strong">强模糊</string>
     <string name="appearance_wallpaper_effect_original">原图</string>
     <string name="appearance_wallpaper_scope_home">仅首页</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1286,6 +1315,9 @@
 =======
     <string name="appearance_wallpaper_scope_browsing">浏览页面</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="appearance_wallpaper_scope_browsing">浏览页面</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="appearance_wallpaper_scope_global">全局页面</string>
     <string name="appearance_header_always">始终显示</string>
     <string name="appearance_header_reverse_scroll">上滑时显示</string>
@@ -1324,6 +1356,7 @@
     <string name="appearance_wallpaper_effect_original_summary">显示原图，文字背景略微遮挡</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_wallpaper_scope_home_summary">仅首页使用该壁纸背景效果</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1348,6 +1381,8 @@
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="appearance_wallpaper_blur_radius_title">壁纸模糊度</string>
     <string name="appearance_wallpaper_blur_preset_value">跟随预设 · %1$d dp</string>
     <string name="appearance_wallpaper_blur_custom_value">自定义 · %1$d dp</string>
@@ -1369,9 +1404,12 @@
     <string name="appearance_wallpaper_scope_global_summary">在浏览页、动态和专栏详情等页面显示壁纸，设置、播放器和自带头图的页面除外</string>
     <string name="appearance_wallpaper_motion_summary">动态壁纸在支持的页面间连续播放，设置页不显示壁纸</string>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="appearance_wallpaper_card_blur_on">模糊卡片文字背后的壁纸，全局壁纸下同步到追番等列表</string>
     <string name="appearance_wallpaper_card_blur_off">关闭独立的卡片壁纸模糊</string>
     <string name="appearance_card_background_off">关闭联动</string>
@@ -1445,6 +1483,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <string name="appearance_home_card_ratio_current_label">16:9（默认）</string>
     <string name="appearance_home_card_ratio_official_label">4:3（官方比例）</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10</string>
@@ -1473,6 +1512,11 @@
     <string name="appearance_home_card_ratio_official_label">4:3（官方比例）</string>
     <string name="appearance_home_card_ratio_bilipai_label">16:10（默认）</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="appearance_home_card_ratio_current_label">16:9</string>
+    <string name="appearance_home_card_ratio_official_label">4:3（官方比例）</string>
+    <string name="appearance_home_card_ratio_bilipai_label">16:10（默认）</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="animation_indicator_wobble_title">液态玻璃指示器甩尾</string>
     <string name="animation_indicator_wobble_summary">点按切换与拖动松手时追加形变回弹，仅作用于液态玻璃指示器；关闭后保留原有位移和按压反馈</string>
     <string name="home_settings_grid_customization_summary">关闭后恢复各页面自动布局，保留已选列数；不影响单列视频模式</string>
@@ -1594,11 +1638,14 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="ai_reply_filter_engine_title">识别引擎</string>
     <string name="ai_reply_filter_engine_heuristic">加权打分（规则模式，默认）</string>
     <string name="ai_reply_filter_engine_dual">双引擎（规则 + 本地 AI 模型）</string>
@@ -1636,11 +1683,14 @@
     <string name="ai_reply_filter_display_hide_summary">从评论列表中直接移除疑似 AI 评论</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="repeated_reply_filter_title">重复刷评过滤</string>
     <string name="repeated_reply_filter_description">同一评论区内，多个账号短时间发布相似长评时自动折叠</string>
     <string name="repeated_reply_expand">疑似重复刷评 · 点击展开</string>
@@ -1651,6 +1701,7 @@
     <string name="filtered_content_history_comments">评论</string>
     <string name="filtered_content_history_videos">视频</string>
     <string name="filtered_content_history_dynamics">动态</string>
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1671,6 +1722,9 @@
 =======
     <string name="filtered_content_history_lives">直播</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="filtered_content_history_lives">直播</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="filtered_content_history_empty">本次会话暂无记录</string>
     <string name="filtered_content_history_no_text">无文字内容</string>
     <string name="filtered_content_reason_user">用户黑名单</string>
@@ -1703,6 +1757,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="filtered_content_reason_dynamic_charging_exclusive">隐藏充电专属动态</string>
     <string name="filtered_content_reason_live_danmaku_keyword">直播弹幕屏蔽词</string>
@@ -1728,6 +1783,11 @@
     <string name="filtered_content_reason_live_danmaku_keyword">直播弹幕屏蔽词</string>
     <string name="filtered_content_reason_live_danmaku_user">直播屏蔽用户</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="filtered_content_reason_dynamic_charging_exclusive">隐藏充电专属动态</string>
+    <string name="filtered_content_reason_live_danmaku_keyword">直播弹幕屏蔽词</string>
+    <string name="filtered_content_reason_live_danmaku_user">直播屏蔽用户</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="hot_danmaku_send_plus_one">加一，发送同款弹幕</string>
     <string name="hot_danmaku_send_error">发送失败，请重试</string>
     <string name="message_select_conversation">选择一个会话</string>
@@ -1736,6 +1796,12 @@
     <string name="sub_reply_style_summary">树状按回复关系缩进并连线，可展开或收起分支</string>
     <string name="sub_reply_style_tree">YouTube 树状</string>
     <string name="sub_reply_style_classic">B 站经典</string>
+<<<<<<< HEAD
+=======
+    <string name="sub_reply_style_short_tree">树状</string>
+    <string name="sub_reply_style_short_classic">经典</string>
+    <string name="sub_reply_style_toggle_desc">切换楼中楼评论样式</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="qs_tile_audio_label">听视频续播</string>
     <string name="qs_tile_audio_playing">正在播放</string>
     <string name="qs_tile_audio_empty">暂无续播队列</string>
@@ -1998,6 +2064,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     <string name="feed_dynamic_up_update_red_dot_title">UP更新红点</string>
     <string name="feed_dynamic_up_update_red_dot_summary">在动态页 UP 主头像右上角显示未读更新红点；关闭后仅隐藏红点，不影响排序</string>
@@ -2018,6 +2085,10 @@
     <string name="feed_dynamic_up_update_red_dot_title">UP更新红点</string>
     <string name="feed_dynamic_up_update_red_dot_summary">在动态页 UP 主头像右上角显示未读更新红点；关闭后仅隐藏红点，不影响排序</string>
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    <string name="feed_dynamic_up_update_red_dot_title">UP更新红点</string>
+    <string name="feed_dynamic_up_update_red_dot_summary">在动态页 UP 主头像右上角显示未读更新红点；关闭后仅隐藏红点，不影响排序</string>
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="feed_dynamic_image_preview_text_summary">打开图文动态图片时默认显示下方文字，可用右上角眼睛临时切换</string>
     <string name="feed_dynamic_detail_image_title">动态详情图片展示</string>
     <string name="feed_dynamic_detail_image_summary">缩略图可更快看到评论；详情页右上角可临时切换</string>
@@ -2120,6 +2191,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2129,6 +2201,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="nav_back_label_appearance">外观</string>
     <string name="nav_back_label_playback">播放</string>
     <string name="nav_back_label_plugins">插件</string>
@@ -2171,6 +2245,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2179,6 +2254,8 @@
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     <string name="settings_ai_assistant_label">AI助手</string>
     <string name="settings_ai_assistant_title">AI 设置助手</string>
     <string name="settings_ai_preview_title">确认发送给模型</string>
@@ -2311,9 +2388,12 @@
     <string name="settings_ai_catalog_all">全部</string>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 </resources>

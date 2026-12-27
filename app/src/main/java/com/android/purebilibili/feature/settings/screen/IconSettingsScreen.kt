@@ -149,6 +149,7 @@ fun IconSettingsScreen(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val iconAppearance by SettingsManager.getAppIconAppearance(context)
         .collectAsStateWithLifecycle(initialValue = AppIconAppearance.FOLLOW_SYSTEM)
     val darkIconOverrideEnabled by SettingsManager.getAppIconDarkOverrideEnabled(context)
@@ -167,6 +168,8 @@ fun IconSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val iconAppearance by remember(context) { SettingsManager.getAppIconAppearance(context) }
         .collectAsStateWithLifecycle(initialValue = AppIconAppearance.FOLLOW_SYSTEM)
     val darkIconOverrideEnabled by remember(context) { SettingsManager.getAppIconDarkOverrideEnabled(context) }
@@ -174,6 +177,7 @@ fun IconSettingsScreen(
             initialValue = remember(context) { SettingsManager.isAppIconDarkOverrideEnabledSync(context) },
         )
     val darkAppIcon by remember(context) { SettingsManager.getAppIconDark(context) }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -190,12 +194,15 @@ fun IconSettingsScreen(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .collectAsStateWithLifecycle(
             initialValue = remember(context) { SettingsManager.getAppIconDarkSync(context) },
         )
     val screenTitle = stringResource(R.string.icon_settings_title)
     val backLabel = stringResource(R.string.common_back)
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -221,6 +228,9 @@ fun IconSettingsScreen(
 =======
     val iconGroups = remember { getIconGroups() }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val iconGroups = remember { getIconGroups() }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     SettingsPageScaffold(
@@ -267,6 +277,7 @@ fun IconSettingsContent(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     var isVisible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { isVisible = true }
 =======
@@ -281,6 +292,8 @@ fun IconSettingsContent(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var editingDarkSlot by rememberSaveable { mutableStateOf(SettingsManager.isSystemNightMode(context)) }
     val systemNightMode = (LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     val activeEditingDark = darkIconOverrideEnabled && editingDarkSlot

@@ -79,6 +79,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -94,6 +95,9 @@ import com.android.purebilibili.core.ui.AppDialogAction
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * Import an external playlist, match its tracks to Bilibili videos, and save the local playlist.
@@ -811,6 +815,7 @@ fun ExternalPlaylistImportDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 TextButton(onClick = { cancelMatchAndReset() }) {
 =======
                 AppDialogAction(onClick = { cancelMatchAndReset() }) {
@@ -827,10 +832,14 @@ fun ExternalPlaylistImportDialog(
 =======
                 AppDialogAction(onClick = { cancelMatchAndReset() }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { cancelMatchAndReset() }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     Text(stringResource(R.string.w13_aud_cancel_match))
                 }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -852,6 +861,9 @@ fun ExternalPlaylistImportDialog(
 =======
                 AppDialogAction(onClick = { showCancelMatchConfirm = false }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { showCancelMatchConfirm = false }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     Text(stringResource(R.string.w13_aud_resume_match))
                 }
             },
@@ -1002,6 +1014,7 @@ private fun FavoriteFolderPickerDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             TextButton(
 =======
             AppDialogAction(
@@ -1018,6 +1031,9 @@ private fun FavoriteFolderPickerDialog(
 =======
             AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 onClick = { if (favoriting) onStop() else onStart() },
                 enabled = favoriting || (matchedCount > 0 && selectedIds.isNotEmpty()),
             ) {
@@ -1033,6 +1049,7 @@ private fun FavoriteFolderPickerDialog(
             }
         },
         dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1054,6 +1071,9 @@ private fun FavoriteFolderPickerDialog(
 =======
             AppDialogAction(onClick = onBack, enabled = !favoriting) { Text(stringResource(R.string.w13_back)) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            AppDialogAction(onClick = onBack, enabled = !favoriting) { Text(stringResource(R.string.w13_back)) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         },
     )
 }

@@ -152,10 +152,18 @@ private class DialogBackBlurCache {
     private var effect: BlurEffect? = null
 
     fun resolve(value: Float): BlurEffect? {
+<<<<<<< HEAD
         if (value <= 0.1f) return null
         if (value != radius) {
             radius = value
             effect = BlurEffect(value, value, TileMode.Decal)
+=======
+        if (!value.isFinite() || value <= 0.1f) return null
+        val quantized = (kotlin.math.round(value * 2f) / 2f).coerceAtLeast(0.5f)
+        if (quantized != radius) {
+            radius = quantized
+            effect = BlurEffect(quantized, quantized, TileMode.Decal)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         return effect
     }

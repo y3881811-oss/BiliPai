@@ -22,12 +22,17 @@ class DynamicLayoutPolicyTest {
 
     @Test
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `dynamic feed uses the compact single-column content width`() {
         assertEquals(480.dp, resolveDynamicFeedMaxWidth())
 =======
     fun `dynamic feed uses the unified dynamic detail max width`() {
         assertEquals(640.dp, resolveDynamicFeedMaxWidth())
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun `dynamic feed uses the unified dynamic detail max width`() {
+        assertEquals(640.dp, resolveDynamicFeedMaxWidth())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -132,6 +137,7 @@ class DynamicLayoutPolicyTest {
     @Test
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun `dynamic sidebar cascade animation only animates initial visible items before scroll`() {
         // Initial entrance on first visible items
         assertTrue(
@@ -143,12 +149,17 @@ class DynamicLayoutPolicyTest {
     fun `dynamic sidebar cascade animation is disabled on initial entrance and scroll`() {
         assertFalse(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun `dynamic sidebar cascade animation is disabled on initial entrance and scroll`() {
+        assertFalse(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             shouldAnimateSidebarItemCascade(
                 index = 0,
                 hasScrolled = false,
                 initialEntranceActive = true
             )
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
         assertTrue(
@@ -158,12 +169,16 @@ class DynamicLayoutPolicyTest {
 =======
         assertFalse(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertFalse(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             shouldAnimateSidebarItemCascade(
                 index = 7,
                 hasScrolled = false,
                 initialEntranceActive = true
             )
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 
@@ -188,6 +203,8 @@ class DynamicLayoutPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertFalse(
             shouldAnimateSidebarItemCascade(
                 index = 0,
@@ -197,6 +214,7 @@ class DynamicLayoutPolicyTest {
         )
         assertFalse(
             shouldAnimateSidebarItemCascade(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
                 index = 3,
@@ -212,6 +230,8 @@ class DynamicLayoutPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 index = 0,
                 hasScrolled = false,
                 initialEntranceActive = false

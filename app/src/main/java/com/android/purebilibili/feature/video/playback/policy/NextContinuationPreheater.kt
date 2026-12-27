@@ -68,6 +68,7 @@ internal fun shouldPrewarmNextContinuation(
     suggestion: NextWatchSuggestion?,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Boolean {
     if (!prefetchVideoEnabled || !isOnWifiWithoutCellular || isDataSaverActive) return false
 =======
@@ -80,6 +81,11 @@ internal fun shouldPrewarmNextContinuation(
 ): Boolean {
     if (!prefetchVideoEnabled || !isOnWifiWithoutCellular || isDataSaverActive || isSlowNetwork) return false
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    isSlowNetwork: Boolean = false,
+): Boolean {
+    if (!prefetchVideoEnabled || !isOnWifiWithoutCellular || isDataSaverActive || isSlowNetwork) return false
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (isAudioOnlyMode || isPortraitPlaybackSessionActive) return false
     val target = suggestion ?: return false
     return isExplicitContinuationSuggestion(target)
@@ -123,12 +129,16 @@ internal suspend fun prewarmNextContinuationPlayback(
             suggestion = suggestion,
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             isSlowNetwork = com.android.purebilibili.core.util.NetworkQualityGuard.isSlowNetwork(),
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
             isSlowNetwork = com.android.purebilibili.core.util.NetworkQualityGuard.isSlowNetwork(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            isSlowNetwork = com.android.purebilibili.core.util.NetworkQualityGuard.isSlowNetwork(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     ) {
         return false
@@ -202,6 +212,7 @@ internal suspend fun prewarmNextContinuationPlayback(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             prefetchEntryPlaybackHead(appContext, headTargets)
 =======
             prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
@@ -221,6 +232,9 @@ internal suspend fun prewarmNextContinuationPlayback(
 =======
             prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            prefetchEntryPlaybackHead(appContext, headTargets, entryHead = false)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
         Logger.d(
             "NextContinuationPrewarm",

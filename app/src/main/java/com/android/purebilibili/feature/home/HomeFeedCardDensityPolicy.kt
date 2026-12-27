@@ -22,6 +22,7 @@ internal fun resolveHomeFeedCardDensityPolicy(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val styleUsesCompactMetadata = style != HomeFeedCardStyle.CURRENT
 =======
     val styleUsesCompactMetadata = style == HomeFeedCardStyle.OFFICIAL
@@ -38,6 +39,9 @@ internal fun resolveHomeFeedCardDensityPolicy(
 =======
     val styleUsesCompactMetadata = style == HomeFeedCardStyle.OFFICIAL
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val styleUsesCompactMetadata = style == HomeFeedCardStyle.OFFICIAL
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     return HomeFeedCardDensityPolicy(
         compactMetadata = styleUsesCompactMetadata || denseLargeGrid,

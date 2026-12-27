@@ -1,6 +1,7 @@
 package com.android.purebilibili.feature.video.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -52,6 +53,10 @@ fun GlassCard(
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /** Cover duration overlay. Matches the home feed shadow text, not a black capsule. */
 @Composable

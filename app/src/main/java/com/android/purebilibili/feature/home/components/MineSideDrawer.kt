@@ -1,9 +1,13 @@
 package com.android.purebilibili.feature.home.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -33,9 +37,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.platform.LocalConfiguration
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -100,6 +107,7 @@ fun MineSideDrawer(
 ) {
     val scope = rememberCoroutineScope()
 <<<<<<< HEAD
+<<<<<<< HEAD
     val configuration = LocalConfiguration.current
     val layoutPolicy = remember(configuration.screenWidthDp) {
         resolveMineSideDrawerLayoutPolicy(
@@ -111,6 +119,8 @@ fun MineSideDrawer(
         resolveMineSideDrawerWidthDp(
             screenWidthDp = configuration.screenWidthDp,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val windowWidthDp = com.android.purebilibili.core.util.LocalWindowSizeClass.current.widthDp.value.toInt()
     val layoutPolicy = remember(windowWidthDp) {
         resolveMineSideDrawerLayoutPolicy(
@@ -121,7 +131,10 @@ fun MineSideDrawer(
     val drawerWidth = remember(windowWidthDp, layoutPolicy) {
         resolveMineSideDrawerWidthDp(
             screenWidthDp = windowWidthDp,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             policy = layoutPolicy
         ).dp
     }
@@ -190,10 +203,14 @@ fun MineSideDrawer(
     val chevronColor = secondaryContentColor.copy(alpha = if (isDark) 0.92f else 0.84f)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     val drawerShape = AppShapes.endRounded(layoutPolicy.drawerEdgeRadiusDp.dp)
 =======
     val drawerShape = AppShapes.endRounded(layoutPolicy.drawerEdgeRadiusDp.dp).withGlassCorners(liquidGlassActive)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val drawerShape = AppShapes.endRounded(layoutPolicy.drawerEdgeRadiusDp.dp).withGlassCorners(liquidGlassActive)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     // 使用 Surface 替代 ModalDrawerSheet 以绕过最小宽度限制 (240dp)
     AppSurface(

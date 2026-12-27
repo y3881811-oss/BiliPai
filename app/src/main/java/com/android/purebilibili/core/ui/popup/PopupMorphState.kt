@@ -58,9 +58,12 @@ internal class PopupMorphState {
         private set
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     /** 锚点值按钮的近似方形（行高为边长，贴行尾）。 */
     var anchor by mutableStateOf(Rect.Zero)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var placedAnchor by mutableStateOf(Rect.Zero)
     private var liveControlBounds: State<Rect?>? = null
 
@@ -71,7 +74,10 @@ internal class PopupMorphState {
             return liveControlBounds?.value?.takeUnless { it.isEmpty } ?: placedAnchor
         }
         set(value) { placedAnchor = value }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var card by mutableStateOf(Rect.Zero)
     var safeBounds by mutableStateOf(Rect.Zero)
     var settledFromRect: Rect? = null
@@ -166,15 +172,21 @@ internal class PopupMorphState {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun beginOpen(sourceControl: Boolean, style: GlassMotionStyle = GlassMotionStyle.STANDARD) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun beginOpen(
         sourceControl: Boolean,
         style: GlassMotionStyle = GlassMotionStyle.STANDARD,
         liveControlBounds: State<Rect?>? = null,
     ) {
         this.liveControlBounds = liveControlBounds
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         lifecycle.requestOpen()
         predictiveBack.reset()
         motionStyle = style
@@ -245,9 +257,13 @@ internal class PopupMorphState {
 
     fun forceResetLifecycle() {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         liveControlBounds = null
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        liveControlBounds = null
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         lifecycle.forceReset()
     }
 }

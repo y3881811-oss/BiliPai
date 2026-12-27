@@ -16,15 +16,20 @@ internal class BlurRenderEffectCache {
     private val effects = HashMap<Int, ComposeRenderEffect>(16)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun resolve(blurRadiusPx: Float): ComposeRenderEffect? {
 =======
     fun resolve(blurRadiusPx: Float, unbounded: Boolean = false): ComposeRenderEffect? {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun resolve(blurRadiusPx: Float, unbounded: Boolean = false): ComposeRenderEffect? {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
             !blurRadiusPx.isFinite() || blurRadiusPx <= 0.01f
         ) {
             return null
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
         val key = blurRadiusPx.roundToInt().coerceAtLeast(1)
         return effects.getOrPut(key) {
@@ -34,6 +39,8 @@ internal class BlurRenderEffectCache {
                 radius,
                 Shader.TileMode.CLAMP,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val quantized = blurRadiusPx.roundToInt().coerceAtLeast(1)
         val cacheKey = if (unbounded) -quantized else quantized
         val tileMode = if (unbounded) Shader.TileMode.DECAL else Shader.TileMode.CLAMP
@@ -47,7 +54,10 @@ internal class BlurRenderEffectCache {
                 radius,
                 radius,
                 tileMode,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ).asComposeRenderEffect()
         }
     }
@@ -56,7 +66,10 @@ internal class BlurRenderEffectCache {
         effects.clear()
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     companion object {
         private const val MAX_CACHED_BLUR_RADIUS_PX = 200
@@ -66,5 +79,8 @@ internal class BlurRenderEffectCache {
         fun resolveShared(blurRadiusPx: Float, unbounded: Boolean = false): ComposeRenderEffect? =
             shared.resolve(blurRadiusPx = blurRadiusPx, unbounded = unbounded)
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

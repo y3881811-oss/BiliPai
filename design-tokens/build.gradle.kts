@@ -5,7 +5,11 @@ plugins {
 android {
     namespace = "com.android.purebilibili.designtokens"
     compileSdk {
+<<<<<<< HEAD
         version = release(37) { minorApiLevel = 0 }
+=======
+        version = release(37) { minorApiLevel = 2 }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     defaultConfig { minSdk = 26 }
     compileOptions {

@@ -145,6 +145,7 @@ class OnDemandRequestCacheTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -154,6 +155,8 @@ class OnDemandRequestCacheTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun shrinkingCompletedEntriesKeepsInFlightWorkAndLimitsFutureResults() = runTest {
         val cache = OnDemandRequestCache<String, String>(8, 1000L, backgroundScope)
         cache.getOrLoad("old") { "old" }
@@ -178,6 +181,7 @@ class OnDemandRequestCacheTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -187,6 +191,8 @@ class OnDemandRequestCacheTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun differentAccountsNeverShareAnEntry() = runTest {
         val cache = OnDemandRequestCache<String, String>(2, 1000L, backgroundScope)
         assertEquals("first-user", cache.getOrLoad("account-one:video") { "first-user" })

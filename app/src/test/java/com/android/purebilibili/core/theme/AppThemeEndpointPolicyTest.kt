@@ -102,6 +102,7 @@ class AppThemeEndpointPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             assertEquals(endpoint.material, glass.material)
             assertEquals(endpoint.miuix, glass.miuix)
 =======
@@ -113,10 +114,13 @@ class AppThemeEndpointPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertEquals(endpoint.material.primary, glass.material.primary)
             assertEquals(endpoint.material.onPrimary, glass.material.onPrimary)
             assertEquals(endpoint.material.primaryContainer, glass.material.primaryContainer)
             assertEquals(endpoint.material.secondaryContainer, glass.material.secondaryContainer)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -130,6 +134,8 @@ class AppThemeEndpointPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             assertEquals(endpoint.liquidAccent, glass.liquidAccent)
         }
     }

@@ -48,6 +48,7 @@ internal val liquidIndicatorWobblePreferencesKey = booleanPreferencesKey("liquid
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 internal val liquidIndicatorDynamicLengthPreferencesKey = booleanPreferencesKey("liquid_indicator_dynamic_length_enabled")
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -59,6 +60,8 @@ internal val liquidIndicatorDynamicLengthPreferencesKey = booleanPreferencesKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal val miuixPredictiveBackMaxProgressPercentPreferencesKey =
     intPreferencesKey("miuix_predictive_back_max_progress_percent")
 
@@ -177,6 +180,7 @@ object NavigationSettingsStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     private val keyVideoFreeDragReturnEnabled =
         booleanPreferencesKey("video_free_drag_return_enabled")
@@ -197,6 +201,10 @@ object NavigationSettingsStore {
     private val keyVideoFreeDragReturnEnabled =
         booleanPreferencesKey("video_free_drag_return_enabled")
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    private val keyVideoFreeDragReturnEnabled =
+        booleanPreferencesKey("video_free_drag_return_enabled")
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val keyBottomBarOrder = stringPreferencesKey("bottom_bar_order")
     private val keyBottomBarVisibleTabs = stringPreferencesKey("bottom_bar_visible_tabs")
     private val keyListenVideoMigrationComplete = booleanPreferencesKey("listen_video_bottom_tab_migration_complete")
@@ -318,6 +326,7 @@ object NavigationSettingsStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     suspend fun setLiquidIndicatorDynamicLengthEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorDynamicLengthPreferencesKey] = enabled }
     }
@@ -332,6 +341,8 @@ object NavigationSettingsStore {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     suspend fun setLiquidIndicatorWobbleEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { it[liquidIndicatorWobblePreferencesKey] = enabled }
     }
@@ -389,6 +400,7 @@ object NavigationSettingsStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -398,6 +410,8 @@ object NavigationSettingsStore {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     /** 视频自由跟手返回（默认关闭，开启后在安卓共享元素一镜到底下支持 360° 全向跟手拖拽与任意落点回弹）。 */
     fun getVideoFreeDragReturnEnabled(context: Context): Flow<Boolean> =
@@ -414,6 +428,7 @@ object NavigationSettingsStore {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -423,4 +438,6 @@ object NavigationSettingsStore {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

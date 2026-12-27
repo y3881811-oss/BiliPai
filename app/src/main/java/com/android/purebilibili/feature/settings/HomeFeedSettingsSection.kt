@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -26,6 +27,9 @@ import androidx.compose.runtime.remember
 =======
 import androidx.compose.runtime.remember
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.remember
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,6 +46,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 internal fun HomeFeedSettingsSection() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -80,6 +85,8 @@ internal fun HomeFeedSettingsSection() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val feedSources by remember(context) { SettingsManager.getFeedSources(context) }.collectAsStateWithLifecycle(
         initialValue = remember(context) { SettingsManager.getFeedSourcesSync(context) }
     )
@@ -106,6 +113,7 @@ internal fun HomeFeedSettingsSection() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -117,6 +125,8 @@ internal fun HomeFeedSettingsSection() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     
     FeedApiSection(
         feedSources = feedSources,
@@ -163,6 +173,7 @@ internal fun DynamicUpListVisibilityPreference() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val visible by DynamicSettingsStore.observeUpListVisible(context).collectAsStateWithLifecycle(initialValue = true)
 =======
     val visible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
@@ -188,6 +199,10 @@ internal fun DynamicUpListVisibilityPreference() {
     val visible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
         .collectAsStateWithLifecycle(initialValue = true)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val visible by remember(context) { DynamicSettingsStore.observeUpListVisible(context) }
+        .collectAsStateWithLifecycle(initialValue = true)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     SettingsItemAnchor("home.dynamic_up_list_visible") {
         com.android.purebilibili.core.ui.components.AppSwitchPreference(
             title = settingItemTitle("home.dynamic_up_list_visible"),
@@ -200,6 +215,7 @@ internal fun DynamicUpListVisibilityPreference() {
 }
 
 @Composable
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -224,6 +240,8 @@ internal fun DynamicUpListSortModePreference() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun DynamicUpUpdateRedDotPreference() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -251,6 +269,7 @@ internal fun DynamicUpListSortModePreference() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -260,6 +279,8 @@ internal fun DynamicUpListSortModePreference() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.home.DynamicUpListSortMode.UPDATES_FIRST)
     SettingsItemAnchor("home.dynamic_up_list_sort_mode") {
         SettingsSingleChoicePreference(
@@ -267,6 +288,7 @@ internal fun DynamicUpListSortModePreference() {
             subtitle = sortMode.summary,
             icon = rememberSettingsSemanticIcon(SettingsIconRole.DYNAMIC_UP_LIST_SORT),
             selectedValue = sortMode.value,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -291,6 +313,9 @@ internal fun DynamicUpListSortModePreference() {
 =======
             enabled = upListVisible,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            enabled = upListVisible,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             options = com.android.purebilibili.core.store.home.DynamicUpListSortMode.entries.map {
                 com.android.purebilibili.core.ui.components.AppSegmentOption(it.value, it.label)
             },
@@ -306,6 +331,7 @@ internal fun DynamicUpListSortModePreference() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -315,6 +341,8 @@ internal fun DynamicUpListSortModePreference() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 internal fun DynamicReturnAutoRefreshPreference() {
@@ -344,6 +372,7 @@ internal fun DynamicReturnAutoRefreshPreference() {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -353,3 +382,5 @@ internal fun DynamicReturnAutoRefreshPreference() {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

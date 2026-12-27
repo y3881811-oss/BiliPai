@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.PlayArrow
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -34,6 +35,8 @@ import androidx.compose.material.icons.filled.PlayArrow
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,6 +55,7 @@ import com.android.purebilibili.core.ui.components.AppIconButton
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -67,6 +71,9 @@ import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
 =======
 import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.components.AppMorphingPlayPauseIcon
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.components.AppText
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
@@ -155,6 +162,7 @@ fun BangumiCollapsedPlayerBar(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     AppIcon(
                         imageVector = Icons.Filled.PlayArrow,
 =======
@@ -177,6 +185,10 @@ fun BangumiCollapsedPlayerBar(
                     AppMorphingPlayPauseIcon(
                         isPlaying = isPlaying && !isCompleted,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    AppMorphingPlayPauseIcon(
+                        isPlaying = isPlaying && !isCompleted,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         contentDescription = null,
                         tint = AppContentColors.accent(),
                         modifier = Modifier.size(22.dp)

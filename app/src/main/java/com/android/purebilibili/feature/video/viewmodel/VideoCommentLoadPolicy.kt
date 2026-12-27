@@ -85,6 +85,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     @Volatile
     internal var generation = 0L
@@ -110,6 +111,11 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     internal var generation = 0L
         private set
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    @Volatile
+    internal var generation = 0L
+        private set
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Synchronized
     internal fun get(key: String): VideoCommentCacheSnapshot? {
@@ -120,6 +126,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
     }
 
     @Synchronized
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -146,6 +153,8 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     internal fun put(
         key: String,
         snapshot: VideoCommentCacheSnapshot,
@@ -159,6 +168,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -168,6 +178,8 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         while (entries.size > maxEntries) {
             val oldestKey = entries.keys.firstOrNull() ?: break
             entries.remove(oldestKey)
@@ -184,6 +196,7 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         generation++
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -199,6 +212,9 @@ internal class VideoCommentCache(private val maxEntries: Int = 12) {
 =======
         generation++
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        generation++
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         entries.clear()
     }
 }

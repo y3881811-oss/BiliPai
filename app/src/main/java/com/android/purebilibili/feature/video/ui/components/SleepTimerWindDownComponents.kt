@@ -54,6 +54,7 @@ import com.android.purebilibili.feature.audio.player.SLEEP_TIMER_QUICK_EXTEND_MI
 import com.android.purebilibili.feature.audio.player.SleepTimerFinishedEvent
 import com.android.purebilibili.feature.audio.player.parseSleepTimerFadeDurationInput
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
@@ -74,13 +75,18 @@ import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogAction
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.audio.player.resolveSleepTimerRepeatMinutes
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.AppDialogAction
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 /**
  * 深夜时段在定时关闭面板顶部展示的轻量一键建议。
@@ -241,6 +247,7 @@ internal fun SleepTimerFadePreferenceRow(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -257,6 +264,9 @@ internal fun SleepTimerFadePreferenceRow(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     enabled = parsedSec != null,
                     onClick = {
                         parsedSec?.let(onFadeDurationSecChange)
@@ -265,6 +275,7 @@ internal fun SleepTimerFadePreferenceRow(
                 ) { AppText(stringResource(R.string.w10v_save)) }
             },
             dismissButton = {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -286,6 +297,9 @@ internal fun SleepTimerFadePreferenceRow(
 =======
                 AppDialogAction(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w10v_cancel)) }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { showDurationDialog = false }) { AppText(stringResource(R.string.w10v_cancel)) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             },
         )
     }
@@ -293,8 +307,11 @@ internal fun SleepTimerFadePreferenceRow(
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
  * 前台定时结束后的温和晚安收尾轻浮条，支持一键续时 15 分钟并自动消退。
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * 全局定时关闭到期弹窗宿主，确保听视频页、视频详情页、收起到底部播放条的推荐流
  * 以及锁屏/切后台回来后都能弹出「是否重复一次」确认框。
  */
@@ -314,7 +331,10 @@ internal fun SleepTimerFinishedDialogHost(
 
 /**
  * 定时关闭到期后的确认对话框，支持按上次定时一键重复或保持暂停。
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  */
 @Composable
 internal fun SleepTimerGoodnightOverlay(
@@ -324,6 +344,7 @@ internal fun SleepTimerGoodnightOverlay(
     modifier: Modifier = Modifier,
     extendLabel: String = stringResource(R.string.w10v_extend_min_fmt, SLEEP_TIMER_QUICK_EXTEND_MINUTES),
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
     val reduceMotion = rememberSystemReduceMotion()
     val haptics = rememberAppHapticFeedback(AppHapticScene.CONTROLS)
@@ -363,6 +384,8 @@ internal fun SleepTimerGoodnightOverlay(
                     modifier = Modifier.size(18.dp),
                 )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val activeEvent = event ?: return
     val haptics = rememberAppHapticFeedback(AppHapticScene.CONTROLS)
     val repeatMinutes = resolveSleepTimerRepeatMinutes(activeEvent)
@@ -384,11 +407,15 @@ internal fun SleepTimerGoodnightOverlay(
         title = { AppText(stringResource(R.string.w10v_sleep_timer_finished_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(
                     text = activeEvent.message,
                     style = MaterialTheme.typography.bodyMedium,
                     color = AppContentColors.primaryText(),
+<<<<<<< HEAD
 <<<<<<< HEAD
                     modifier = Modifier.weight(1f),
                 )
@@ -415,6 +442,8 @@ internal fun SleepTimerGoodnightOverlay(
         }
     }
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 )
                 AppText(
                     text = promptText,
@@ -439,5 +468,8 @@ internal fun SleepTimerGoodnightOverlay(
             }
         },
     )
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

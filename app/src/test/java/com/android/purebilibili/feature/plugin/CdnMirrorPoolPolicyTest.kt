@@ -410,6 +410,7 @@ class CdnMirrorPoolPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             CdnSpeedResult(PlaybackCdnPreference.ALI_OV, bytesPerSecond = 20_000_000L, responseMs = 95L),
             CdnSpeedResult(PlaybackCdnPreference.COS_OV, bytesPerSecond = 8_000_000L, responseMs = 180L),
             CdnSpeedResult(PlaybackCdnPreference.AKAMAI, bytesPerSecond = null, responseMs = null),
@@ -426,6 +427,8 @@ class CdnMirrorPoolPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             CdnSpeedResult(PlaybackCdnPreference.ALIOV, bytesPerSecond = 20_000_000L, responseMs = 95L),
             CdnSpeedResult(PlaybackCdnPreference.COSOV, bytesPerSecond = 8_000_000L, responseMs = 180L),
             CdnSpeedResult(PlaybackCdnPreference.AKAMAI, bytesPerSecond = null, responseMs = null),
@@ -433,6 +436,7 @@ class CdnMirrorPoolPolicyTest {
         val comparison = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.COSOV)
         assertNotNull(comparison)
         assertEquals(PlaybackCdnPreference.ALIOV, comparison.bestPreference)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -446,11 +450,14 @@ class CdnMirrorPoolPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals(20_000_000L, comparison.bestBytesPerSecond)
         assertEquals(95L, comparison.bestResponseMs)
         assertEquals(2.5, comparison.speedupRatio)
 
         // 当用户已选中最快节点时，speedupRatio 为 null
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -472,6 +479,9 @@ class CdnMirrorPoolPolicyTest {
 =======
         val alreadyBest = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.ALIOV)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val alreadyBest = buildCdnSpeedApplyComparison(results, currentPreference = PlaybackCdnPreference.ALIOV)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertNotNull(alreadyBest)
         assertNull(alreadyBest.speedupRatio)
     }

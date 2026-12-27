@@ -18,6 +18,7 @@ internal fun <T> LiveRoomUpdates(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     content: @Composable (T) -> Unit,
 ) {
     key(updates) {
@@ -31,12 +32,15 @@ internal fun <T> LiveRoomUpdates(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     subscribed: Boolean = true,
     content: @Composable (T) -> Unit,
 ) {
     key(updates) {
         // Pager 保留邻页布局，隐藏页只取快照，重新选中时从 StateFlow 当前值继续。
         val value = if (subscribed) updates.collectAsStateWithLifecycle().value else updates.value
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -50,6 +54,8 @@ internal fun <T> LiveRoomUpdates(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         content(value)
     }
 }

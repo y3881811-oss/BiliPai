@@ -192,6 +192,7 @@ internal fun shouldApplyPipParamsUpdate(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     minUpdateIntervalMs: Long = 400L
 ): Boolean {
     if (!pipModeEnabled) return false
@@ -207,12 +208,15 @@ internal fun shouldApplyPipParamsUpdate(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     minUpdateIntervalMs: Long = 400L,
     playbackStateChanged: Boolean = false,
     initialBoundsAcquired: Boolean = false,
 ): Boolean {
     if (!pipModeEnabled) return false
     if (modeChanged || playbackStateChanged || initialBoundsAcquired) return true
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -229,6 +233,8 @@ internal fun shouldApplyPipParamsUpdate(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (!boundsChanged) return false
     return elapsedSinceLastUpdateMs >= minUpdateIntervalMs
 }
@@ -334,9 +340,12 @@ internal fun shouldSyncMainPlayerToInternalBvid(
 /**
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * When the requested [currentBvidCid] (for example a stale cid from a `ugc_season` episode list)
  * does not match [loadedCid] and is absent from the video's real [availablePageCids], adopt the
  * server's authoritative [loadedCid] instead of triggering an infinite reload loop.
@@ -356,9 +365,12 @@ internal fun shouldAdoptLoadedCidInsteadOfReloading(
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
  * Whether a mismatch between the presentation identity and the freshly loaded player identity is
  * the *expected* result of a player-initiated in-page advance (season/playlist auto-continue).
  * In that case the detail screen must neither reload the old video nor sync presentation:

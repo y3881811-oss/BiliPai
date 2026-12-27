@@ -8,6 +8,7 @@ internal fun resolveSettingsSearchNavigation(result: SettingsSearchResult): Bili
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -17,6 +18,8 @@ internal fun resolveSettingsSearchNavigation(result: SettingsSearchResult): Bili
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val parent = resolveSettingsSearchParent(result) ?: return null
     val focus = result.focusId ?: resolveSettingsSceneDetailFocus(result.target)?.focusId ?: return parent
     val id = result.settingId.takeUnless { it.startsWith("legacy.") }
@@ -25,6 +28,7 @@ internal fun resolveSettingsSearchNavigation(result: SettingsSearchResult): Bili
 }
 
 private fun resolveSettingsSearchParent(result: SettingsSearchResult): BiliPaiNavKey? {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -41,6 +45,9 @@ private fun resolveSettingsSearchParent(result: SettingsSearchResult): BiliPaiNa
 =======
     if (result.settingId == SETTINGS_ASSISTANT_SETTING_ID) return BiliPaiNavKey.SettingsAssistant
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (result.settingId == SETTINGS_ASSISTANT_SETTING_ID) return BiliPaiNavKey.SettingsAssistant
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (result.settingId == PROCESS_MEMORY_SETTING_ID) return BiliPaiNavKey.ProcessMemory
     if (result.settingId == com.android.purebilibili.core.performance.PERFORMANCE_HISTORY_SETTING_ID) {
         return BiliPaiNavKey.PerformanceHistory
@@ -49,11 +56,17 @@ private fun resolveSettingsSearchParent(result: SettingsSearchResult): BiliPaiNa
         return BiliPaiNavKey.CommentFraudHistorySettings
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     if (result.settingId == "appearance.theme_skins") {
         return BiliPaiNavKey.ThemeSkins
     }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (result.settingId == "appearance.theme_skins") {
+        return BiliPaiNavKey.ThemeSkins
+    }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 场景内具体条目已指定分类时，不再被通用入口映射到其他子页。
     if (isSceneSettingsSearchTarget(result.target)) {
         result.page?.let { return resolveSettingsCategoryNavKey(it) }

@@ -11,6 +11,7 @@ import com.android.purebilibili.data.repository.FavoriteRequestException
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
@@ -31,6 +32,10 @@ import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
 import com.android.purebilibili.navigation3.BiliPaiNavKey
 import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.navigation3.BiliPaiNavKey
+import com.android.purebilibili.navigation3.resolveSystemWindowCardIdentity
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,6 +51,7 @@ class FavoriteFolderAggregationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -55,6 +61,8 @@ class FavoriteFolderAggregationPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun folderAndSeasonWithMatchingIdsHaveSeparateTransitionSources() {
         val folder = FavFolder(id = 0L, fid = 123L, mid = 45L, title = "收藏")
         val owned = favoriteFolderDetailKey(folder)
@@ -70,6 +78,7 @@ class FavoriteFolderAggregationPolicyTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -79,6 +88,8 @@ class FavoriteFolderAggregationPolicyTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `subscribed folder keys separate collection types and retain fid identity`() {
         val folder = FavFolder(id = 12L, fid = 34L, type = 11)
 

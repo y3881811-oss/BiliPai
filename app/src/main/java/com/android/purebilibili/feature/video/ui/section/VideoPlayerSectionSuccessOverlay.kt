@@ -1,5 +1,6 @@
 package com.android.purebilibili.feature.video.ui.section
 
+<<<<<<< HEAD
 import android.content.Context
 import android.content.res.Configuration
 <<<<<<< HEAD
@@ -18,6 +19,15 @@ import android.view.TextureView
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.video.ui.overlay.PlayerOverlayEngagementState
+import com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlayMediaMetaState
+import com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlayPlaylistState
+import com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlaySubtitleState
+import com.android.purebilibili.feature.video.ui.overlay.rememberPlayerQualityOptions
+import android.content.Context
+import android.content.res.Configuration
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -53,6 +63,7 @@ import com.android.purebilibili.core.util.HapticType
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -71,6 +82,9 @@ import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
 =======
 import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.util.LocalTabletopLowerControlTopDp
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.util.LocalTabletopVideoHostHeightDp
 import com.android.purebilibili.core.util.resolvePlayerTabletopLayoutPolicy
 import com.android.purebilibili.core.util.toUserFriendlyMessage
@@ -124,6 +138,7 @@ internal class VideoPlayerSuccessOverlayRuntime(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val videoPageStoryEnabled: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -139,6 +154,9 @@ internal class VideoPlayerSuccessOverlayRuntime(
 =======
     val videoPageStoryEnabled: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val videoPageStoryEnabled: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val context: Context,
     val scope: CoroutineScope,
     val settingsScope: CoroutineScope,
@@ -152,6 +170,7 @@ internal class VideoPlayerSuccessOverlayRuntime(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val playerHostSizePx: IntSize,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -167,6 +186,9 @@ internal class VideoPlayerSuccessOverlayRuntime(
 =======
     val playerHostSizePx: IntSize,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val playerHostSizePx: IntSize,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val uiLayoutWidthDp: Int,
     val showControls: Boolean,
     val onShowControlsChange: (Boolean) -> Unit,
@@ -261,6 +283,7 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val tabletopOverlayHeightDp = if (runtime.tabletopPlayback) {
 =======
     val tabletopPolicy = if (runtime.tabletopPlayback) {
@@ -277,10 +300,13 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val tabletopPolicy = if (runtime.tabletopPlayback) {
         val hostWidthPx = runtime.playerHostSizePx.width.takeIf { it > 0 }
             ?: with(runtime.localDensity) { runtime.configuration.screenWidthDp.dp.roundToPx() }
         val hostHeightPx = runtime.playerHostSizePx.height.takeIf { it > 0 }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -294,11 +320,14 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ?: with(runtime.localDensity) { runtime.configuration.screenHeightDp.dp.roundToPx() }
         resolvePlayerTabletopLayoutPolicy(
             foldPosture = runtime.adaptiveInfo.posture,
             hingeOrientation = runtime.adaptiveInfo.foldingFeature.hingeOrientation,
             hingeTopPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.top?.minus(runtime.playerTopInWindowPx),
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -324,6 +353,8 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             hingeBottomPx = runtime.adaptiveInfo.foldingFeature.hingeBounds?.bottom?.minus(runtime.playerTopInWindowPx),
             windowWidthPx = hostWidthPx,
             windowHeightPx = hostHeightPx,
@@ -341,6 +372,7 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -352,10 +384,13 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     ) {
         VideoPlayerOverlayHost(
             panelViewport = runtime.panelViewport.takeIf { runtime.panelAvoidanceEnabled },
             levelGestureActive = runtime.shouldShowLevelIndicator,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -381,6 +416,9 @@ internal fun BoxScope.VideoPlayerSectionSuccessOverlay(
 =======
             pageBackdropProvider = { runtime.pageBackdropCapture.readyBackdrop },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            pageBackdropProvider = { runtime.pageBackdropCapture.readyBackdrop },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -446,6 +484,7 @@ private fun VideoPlayerOverlayContentBridge(
     val isFullscreen = state.isFullscreen
     val isPortraitFullscreen = state.isPortraitFullscreen
 
+<<<<<<< HEAD
     // Read diagnostics in this restart scope so updates do not invalidate the
     // surface, cover, subtitles, and gesture setup in the parent player.
     // 仅在开启播放洞察模式时订阅高频 debugInfo，避免带宽估算/丢帧回调导致整个播放浮层持续重组。
@@ -461,11 +500,17 @@ private fun VideoPlayerOverlayContentBridge(
     )
     val diagnosticEvents by playerState.diagnosticEvents.collectAsStateWithLifecycle()
     val pendingUserAction by playerState.pendingUserAction.collectAsStateWithLifecycle()
+=======
+    // Diagnostics and pending user actions are passed as StateFlow handles so HUD ticks
+    // and seek acknowledgements stay inside the isolated diagnostic scope instead of
+    // rebuilding the entire overlay contract on every tick.
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val playerDiagnosticLoggingEnabled by remember(context) {
         SettingsManager.getPlayerDiagnosticLoggingEnabled(context)
     }.collectAsStateWithLifecycle(initialValue = true)
     val displayedCommentCount by remember(
         state.commentStateHandle,
+<<<<<<< HEAD
         uiState.info.aid,
         uiState.info.stat.reply,
     ) {
@@ -474,6 +519,20 @@ private fun VideoPlayerOverlayContentBridge(
                 subject = CommentSubjectKey(uiState.info.aid),
                 detailCount = uiState.info.stat.reply,
             ) ?: uiState.info.stat.reply
+=======
+        uiState.info.bvid,
+        uiState.info.aid,
+        uiState.info.stat.reply,
+        uiState.info.stat.replyKnown,
+        bvid,
+    ) {
+        derivedStateOf {
+            val detailCount = uiState.info.takeIf { it.bvid == bvid }?.stat?.knownReplyCount
+            state.commentStateHandle?.value?.resolveReplyCount(
+                subject = CommentSubjectKey(uiState.info.aid),
+                detailCount = detailCount,
+            ) ?: detailCount
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
     // 只为互动显示合并当前视频计数，避免重建字幕与播放副作用的状态键。
@@ -481,6 +540,66 @@ private fun VideoPlayerOverlayContentBridge(
         uiState.withEngagementUiState(it)
     } ?: uiState
     val danmakuSettings = runtime.danmakuSettings
+<<<<<<< HEAD
+=======
+    val activeSubtitleTracks = remember(uiState.subtitleTracks, uiState.subtitleOwnerBvid, uiState.subtitleOwnerCid, bvid, uiState.info.cid) {
+        uiState.subtitleTracks.takeIf {
+            uiState.subtitleOwnerBvid == bvid && uiState.subtitleOwnerCid == uiState.info.cid
+        }.orEmpty()
+    }
+    val availableCodecIds = remember(uiState.cachedDashVideos) {
+        resolvePiliAvailableCodecIds(uiState.cachedDashVideos)
+    }
+    val subtitleState = rememberPlayerOverlaySubtitleState(
+        controlState = runtime.subtitleControls.controlState,
+        tracks = activeSubtitleTracks,
+    )
+    val playlistState = rememberPlayerOverlayPlaylistState(
+        pages = uiState.info.pages,
+        currentPageIndex = currentPageIndex,
+        relatedVideos = state.relatedVideos,
+        ugcSeason = state.ugcSeason,
+        hasExternalPlaylist = state.hasExternalPlaylist,
+        currentPlayMode = state.currentPlayMode,
+    )
+    val engagementState = PlayerOverlayEngagementState(
+        isLoggedIn = uiState.isLoggedIn,
+        isVip = uiState.isVip,
+        isFollowed = state.isFollowed,
+        followStatusKnown = state.followStatusKnown,
+        isLiked = state.isLiked,
+        isDisliked = state.isDisliked,
+        likeStatusKnown = state.likeStatusKnown,
+        isCoined = state.isCoined,
+        isFavorited = state.isFavorited,
+        commentCount = displayedCommentCount?.toLong(),
+        engagementCountsKnown = uiState.info.bvid == bvid,
+        likeCount = displayedEngagement.info.stat.like.toLong(),
+        favoriteCount = displayedEngagement.info.stat.favorite.toLong(),
+        totalCoinCount = displayedEngagement.info.stat.coin.toLong(),
+        shareCount = displayedEngagement.info.stat.share.toLong(),
+        coinCount = uiState.coinCount,
+    )
+    val mediaMetaState = rememberPlayerOverlayMediaMetaState(
+        currentCodec = state.currentCodec,
+        availableCodecIds = availableCodecIds,
+        currentSecondCodec = state.currentSecondCodec,
+        currentAudioQuality = state.currentAudioQuality,
+        selectedAudioQuality = uiState.selectedAudioQuality,
+        availableAudioQualities = uiState.availableAudioQualities,
+        currentCdnIndex = state.currentCdnIndex,
+        cdnCount = state.cdnCount,
+        cdnLineDiagnostics = state.cdnLineDiagnostics,
+        isCdnProbing = state.isCdnProbing,
+        aiAudioInfo = uiState.aiAudio,
+        currentAudioLang = uiState.currentAudioLang,
+        videoshotData = state.videoshotData,
+        viewPoints = state.viewPoints,
+        sponsorMarkers = state.sponsorMarkers,
+        sponsorSegmentInfo = state.sponsorSegmentInfo,
+        pbpRidgeSamples = runtime.pbpRidgeSamples,
+    )
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val overlayState = VideoPlayerOverlayState(
         moreMenuRequested = state.moreMenuRequested,
         player = playerState.player,
@@ -491,6 +610,7 @@ private fun VideoPlayerOverlayContentBridge(
             !isPortraitFullscreen &&
             runtime.gestureMode == VideoGestureMode.None,
         isFullscreen = isFullscreen,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -522,6 +642,25 @@ private fun VideoPlayerOverlayContentBridge(
         viewportWidthDpOverride = runtime.uiLayoutWidthDp,
         diagnosticEvents = diagnosticEvents,
         pendingUserAction = pendingUserAction,
+=======
+        singleVideoFullscreen = isFullscreen && !isPortraitFullscreen,
+        currentQualityLabel = uiState.qualityLabels.getOrNull(uiState.qualityIds.indexOf(displayedQualityId)) ?: "自动",
+        qualityOptions = rememberPlayerQualityOptions(
+            uiState.qualityLabels,
+            uiState.qualityIds, uiState.switchableQualityIds,
+        ),
+        subtitleState = subtitleState,
+        playlistState = playlistState,
+        engagementState = engagementState,
+        mediaMetaState = mediaMetaState,
+        isScreenLocked = runtime.isScreenLocked,
+        insightMode = runtime.playerInsightMode,
+        debugInfoFlow = playerState.debugInfo,
+        playerViewportSize = runtime.measuredPlayerViewportSize.value,
+        viewportWidthDpOverride = runtime.uiLayoutWidthDp,
+        diagnosticEvents = playerState.diagnosticEvents,
+        pendingUserActionFlow = playerState.pendingUserAction,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         hasPendingSeekResume = runtime.pendingSeekPosition != null,
         playerDiagnosticLoggingEnabled = playerDiagnosticLoggingEnabled,
         isQualitySwitching = uiState.isQualitySwitching,
@@ -529,8 +668,11 @@ private fun VideoPlayerOverlayContentBridge(
         startupLoadingActive = runtime.startupLoadingCandidate && LocalPlaybackRecoveryUpdate.current?.finished != false,
         hasRenderedFirstFrame = runtime.isFirstFrameRendered,
         suppressTransientOverlaysForTransition = state.suppressTransientOverlaysForTransition,
+<<<<<<< HEAD
         isLoggedIn = uiState.isLoggedIn,
         isVip = uiState.isVip,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         sponsorContributionAvailable = state.sponsorContributionState.showsMarkAction,
         danmakuEnabled = runtime.danmakuEnabled,
         danmakuComposerVisible = state.danmakuComposerVisible,
@@ -584,6 +726,7 @@ private fun VideoPlayerOverlayContentBridge(
         isFlippedHorizontal = runtime.effectiveFlippedHorizontal,
         isFlippedVertical = runtime.effectiveFlippedVertical,
         videoScale = runtime.scale,
+<<<<<<< HEAD
         currentCdnIndex = state.currentCdnIndex,
         cdnCount = state.cdnCount,
         cdnLineDiagnostics = state.cdnLineDiagnostics,
@@ -601,10 +744,17 @@ private fun VideoPlayerOverlayContentBridge(
         sponsorMarkers = state.sponsorMarkers,
         sponsorSegmentInfo = state.sponsorSegmentInfo,
         pbpRidgeSamples = runtime.pbpRidgeSamples,
+=======
+        isAudioOnly = state.isAudioOnly,
+        sleepTimerMinutes = state.sleepTimerMinutes,
+        abLoopState = runtime.abLoopController.state,
+        danmakuTimeOffsetMs = runtime.danmakuManager.timeOffsetMs,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         isVerticalVideo = state.isVerticalVideo,
         isSeekScrubbing = runtime.seekSliderMoving && runtime.gestureMode != VideoGestureMode.Seek,
         isPlaybackTransitionPending = uiState.pendingPlaybackTransitionPositionMs != null,
         highFrequencyProgressActive = runtime.isLongPressing,
+<<<<<<< HEAD
         currentCodec = state.currentCodec,
         availableCodecIds = remember(uiState.cachedDashVideos) {
             resolvePiliAvailableCodecIds(uiState.cachedDashVideos)
@@ -613,21 +763,28 @@ private fun VideoPlayerOverlayContentBridge(
         currentAudioQuality = state.currentAudioQuality,
         selectedAudioQuality = uiState.selectedAudioQuality,
         availableAudioQualities = uiState.availableAudioQualities,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         anime4kEnabled = runtime.videoEnhancementEnabled,
         anime4kAvailable = runtime.anime4kGlesAvailable,
         anime4kBypassReason = runtime.anime4kBypassReason,
         videoEnhancementAlgorithm = runtime.anime4kConfig.algorithm,
         anime4kPreset = runtime.anime4kConfig.preset,
         fsrSharpness = runtime.anime4kConfig.fsrSharpness,
+<<<<<<< HEAD
         aiAudioInfo = uiState.aiAudio,
         currentAudioLang = uiState.currentAudioLang,
         onlineCount = uiState.onlineCount,
         currentPlayMode = state.currentPlayMode,
+=======
+        onlineCount = uiState.onlineCount,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         endDrawerVisible = runtime.showEndDrawer,
         endDrawerInitialTab = runtime.endDrawerInitialTab,
         endDrawerReservedWidth = runtime.endDrawerReservedWidthDp.dp,
         endDrawerCloseProgress = runtime.endDrawerCloseProgress,
         endDrawerReservedWidthProvider = runtime.endDrawerReservedWidthProvider,
+<<<<<<< HEAD
         relatedVideos = state.relatedVideos,
         ugcSeason = state.ugcSeason,
         aiSummary = uiState.aiSummary,
@@ -649,6 +806,10 @@ private fun VideoPlayerOverlayContentBridge(
         pages = uiState.info.pages,
         currentPageIndex = currentPageIndex,
         hasExternalPlaylist = state.hasExternalPlaylist,
+=======
+        aiSummary = uiState.aiSummary,
+        aiSummaryPrompt = uiState.aiSummaryPrompt,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         drawerHazeState = runtime.overlayDrawerHazeState,
         statusBarBackdropHeight = state.contentTopInset,
         landscapeCommentPanelVisible = state.landscapeCommentPanelVisible,
@@ -744,6 +905,7 @@ private fun VideoPlayerOverlayContentBridge(
         onSwitchCdnTo = actions.onSwitchCdnTo,
         onProbeCdnCandidates = actions.onProbeCdnCandidates,
         onAudioOnlyToggle = actions.onAudioOnlyToggle,
+<<<<<<< HEAD
         subtitleControlCallbacks = createPlayerSubtitleControlCallbacks(
             primarySelectable = runtime.subtitleControls.controlState.primaryAvailable,
             secondarySelectable = runtime.subtitleControls.controlState.secondaryAvailable,
@@ -756,10 +918,31 @@ private fun VideoPlayerOverlayContentBridge(
                 }
             },
         ),
+=======
+        subtitleControlCallbacks = remember(
+            runtime.subtitleControls,
+            actions.onSubtitleTrackSelected,
+            context,
+        ) {
+            createPlayerSubtitleControlCallbacks(
+                primarySelectable = runtime.subtitleControls.controlState.primaryAvailable,
+                secondarySelectable = runtime.subtitleControls.controlState.secondaryAvailable,
+                onModePreferenceChange = runtime.subtitleControls.onModePreferenceChange,
+                onTrackSelected = actions.onSubtitleTrackSelected,
+                onLargeTextChange = runtime.subtitleControls.onLargeTextChange,
+                onPositionLockedChange = { locked ->
+                    runtime.scope.launch {
+                        SettingsManager.setSubtitlePositionLocked(context, locked)
+                    }
+                },
+            )
+        },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onSleepTimerChange = actions.onSleepTimerChange,
         onSetAbLoopPointA = runtime.abLoopController.setPointA,
         onSetAbLoopPointB = runtime.abLoopController.setPointB,
         onClearAbLoop = runtime.abLoopController.clear,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -781,6 +964,9 @@ private fun VideoPlayerOverlayContentBridge(
 =======
         onPortraitFullscreen = actions.onPortraitFullscreen.takeIf { runtime.videoPageStoryEnabled },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        onPortraitFullscreen = actions.onPortraitFullscreen.takeIf { runtime.videoPageStoryEnabled },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onPipClick = actions.onPipClick,
         onSeekStart = { runtime.danmakuManager.prepareForSeekScrub() },
         onSeekDragStart = { position ->
@@ -863,10 +1049,19 @@ private fun VideoPlayerOverlayContentBridge(
         onExternalPlaylistClick = actions.onExternalPlaylistClick,
         onLandscapeCommentClick = actions.onLandscapeCommentClick,
         onShowDanmakuPool = { runtime.onShowDanmakuPoolSheetChange(true) },
+<<<<<<< HEAD
         menuActions = actions.menuActions.copy(
             videoUrlCandidates = uiState.allVideoUrls,
             audioUrlCandidates = uiState.allAudioUrls,
         ),
+=======
+        menuActions = remember(actions.menuActions, uiState.allVideoUrls, uiState.allAudioUrls) {
+            actions.menuActions.copy(
+                videoUrlCandidates = uiState.allVideoUrls,
+                audioUrlCandidates = uiState.allAudioUrls,
+            )
+        },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         onTripleAction = actions.onTriple,
         onQuickFavorite = actions.onQuickFavorite,
     ).withPlayerDanmakuSettingsCallbacks(

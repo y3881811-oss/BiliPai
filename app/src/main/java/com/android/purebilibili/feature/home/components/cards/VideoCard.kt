@@ -4,6 +4,7 @@ package com.android.purebilibili.feature.home.components.cards
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
@@ -24,10 +25,16 @@ import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
 import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
 import com.android.purebilibili.core.plugin.bpx.cardActionContext
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.plugin.bpx.BpxActionTarget
+import com.android.purebilibili.feature.plugin.bpx.rememberBpxMenu
+import com.android.purebilibili.core.plugin.bpx.cardActionContext
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.R
 import com.android.purebilibili.core.ui.transition.NavigationReturnLandingStyle
 import com.android.purebilibili.core.ui.common.copyPlainTextToClipboard
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -38,6 +45,8 @@ import com.android.purebilibili.core.ui.components.VideoStatusBadges
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.AppContentColors
 import com.android.purebilibili.core.ui.ClientAiSummaryIcon
 import com.android.purebilibili.core.ui.rememberAppDownloadIcon
@@ -79,6 +88,7 @@ import androidx.compose.foundation.focusable
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.foundation.systemGestureExclusion
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -94,6 +104,9 @@ import androidx.compose.foundation.systemGestureExclusion
 =======
 import androidx.compose.foundation.systemGestureExclusion
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.foundation.systemGestureExclusion
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
@@ -106,15 +119,20 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.ui.draw.clipToBounds
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.draw.clipToBounds
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -135,11 +153,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 =======
 import androidx.compose.ui.graphics.graphicsLayer
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.ui.graphics.graphicsLayer
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import com.android.purebilibili.core.store.HomeWallpaperEffectMode
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -161,6 +183,9 @@ import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 =======
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -207,6 +232,7 @@ import com.android.purebilibili.data.model.response.VideoItem
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.feature.plugin.rememberSponsorFeedBadgeLabel
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
@@ -217,6 +243,9 @@ import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 =======
 import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.feature.plugin.FeedVideoStatusBadges
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.data.repository.VideoRepository
 import com.android.purebilibili.core.theme.BiliPink
 import com.android.purebilibili.core.store.HomeCardBadgeEffectMode
@@ -239,6 +268,7 @@ import androidx.compose.animation.core.tween
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.LocalSharedTransitionScope
 import com.android.purebilibili.core.ui.LocalAnimatedVisibilityScope
 import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
@@ -252,6 +282,8 @@ import com.android.purebilibili.core.ui.LocalSharedTransitionEnabled
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.videoCardSourceCaptureEnabled
 import com.android.purebilibili.core.ui.videoCardTitleMaxLines
 import com.android.purebilibili.core.ui.videoCardTitleOverflow
@@ -269,13 +301,19 @@ import com.android.purebilibili.feature.home.LocalHomeWallpaperCoordinates
 import com.android.purebilibili.feature.home.HomeCoverRequestSpec
 import com.android.purebilibili.feature.home.resolveHomeCoverImageSource
 <<<<<<< HEAD
+<<<<<<< HEAD
 import com.android.purebilibili.core.ui.ContainerLevel
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.feature.home.rememberOfficial43CoverState
 import com.android.purebilibili.feature.home.withOfficial43CoverState
 import com.android.purebilibili.core.ui.ContainerLevel
 import androidx.compose.ui.semantics.clearAndSetSemantics
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick as semanticClick
@@ -290,6 +328,7 @@ import com.android.purebilibili.feature.video.VideoActivityLauncher
 import com.android.purebilibili.core.ui.components.UpBadgeName
 import com.android.purebilibili.core.ui.components.resolveUpStatsText
 import com.android.purebilibili.core.ui.transition.LocalVideoCardSharedElementSourceRoute
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -321,6 +360,8 @@ import com.android.purebilibili.core.ui.transition.shouldEnableVideoCoverSharedT
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 import com.android.purebilibili.core.ui.transition.recordNativeVideoCardLayer
 import com.android.purebilibili.core.ui.transition.videoCardSourceAnchor
@@ -335,6 +376,7 @@ import com.android.purebilibili.core.ui.transition.resolveVideoCardSharedBoundsR
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -344,6 +386,8 @@ import com.android.purebilibili.core.ui.transition.resolveVideoCardSharedBoundsR
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.ui.transition.videoCoverSharedElementKey
 import com.android.purebilibili.core.ui.transition.videoSharedElementBoundsTransformSpec
 import com.android.purebilibili.feature.home.resolveHomeCardEnterAnimationEnabledAtMount
@@ -366,6 +410,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
@@ -386,6 +431,10 @@ import com.android.purebilibili.core.ui.AppDialogActionTone
 import com.android.purebilibili.core.ui.AppDialogAction
 import com.android.purebilibili.core.ui.AppDialogActionTone
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.AppDialogAction
+import com.android.purebilibili.core.ui.AppDialogActionTone
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private val VideoCardCoverScrimBrush = Brush.verticalGradient(
     colors = listOf(
@@ -439,6 +488,7 @@ internal fun resolveVideoCardCoverCacheKey(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): String {
     val normalizedIdentity = video.bvid.trim().ifEmpty {
         video.pic.trim().ifEmpty {
@@ -451,11 +501,14 @@ internal fun resolveVideoCardCoverCacheKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     rawCoverUrl: String = video.pic,
 ): String {
     val trimmedCoverUrl = rawCoverUrl.trim()
     val normalizedIdentity = video.bvid.trim().ifEmpty {
         trimmedCoverUrl.ifEmpty {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -469,10 +522,13 @@ internal fun resolveVideoCardCoverCacheKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             "fallback_${video.id.coerceAtLeast(0L)}_${video.cid.coerceAtLeast(0L)}_${video.title.hashCode()}"
         }
     }
     val baseKey = resolveVideoSharedCoverCacheKey(normalizedIdentity, useLowQualityCover)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -489,12 +545,15 @@ internal fun resolveVideoCardCoverCacheKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // The same video may have distinct feed (e.g. pic_4_3) and archive cover assets.
     return when {
         requestSpec != null -> "$baseKey|$trimmedCoverUrl|${requestSpec.cacheKeySuffix}"
         trimmedCoverUrl.isNotEmpty() && trimmedCoverUrl != video.pic.trim() -> "$baseKey|$trimmedCoverUrl"
         else -> baseKey
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -508,6 +567,8 @@ internal fun resolveVideoCardCoverCacheKey(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 private data class VideoCardPillColors(
@@ -516,6 +577,7 @@ private data class VideoCardPillColors(
     val inline: HomeGlassResolvedColors
 )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -536,6 +598,8 @@ private data class VideoCardSharedTransitionSpecs(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private data class VideoCardScreenMetrics(
     val widthPx: Float,
     val heightPx: Float,
@@ -1020,6 +1084,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val sponsorStatusLabel = rememberSponsorFeedBadgeLabel(video.bvid)
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1031,6 +1096,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     var showBlockDialog by remember(video.bvid) { mutableStateOf(false) }
     var aiSummaryState by remember(video.bvid, video.cid) { mutableStateOf<VideoCardAiSummaryState?>(null) }
     var pendingDownloadVideos by remember(video.bvid) { mutableStateOf<List<FeedDownloadVideo>?>(null) }
@@ -1059,6 +1126,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (styleConfig.singleColumn) {
         SingleColumnVideoCard(
             video = video,
@@ -1073,6 +1141,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val isCompanionActive = com.android.purebilibili.feature.video.screen.isCompanionActiveVideoCard(
         activeBvid = com.android.purebilibili.feature.video.screen.LocalCompanionActiveVideoBvid.current,
         cardBvid = video.bvid,
@@ -1092,6 +1162,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1101,6 +1172,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             isFollowing = isFollowing,
             highlightedTitle = highlightedTitle,
             isLongPressEnabled = isLongPressEnabled,
@@ -1157,10 +1230,15 @@ internal fun ElegantVideoCard(
     val coverContentScale = resolveHomeFeedCoverContentScale(styleConfig.coverAspectRatio)
     val useLowQualityCover = styleConfig.isDataSaverActive && styleConfig.preferLowQualityCover
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     val official43State = rememberOfficial43CoverState(video, styleConfig.coverRequestSpec)
     val coverVideo = video.withOfficial43CoverState(official43State)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val official43State = rememberOfficial43CoverState(video, styleConfig.coverRequestSpec)
+    val coverVideo = video.withOfficial43CoverState(official43State)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val coverCacheKey: String
     val coverUrl: String
     val premiumBadgeLabel: String?
@@ -1172,11 +1250,16 @@ internal fun ElegantVideoCard(
         video.cid,
         video.title,
 <<<<<<< HEAD
+<<<<<<< HEAD
         video.pic,
 =======
         coverVideo.pic,
         coverVideo.pic43,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        coverVideo.pic,
+        coverVideo.pic43,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         video.rights,
         video.isChargingArc,
         video.isUpowerExclusive,
@@ -1186,6 +1269,7 @@ internal fun ElegantVideoCard(
         useLowQualityCover,
         styleConfig.coverRequestSpec,
     ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1205,10 +1289,15 @@ internal fun ElegantVideoCard(
         val source = resolveHomeCoverImageSource(
             video = coverVideo,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val source = resolveHomeCoverImageSource(
+            video = coverVideo,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             useLowQualityCover = useLowQualityCover,
             requestSpec = styleConfig.coverRequestSpec,
             coverAspectRatio = styleConfig.coverAspectRatio,
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1222,6 +1311,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Triple(
             source.cacheKey,
             source.url,
@@ -1234,6 +1325,7 @@ internal fun ElegantVideoCard(
     }
     val cardVisibility = rememberVideoCardVisibility(video.bvid, video.cid)
     val homeCardScrolling = LocalHomeCardScrolling.current
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1272,6 +1364,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val imageWorkAllowed = rememberCardImageWorkAllowed(cardVisibility)
     val surfaceTints = rememberVideoCardSurfaceTints(
         coverCacheKey = coverCacheKey,
@@ -1300,6 +1394,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1309,10 +1404,13 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val publishTimeSourceText = rememberVideoCardPublishTimeText(
         video,
         styleConfig.showPublishTime || styleConfig.replaceOwnerWithPublishTime,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1334,6 +1432,9 @@ internal fun ElegantVideoCard(
 =======
         imageWorkAllowed = imageWorkAllowed,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        imageWorkAllowed = imageWorkAllowed,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val publishTimeRowText = if (styleConfig.replaceOwnerWithPublishTime) "" else publishTimeSourceText
 
@@ -1394,6 +1495,7 @@ internal fun ElegantVideoCard(
     val sourceInteraction = remember(video.bvid, video.cid, effectiveSharedElementSourceRoute) {
         VideoCardSourceInteraction()
     }
+<<<<<<< HEAD
     val sourceBaseAllowed by rememberUpdatedState(
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1436,6 +1538,13 @@ internal fun ElegantVideoCard(
     // start/stop does not recompose every idle card in the viewport.
     val canPrepareSourceTransition = remember(homeCardScrolling, imageWorkAllowed) {
         { sourceBaseAllowed && imageWorkAllowed.value && homeCardScrolling?.value != true }
+=======
+    val sourceBaseAllowed = com.android.purebilibili.core.ui.rememberVisualWorkActiveState()
+    // Only read LocalHomeCardScrolling during active touch press or preparing state so scroll
+    // start/stop does not recompose every idle card in the viewport.
+    val canPrepareSourceTransition = remember(homeCardScrolling, imageWorkAllowed, sourceBaseAllowed) {
+        { sourceBaseAllowed.value && imageWorkAllowed.value && homeCardScrolling?.value != true }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val matchesReturnSource = isVideoCardSharedReturnTarget(
         video.bvid, effectiveSharedElementSourceRoute, CardPositionManager.lastClickedVideoSourceKey,
@@ -1453,6 +1562,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1462,6 +1572,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val triggerCardClick by rememberUpdatedState(appActionWithFeedback {
         if (CardPositionManager.isVideoNavigationDebounceActive()) {
@@ -1474,6 +1586,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             clickNs = sourceInteraction.clickTimeNs(),
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1489,6 +1602,9 @@ internal fun ElegantVideoCard(
 =======
             clickNs = sourceInteraction.clickTimeNs(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            clickNs = sourceInteraction.clickTimeNs(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             video = video,
             showStats = showStats,
             styleConfig = styleConfig,
@@ -1500,6 +1616,7 @@ internal fun ElegantVideoCard(
             effectiveSharedElementSourceRoute = effectiveSharedElementSourceRoute,
             sharedSourceInstanceId = sharedSourceInstanceId,
             cardCornerRadius = cardCornerRadius,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1521,6 +1638,9 @@ internal fun ElegantVideoCard(
 =======
             onlineCount = onlineCountState?.value.orEmpty(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            onlineCount = onlineCountState?.value.orEmpty(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             durationBadgeMinWidth = durationBadgeMinWidth,
             durationStatMinWidthDp = durationStatMinWidthDp,
             resolvedWallpaperTintEnabled = resolvedWallpaperTintEnabled,
@@ -1588,6 +1708,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 sourceInstanceId = sharedSourceInstanceId,
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
@@ -1606,6 +1727,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 sourceInstanceId = sharedSourceInstanceId,
                 landingStyle = NavigationReturnLandingStyle.VIDEO_CARD,
                 sourceLayout = VideoCardSourceLayout.STACKED,
@@ -1613,6 +1736,7 @@ internal fun ElegantVideoCard(
                     .adaptiveCardHoverEffect(shape = adaptiveHoverShape)
                     .appLongPressAnticipation(enabled = isLongPressEnabled && onLongClick != null),
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1626,6 +1750,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 进场动画：挂载门控已含滚动/返回/切分类；与过渡并存时仅淡入不改几何
             .animateEnter(
                 index = index,
@@ -1641,6 +1767,7 @@ internal fun ElegantVideoCard(
     ) {
         val effectiveTransitionEnabled = prepareCardTransition
         val sharedTransitionState = rememberVideoCardSharedTransitionState(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1671,6 +1798,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             effectiveSharedElementSourceRoute = effectiveSharedElementSourceRoute,
             effectiveTransitionEnabled = effectiveTransitionEnabled,
             matchesReturnSource = matchesReturnSource,
@@ -1687,6 +1816,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1696,6 +1826,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         Box(
             propagateMinConstraints = true,
             modifier = Modifier
@@ -1713,6 +1845,7 @@ internal fun ElegantVideoCard(
                 )
                 .onPlaced { coordsRefs.nativeCard = it },
         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1750,10 +1883,14 @@ internal fun ElegantVideoCard(
 =======
             // 底色与内容共用同一圆角裁剪。封面和信息区各自处理返回透明度。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            // 底色与内容共用同一圆角裁剪。封面和信息区各自处理返回透明度。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(adaptiveHoverShape)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1768,10 +1905,13 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     .then(
                         if (visualEnv.useCardEffectSurface) Modifier
                         else Modifier.background(AppSurfaceTokens.videoCardContainer())
                     )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1785,6 +1925,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 VideoCardCoverSection(
                     video = video,
@@ -1814,6 +1956,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onMeasuredCoverSize = { measuredCoverSize = it },
 =======
                     onMeasuredCoverSize = { measuredCoverSize.value = it },
@@ -1830,10 +1973,14 @@ internal fun ElegantVideoCard(
 =======
                     onMeasuredCoverSize = { measuredCoverSize.value = it },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    onMeasuredCoverSize = { measuredCoverSize.value = it },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     screenHeightPx = screenMetrics.heightPx,
                     coverCacheKey = coverCacheKey,
                     coverContentScale = coverContentScale,
                     captureState = captureState,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1868,6 +2015,11 @@ internal fun ElegantVideoCard(
                     compactStatsAvailableWidthDp = compactStatsAvailableWidthDp,
                     onlineCountState = onlineCountState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    premiumBadgeLabel = premiumBadgeLabel,
+                    compactStatsAvailableWidthDp = compactStatsAvailableWidthDp,
+                    onlineCountState = onlineCountState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     durationBadgeMinWidth = durationBadgeMinWidth,
                     durationStatMinWidthDp = durationStatMinWidthDp,
                 )
@@ -1899,6 +2051,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     onlineCount = onlineCount,
 =======
                     onlineCountState = onlineCountState,
@@ -1915,6 +2068,9 @@ internal fun ElegantVideoCard(
 =======
                     onlineCountState = onlineCountState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    onlineCountState = onlineCountState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     isFollowing = isFollowing,
                     upFollowerCount = upFollowerCount,
                     upVideoCount = upVideoCount,
@@ -1938,6 +2094,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1947,6 +2104,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (isCompanionActive) {
                 val companionActiveBorderColor = AppContentColors.selectionAccent(
                     com.android.purebilibili.core.ui.LocalAppThemeConfig.current.liquidGlassEnabled
@@ -1961,6 +2120,7 @@ internal fun ElegantVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -1970,6 +2130,8 @@ internal fun ElegantVideoCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
 
         VideoCardOverflowMenu(
@@ -2261,6 +2423,7 @@ private class VideoCardSurfaceTints(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val useCoverInfoBlur: Boolean,
     val coverSurfaceState: MutableState<CoverCardSurface?>?,
     val coverSurface: CoverCardSurface?,
@@ -2324,6 +2487,8 @@ private fun rememberVideoCardSurfaceTints(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val coverPlate: VideoCardCoverPlate?,
     val infoBaseContainerColor: Color,
     val wallpaperSurfacePalette: WallpaperPalette?,
@@ -2358,6 +2523,7 @@ private fun VideoCardCoverPlateEffect(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2367,6 +2533,8 @@ private fun VideoCardCoverPlateEffect(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val coverBlurReady = coverSurface != null
     val coverPlate = remember(
         coverTint, coverBlurReady, fixedCardBlur, infoBaseContainerColor, defaultOnSurface, defaultOnSurfaceVariant,
@@ -2388,6 +2556,7 @@ private fun VideoCardCoverPlateEffect(
         }
     }
     val targetCoverPlate = coverPlate?.copy(alpha = 1f) ?: infoBaseContainerColor.copy(alpha = 0f)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2428,6 +2597,8 @@ private fun VideoCardCoverPlateEffect(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val tintAnimation = remember(plate, infoBaseContainerColor, fixedCardBlur) {
         androidx.compose.animation.Animatable(targetCoverPlate)
     }
@@ -2509,6 +2680,7 @@ private fun rememberVideoCardSurfaceTints(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2518,6 +2690,8 @@ private fun rememberVideoCardSurfaceTints(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val wallpaperSurfacePalette = remember(
         wallpaperPalette, infoBaseContainerColor, defaultOnSurface, defaultOnSurfaceVariant,
@@ -2578,6 +2752,7 @@ private fun rememberVideoCardSurfaceTints(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         useCoverInfoBlur = useCoverInfoBlur,
         coverSurfaceState = coverSurfaceState,
         coverSurface = coverSurface,
@@ -2605,12 +2780,17 @@ private fun rememberVideoCardSurfaceTints(
         infoBaseContainerColor = infoBaseContainerColor,
         coverPlate = coverPlate,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        infoBaseContainerColor = infoBaseContainerColor,
+        coverPlate = coverPlate,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         wallpaperSurfacePalette = wallpaperSurfacePalette,
         neutralWallpaperPlate = neutralWallpaperPlate,
         adaptiveContentColors = adaptiveContentColors,
     )
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2741,6 +2921,8 @@ private fun rememberVideoCardSharedTransitionState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private data class VideoCardSharedTransitionState(
     val coverCrossfadeEnabled: Boolean,
     val requestCoverUrl: String,
@@ -2782,6 +2964,7 @@ private fun rememberVideoCardSharedTransitionState(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2791,6 +2974,8 @@ private fun rememberVideoCardSharedTransitionState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
 }
 
@@ -2800,6 +2985,7 @@ private fun recordVideoCardClickSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     clickNs: Long,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2815,6 +3001,9 @@ private fun recordVideoCardClickSnapshot(
 =======
     clickNs: Long,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    clickNs: Long,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     video: VideoItem,
     showStats: Boolean,
     styleConfig: VideoCardStyleConfig,
@@ -2878,6 +3067,7 @@ private fun recordVideoCardClickSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
             clickNs = clickNs,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -2893,6 +3083,9 @@ private fun recordVideoCardClickSnapshot(
 =======
             clickNs = clickNs,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            clickNs = clickNs,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             bvid = video.bvid,
             sourceRoute = effectiveSharedElementSourceRoute,
             bounds = bounds,
@@ -2914,6 +3107,7 @@ private fun recordVideoCardClickSnapshot(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 infoContainerColor = if (visualEnv.useCardEffectSurface && resolvedWallpaperTintEnabled && !surfaceTints.useCoverInfoBlur) {
 =======
                 infoContainerColor = if (visualEnv.useCardEffectSurface && resolvedWallpaperTintEnabled && surfaceTints.coverPlate == null) {
@@ -2930,6 +3124,9 @@ private fun recordVideoCardClickSnapshot(
 =======
                 infoContainerColor = if (visualEnv.useCardEffectSurface && resolvedWallpaperTintEnabled && surfaceTints.coverPlate == null) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                infoContainerColor = if (visualEnv.useCardEffectSurface && resolvedWallpaperTintEnabled && surfaceTints.coverPlate == null) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     val infoY = infoCoords?.takeIf { it.isAttached }?.positionInRoot()?.y
                     val fraction = if (infoY != null && screenMetrics.heightPx > 0f) {
                         (infoY / screenMetrics.heightPx).coerceIn(0f, 1f)
@@ -2953,6 +3150,7 @@ private fun recordVideoCardClickSnapshot(
                         surfaceTints.neutralWallpaperPlate
                     }
                     plate.compositeOver(backing)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2985,6 +3183,11 @@ private fun recordVideoCardClickSnapshot(
                     surfaceTints.coverPlate.currentColor(surfaceTints.infoBaseContainerColor)
                         .compositeOver(surfaceTints.infoBaseContainerColor)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                } else if (surfaceTints.coverPlate != null) {
+                    surfaceTints.coverPlate.currentColor(surfaceTints.infoBaseContainerColor)
+                        .compositeOver(surfaceTints.infoBaseContainerColor)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 } else null,
                 title = video.title,
                 ownerName = if (styleConfig.replaceOwnerWithPublishTime) publishTimeSourceText else video.owner.name,
@@ -3076,6 +3279,7 @@ private fun VideoCardCoverSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     sponsorStatusLabel: String?,
     premiumBadgeLabel: String?,
     compactStatsAvailableWidthDp: Float,
@@ -3105,12 +3309,18 @@ private fun VideoCardCoverSection(
     compactStatsAvailableWidthDp: Float,
     onlineCountState: State<String>?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    premiumBadgeLabel: String?,
+    compactStatsAvailableWidthDp: Float,
+    onlineCountState: State<String>?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     durationBadgeMinWidth: Dp,
     durationStatMinWidthDp: Float,
 ) {
     val coverShape = remember(cardCornerRadius) {
         AppShapes.topRounded(cardCornerRadius)
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3152,6 +3362,8 @@ private fun VideoCardCoverSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     val previewPeekSession = com.android.purebilibili.feature.home.components.LocalVideoPreviewPeekSession.current
     val handleCoverLongPress: (Offset) -> Unit = { pressOffset ->
@@ -3190,6 +3402,7 @@ private fun VideoCardCoverSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         modifier = coverSharedBoundsModifier
 =======
         modifier = Modifier
@@ -3206,12 +3419,16 @@ private fun VideoCardCoverSection(
 =======
         modifier = Modifier
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        modifier = Modifier
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .fillMaxWidth()
             .adaptiveExternalTextDragSource(
                 label = video.bvid.ifBlank { "BiliPai" },
                 textProvider = { buildVideoDragShareText(video.bvid, video.title) },
                 previewTitleProvider = { video.title.ifBlank { video.bvid } },
             )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3233,6 +3450,8 @@ private fun VideoCardCoverSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .testTag("home_video_cover")
             .let { mod ->
                 val playLabel = stringResource(R.string.w8h_play_video)
@@ -3240,13 +3459,19 @@ private fun VideoCardCoverSection(
             }
             .aspectRatio(styleConfig.coverAspectRatio)
 <<<<<<< HEAD
+<<<<<<< HEAD
             .clip(coverShape)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             // 外层 Column 已用统一对称圆角裁剪卡片轮廓；正常滚动期仅做轴对齐 clipToBounds，
             // 避免「外层对称 RRect + 内层非对称 topRounded」嵌套裁剪在 Skia Vulkan 每帧重建并上传 515x322 遮罩纹理。
             // 仅在点击/返回准备独立封面转场图层时保留 topRounded。
             .then(if (captureState != null) Modifier.clip(coverShape) else Modifier.clipToBounds())
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .onPlaced { coordsRefs.cover = it }
             .then(if (styleConfig.coverRequestSpec == null) {
                 Modifier.onSizeChanged(onMeasuredCoverSize)
@@ -3289,6 +3514,7 @@ private fun VideoCardCoverSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             coverRequestSpec = styleConfig.coverRequestSpec,
             coverContentScale = coverContentScale,
             coverCrossfadeEnabled = sharedTransitionState.coverCrossfadeEnabled,
@@ -3303,10 +3529,13 @@ private fun VideoCardCoverSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             coverRequestSpec = sharedTransitionState.requestCoverSpec,
             coverContentScale = coverContentScale,
             coverCrossfadeEnabled = sharedTransitionState.coverCrossfadeEnabled,
             coverSurfaceState = surfaceTints.coverPlate?.surface,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3320,6 +3549,8 @@ private fun VideoCardCoverSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             homeCardDynamicTintEnabled = visualEnv.homeCardDynamicTintEnabled,
         )
 
@@ -3327,11 +3558,17 @@ private fun VideoCardCoverSection(
             modifier = Modifier
                 .fillMaxSize()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                 // 封面角标/遮罩为纯展示叠加信息，卡片主点击与标题/UP/更多菜单已提供完整无障碍语义；
                 // 清空内部碎语义节点，显著降低开启系统无障碍服务（如 Scene）时每帧滚动的语义树遮挡遍历开销。
                 .clearAndSetSemantics {}
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                // 封面角标/遮罩为纯展示叠加信息，卡片主点击与标题/UP/更多菜单已提供完整无障碍语义；
+                // 清空内部碎语义节点，显著降低开启系统无障碍服务（如 Scene）时每帧滚动的语义树遮挡遍历开销。
+                .clearAndSetSemantics {}
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .recordNativeVideoCardLayer(
                     layer = captureState?.coverOverlayLayer,
                     freezeProvider = {
@@ -3350,6 +3587,7 @@ private fun VideoCardCoverSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 sponsorStatusLabel = sponsorStatusLabel,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3361,6 +3599,8 @@ private fun VideoCardCoverSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 premiumBadgeLabel = premiumBadgeLabel,
                 showCoverGradientMask = visualEnv.scrollLitePolicy.showCoverGradientMask,
                 showHistoryProgressBar = visualEnv.scrollLitePolicy.showHistoryProgressBar && visualEnv.showHistoryProgressBar,
@@ -3370,6 +3610,7 @@ private fun VideoCardCoverSection(
                 historyProgressBarColor = visualEnv.historyProgressBarColor,
                 compactStatsAvailableWidthDp = compactStatsAvailableWidthDp,
                 cardTexts = cardTexts,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3391,6 +3632,9 @@ private fun VideoCardCoverSection(
 =======
                 onlineCountState = onlineCountState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                onlineCountState = onlineCountState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 showDurationOnCover = visualEnv.showDurationOnCover,
                 showDurationOutside = visualEnv.showDurationOutside,
                 durationBadgeMinWidth = durationBadgeMinWidth,
@@ -3432,6 +3676,7 @@ private fun ColumnScope.VideoCardInfoSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onlineCount: String,
 =======
     onlineCountState: State<String>?,
@@ -3448,6 +3693,9 @@ private fun ColumnScope.VideoCardInfoSection(
 =======
     onlineCountState: State<String>?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onlineCountState: State<String>?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     isFollowing: Boolean,
     upFollowerCount: Int?,
     upVideoCount: Int?,
@@ -3474,6 +3722,7 @@ private fun ColumnScope.VideoCardInfoSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         surfaceTints.useCoverInfoBlur -> videoCardCoverInfoBackground(
             infoSurfaceShape = infoSurfaceShape,
             infoBaseContainerColor = surfaceTints.infoBaseContainerColor,
@@ -3490,11 +3739,14 @@ private fun ColumnScope.VideoCardInfoSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         surfaceTints.coverPlate != null -> videoCardCoverInfoBackground(
             infoSurfaceShape = infoSurfaceShape,
             infoBaseContainerColor = surfaceTints.infoBaseContainerColor,
             isDarkCardTheme = visualEnv.isDarkCardTheme,
             coverPlate = surfaceTints.coverPlate,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3508,6 +3760,8 @@ private fun ColumnScope.VideoCardInfoSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
         visualEnv.useCardEffectSurface -> videoCardWallpaperInfoBackground(
             infoSurfaceShape = infoSurfaceShape,
@@ -3588,6 +3842,7 @@ private fun ColumnScope.VideoCardInfoSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 modifier = Modifier.onPlaced { coordsRefs.menuButton = it },
 =======
                 modifier = Modifier
@@ -3614,6 +3869,11 @@ private fun ColumnScope.VideoCardInfoSection(
                     .systemGestureExclusion()
                     .onPlaced { coordsRefs.menuButton = it },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                modifier = Modifier
+                    .systemGestureExclusion()
+                    .onPlaced { coordsRefs.menuButton = it },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ) {
                 AppIcon(
                     imageVector = Icons.Outlined.MoreVert,
@@ -3665,6 +3925,7 @@ private fun ColumnScope.VideoCardInfoSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             .videoCardShellReturnChromeAlpha(
                 enabled = sharedTransitionState.useCardShellSharedBounds,
                 bvid = video.bvid,
@@ -3682,6 +3943,8 @@ private fun ColumnScope.VideoCardInfoSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .then(infoSecondaryClickModifier)
             .pointerInput(isLongPressEnabled, onLongClick, onDismiss, onWatchLater, onUnfavorite, sourceEnabled, sourceInteraction) {
                 val hasPreviewAction = isLongPressEnabled && onLongClick != null
@@ -3711,6 +3974,7 @@ private fun ColumnScope.VideoCardInfoSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -3720,6 +3984,8 @@ private fun ColumnScope.VideoCardInfoSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 // 将文字前景隔离到独立 RenderNode，滚动触发外层壁纸模糊/着色重绘时不重录标题与元数据。
                 .then(
                     if (visualEnv.hasWallpaperInfoBlur || visualEnv.useWallpaperInfoBacking) {
@@ -3728,6 +3994,7 @@ private fun ColumnScope.VideoCardInfoSection(
                         Modifier
                     }
                 )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3741,6 +4008,8 @@ private fun ColumnScope.VideoCardInfoSection(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .then(if (bottomAlignedMetadata) Modifier.fillMaxHeight() else Modifier)
                 .padding(
                     start = infoHorizontalPadding,
@@ -3753,6 +4022,7 @@ private fun ColumnScope.VideoCardInfoSection(
                 Spacer(modifier = Modifier.height(infoTopPadding))
             }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
             AppText(
                 text = highlightedTitle ?: AnnotatedString(video.title),
@@ -3775,6 +4045,8 @@ private fun ColumnScope.VideoCardInfoSection(
                     .onPlaced { coordsRefs.title = it },
             )
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val titleMaxLines = videoCardTitleMaxLines(styleConfig.titleMaxLines)
             val titleOverflow = videoCardTitleOverflow()
             val titleStyle = contentTypography.title.copy(
@@ -3810,7 +4082,10 @@ private fun ColumnScope.VideoCardInfoSection(
                     modifier = titleModifier,
                 )
             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
             if (bottomAlignedMetadata) Spacer(modifier = Modifier.weight(1f))
             Spacer(modifier = Modifier.height(if (compactMetadata) AppSpacingTokens.ExtraSmall else AppSpacingTokens.ExtraSmall + AppSpacingTokens.Micro))
@@ -3822,6 +4097,7 @@ private fun ColumnScope.VideoCardInfoSection(
                 adaptiveContentColors = adaptiveContentColors,
                 showSecondaryStatsRowEnabled = visualEnv.scrollLitePolicy.showSecondaryStatsRow,
                 cardTexts = cardTexts,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3843,6 +4119,9 @@ private fun ColumnScope.VideoCardInfoSection(
 =======
                 onlineCountState = onlineCountState,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                onlineCountState = onlineCountState,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 badgeStyle = visualEnv.badgeStylePolicy.infoStyle,
                 useRealtimeHaze = visualEnv.badgeEffectVisual.useRealtimeHaze,
                 inlinePillColors = visualEnv.inlinePillColors,
@@ -3900,6 +4179,7 @@ private fun ColumnScope.VideoCardInfoSection(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                                 .systemGestureExclusion()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -3915,6 +4195,9 @@ private fun ColumnScope.VideoCardInfoSection(
 =======
                                 .systemGestureExclusion()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                .systemGestureExclusion()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 .let { mod ->
                                     val moreDesc = stringResource(R.string.w8h_more_actions)
                                     mod.semantics { contentDescription = moreDesc }
@@ -3958,6 +4241,7 @@ private fun VideoCardUnfavoriteDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             AppTextButton(onClick = onConfirm) {
                 AppText(stringResource(R.string.w8h_remove), color = AppContentColors.error())
             }
@@ -3973,12 +4257,15 @@ private fun VideoCardUnfavoriteDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             AppDialogAction(onClick = onConfirm, tone = AppDialogActionTone.DESTRUCTIVE) {
                 AppText(stringResource(R.string.w8h_remove))
             }
         },
         dismissButton = {
             AppDialogAction(onClick = onDismiss) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -3992,6 +4279,8 @@ private fun VideoCardUnfavoriteDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 AppText(stringResource(R.string.w8h_cancel))
             }
         },
@@ -4022,6 +4311,7 @@ private fun VideoCardActionDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(
 =======
                 AppDialogAction(
@@ -4038,6 +4328,9 @@ private fun VideoCardActionDialogs(
 =======
                 AppDialogAction(
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onClick = {
                         onDismissBlock()
                         val appContext = context.applicationContext
@@ -4076,6 +4369,7 @@ private fun VideoCardActionDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = onDismissBlock) {
 =======
                 AppDialogAction(onClick = onDismissBlock) {
@@ -4092,6 +4386,9 @@ private fun VideoCardActionDialogs(
 =======
                 AppDialogAction(onClick = onDismissBlock) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = onDismissBlock) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.w8h_cancel))
                 }
             }
@@ -4137,6 +4434,7 @@ private fun VideoCardActionDialogs(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                 AppTextButton(onClick = { summary.visible = false }) {
 =======
                 AppDialogAction(onClick = { summary.visible = false }) {
@@ -4153,6 +4451,9 @@ private fun VideoCardActionDialogs(
 =======
                 AppDialogAction(onClick = { summary.visible = false }) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                AppDialogAction(onClick = { summary.visible = false }) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     AppText(stringResource(R.string.w8h_close))
                 }
             }
@@ -4261,6 +4562,7 @@ private fun SingleColumnVideoCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         coverAspectRatio = styleConfig.coverAspectRatio,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4276,6 +4578,9 @@ private fun SingleColumnVideoCard(
 =======
         coverAspectRatio = styleConfig.coverAspectRatio,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        coverAspectRatio = styleConfig.coverAspectRatio,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = modifier,
         highlightedTitle = highlightedTitle,
         onClick = { onClick(video.bvid, video.cid) },
@@ -4302,6 +4607,7 @@ private fun VideoCardCoverImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     coverSurface: CoverCardSurface?,
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4313,6 +4619,8 @@ private fun VideoCardCoverImage(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     homeCardDynamicTintEnabled: Boolean,
 ) {
     val context = LocalContext.current
@@ -4347,6 +4655,7 @@ private fun VideoCardCoverImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val coverWorkAllowed = LocalPageImageLoadingAllowed.current
     if (coverSurfaceState != null && coverSurface == null && coverWorkAllowed &&
 =======
@@ -4364,6 +4673,9 @@ private fun VideoCardCoverImage(
 =======
     if (coverSurfaceState != null && coverSurfaceState.value == null && LocalPageImageLoadingAllowed.current &&
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    if (coverSurfaceState != null && coverSurfaceState.value == null && LocalPageImageLoadingAllowed.current &&
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         coverCacheKey == requestCoverCacheKey && loadedCoverCacheKey == requestCoverCacheKey
     ) {
         LaunchedEffect(requestCoverCacheKey, requestCoverUrl, homeCardDynamicTintEnabled) {
@@ -4399,6 +4711,7 @@ private fun VideoCardCoverImage(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun BoxScope.VideoCardCoverBadges(
     video: VideoItem,
     sponsorStatusLabel: String?,
@@ -4411,11 +4724,14 @@ private fun BoxScope.VideoCardCoverBadges(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun VideoCardStatusBadges(
     video: VideoItem,
     premiumBadgeLabel: String?,
     modifier: Modifier,
 ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4442,6 +4758,11 @@ internal fun VideoCardStatusBadges(
         bvid = video.bvid.ifBlank { video.aid.takeIf { it > 0L }?.let { "av$it" }.orEmpty() },
         labels = video.statusLabels.ifEmpty { listOfNotNull(premiumBadgeLabel) },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    FeedVideoStatusBadges(
+        bvid = video.bvid.ifBlank { video.aid.takeIf { it > 0L }?.let { "av$it" }.orEmpty() },
+        labels = video.statusLabels.ifEmpty { listOfNotNull(premiumBadgeLabel) },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = modifier,
     )
 }
@@ -4449,6 +4770,7 @@ internal fun VideoCardStatusBadges(
 @Composable
 private fun BoxScope.VideoCardCoverBadges(
     video: VideoItem,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4462,6 +4784,8 @@ private fun BoxScope.VideoCardCoverBadges(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     premiumBadgeLabel: String?,
     showCoverGradientMask: Boolean,
     showHistoryProgressBar: Boolean,
@@ -4471,6 +4795,7 @@ private fun BoxScope.VideoCardCoverBadges(
     historyProgressBarColor: Color,
     compactStatsAvailableWidthDp: Float,
     cardTexts: VideoCardStatsTexts,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4492,6 +4817,9 @@ private fun BoxScope.VideoCardCoverBadges(
 =======
     onlineCountState: State<String>?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onlineCountState: State<String>?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     showDurationOnCover: Boolean,
     showDurationOutside: Boolean,
     durationBadgeMinWidth: Dp,
@@ -4502,6 +4830,7 @@ private fun BoxScope.VideoCardCoverBadges(
     coverOverlayTextStyle: TextStyle,
 ) {
     val (durationText, primaryStatText, secondaryStatText) = cardTexts
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4539,6 +4868,11 @@ private fun BoxScope.VideoCardCoverBadges(
         video = video,
         premiumBadgeLabel = premiumBadgeLabel,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    VideoCardStatusBadges(
+        video = video,
+        premiumBadgeLabel = premiumBadgeLabel,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.Small),
     )
 
@@ -4580,6 +4914,7 @@ private fun BoxScope.VideoCardCoverBadges(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         val onlineCount = onlineCountState?.value.orEmpty()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -4595,6 +4930,9 @@ private fun BoxScope.VideoCardCoverBadges(
 =======
         val onlineCount = onlineCountState?.value.orEmpty()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val onlineCount = onlineCountState?.value.orEmpty()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val compactStatsLayout = remember(
             compactStatsAvailableWidthDp,
             primaryStatText,
@@ -4726,6 +5064,7 @@ private fun videoCardCoverInfoBackground(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     coverSurface: CoverCardSurface?,
     coverPlateAlpha: Float,
     currentCoverPlate: () -> Color,
@@ -4747,6 +5086,8 @@ private fun videoCardCoverInfoBackground(
         .fillMaxWidth()
         .clip(infoSurfaceShape)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     coverPlate: VideoCardCoverPlate,
 ): Modifier {
     // 信息区复用已模糊的小封面；底部圆角由外层卡片 Column.clip(adaptiveHoverShape) 统一裁剪，
@@ -4754,13 +5095,17 @@ private fun videoCardCoverInfoBackground(
     return Modifier
         .fillMaxWidth()
         .clipToBounds()
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .drawWithCache {
             val outline = infoSurfaceShape.createOutline(size, layoutDirection, this)
             // 描边的一半由外层裁剪去掉，保留向内的 0.5dp。
             val stroke = Stroke(width = 1.dp.toPx())
             val borderAlpha = if (isDarkCardTheme) 0.30f else 0.45f
             val baseBorder = Color.White.copy(alpha = borderAlpha)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4780,11 +5125,14 @@ private fun videoCardCoverInfoBackground(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val blurredCover = coverPlate.surface.value?.blurredCover
             val imageOpacity = 1f - (coverPlate.color?.alpha ?: 1f)
             val destination = IntSize(size.width.toInt(), size.height.toInt())
             onDrawWithContent {
                 val plate = coverPlate.currentColor(infoBaseContainerColor)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4798,6 +5146,8 @@ private fun videoCardCoverInfoBackground(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 drawRect(plate.compositeOver(infoBaseContainerColor))
                 if (blurredCover != null) {
                     drawImage(blurredCover, dstSize = destination, alpha = plate.alpha * imageOpacity)
@@ -4838,19 +5188,26 @@ private fun videoCardWallpaperInfoBackground(
     val wallpaperHazeState = LocalWallpaperHazeState.current
     // Wallpaper-only Haze for realtime blur (never main content HazeState).
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     // resolveBlurBudget 不按滚动/转场切换采样档位，避免起滑/停滑时整屏卡片无效重组。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    // resolveBlurBudget 不按滚动/转场切换采样档位，避免起滑/停滑时整屏卡片无效重组。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val hazeModifier = if (useRealtimeInfoHaze) {
         Modifier.unifiedBlur(
             hazeState = requireNotNull(wallpaperHazeState),
             shape = infoSurfaceShape,
             surfaceType = BlurSurfaceType.BOTTOM_BAR,
 <<<<<<< HEAD
+<<<<<<< HEAD
             isScrolling = LocalHomeCardScrolling.current?.value == true,
             isTransitionRunning = LocalHomeCardTransitionRunning.current?.value == true,
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             forceLowBudget = false
         )
     } else {
@@ -4870,6 +5227,7 @@ private fun videoCardWallpaperInfoBackground(
     return Modifier
         .fillMaxWidth()
 <<<<<<< HEAD
+<<<<<<< HEAD
         .clip(infoSurfaceShape)
         // Include the wallpaper in the recorded native pixels before freezing on click.
         // A translucent plate alone would blend with the detail page during handoff.
@@ -4888,16 +5246,22 @@ private fun videoCardWallpaperInfoBackground(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .clipToBounds()
         // Include the wallpaper in the recorded native pixels before freezing on click.
         // A translucent plate alone would blend with the detail page during handoff.
         .then(
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (useRealtimeWallpaperBackdrop) {
                 Modifier.background(baseContainerColor)
             } else if (cachedWallpaperBlur != null) {
                 // cachedWallpaperBlur 自身绘制不透明模糊位图，省去底下 100% 被遮挡的背景过绘。
                 Modifier
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -4911,6 +5275,8 @@ private fun videoCardWallpaperInfoBackground(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             } else if (useWallpaperInfoBacking) {
                 Modifier.sharedGlobalWallpaperBackground(
                     fallbackColor = resolvedInfoBackingColor(0.5f),
@@ -5005,6 +5371,7 @@ private fun VideoCardMetadata(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     onlineCount: String,
 =======
     onlineCountState: State<String>?,
@@ -5021,6 +5388,9 @@ private fun VideoCardMetadata(
 =======
     onlineCountState: State<String>?,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    onlineCountState: State<String>?,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     badgeStyle: HomeVideoBadgeStyle,
     useRealtimeHaze: Boolean,
     inlinePillColors: HomeGlassResolvedColors,
@@ -5099,6 +5469,7 @@ private fun VideoCardMetadata(
                     playText = primaryStatText,
                     danmakuText = secondaryStatText.orEmpty(),
 <<<<<<< HEAD
+<<<<<<< HEAD
                     modifier = Modifier.fillMaxWidth(),
                 )
 
@@ -5119,13 +5490,18 @@ private fun VideoCardMetadata(
                 val onlineCount = onlineCountState?.value.orEmpty()
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics(mergeDescendants = true) {},
                 )
 
                 val onlineCount = onlineCountState?.value.orEmpty()
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 if (onlineCount.isNotEmpty() || (styleConfig.regularGridMetadata && styleConfig.showOnlineCount)) {
                     HomeVideoBadgePill(
                         style = badgeStyle,
@@ -5194,6 +5570,7 @@ private fun BoxScope.VideoCardOverflowMenu(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -5201,12 +5578,15 @@ private fun BoxScope.VideoCardOverflowMenu(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val extensions = if (menu.expanded && video.bvid.isNotBlank()) {
             rememberBpxMenu(BpxActionTarget.CARD, video.bvid to video.cid, { menu.expanded = false }) {
                 video.cardActionContext()
             }
         } else null
         if (extensions?.showing == true) return
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5217,6 +5597,8 @@ private fun BoxScope.VideoCardOverflowMenu(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         // Equal-height feed rows give this card tight height constraints. The root propagates
         // those minima, so isolate the small popup anchor in an overlay that clears them.
         // matchParentSize keeps the overlay out of the card's intrinsic height calculation.
@@ -5250,6 +5632,7 @@ private fun BoxScope.VideoCardOverflowMenu(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         if (adaptiveInfo.windowSizeClass.isTablet || adaptiveInfo.displayContext.isInMultiWindowMode) {
 =======
 =======
@@ -5260,12 +5643,15 @@ private fun BoxScope.VideoCardOverflowMenu(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (
                             com.android.purebilibili.core.ui.adaptive.canLaunchAdjacentMultiInstance(
                                 isLargeScreen = adaptiveInfo.windowSizeClass.isTablet,
                                 isInMultiWindowMode = adaptiveInfo.displayContext.isInMultiWindowMode,
                             )
                         ) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -5279,6 +5665,8 @@ private fun BoxScope.VideoCardOverflowMenu(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                             AppDropdownMenuItem(
                                 leadingIcon = { AppIcon(Icons.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(20.dp), tint = AppContentColors.primaryText()) },
                                 text = { AppText(stringResource(R.string.w8h_open_split_window), color = AppContentColors.primaryText()) },
@@ -5322,6 +5710,7 @@ private fun BoxScope.VideoCardOverflowMenu(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     androidx.compose.material.icons.Icons.AutoMirrored.Outlined.PlaylistPlay,
 =======
                                     Icons.Outlined.SkipNext,
@@ -5338,6 +5727,9 @@ private fun BoxScope.VideoCardOverflowMenu(
 =======
                                     Icons.Outlined.SkipNext,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    Icons.Outlined.SkipNext,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp),
                                     tint = AppContentColors.primaryText(),
@@ -5371,6 +5763,7 @@ private fun BoxScope.VideoCardOverflowMenu(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                     Icons.Outlined.QueueMusic,
 =======
                                     Icons.AutoMirrored.Outlined.PlaylistAdd,
@@ -5387,6 +5780,9 @@ private fun BoxScope.VideoCardOverflowMenu(
 =======
                                     Icons.AutoMirrored.Outlined.PlaylistAdd,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                    Icons.AutoMirrored.Outlined.PlaylistAdd,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp),
                                     tint = AppContentColors.primaryText(),
@@ -5416,6 +5812,7 @@ private fun BoxScope.VideoCardOverflowMenu(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -5423,6 +5820,8 @@ private fun BoxScope.VideoCardOverflowMenu(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (extensions != null) {
                             AppDropdownMenuItem(
                                 text = { AppText(stringResource(R.string.bpx_actions)) },
@@ -5434,6 +5833,7 @@ private fun BoxScope.VideoCardOverflowMenu(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -5441,6 +5841,8 @@ private fun BoxScope.VideoCardOverflowMenu(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         if (video.supportsBatchVideoDownload()) {
                             AppDropdownMenuItem(
                                 leadingIcon = {
@@ -5575,20 +5977,27 @@ internal fun HomeVideoBadgePill(
         // badges live inside the main hazeSource and would SO the render tree otherwise.
         val hazeState = LocalWallpaperHazeState.current
 <<<<<<< HEAD
+<<<<<<< HEAD
         // Motion changes input sampling quality while keeping blur radius and fill stable.
 =======
         // resolveBlurBudget 不按滚动/转场切换采样档位，避免起滑/停滑时整屏徽章无效重组。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // resolveBlurBudget 不按滚动/转场切换采样档位，避免起滑/停滑时整屏徽章无效重组。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val glassModifier = if (useRealtimeHaze && hazeState != null) {
             modifier.unifiedBlur(
                 hazeState = hazeState,
                 shape = shape,
                 surfaceType = BlurSurfaceType.BOTTOM_BAR,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 isScrolling = LocalHomeCardScrolling.current?.value == true,
                 isTransitionRunning = LocalHomeCardTransitionRunning.current?.value == true,
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 forceLowBudget = false
             )
         } else {

@@ -11,6 +11,15 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class WindowSizeUtilsTest {
+<<<<<<< HEAD
+=======
+    @Test
+    fun dimensionsUseScaledMetricsAndFallBackAsAPair() {
+        assertEquals(600.dp to 400.dp, resolveWindowDimensions(900f, 600f, 599, 399, 1.5f))
+        assertEquals(599.dp to 399.dp, resolveWindowDimensions(900f, 0f, 599, 399, 1f))
+    }
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun `material adaptive V2 size class maps all app breakpoints`() {
@@ -65,6 +74,7 @@ class WindowSizeUtilsTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -76,6 +86,8 @@ class WindowSizeUtilsTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `scaled window size class matches effective Compose canvas under UI scale`() {
         val rawExpanded = androidx.window.core.layout.WindowSizeClass(900, 620)
         assertEquals(
@@ -115,6 +127,7 @@ class WindowSizeUtilsTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 1df2f37e78d8c64a4238fecf0f6eb38934241d8b
 =======
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -126,6 +139,8 @@ class WindowSizeUtilsTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun `window size class separates current window from device shape`() {
         val windowSizeClass = WindowSizeClass(
             widthSizeClass = WindowWidthSizeClass.Compact,

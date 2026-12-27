@@ -193,18 +193,33 @@ object PlayerSettingsCache {
         context: Context,
         prefs: android.content.SharedPreferences
     ): Boolean {
+<<<<<<< HEAD
         val legacyPrefs = context.getSharedPreferences(LEGACY_HW_DECODE_PREFS_NAME, Context.MODE_PRIVATE)
         val currentExists = prefs.contains(KEY_HW_DECODE)
         val legacyExists = legacyPrefs.contains(KEY_HW_DECODE)
         val value = resolveMigratedHwDecodeValue(
             currentExists = currentExists,
             currentValue = prefs.getBoolean(KEY_HW_DECODE, true),
+=======
+        if (prefs.contains(KEY_HW_DECODE)) {
+            return prefs.getBoolean(KEY_HW_DECODE, true)
+        }
+        val legacyPrefs = context.getSharedPreferences(LEGACY_HW_DECODE_PREFS_NAME, Context.MODE_PRIVATE)
+        val legacyExists = legacyPrefs.contains(KEY_HW_DECODE)
+        val value = resolveMigratedHwDecodeValue(
+            currentExists = false,
+            currentValue = true,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             legacyExists = legacyExists,
             legacyValue = legacyPrefs.getBoolean(KEY_HW_DECODE, true)
         )
 
         // 老版本写入过 hw_decode_cache；迁移到播放器实际读取的缓存，保留用户选择。
+<<<<<<< HEAD
         if (!currentExists && legacyExists) {
+=======
+        if (legacyExists) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             prefs.edit()
                 .putBoolean(KEY_HW_DECODE, value)
                 .apply()

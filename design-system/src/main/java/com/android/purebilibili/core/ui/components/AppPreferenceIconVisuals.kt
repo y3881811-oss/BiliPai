@@ -1,12 +1,18 @@
 package com.android.purebilibili.core.ui.components
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import com.android.purebilibili.core.ui.liquidglass.primitives.setGlassRoundRect
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -235,11 +241,17 @@ internal fun colorfulPreferenceIconColor(key: String?, fallback: Color): Color {
 internal fun Modifier.appPreferenceIconBackground(color: Color, cornerRadius: Dp): Modifier {
     if (!useColorfulPreferenceIcons()) {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         if (LocalAppThemeConfig.current.liquidGlassEnabled) {
             return background(color, RoundedCornerShape(cornerRadius).withGlassCorners())
         }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (LocalAppThemeConfig.current.liquidGlassEnabled) {
+            return background(color, RoundedCornerShape(cornerRadius).withGlassCorners())
+        }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return adaptiveSquircleBackground(color = color, cornerRadius = cornerRadius)
     }
     val glassBorder = LocalAppThemeConfig.current.liquidGlassEnabled
@@ -255,11 +267,14 @@ internal fun Modifier.appPreferenceIconBackground(color: Color, cornerRadius: Dp
         // Each hue owns its endpoints; the lower color is not a black overlay.
         brush = Brush.verticalGradient(listOf(spec.topColor, spec.bottomColor)),
 <<<<<<< HEAD
+<<<<<<< HEAD
         shape = RoundedCornerShape(10.dp),
     ).drawWithCache {
         val strokeWidth = 1.dp.toPx()
         val radius = CornerRadius((10.dp.toPx() - strokeWidth / 2).coerceAtLeast(0f))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         shape = RoundedCornerShape(10.dp).withGlassCorners(glassBorder),
     ).drawWithCache {
         val strokeWidth = 1.dp.toPx()
@@ -267,12 +282,16 @@ internal fun Modifier.appPreferenceIconBackground(color: Color, cornerRadius: Dp
         val glassPath = if (glassBorder) Path().apply {
             setGlassRoundRect(Rect(Offset.Zero, size).deflate(strokeWidth / 2f), radius.x)
         } else null
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val border = Brush.verticalGradient(
             listOf(spec.borderTop, spec.borderMid, spec.borderBottom),
         )
         onDrawWithContent {
             drawContent()
+<<<<<<< HEAD
 <<<<<<< HEAD
             if (spec.showBorder) {
 =======
@@ -280,6 +299,11 @@ internal fun Modifier.appPreferenceIconBackground(color: Color, cornerRadius: Dp
                 drawPath(glassPath, border, style = Stroke(strokeWidth))
             } else if (spec.showBorder) {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            if (glassPath != null && spec.showBorder) {
+                drawPath(glassPath, border, style = Stroke(strokeWidth))
+            } else if (spec.showBorder) {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 drawRoundRect(
                     brush = border,
                     topLeft = Offset(strokeWidth / 2, strokeWidth / 2),

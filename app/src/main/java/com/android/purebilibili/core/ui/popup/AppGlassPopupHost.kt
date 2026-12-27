@@ -1,9 +1,13 @@
 package com.android.purebilibili.core.ui.popup
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.SystemClock
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusGroup
@@ -41,6 +45,7 @@ import com.android.purebilibili.core.ui.rememberAppPhosphorIconOrNull
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Check as NativeCheck
 =======
@@ -58,6 +63,11 @@ import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.core.ui.toCachedImageVector
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Ok as NativeCheck
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.core.store.home.GlassMotionStyle
 import com.android.purebilibili.core.store.home.LiquidGlassSettingsStore
 import androidx.compose.ui.platform.LocalContext
@@ -87,16 +97,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import com.android.purebilibili.core.ui.liquidglass.optical.GlassFusionContour
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.geometry.Size
 import com.android.purebilibili.core.ui.transition.BlurRenderEffectCache
 import androidx.compose.ui.graphics.Color
@@ -105,9 +121,12 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.drawOutline
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.inset
@@ -218,6 +237,7 @@ private val OptionVerticalPadding = 12.dp
 /** 菜单玻璃的折射占整块玻璃调制的比例（低于 dock 壳，避免文字背景过度扭曲）。 */
 private const val MenuLensScale = 0.5f
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -425,6 +445,8 @@ internal class PopupMorphState {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /**
  * 页面与播放器的同窗玻璃菜单宿主。
  *
@@ -548,6 +570,7 @@ private fun AppGlassPopupContentHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val playerBackdrop = request?.menu?.backdrop
 =======
     val playerBackdrop = request?.menu?.backdrop?.invoke()
@@ -564,6 +587,9 @@ private fun AppGlassPopupContentHost(
 =======
     val playerBackdrop = request?.menu?.backdrop?.invoke()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    val playerBackdrop = request?.menu?.backdrop?.invoke()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val menuBackdrop = if (playerBackdrop != null) {
         com.android.purebilibili.feature.home.components.liquid.rememberCombinedBackdrop(
             source.backdrop,
@@ -603,6 +629,7 @@ private fun AppGlassPopupContentHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                     backdropReady = source.isReady,
 =======
                     backdropReady = playerBackdrop != null || source.isReady,
@@ -619,6 +646,9 @@ private fun AppGlassPopupContentHost(
 =======
                     backdropReady = playerBackdrop != null || source.isReady,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    backdropReady = playerBackdrop != null || source.isReady,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     onFinished = finishPopup,
                     bottomInset = bottomInset,
                 )
@@ -653,14 +683,20 @@ internal class AppGlassChoicePopupController(
     private var menuOwner: Any? = null
     private var latestMenu: AppGlassMenuRequest? = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var closingMenuAnchor: Rect? = null
 
     // 收回时保留菜单最后的布局位置，只有形变终点跟着触发控件滚动。
     fun menuPlacementAnchor(): Rect? =
         if (morph.opening) request?.menu?.anchor?.invoke() else closingMenuAnchor
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private var pressedMenuItem by mutableStateOf<Any?>(null)
     val menuScope = AppGlassMenuScope(
         pressedItem = { pressedMenuItem },
@@ -718,17 +754,23 @@ internal class AppGlassChoicePopupController(
         menuOwner = owner
         latestMenu = menu
 <<<<<<< HEAD
+<<<<<<< HEAD
         show(AppSingleChoicePopupRequest(title = menu.title, options = emptyList(), selectedValue = null,
             anchorBoundsInWindow = menu.anchor(), centered = menu.placement == AppGlassMenuPlacement.CENTER,
             controlBoundsInWindow = (menu.sourceBounds() ?: menu.anchor()).takeIf { menu.sourceLayer != null },
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val tracksSource = menu.sourceLayer != null &&
             (menu.placement == AppGlassMenuPlacement.ANCHOR_END || menu.interactiveContent)
         show(AppSingleChoicePopupRequest(title = menu.title, options = emptyList(), selectedValue = null,
             anchorBoundsInWindow = menu.anchor(), centered = menu.placement == AppGlassMenuPlacement.CENTER,
             controlBoundsInWindow = (menu.sourceBounds() ?: menu.anchor()).takeIf { menu.sourceLayer != null },
             liveControlBounds = if (tracksSource) derivedStateOf(menu.sourceBounds) else null,
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             sourceLayer = menu.sourceLayer,
             carriedPress = menu.carriedPress,
             onSourceVisibilityChange = menu.onSourceVisibilityChange,
@@ -768,10 +810,14 @@ internal class AppGlassChoicePopupController(
         val sourceControl = (!request.centered || request.menu?.interactiveContent == true) &&
             request.sourceLayer != null && request.controlBoundsInWindow != null
 <<<<<<< HEAD
+<<<<<<< HEAD
         morph.beginOpen(sourceControl, preferredMotionStyle)
 =======
         morph.beginOpen(sourceControl, preferredMotionStyle, request.liveControlBounds)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        morph.beginOpen(sourceControl, preferredMotionStyle, request.liveControlBounds)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         this.request = request
         if (sourceControl) request.onSourceVisibilityChange(false)
         request.carriedPress?.attach(object : AppSingleChoicePopupPress.Listener {
@@ -933,9 +979,13 @@ internal class AppGlassChoicePopupController(
         if (morph.hasSourceControl && !sourceAlive) morph.detachSource()
         onCancelElastic()
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         closingMenuAnchor = menuPlacementAnchor()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        closingMenuAnchor = menuPlacementAnchor()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         morph.beginClose(frame, previous)
         request?.carriedPress?.attach(null)
         pressActive = false
@@ -958,9 +1008,13 @@ internal class AppGlassChoicePopupController(
         pressedMenuItem = null
         lastElasticTarget = null
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         closingMenuAnchor = menuPlacementAnchor()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        closingMenuAnchor = menuPlacementAnchor()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         morph.closeWithParent(frame, previous)
     }
 
@@ -988,6 +1042,7 @@ internal class AppGlassChoicePopupController(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         morph.forceResetLifecycle()
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1003,11 +1058,16 @@ internal class AppGlassChoicePopupController(
         request = null
         menuOwner = null
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         morph.forceResetLifecycle()
         request = null
         menuOwner = null
         closingMenuAnchor = null
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         rows.clear()
         menuRows.clear()
         return if (parentExitHandled) null else if (menu == null) action else ({ action?.invoke(); menu.onDismissRequest(); Unit })
@@ -1026,6 +1086,7 @@ private fun AppGlassChoicePopupOverlay(
 ) {
     val morph = controller.morph
     val menuFocus = remember(request) { FocusRequester() }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1062,6 +1123,8 @@ private fun AppGlassChoicePopupOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     PopupFocusAndBackEffect(
         request = request,
         morph = morph,
@@ -1070,6 +1133,7 @@ private fun AppGlassChoicePopupOverlay(
     )
     val reduceMotion = com.android.purebilibili.core.ui.LocalSystemReduceMotion.current ||
         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1083,6 +1147,8 @@ private fun AppGlassChoicePopupOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestMotionReduced by rememberUpdatedState(reduceMotion)
     LaunchedEffect(controller, request, morph.settledGeneration) {
         val generation = morph.settledGeneration
@@ -1109,6 +1175,7 @@ private fun AppGlassChoicePopupOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         snapshotFlow { latestBackdropReady }.first { it }
 =======
         // 录制可能因窗口或预算暂停，开合只依赖卡片几何。
@@ -1125,6 +1192,9 @@ private fun AppGlassChoicePopupOverlay(
 =======
         // 录制可能因窗口或预算暂停，开合只依赖卡片几何。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // 录制可能因窗口或预算暂停，开合只依赖卡片几何。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         snapshotFlow { morph.card }.first { !it.isEmpty }
         if (session != morph.session || controller.request !== request) return@LaunchedEffect
         val durationScale = if (latestMotionReduced) 0f else currentCoroutineContext()[MotionDurationScale]?.scaleFactor ?: 1f
@@ -1151,6 +1221,7 @@ private fun AppGlassChoicePopupOverlay(
             .fillMaxSize()
             .padding(bottom = bottomInset)
             .windowInsetsPadding(WindowInsets.safeDrawing.union(WindowInsets.ime))
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1183,12 +1254,15 @@ private fun AppGlassChoicePopupOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .popupOverlayFocusAndDismiss(
                 menuFocus = menuFocus,
                 title = request.title,
                 opening = morph.opening,
                 onBackNavigation = controller::requestBackNavigation,
                 onUserDismiss = controller::requestUserDismiss,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1202,6 +1276,8 @@ private fun AppGlassChoicePopupOverlay(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
     ) {
         val density = LocalDensity.current
@@ -1217,12 +1293,17 @@ private fun AppGlassChoicePopupOverlay(
         // 优先使用真实行尾控件；旧调用者未提供时才按行高估算，原生菜单不走此分支。
         val menu = request.menu
 <<<<<<< HEAD
+<<<<<<< HEAD
         val anchorRow = menu?.anchor?.invoke() ?: request.anchorBoundsInWindow
         val sourceBounds = menu?.sourceBounds?.invoke() ?: request.controlBoundsInWindow
 =======
         val anchorRow = controller.menuPlacementAnchor() ?: request.anchorBoundsInWindow
         val sourceBounds = request.controlBoundsInWindow
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val anchorRow = controller.menuPlacementAnchor() ?: request.anchorBoundsInWindow
+        val sourceBounds = request.controlBoundsInWindow
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val capturedPanelSource = sourceBounds?.takeIf { menu?.interactiveContent == true && menu.sourceLayer != null }
         val anchorInWindow = capturedPanelSource ?: if (request.centered || (menu != null && menu.placement != AppGlassMenuPlacement.ANCHOR_END)) Rect.Zero else sourceBounds ?: anchorRow?.takeIf { menu != null } ?: anchorRow?.let { row ->
             val side = min(row.height, row.width)
@@ -1272,6 +1353,7 @@ private fun AppGlassChoicePopupOverlay(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
                     backdropReady = backdropReady,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1287,6 +1369,9 @@ private fun AppGlassChoicePopupOverlay(
 =======
                     backdropReady = backdropReady,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    backdropReady = backdropReady,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     tuning = tuning,
                     morph = morph,
                     controller = controller,
@@ -1369,6 +1454,7 @@ private fun AppGlassChoicePopupPlacement(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun PopupMorphState.frameAt(time: Float, radius: Float, density: Float): AppGlassPopupFrame {
     val start = openStartFrame?.takeUnless { it.rect.isEmpty }
     val close = closeStartFrame?.takeUnless { it.rect.isEmpty }
@@ -1413,6 +1499,8 @@ private fun PopupMorphState.frameAt(time: Float, radius: Float, density: Float):
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 /** 正文与玻璃共用按压和每轴拖拽缩放，光学层保留固定的窗口空间采样。 */
 private fun GraphicsLayerScope.applyPopupContentFrame(morph: PopupMorphState, radius: Float, density: Float) {
     val card = morph.card
@@ -1444,6 +1532,7 @@ private fun GraphicsLayerScope.applyPopupContentFrame(morph: PopupMorphState, ra
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 private fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
 =======
 internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
@@ -1460,6 +1549,9 @@ internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Floa
 =======
 internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Float): Modifier = layout { measurable, constraints ->
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val card = morph.card
     val envelope = morph.envelopeCard()
     val bounds = if (card.isEmpty) Rect(Offset.Zero, Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat()))
@@ -1474,6 +1566,7 @@ internal fun Modifier.popupSurfaceEnvelope(morph: PopupMorphState, density: Floa
     }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1495,6 +1588,9 @@ internal class PopupSurfaceShape(private val outline: Outline) : Shape {
 =======
 internal class PopupSurfaceShape(private val outline: Outline) : Shape {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+internal class PopupSurfaceShape(private val outline: Outline) : Shape {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = outline
 }
 
@@ -1502,6 +1598,7 @@ internal class PopupSurfaceShape(private val outline: Outline) : Shape {
 private data class PopupFrameShape(
     private val frame: AppGlassPopupFrame,
     private val card: Rect,
+<<<<<<< HEAD
 <<<<<<< HEAD
     private val content: Boolean,
 ) : Shape {
@@ -1512,6 +1609,8 @@ private data class PopupFrameShape(
             CornerRadius(radius / frame.contentStretchX, radius / frame.contentStretchY)
         } else CornerRadius(radius)))
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         if (card.isEmpty) return Outline.Rectangle(Rect(Offset.Zero, size))
@@ -1523,7 +1622,10 @@ private data class PopupFrameShape(
         path.transform(Matrix().apply { scale(rect.width / frame.rect.width, rect.height / frame.rect.height) })
         path.translate(rect.topLeft)
         return Outline.Generic(path)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 }
 
@@ -1566,6 +1668,7 @@ private fun AppGlassChoicePopupCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     backdropReady: Boolean,
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -1581,6 +1684,9 @@ private fun AppGlassChoicePopupCard(
 =======
     backdropReady: Boolean,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    backdropReady: Boolean,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     tuning: LiquidGlassTuning,
     morph: PopupMorphState,
     controller: AppGlassChoicePopupController,
@@ -1590,6 +1696,7 @@ private fun AppGlassChoicePopupCard(
     val density = LocalDensity.current
     val cornerRadiusPx = with(density) { PopupCornerRadius.toPx() }
     val densityScale = density.density
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1607,6 +1714,8 @@ private fun AppGlassChoicePopupCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 源控件与正文独立缓存；半径变化仍逐帧更新，不量化动画或更改采样边界。
     val sourceBlurCache = remember(request) { BlurRenderEffectCache() }
     val contentBlurCache = remember(request) { BlurRenderEffectCache() }
@@ -1686,6 +1795,7 @@ private fun AppGlassChoicePopupCard(
             morph.hasSourceControl && request.sourceLayer?.isReleased == false &&
                 (request.menu?.sourceAvailable?.invoke() ?: true) &&
 <<<<<<< HEAD
+<<<<<<< HEAD
                 (request.menu?.sourceBounds?.invoke() ?: request.controlBoundsInWindow)?.isEmpty == false
         }
     }
@@ -1705,16 +1815,22 @@ private fun AppGlassChoicePopupCard(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 (request.liveControlBounds?.value
                     ?: request.menu?.sourceBounds?.invoke()
                     ?: request.controlBoundsInWindow)?.isEmpty == false
         }
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val lowBlurBudget = isLowBlurBudgetForced()
     val popupPalette = rememberGlassPopupPalette()
     val themeFrosted = popupPalette == com.android.purebilibili.core.store.home.GlassPopupPalette.THEME_FROSTED
     val paletteColors = androidx.compose.material3.MaterialTheme.colorScheme
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1737,11 +1853,14 @@ private fun AppGlassChoicePopupCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val lensIntensity = if (lowBlurBudget) 0f else (tuning.contentDistortionScale * MenuLensScale).coerceIn(0f, 1.8f)
     val shouldDrawLens = lensIntensity > 0.001f
     val blurRadiusPx = with(density) {
         when {
             lowBlurBudget -> 6.dp
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
             themeFrosted -> AppGlassPopupBackdropBlur
@@ -1763,6 +1882,10 @@ private fun AppGlassChoicePopupCard(
             else -> AppGlassPopupBackdropBlur
         }.toPx()
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            else -> AppGlassPopupBackdropBlur
+        }.toPx()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     val refractionHeightPx = with(density) { (tuning.refractionHeight * MenuLensScale).dp.toPx() }
     val refractionAmountPx = with(density) { (tuning.refractionAmount * MenuLensScale).dp.toPx() }
@@ -1772,6 +1895,7 @@ private fun AppGlassChoicePopupCard(
         darkTheme = isDark,
         lowBlurBudget = false,
         interactivePanel = interactivePanel,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1834,10 +1958,13 @@ private fun AppGlassChoicePopupCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         mediaBackdrop = request.menu?.backdrop?.invoke() != null,
         tuning = tuning,
     )
     val materialBlur = com.android.purebilibili.feature.home.components.rememberMaterialBackdropBlur(tuning)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -1851,6 +1978,8 @@ private fun AppGlassChoicePopupCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val settleReducedMotion = com.android.purebilibili.core.ui.LocalSystemReduceMotion.current ||
         !com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current
 
@@ -1875,6 +2004,7 @@ private fun AppGlassChoicePopupCard(
                     animateSettled = !settleReducedMotion,
                 )
             }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -2066,6 +2196,8 @@ private fun AppGlassChoicePopupCard(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             .popupDragHighlightObserver(
                 opening = morph.opening,
                 morph = morph,
@@ -2085,10 +2217,14 @@ private fun AppGlassChoicePopupCard(
             ),
     ) {
 <<<<<<< HEAD
+<<<<<<< HEAD
         // 光学范围固定覆盖卡片与源控件；单遍 GPU SDF 融合同时完成裁切、折射、高光与透射软阴影。
 =======
         // 光学范围固定覆盖卡片与源控件；折射与全分辨率轮廓共享同一帧几何。
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        // 光学范围固定覆盖卡片与源控件；折射与全分辨率轮廓共享同一帧几何。
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         MetaballGlassPopupSurface(
             backdrop = backdrop,
             morph = morph,
@@ -2111,6 +2247,7 @@ private fun AppGlassChoicePopupCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -2124,6 +2261,10 @@ private fun AppGlassChoicePopupCard(
         val sourceLayer = request.sourceLayer?.takeUnless { it.isReleased }
         val sourceBounds = request.controlBoundsInWindow
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val sourceLayer = request.sourceLayer?.takeUnless { it.isReleased }
+        val sourceBounds = request.controlBoundsInWindow
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (sourceLayer != null && sourceBounds != null && (!request.centered || interactivePanel)) {
             Canvas(
                 modifier = Modifier.matchParentSize().graphicsLayer {
@@ -2136,6 +2277,7 @@ private fun AppGlassChoicePopupCard(
                         renderEffect = null
                     } else {
 <<<<<<< HEAD
+<<<<<<< HEAD
                         scaleX = target.width / sourceBounds.width
                         scaleY = target.height / sourceBounds.height
 =======
@@ -2143,6 +2285,11 @@ private fun AppGlassChoicePopupCard(
                         scaleX = target.width / bounds.width
                         scaleY = target.height / bounds.height
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        val bounds = request.liveControlBounds?.value ?: sourceBounds
+                        scaleX = target.width / bounds.width
+                        scaleY = target.height / bounds.height
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         translationX = target.left - morph.card.left
                         translationY = target.top - morph.card.top
                         alpha = frame.sourceAlpha
@@ -2161,10 +2308,14 @@ private fun AppGlassChoicePopupCard(
                     clip = true
                     val frame = morph.frame(cornerRadiusPx, densityScale)
 <<<<<<< HEAD
+<<<<<<< HEAD
                     shape = PopupFrameShape(frame, morph.card, true)
 =======
                     shape = PopupFrameShape(frame, morph.card)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                    shape = PopupFrameShape(frame, morph.card)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                     renderEffect = if (!lowBlurBudget && frame.contentBlur > 0.1f) {
                         contentBlurCache.resolve(frame.contentBlur)
                     } else null
@@ -2220,10 +2371,14 @@ private fun AppGlassChoicePopupCard(
                                         Size(it.size.width.toFloat(), it.size.height.toFloat()))
                                 }
 <<<<<<< HEAD
+<<<<<<< HEAD
                                 .clip(RoundedCornerShape(PopupItemCornerRadius))
 =======
                                 .clip(RoundedCornerShape(PopupItemCornerRadius).withGlassCorners())
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                .clip(RoundedCornerShape(PopupItemCornerRadius).withGlassCorners())
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                 .drawBehind {
                                     // 按住滑到哪一项就高亮哪一项，勾选与保存仍在松手后改变。
                                     if (controller.pressedIndex == index) drawRect(pressedColor)
@@ -2274,6 +2429,7 @@ private fun AppGlassChoicePopupCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                                         ?: if (useMiuixIcons) MiuixIcons.Basic.NativeCheck else Icons.Default.Check,
 =======
                                         ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
@@ -2284,6 +2440,9 @@ private fun AppGlassChoicePopupCard(
 =======
                                         ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                                        ?: if (useMiuixIcons) MiuixIcons.Symbol.NativeCheck.toCachedImageVector() else Icons.Default.Check,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                                     contentDescription = null,
                                     tint = AppContentColors.primaryText(),
                                     modifier = Modifier.size(20.dp),
@@ -2323,6 +2482,7 @@ private fun AppGlassChoicePopupCard(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 private fun popupRectApproximatelyEquals(a: Rect, b: Rect, tolerancePx: Float = 1f): Boolean =
     kotlin.math.abs(a.left - b.left) <= tolerancePx &&
@@ -2346,3 +2506,5 @@ private fun lerpPopupRect(from: Rect, to: Rect, fraction: Float): Rect = Rect(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

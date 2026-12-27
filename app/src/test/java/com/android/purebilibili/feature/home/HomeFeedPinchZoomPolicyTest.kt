@@ -151,9 +151,12 @@ class HomeFeedPinchZoomPolicyTest {
     }
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test
     fun resolvePinchAnticipationBlurDp_rampsOnlyBeforeValidStepAndStaysZeroAtBounds() {
@@ -225,7 +228,10 @@ class HomeFeedPinchZoomPolicyTest {
         kotlin.test.assertTrue(noBlur.incomingScale > 1.0f && noBlur.incomingScale < 1.14f)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
 
@@ -24,6 +25,8 @@ internal fun rememberPortraitAmbientPresentation(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.MutableState
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
@@ -32,6 +35,7 @@ import androidx.media3.ui.PlayerView
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun rememberStandaloneAmbientPresentation(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -45,6 +49,8 @@ internal fun rememberStandaloneAmbientPresentation(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     player: Player,
     playerView: PlayerView?,
     identity: Any,
@@ -55,6 +61,7 @@ internal fun rememberStandaloneAmbientPresentation(
     firstFrameReady: Boolean,
     hdr: Boolean,
     anime4k: Boolean,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -88,6 +95,11 @@ internal fun rememberStandaloneAmbientPresentation(
 ): AmbientPresentation? {
     if (!enabled && glassFrame == null) return null
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    glassFrame: MutableState<AmbientRenderFrame?>? = null,
+): AmbientPresentation? {
+    if (!enabled && glassFrame == null) return null
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val presentation = remember(player, identity) { AmbientPresentation() }
     val controller = remember(presentation) { AmbientFrameController(presentation) }
     CompositionLocalProvider(
@@ -113,6 +125,7 @@ internal fun rememberStandaloneAmbientPresentation(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             diagnosticLogging = false,
         )
     }
@@ -130,11 +143,15 @@ internal fun rememberStandaloneAmbientPresentation(
 =======
             glassFrame = glassFrame,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            glassFrame = glassFrame,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             allowGlow = enabled,
             diagnosticLogging = false,
         )
     }
     return presentation.takeIf { enabled }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -148,4 +165,6 @@ internal fun rememberStandaloneAmbientPresentation(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

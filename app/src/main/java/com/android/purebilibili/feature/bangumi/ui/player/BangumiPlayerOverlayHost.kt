@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.bangumi.ui.player
 
+<<<<<<< HEAD
+=======
+import com.android.purebilibili.feature.video.ui.overlay.rememberPlayerQualityOptions
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.Composable
 import android.os.SystemClock
 import com.android.purebilibili.core.player.SeekTickHapticPolicy
@@ -146,6 +150,7 @@ internal fun BangumiPlayerOverlayHost(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         .collectAsStateWithLifecycle(initialValue = DanmakuSettings())
 =======
 =======
@@ -156,11 +161,14 @@ internal fun BangumiPlayerOverlayHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         .collectAsStateWithLifecycle(
             initialValue = com.android.purebilibili.core.store.danmaku.DanmakuSettingsStore
                 .getCachedDanmakuSettings(danmakuSettingsScope)
                 ?: DanmakuSettings()
         )
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -174,12 +182,18 @@ internal fun BangumiPlayerOverlayHost(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val currentQualityLabel = resolveBangumiOverlayQualityLabel(
         currentQuality = currentQuality,
         acceptQuality = acceptQuality,
         acceptDescription = acceptDescription
     )
+<<<<<<< HEAD
     val switchableQualityIds = resolveBangumiOverlaySwitchableQualityIds(acceptQuality)
+=======
+    val switchableQualityIds = remember(acceptQuality) { resolveBangumiOverlaySwitchableQualityIds(acceptQuality) }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     // 拖动与待落地进度绑定当前剧集，玻璃和原生控制栏共用同一会话。
     var seekSession by remember(player, epId, bvid, cid) {
         mutableStateOf(PlaybackSeekSessionState())
@@ -219,6 +233,32 @@ internal fun BangumiPlayerOverlayHost(
         danmakuManager.seekTo(result.committedPositionMs)
     }
 
+<<<<<<< HEAD
+=======
+    val bangumiSubtitleState = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlaySubtitleState(
+        controlState = features.subtitle.controls,
+    )
+    val bangumiPlaylistState = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlayPlaylistState(
+        pages = pages,
+        currentPageIndex = currentPageIndex,
+    )
+    val bangumiEngagementState = com.android.purebilibili.feature.video.ui.overlay.PlayerOverlayEngagementState(
+        isLoggedIn = isLoggedIn,
+        isVip = isVip,
+        isLiked = isLiked,
+        likeStatusKnown = likeStatusKnown,
+        isCoined = coinCount > 0,
+        coinCount = coinCount,
+        showDislikeAction = shouldShowBangumiOverlayDislikeAction(),
+    )
+    val bangumiMediaMetaState = com.android.purebilibili.feature.video.ui.overlay.rememberPlayerOverlayMediaMetaState(
+        currentAudioQuality = requestedAudioQuality,
+        selectedAudioQuality = selectedAudioQuality,
+        availableAudioQualities = availableAudioQualities,
+        videoshotData = videoshotData,
+    )
+
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     VideoPlayerOverlay(
         state = VideoPlayerOverlayState(
             viewportWidthDpOverride = viewportWidthDp,
@@ -227,6 +267,7 @@ internal fun BangumiPlayerOverlayHost(
             isVisible = isVisible,
             isFullscreen = isFullscreen,
             currentQualityLabel = currentQualityLabel,
+<<<<<<< HEAD
             qualityLabels = acceptDescription,
             qualityIds = acceptQuality,
             switchableQualityIds = switchableQualityIds,
@@ -234,6 +275,18 @@ internal fun BangumiPlayerOverlayHost(
             bvid = bvid,
             cid = cid,
             videoshotData = videoshotData,
+=======
+            qualityOptions = rememberPlayerQualityOptions(
+                acceptDescription,
+                acceptQuality, switchableQualityIds,
+            ),
+            subtitleState = bangumiSubtitleState,
+            playlistState = bangumiPlaylistState,
+            engagementState = bangumiEngagementState,
+            mediaMetaState = bangumiMediaMetaState,
+            bvid = bvid,
+            cid = cid,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             isSeekScrubbing = seekSession.isSliderMoving,
             videoOwnerName = title,
             videoSharePlayCountText = "",
@@ -245,6 +298,7 @@ internal fun BangumiPlayerOverlayHost(
             currentVideoUrl = currentVideoUrl,
             currentAudioUrl = currentAudioUrl,
             debugInfo = debugInfo,
+<<<<<<< HEAD
             isVip = isVip,
             currentAudioQuality = requestedAudioQuality,
             selectedAudioQuality = selectedAudioQuality,
@@ -253,6 +307,8 @@ internal fun BangumiPlayerOverlayHost(
             likeStatusKnown = likeStatusKnown,
             isCoined = coinCount > 0,
             coinCount = coinCount,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             isScreenLocked = isScreenLocked,
             danmakuEnabled = danmakuEnabled,
             danmakuOpacity = danmakuOpacity,
@@ -287,7 +343,10 @@ internal fun BangumiPlayerOverlayHost(
             landscapeCommentViewportAlreadyReserved = true,
             landscapeCommentPanelOnLeft = features.commentOnLeft,
             landscapeCommentCloseProgressProvider = features.commentCloseProgressProvider,
+<<<<<<< HEAD
             subtitleControlState = features.subtitle.controls,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             isAudioOnly = features.isAudioOnly,
             isFlippedHorizontal = features.isFlippedHorizontal,
             isFlippedVertical = features.isFlippedVertical,
@@ -295,7 +354,10 @@ internal fun BangumiPlayerOverlayHost(
             abLoopState = features.abLoopState,
             danmakuTimeOffsetMs = danmakuManager.timeOffsetMs,
             currentAspectRatio = currentAspectRatio,
+<<<<<<< HEAD
             showDislikeAction = shouldShowBangumiOverlayDislikeAction(),
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             coverUrl = coverUrl,
             anime4kEnabled = anime4kEnabled,
             anime4kAvailable = anime4kAvailable,
@@ -303,8 +365,11 @@ internal fun BangumiPlayerOverlayHost(
             videoEnhancementAlgorithm = videoEnhancementAlgorithm,
             anime4kPreset = anime4kPreset,
             fsrSharpness = fsrSharpness,
+<<<<<<< HEAD
             pages = pages,
             currentPageIndex = currentPageIndex,
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ),
         actions = VideoPlayerOverlayActions(
             onSeekStart = danmakuManager::prepareForSeekScrub,

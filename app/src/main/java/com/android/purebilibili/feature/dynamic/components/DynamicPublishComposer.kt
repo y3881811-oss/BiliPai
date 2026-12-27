@@ -62,6 +62,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.rememberUpdatedState
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -74,6 +75,9 @@ import androidx.compose.runtime.rememberUpdatedState
 =======
 import androidx.compose.runtime.rememberUpdatedState
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.compose.runtime.rememberUpdatedState
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -211,6 +215,7 @@ fun DynamicPublishComposer(
     val bodyFocus = remember { FocusRequester() }
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
 <<<<<<< HEAD
+<<<<<<< HEAD
     val customPanelVisible = showEmotePanel || showMorePanel
     val imeHandoff = remember(configuration.orientation) { AppImePanelHandoffState() }
     val fallbackPanelHeightDp = if (configuration.screenWidthDp >= 600) 300 else 170
@@ -218,6 +223,8 @@ fun DynamicPublishComposer(
         fallbackHeightDp = fallbackPanelHeightDp,
         availableHeightDp = configuration.screenHeightDp,
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val composerWindowSizeClass = com.android.purebilibili.core.util.LocalWindowSizeClass.current
     val customPanelVisible = showEmotePanel || showMorePanel
     val imeHandoff = remember(configuration.orientation) { AppImePanelHandoffState() }
@@ -225,7 +232,10 @@ fun DynamicPublishComposer(
     val panelHeightDp = imeHandoff.resolvePanelHeightDp(
         fallbackHeightDp = fallbackPanelHeightDp,
         availableHeightDp = composerWindowSizeClass.heightDp.value.toInt(),
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     )
     val bottomSlotHeightDp = imeHandoff.resolveSlotHeightDp(
         showPanel = customPanelVisible,
@@ -274,6 +284,7 @@ fun DynamicPublishComposer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val canPublish = !submitting &&
         (text.isNotBlank() || imageUris.isNotEmpty() || vote != null || reserve != null)
 =======
@@ -283,11 +294,14 @@ fun DynamicPublishComposer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val latestSubmitting by rememberUpdatedState(submitting)
     val latestSubmit by rememberUpdatedState(onSubmit)
     // 弹层按钮可能沿用首次组合的点击回调。显示和点击都从编辑状态取值。
     fun canPublish() = !latestSubmitting && !savingDraft &&
         (textValue.text.isNotBlank() || imageUris.isNotEmpty() || vote != null || reserve != null)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -298,11 +312,14 @@ fun DynamicPublishComposer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
         confirmValueChange = { it != SheetValue.Hidden },
     )
     fun currentDraft(): DynamicPublishDraft = DynamicPublishDraft(
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -320,6 +337,9 @@ fun DynamicPublishComposer(
 =======
                 text = textValue.text,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                text = textValue.text,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 title = title,
                 imageUris = imageUris,
                 voteId = vote?.voteId ?: 0L,
@@ -333,6 +353,7 @@ fun DynamicPublishComposer(
                 publishAtSeconds = publishAtSeconds,
                 replyOption = replyOption,
                 richTokens = richTokens,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -353,6 +374,8 @@ fun DynamicPublishComposer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 hasUnresolvedRichText = unlocatedItems.isNotEmpty() || richTextIssues.isNotEmpty(),
                 unresolvedRichTextRanges = richTextIssues,
                 hasUnlocatedRichText = unlocatedItems.isNotEmpty(),
@@ -368,6 +391,7 @@ fun DynamicPublishComposer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -375,10 +399,13 @@ fun DynamicPublishComposer(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
     }
 
     fun requestDismiss() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -396,6 +423,9 @@ fun DynamicPublishComposer(
 =======
         if (latestSubmitting || savingDraft) return
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        if (latestSubmitting || savingDraft) return
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         if (customPanelVisible) {
             imeHandoff.clearHandoff()
             restoreKeyboard = false
@@ -403,6 +433,7 @@ fun DynamicPublishComposer(
             showMorePanel = false
             return
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -420,6 +451,9 @@ fun DynamicPublishComposer(
 =======
         val changed = textValue.text != initialDraft.text || title != initialDraft.title ||
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        val changed = textValue.text != initialDraft.text || title != initialDraft.title ||
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             imageUris != initialDraft.imageUris || vote?.voteId != initialDraft.voteId.takeIf { it > 0L } ||
             reserve?.reserveId != initialDraft.reserveId.takeIf { it > 0L } ||
             topic != initialDraft.topic || privatePublish != initialDraft.private ||
@@ -492,6 +526,7 @@ fun DynamicPublishComposer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
                         onClick = ::submitDraft,
                         enabled = canPublish && !savingDraft,
 =======
@@ -510,6 +545,10 @@ fun DynamicPublishComposer(
                         onClick = { submitDraft() },
                         enabled = canPublish(),
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                        onClick = { submitDraft() },
+                        enabled = canPublish(),
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                         modifier = Modifier.align(Alignment.CenterEnd),
                         shape = AppShapes.container(ContainerLevel.Pill),
                     ) {
@@ -909,6 +948,7 @@ fun DynamicPublishComposer(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             confirmButton = { AppDialogAction(onClick = { showUnresolvedRichTextDialog = false; onSubmit(currentDraft()) }) { AppText(stringResource(R.string.w11_continue_save)) } },
 =======
             confirmButton = { AppDialogAction(onClick = { showUnresolvedRichTextDialog = false; submitDraft(confirmedPlainText = true) }) { AppText(stringResource(R.string.w11_continue_save)) } },
@@ -922,6 +962,9 @@ fun DynamicPublishComposer(
 =======
             confirmButton = { AppDialogAction(onClick = { showUnresolvedRichTextDialog = false; submitDraft(confirmedPlainText = true) }) { AppText(stringResource(R.string.w11_continue_save)) } },
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+            confirmButton = { AppDialogAction(onClick = { showUnresolvedRichTextDialog = false; submitDraft(confirmedPlainText = true) }) { AppText(stringResource(R.string.w11_continue_save)) } },
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             dismissButton = { AppDialogAction(onClick = { showUnresolvedRichTextDialog = false }) { AppText(stringResource(R.string.w11_back_to_check)) } },
         )
     }

@@ -8,6 +8,7 @@ import com.android.purebilibili.core.plugin.PluginStore
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import com.android.purebilibili.data.repository.SponsorBlockRepository
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -23,6 +24,9 @@ import com.android.purebilibili.data.repository.SponsorBlockRepository
 =======
 import com.android.purebilibili.data.repository.SponsorBlockRepository
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import com.android.purebilibili.data.repository.SponsorBlockRepository
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -42,6 +46,7 @@ internal fun sponsorBlockPlaybackConfigFlow(context: Context): Flow<SponsorBlock
             if (!enabled) null else {
                 val config = raw?.let { SponsorBlockConfigJson.decodeFromString<SponsorBlockConfig>(it) }
                     ?: SponsorBlockConfig.default()
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -73,6 +78,11 @@ internal fun sponsorBlockPlaybackConfigFlow(context: Context): Flow<SponsorBlock
                     SponsorBlockRepository.syncFallbackServers(it.fallbackServerBaseUrls)
                 }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                config.normalized(generateUserId = false).also {
+                    SponsorBlockRepository.syncFallbackServers(it.fallbackServerBaseUrls)
+                }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }.distinctUntilChanged()
 
@@ -99,6 +109,7 @@ internal suspend fun loadSponsorBlockConfig(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     SponsorBlockRepository.syncFallbackServers(normalized.fallbackServerBaseUrls)
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
@@ -114,6 +125,9 @@ internal suspend fun loadSponsorBlockConfig(
 =======
     SponsorBlockRepository.syncFallbackServers(normalized.fallbackServerBaseUrls)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    SponsorBlockRepository.syncFallbackServers(normalized.fallbackServerBaseUrls)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     normalized
 }
 
@@ -125,6 +139,7 @@ internal data class SponsorBlockFeedBadgeConfig(
 
 internal fun sponsorBlockFeedBadgeConfigFlow(context: Context): Flow<SponsorBlockFeedBadgeConfig> =
     PluginStore.getConfigJsonFlow(context, BuiltinPluginIds.SPONSOR_BLOCK).map { raw ->
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -145,6 +160,8 @@ internal fun sponsorBlockFeedBadgeConfigFlow(context: Context): Flow<SponsorBloc
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val config = (raw?.let { SponsorBlockConfigJson.decodeFromString<SponsorBlockConfig>(it) }
             ?: SponsorBlockConfig()).normalized(generateUserId = false)
         SponsorBlockRepository.syncFallbackServers(config.fallbackServerBaseUrls)
@@ -152,6 +169,7 @@ internal fun sponsorBlockFeedBadgeConfigFlow(context: Context): Flow<SponsorBloc
             enabled = config.feedBadgeEnabled,
             dataSourceMode = config.dataSourceMode,
             serverBaseUrl = config.serverBaseUrl,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -165,5 +183,7 @@ internal fun sponsorBlockFeedBadgeConfigFlow(context: Context): Flow<SponsorBloc
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }.distinctUntilChanged()

@@ -83,7 +83,10 @@ object UiSkinImportPackageResolver {
     }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /**
      * Resolves a skin directly from clipboard JSON text (e.g. a theme.json or Bilibili suit JSON).
      */
@@ -108,7 +111,10 @@ object UiSkinImportPackageResolver {
         }
     }
 
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /** Creates a minimal package that retains only profile & space background assets. */
     fun restrictToPersonalBackground(packageBytes: ByteArray): Result<ByteArray> = runCatching {
         val preview = UiSkinPackageReader.preview(packageBytes).getOrThrow()
@@ -295,9 +301,13 @@ object UiSkinImportPackageResolver {
     ): ByteArray {
         convertStandaloneSuitItemOrNull(inputBytes, remotePackageFetcher)?.let { return it }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         convertColorOnlyThemeJsonOrNull(inputBytes)?.let { return it }
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        convertColorOnlyThemeJsonOrNull(inputBytes)?.let { return it }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val packageUrl = inputBytes.packageUrlOrNull()
         val packageEntries = if (packageUrl != null) {
             val packageZip = fetchRemotePackage(packageUrl, remotePackageFetcher)
@@ -312,8 +322,11 @@ object UiSkinImportPackageResolver {
         val theme = parseThemeJson(inputBytes)
         val assetBytesByPath = buildAssetBytes(packageEntries + remoteSuitAssets)
 <<<<<<< HEAD
+<<<<<<< HEAD
         if (assetBytesByPath.isEmpty()) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val manifest = buildManifest(
             theme = theme,
             assetPaths = assetBytesByPath.keys.toSet()
@@ -330,12 +343,16 @@ object UiSkinImportPackageResolver {
                     emptyMap(),
                 )
             }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             if (packageUrl == null) {
                 throw IllegalArgumentException(localizedString(R.string.w17_skin_no_pkg_url, "皮肤 JSON 缺少 package_url，无法导入资源包"))
             }
             throw IllegalArgumentException(localizedString(R.string.w17_theme_no_assets, "装扮资源包缺少可转换资源"))
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
         val manifest = buildManifest(
             theme = theme,
@@ -343,12 +360,17 @@ object UiSkinImportPackageResolver {
         )
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return buildBpskinPackage(manifest, assetBytesByPath)
     }
 
     /**
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
      * Parses a lightweight color-only theme JSON (e.g. clipboard-shared theme.json with
      * accent/primary/day/night colors and no image assets) into a valid .bpskin package.
      */
@@ -477,7 +499,10 @@ object UiSkinImportPackageResolver {
     }
 
     /**
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
      * Fetches auxiliary official suit assets declared in Rovniced/bilibili-skin JSON
      * (e.g. `space_bg.images`, `user_equip.preview`) or full Suit API `data.json`
      * (`suit_items.{space_bg, card, card_bg, emoji_package, loading, thumbup, play_icon}`).
@@ -1125,6 +1150,7 @@ object UiSkinImportPackageResolver {
             }
             if (
 <<<<<<< HEAD
+<<<<<<< HEAD
                 assetPaths.any { it.contains("side_bg.") || it.contains("side_bg_bottom") } ||
                 theme.sideBackgroundColor != null
             ) {
@@ -1133,6 +1159,8 @@ object UiSkinImportPackageResolver {
             if (
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 assetPaths.any {
                     it.contains("head_myself_") ||
                         it.startsWith("assets/space_bg/") ||
@@ -1142,6 +1170,7 @@ object UiSkinImportPackageResolver {
                 add(UiSkinSurface.PROFILE)
             }
             if (
+<<<<<<< HEAD
 <<<<<<< HEAD
                 assetPaths.any { it.contains("tail_icon_pub_btn_bg") } ||
                 theme.publishPlusColor != null ||
@@ -1162,6 +1191,8 @@ object UiSkinImportPackageResolver {
             if (
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 assetPaths.any {
                     it.endsWith("loading.json") || it.endsWith("loading.webp") || it.endsWith("loading.png")
                 }

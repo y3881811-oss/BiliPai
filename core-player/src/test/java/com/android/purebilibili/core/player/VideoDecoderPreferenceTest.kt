@@ -1,10 +1,15 @@
 package com.android.purebilibili.core.player
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import androidx.media3.exoplayer.mediacodec.MediaCodecInfo
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
@@ -75,7 +80,10 @@ class VideoDecoderPreferenceTest {
         assertEquals(listOf(hardware2, hardware1, dav1d, libgav1, omx), hwPreferred)
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
     @Test fun `selector reads the current preference on every query`() {
         fun codec(name: String, hardware: Boolean) = MediaCodecInfo.newInstance(
@@ -90,5 +98,8 @@ class VideoDecoderPreferenceTest {
         preferHardware = true
         assertEquals("c2.qti.avc.decoder", first())
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }

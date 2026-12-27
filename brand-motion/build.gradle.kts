@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.android.bilipai.brandmotion"
+<<<<<<< HEAD
     compileSdk { version = release(37) { minorApiLevel = 0 } }
+=======
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     defaultConfig { minSdk = 26 }
     buildFeatures { compose = true }
     compileOptions {
@@ -15,6 +19,7 @@ android {
     kotlin { jvmToolchain(21) }
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -32,12 +37,15 @@ android {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 composeCompiler {
     stabilityConfigurationFiles.add(
         rootProject.layout.projectDirectory.file("compose_stability.conf")
     )
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -54,6 +62,8 @@ composeCompiler {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 dependencies {
     api(platform(libs.androidx.compose.bom))
     implementation("androidx.compose.ui:ui")

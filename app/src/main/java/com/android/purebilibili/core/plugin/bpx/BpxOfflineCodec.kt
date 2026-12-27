@@ -4,6 +4,7 @@ package com.android.purebilibili.core.plugin.bpx
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import android.util.Base64
 import kotlinx.serialization.json.Json
 =======
@@ -13,12 +14,15 @@ import kotlinx.serialization.json.Json
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.R
 import com.android.purebilibili.core.util.localizedString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -29,11 +33,14 @@ import kotlinx.serialization.json.jsonObject
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.io.ByteArrayOutputStream
 import java.net.URI
 import java.net.URLDecoder
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -51,6 +58,8 @@ private const val MAX_BPX_SOURCE_BYTES = 128 * 1024
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import java.util.Base64
 import java.util.zip.Inflater
 
@@ -63,6 +72,7 @@ internal const val MAX_BPX_SOURCE_BYTES = 192 * 1024
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -70,12 +80,15 @@ internal const val MAX_BPX_SOURCE_BYTES = 192 * 1024
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 object BpxOfflineCodec {
     private val json = Json { ignoreUnknownKeys = true }
     private val allowedSlots = setOf(
         "feed.pipe",
         "detail.companion",
         "player.track",
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -91,6 +104,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         "player.control",
         "home.lens",
         "channel.feed",
@@ -104,6 +119,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -111,6 +127,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private val idRegex = Regex("^[a-z0-9]+(\\.[a-z0-9_]+){1,4}$")
 
     fun isOfflinePreviewUri(raw: String): Boolean {
@@ -122,6 +140,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -129,6 +148,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     /**
      * 解析用户直接粘贴的扩展内容：
      * - 支持 `bilipai://ext/preview?payload=...` 离线预览链接；
@@ -162,6 +183,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -169,6 +191,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     fun decodeOfflinePreviewUri(rawUri: String): Result<BpxPreviewPackage> = runCatching {
         val uri = URI(rawUri.trim())
         require(uri.scheme.equals("bilipai", ignoreCase = true) && uri.host.equals("ext", ignoreCase = true)) {
@@ -192,6 +216,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         val rawBytes = Base64.decode(payload, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
 =======
         require(payload.length <= MAX_BPX_SOURCE_BYTES * 2) { "扩展链接过长" }
@@ -209,6 +234,10 @@ object BpxOfflineCodec {
         require(payload.length <= MAX_BPX_SOURCE_BYTES * 2) { "扩展链接过长" }
         val rawBytes = Base64.getUrlDecoder().decode(payload)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        require(payload.length <= MAX_BPX_SOURCE_BYTES * 2) { "扩展链接过长" }
+        val rawBytes = Base64.getUrlDecoder().decode(payload)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val sourceBytes = when (codec) {
             "deflate" -> inflateRawBounded(rawBytes, MAX_BPX_SOURCE_BYTES)
             "raw" -> {
@@ -217,6 +246,7 @@ object BpxOfflineCodec {
             }
             else -> throw IllegalArgumentException(localizedString(R.string.w17_bpx_bad_codec_fmt, "不支持的离线编码方式: $codec", codec))
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -236,6 +266,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         parseBpxSource(
             rawSource = sourceBytes.toString(StandardCharsets.UTF_8),
             sourceOrigin = "offline_code",
@@ -257,6 +289,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -264,10 +297,13 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         }
 
         val isJson = trimmed.startsWith("{")
         val format = if (isJson) "json" else "js"
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -285,6 +321,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val manifestJson = if (isJson) trimmed else extractManifestJsonFromJs(trimmed)
         val fields = json.parseToJsonElement(manifestJson).jsonObject
         for (key in listOf("bpxVersion", "minAppVersionCode")) {
@@ -298,6 +336,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -305,6 +344,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         validateManifest(manifest, trimmed, format)
         BpxPreviewPackage(
             manifest = manifest,
@@ -315,6 +356,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -322,10 +364,13 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             sourceOrigin = sourceOrigin,
             trustStatus = trustStatus,
             changelog = changelog,
             sourceFileName = sourceFileName,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -336,10 +381,13 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         )
     }
 
     private fun validateManifest(manifest: BpxManifest, source: String, format: String) {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -352,11 +400,14 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         BpxCompatibility.requireSupported(manifest)
         require(BpxCompatibility.validRelease(manifest.version)) { "扩展版本号无效，请使用 1.0.0 等语义化版本" }
         require(manifest.permissions.videoContext.all { it in BpxCompatibility.contextScopes }) {
             "不支持的 videoContext 权限，请检查扩展或更新 BiliPai"
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -367,12 +418,15 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         require(idRegex.matches(manifest.id) && manifest.id.length <= 64) {
             localizedString(R.string.w17_bpx_bad_id_fmt, "扩展 ID 格式无效: ${manifest.id}", manifest.id)
         }
         require(manifest.name.isNotBlank()) { localizedString(R.string.w17_bpx_empty_name, "扩展名称不能为空") }
         require(manifest.author.name.isNotBlank()) { localizedString(R.string.w17_bpx_no_author, "缺少创作者署名 author.name") }
         require(manifest.mounts.isNotEmpty()) { localizedString(R.string.w17_bpx_no_mounts, "扩展未声明任何宿主挂载插槽 (mounts)") }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -394,6 +448,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         require(manifest.mounts.distinctBy { it.slot to it.id }.size == manifest.mounts.size) { "挂载 ID 重复" }
         manifest.mounts.forEach { mount ->
             require(mount.slot != "home.lens" || mount.mode == null || mount.mode == "rerank") { "home.lens 仅支持候选重排" }
@@ -474,6 +530,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -481,6 +538,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 localizedString(R.string.w17_bpx_disallowed_global, "脚本包含沙盒禁用的全局接口")
             }
         }
@@ -514,6 +573,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -521,6 +581,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun stripCommentsAndStrings(source: String): String {
         val out = StringBuilder(source.length)
         var i = 0
@@ -573,6 +635,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
 =======
 >>>>>>> 02dd47ca506596917c981ea1e6c32e66607f4120
@@ -580,6 +643,8 @@ object BpxOfflineCodec {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     private fun extractManifestJsonFromJs(source: String): String {
         val match = Regex("manifest\\s*:\\s*\\{").find(source)
             ?: Regex("export\\s+const\\s+manifest\\s*=\\s*\\{").find(source)
@@ -692,6 +757,7 @@ object BpxOfflineCodec {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     private fun sha256Hex(bytes: ByteArray): String {
 =======
     internal fun sha256Hex(bytes: ByteArray): String {
@@ -705,6 +771,9 @@ object BpxOfflineCodec {
 =======
     internal fun sha256Hex(bytes: ByteArray): String {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    internal fun sha256Hex(bytes: ByteArray): String {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         return MessageDigest.getInstance("SHA-256")
             .digest(bytes)
             .joinToString("") { "%02x".format(it) }

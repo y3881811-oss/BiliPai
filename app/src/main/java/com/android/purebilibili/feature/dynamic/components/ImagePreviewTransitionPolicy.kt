@@ -19,11 +19,17 @@ private const val IMAGE_PREVIEW_OPEN_DURATION_MS = 260
 private const val IMAGE_PREVIEW_CANCEL_RECOVER_DURATION_MS = 180
 private const val IMAGE_PREVIEW_VERTICAL_DISMISS_FRACTION = 0.18f
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 private const val IMAGE_PREVIEW_VERTICAL_DISMISS_FLICK_MIN_OFFSET_PX = 40f
 private const val IMAGE_PREVIEW_VERTICAL_DISMISS_FLICK_VELOCITY_PX = 1250f
 private const val IMAGE_PREVIEW_VERTICAL_SNAP_BACK_OPPOSITE_VELOCITY_PX = 900f
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+private const val IMAGE_PREVIEW_VERTICAL_DISMISS_FLICK_MIN_OFFSET_PX = 40f
+private const val IMAGE_PREVIEW_VERTICAL_DISMISS_FLICK_VELOCITY_PX = 1250f
+private const val IMAGE_PREVIEW_VERTICAL_SNAP_BACK_OPPOSITE_VELOCITY_PX = 900f
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private const val IMAGE_PREVIEW_BLUR_QUANTUM_PX = 2f
 
 internal data class ImagePreviewTransitionFrame(
@@ -223,10 +229,14 @@ internal fun clampImagePreviewDismissVelocity(velocityY: Float): Float =
     velocityY.coerceIn(-3000f, 3000f)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /** Project px/s onto the return path, then convert to progress/s. Never reverse the exit. */
 =======
 /** Project 2D px/s release velocity onto the return path, then convert to progress/s. Never reverse the exit. */
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+/** Project 2D px/s release velocity onto the return path, then convert to progress/s. Never reverse the exit. */
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun resolveImagePreviewDismissProgressVelocity(
     velocityY: Float,
     startRect: Rect?,
@@ -234,18 +244,25 @@ internal fun resolveImagePreviewDismissProgressVelocity(
     containerHeightPx: Float,
     startProgress: Float = 1f,
 <<<<<<< HEAD
+<<<<<<< HEAD
 ): Float {
     val velocity = clampImagePreviewDismissVelocity(velocityY)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     velocityX: Float = 0f,
 ): Float {
     val vy = clampImagePreviewDismissVelocity(if (velocityY.isFinite()) velocityY else 0f)
     val vx = clampImagePreviewDismissVelocity(if (velocityX.isFinite()) velocityX else 0f)
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val progress = startProgress.coerceIn(0f, 1f)
     val projectedVelocity = if (startRect != null && targetRect != null) {
         val dx = targetRect.center.x - startRect.center.x
         val dy = targetRect.center.y - startRect.center.y
+<<<<<<< HEAD
 <<<<<<< HEAD
         -velocity * dy / (dx * dx + dy * dy).coerceAtLeast(120f * 120f)
     } else {
@@ -254,6 +271,8 @@ internal fun resolveImagePreviewDismissProgressVelocity(
     // Below the critically damped spring's natural frequency: no overshoot past the source.
     return (projectedVelocity * progress).coerceIn(-12f * progress, 0f)
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         -(vx * dx + vy * dy) / (dx * dx + dy * dy).coerceAtLeast(120f * 120f)
     } else {
         -kotlin.math.abs(vy) / containerHeightPx.coerceAtLeast(120f)
@@ -261,7 +280,10 @@ internal fun resolveImagePreviewDismissProgressVelocity(
     // Below the critically damped spring's natural frequency: no overshoot past the source.
     val result = (projectedVelocity * progress).coerceIn(-12f * progress, 0f)
     return if (result == 0f) 0f else result
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 internal fun resolveImagePreviewDismissCornerRadiusDp(
@@ -446,9 +468,12 @@ internal fun resolveImagePreviewVerticalDragFrame(
 internal fun resolveImagePreviewVerticalDismissDecision(
     dragOffsetYPx: Float,
 <<<<<<< HEAD
+<<<<<<< HEAD
     containerHeightPx: Float
 ): ImagePreviewVerticalDismissDecision {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     containerHeightPx: Float,
     velocityYPxPerSec: Float = 0f,
 ): ImagePreviewVerticalDismissDecision {
@@ -458,14 +483,20 @@ internal fun resolveImagePreviewVerticalDismissDecision(
     val absVelocity = kotlin.math.abs(safeVelocity)
     val sameDirection = safeOffset * safeVelocity > 0f
     val oppositeDirection = safeOffset * safeVelocity < 0f
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val threshold = maxOf(
         120f,
         containerHeightPx.coerceAtLeast(1f) * IMAGE_PREVIEW_VERTICAL_DISMISS_FRACTION
     )
 <<<<<<< HEAD
+<<<<<<< HEAD
     return if (kotlin.math.abs(dragOffsetYPx) >= threshold) {
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (absOffset >= threshold) {
         return if (oppositeDirection && absVelocity >= IMAGE_PREVIEW_VERTICAL_SNAP_BACK_OPPOSITE_VELOCITY_PX) {
             ImagePreviewVerticalDismissDecision.SNAP_BACK
@@ -478,7 +509,10 @@ internal fun resolveImagePreviewVerticalDismissDecision(
         sameDirection &&
         absVelocity >= IMAGE_PREVIEW_VERTICAL_DISMISS_FLICK_VELOCITY_PX
     ) {
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         ImagePreviewVerticalDismissDecision.DISMISS
     } else {
         ImagePreviewVerticalDismissDecision.SNAP_BACK

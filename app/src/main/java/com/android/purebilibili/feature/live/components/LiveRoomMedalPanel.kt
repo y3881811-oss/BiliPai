@@ -52,15 +52,21 @@ import com.android.purebilibili.data.repository.LiveRepository
 import com.android.purebilibili.data.repository.LiveRoomMedalEntry
 import com.android.purebilibili.data.repository.LiveRoomMedalStatus
 <<<<<<< HEAD
+<<<<<<< HEAD
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import com.android.purebilibili.R
 import androidx.compose.ui.res.stringResource
 import com.android.purebilibili.core.ui.AppStatusPillBus
@@ -69,6 +75,7 @@ import com.android.purebilibili.core.ui.AppStatusPillBus
 internal fun rememberLiveRoomMedalControl(
     userId: Long,
     anchorId: Long,
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -98,6 +105,11 @@ internal fun rememberLiveRoomMedalControl(
     onUserClick: (Long) -> Unit,
     refreshTrigger: Int = 0,
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    panelVisibleState: androidx.compose.runtime.MutableState<Boolean>,
+    onUserClick: (Long) -> Unit,
+    refreshTrigger: Int = 0,
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 ): @Composable () -> Unit {
     val context = LocalContext.current
     var status by remember { mutableStateOf<LiveRoomMedalStatus?>(null) }
@@ -113,6 +125,7 @@ internal fun rememberLiveRoomMedalControl(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -122,6 +135,8 @@ internal fun rememberLiveRoomMedalControl(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             val medalId = current.roomMedalId
             status = if (autoWear && medalId != null && medalId != current.wearingMedalId &&
                 LiveRepository.updateLiveMedalWearing(medalId).isSuccess
@@ -132,6 +147,7 @@ internal fun rememberLiveRoomMedalControl(
             }
         }
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -176,6 +192,8 @@ internal fun rememberLiveRoomMedalControl(
 =======
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LaunchedEffect(userId, anchorId, refreshTrigger) {
         if (refreshTrigger <= 0) return@LaunchedEffect
         val currentStatus = status
@@ -194,7 +212,10 @@ internal fun rememberLiveRoomMedalControl(
             status = updated
         }
     }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     LiveRoomMedalDialog(panelVisibleState, userId, anchorId, onUserClick, onStatus = { status = it })
     return medalButton@{
         val current = status ?: return@medalButton
@@ -203,6 +224,7 @@ internal fun rememberLiveRoomMedalControl(
             modifier = Modifier
                 .widthIn(min = 48.dp, max = 82.dp)
                 .height(48.dp)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -216,6 +238,8 @@ internal fun rememberLiveRoomMedalControl(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
                 .clickable(onClickLabel = stringResource(R.string.w12_live_my_medals)) { panelVisible = true },
             contentAlignment = Alignment.Center,
         ) {
@@ -468,6 +492,7 @@ private fun LiveMedalVisibilitySettings(onBack: () -> Unit) {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -477,6 +502,8 @@ private fun LiveMedalVisibilitySettings(onBack: () -> Unit) {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 @Composable
 private fun LiveRoomMedalDialog(
@@ -525,6 +552,7 @@ private fun LiveRoomMedalDialog(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -534,3 +562,5 @@ private fun LiveRoomMedalDialog(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8

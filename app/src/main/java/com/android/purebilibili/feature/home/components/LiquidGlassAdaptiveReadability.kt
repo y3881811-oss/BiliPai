@@ -1,5 +1,9 @@
 package com.android.purebilibili.feature.home.components
 
+<<<<<<< HEAD
+=======
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -7,6 +11,7 @@ import android.graphics.Bitmap
 import android.graphics.Rect
 import android.os.Build
 import android.os.Handler
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -33,6 +38,10 @@ import android.os.Process
 import android.os.HandlerThread
 import android.os.Process
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+import android.os.HandlerThread
+import android.os.Process
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import android.os.SystemClock
 import android.view.PixelCopy
 import androidx.compose.animation.animateColorAsState
@@ -40,14 +49,18 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import androidx.compose.runtime.collectAsState
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -68,11 +81,14 @@ import kotlin.coroutines.suspendCoroutine
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect as ComposeRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.boundsInWindow
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -100,6 +116,8 @@ import kotlin.math.roundToInt
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -127,6 +145,7 @@ import kotlinx.coroutines.withContext
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -136,11 +155,14 @@ import kotlinx.coroutines.withContext
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 
 private const val ADAPTIVE_READABILITY_SAMPLE_WIDTH = 24
 private const val ADAPTIVE_READABILITY_SAMPLE_HEIGHT = 8
 private const val ADAPTIVE_READABILITY_LIGHT_TO_DARK_THRESHOLD = 0.58f
 private const val ADAPTIVE_READABILITY_DARK_TO_LIGHT_THRESHOLD = 0.42f
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -157,11 +179,14 @@ private val adaptiveReadabilityPixelCopyHandler by lazy(LazyThreadSafetyMode.NON
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private val adaptiveReadabilityPixelCopyThread by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
     HandlerThread("LiquidGlassReadability", Process.THREAD_PRIORITY_BACKGROUND).apply { start() }
 }
 private val adaptiveReadabilityPixelCopyHandler by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
     Handler(adaptiveReadabilityPixelCopyThread.looper)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -175,6 +200,8 @@ private val adaptiveReadabilityPixelCopyHandler by lazy(LazyThreadSafetyMode.SYN
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 private val adaptiveReadabilityPixelCopyMutex = Mutex()
 
@@ -216,6 +243,7 @@ internal class LiquidGlassAdaptiveReadabilityState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     internal var sampleBounds: Rect? by mutableStateOf(null)
 =======
     internal var sampleBounds: IntRect? by mutableStateOf(null)
@@ -232,6 +260,9 @@ internal class LiquidGlassAdaptiveReadabilityState {
 =======
     internal var sampleBounds: IntRect? by mutableStateOf(null)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    internal var sampleBounds: IntRect? by mutableStateOf(null)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         private set
 
     internal var inViewport by mutableStateOf(false)
@@ -249,6 +280,7 @@ internal class LiquidGlassAdaptiveReadabilityState {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         sampleBounds = if (right > left && bottom > top) {
             Rect(left, top, right, bottom)
 =======
@@ -260,12 +292,15 @@ internal class LiquidGlassAdaptiveReadabilityState {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val previous = sampleBounds
         if (previous != null && previous.left == left && previous.top == top &&
             previous.right == right && previous.bottom == bottom
         ) return
         sampleBounds = if (right > left && bottom > top) {
             IntRect(left, top, right, bottom)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -279,11 +314,14 @@ internal class LiquidGlassAdaptiveReadabilityState {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         } else {
             null
         }
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -310,11 +348,16 @@ internal class LiquidGlassAdaptiveReadabilityState {
     internal fun updateLuminance(region: IntRect, luminance: Float) {
         if (!inViewport || sampleBounds !== region) return
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    internal fun updateLuminance(region: IntRect, luminance: Float) {
+        if (!inViewport || sampleBounds !== region) return
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         foregroundTone = resolveLiquidGlassAdaptiveForegroundTone(
             previous = foregroundTone,
             backgroundLuminance = luminance,
         )
     }
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -335,6 +378,8 @@ internal class LiquidGlassAdaptiveReadabilityState {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 }
 
 @Composable
@@ -342,6 +387,7 @@ internal fun rememberLiquidGlassAdaptiveReadabilityState(
     enabled: Boolean,
     samplingAllowed: Boolean = true,
 ): LiquidGlassAdaptiveReadabilityState {
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -404,6 +450,8 @@ internal fun rememberLiquidGlassAdaptiveReadabilityState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val state = remember(enabled) { LiquidGlassAdaptiveReadabilityState() }
     if (!enabled || Build.VERSION.SDK_INT < Build.VERSION_CODES.O || !samplingAllowed ||
         !LocalChromeBackdropRecordingAllowed.current || LocalFoldableChromeBackdropPaused.current ||
@@ -413,6 +461,7 @@ internal fun rememberLiquidGlassAdaptiveReadabilityState(
     val activity = remember(context) { context.findLiquidGlassHostActivity() } ?: return state
     val tier = LocalGlassQualityTier.current
     val feedScrolling = com.android.purebilibili.feature.home.LocalHomeFeedScrollInProgress.current
+<<<<<<< HEAD
 <<<<<<< HEAD
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     androidx.compose.runtime.LaunchedEffect(activity, lifecycle, state, tier, feedScrolling) {
@@ -433,6 +482,9 @@ internal fun rememberLiquidGlassAdaptiveReadabilityState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
     val motionLocked = com.android.purebilibili.core.ui.HighPriorityMotionLock.isActive.collectAsState()
+=======
+    val motionLocked = com.android.purebilibili.core.ui.HighPriorityMotionLock.isActive.collectAsStateWithLifecycle()
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     androidx.compose.runtime.LaunchedEffect(activity, lifecycle, state, tier, feedScrolling, motionLocked) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -440,13 +492,17 @@ internal fun rememberLiquidGlassAdaptiveReadabilityState(
                 !motionLocked.value && tier.value.allowsRealtimeBackdrop && state.inViewport && state.sampleBounds != null
             }.collectLatest { active ->
                 if (active) sampleVisibleChrome(activity, state) { feedScrolling.value }
+<<<<<<< HEAD
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             }
         }
     }
     return state
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -461,6 +517,8 @@ internal fun rememberLiquidGlassAdaptiveReadabilityState(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 private suspend fun sampleVisibleChrome(
     activity: Activity,
     state: LiquidGlassAdaptiveReadabilityState,
@@ -512,6 +570,7 @@ private suspend fun sampleVisibleChrome(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -521,6 +580,8 @@ private suspend fun sampleVisibleChrome(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
 internal fun Modifier.trackLiquidGlassAdaptiveReadability(
     state: LiquidGlassAdaptiveReadabilityState,
     enabled: Boolean,
@@ -556,6 +617,7 @@ internal fun rememberLiquidGlassAdaptiveContentColor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val targetColor = resolveLiquidGlassContrastGuardedForeground(
         sampledColor = sampledColor,
         stableColor = stableColor,
@@ -570,6 +632,8 @@ internal fun rememberLiquidGlassAdaptiveContentColor(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val targetColor = remember(sampledColor, stableColor, contrastBackgroundColor) {
         resolveLiquidGlassContrastGuardedForeground(
             sampledColor = sampledColor,
@@ -584,6 +648,7 @@ internal fun rememberLiquidGlassAdaptiveContentColor(
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -593,6 +658,8 @@ internal fun rememberLiquidGlassAdaptiveContentColor(
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val animatedColor by animateColorAsState(
         targetValue = targetColor,
         animationSpec = tween(durationMillis = 240),
@@ -624,6 +691,7 @@ private fun liquidGlassContrastRatio(foreground: Color, background: Color): Floa
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     val lighter = maxOf(foreground.luminance(), background.luminance())
     val darker = minOf(foreground.luminance(), background.luminance())
 =======
@@ -635,10 +703,13 @@ private fun liquidGlassContrastRatio(foreground: Color, background: Color): Floa
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     val fg = foreground.luminance()
     val bg = background.luminance()
     val lighter = maxOf(fg, bg)
     val darker = minOf(fg, bg)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -652,6 +723,8 @@ private fun liquidGlassContrastRatio(foreground: Color, background: Color): Floa
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return (lighter + 0.05f) / (darker + 0.05f)
 }
 
@@ -687,6 +760,7 @@ private fun Bitmap.averageRelativeLuminance(pixels: IntArray): Float {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     if (pixels.isEmpty()) return 0.5f
     var total = 0.0
     pixels.forEach { pixel ->
@@ -705,6 +779,8 @@ private fun Bitmap.averageRelativeLuminance(pixels: IntArray): Float {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     return averageLiquidGlassLuminance(pixels)
 }
 
@@ -728,6 +804,7 @@ internal fun averageLiquidGlassLuminance(pixels: IntArray): Float {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d909775295423adeb5a8805335fa64b64b8cd527
 =======
 >>>>>>> e44cced2a4b72383e323601cb536ef4ac0b46927
@@ -737,10 +814,13 @@ internal fun averageLiquidGlassLuminance(pixels: IntArray): Float {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
     return (total / pixels.size).toFloat().coerceIn(0f, 1f)
 }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -765,6 +845,9 @@ private fun IntRect.clampedTo(width: Int, height: Int): Rect? {
 =======
 private fun IntRect.clampedTo(width: Int, height: Int): Rect? {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+private fun IntRect.clampedTo(width: Int, height: Int): Rect? {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     if (width <= 0 || height <= 0) return null
     val clamped = Rect(
         left.coerceIn(0, width),

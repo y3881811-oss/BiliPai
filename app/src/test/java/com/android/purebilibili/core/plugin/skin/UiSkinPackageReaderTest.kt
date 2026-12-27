@@ -335,6 +335,7 @@ class UiSkinPackageReaderTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#6bb4ff", preview.manifest.colors.bottomBarTrimTint)
 =======
         assertEquals("#4e536a", preview.manifest.colors.bottomBarTrimTint)
@@ -348,11 +349,15 @@ class UiSkinPackageReaderTest {
 =======
         assertEquals("#4e536a", preview.manifest.colors.bottomBarTrimTint)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals("#4e536a", preview.manifest.colors.bottomBarTrimTint)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals("#778899", preview.manifest.colors.bottomBarIconTint)
         assertEquals("#AABBCC", preview.manifest.colors.bottomBarIconDarkTint)
         assertEquals("#336699", preview.manifest.colors.bottomBarSelectedTint)
         assertEquals("#654321", preview.manifest.colors.bottomBarSelectedDarkTint)
         assertEquals("#4e536a", preview.manifest.colors.topAtmosphereTint)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -374,6 +379,10 @@ class UiSkinPackageReaderTest {
         assertEquals("#ffffff", preview.manifest.colors.topForegroundTint)
         assertEquals("#4e536a", preview.manifest.colors.searchCapsuleTint)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals("#ffffff", preview.manifest.colors.topForegroundTint)
+        assertEquals("#4e536a", preview.manifest.colors.searchCapsuleTint)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals("#112233", preview.manifest.colors.sideBackgroundTint)
         assertEquals("#FFFFFF", preview.manifest.colors.dynamicPublishIconTint)
         assertEquals("#446688", preview.manifest.colors.dynamicPublishShadeTop)
@@ -388,12 +397,16 @@ class UiSkinPackageReaderTest {
                 UiSkinSurface.HOME_BOTTOM_BAR,
                 UiSkinSurface.HOME_TOP_CHROME,
 <<<<<<< HEAD
+<<<<<<< HEAD
                 UiSkinSurface.HOME_DRAWER,
                 UiSkinSurface.PROFILE,
                 UiSkinSurface.DYNAMIC_PUBLISH
 =======
                 UiSkinSurface.PROFILE
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+                UiSkinSurface.PROFILE
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
             ),
             preview.manifest.surfaces
         )
@@ -562,10 +575,14 @@ class UiSkinPackageReaderTest {
 
         assertTrue(UiSkinSurface.HOME_BOTTOM_BAR in preview.manifest.surfaces)
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertTrue(UiSkinSurface.DYNAMIC_PUBLISH in preview.manifest.surfaces)
 =======
         assertTrue(UiSkinSurface.DYNAMIC_PUBLISH !in preview.manifest.surfaces)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertTrue(UiSkinSurface.DYNAMIC_PUBLISH !in preview.manifest.surfaces)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertTrue(preview.manifest.assets.bottomBarIcons.isEmpty())
         assertEquals(null, preview.manifest.assets.dynamicPublishIcon)
         assertEquals("#646569", preview.manifest.colors.bottomBarIconTint)
@@ -609,6 +626,7 @@ class UiSkinPackageReaderTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#BEFFE4", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#51A2F0", preview.manifest.colors.topAtmosphereTint)
         assertEquals("#000000", preview.manifest.colors.searchCapsuleTint)
@@ -619,11 +637,14 @@ class UiSkinPackageReaderTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals("#51A2F0", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#BEFFE4", preview.manifest.colors.bottomBarIconTint)
         assertEquals("#51A2F0", preview.manifest.colors.topAtmosphereTint)
         assertEquals("#000000", preview.manifest.colors.topForegroundTint)
         assertEquals("#51A2F0", preview.manifest.colors.searchCapsuleTint)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -634,6 +655,8 @@ class UiSkinPackageReaderTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -661,6 +684,7 @@ class UiSkinPackageReaderTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#223344", preview.manifest.colors.bottomBarTrimTint)
 =======
         assertEquals("#445566", preview.manifest.colors.bottomBarTrimTint)
@@ -678,6 +702,10 @@ class UiSkinPackageReaderTest {
         assertEquals("#445566", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#223344", preview.manifest.colors.bottomBarIconTint)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals("#445566", preview.manifest.colors.bottomBarTrimTint)
+        assertEquals("#223344", preview.manifest.colors.bottomBarIconTint)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -723,6 +751,7 @@ class UiSkinPackageReaderTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         assertEquals("#503B3B", preview.manifest.colors.bottomBarTrimTint)
 =======
         assertEquals("#DBBEC1", preview.manifest.colors.bottomBarTrimTint)
@@ -740,6 +769,10 @@ class UiSkinPackageReaderTest {
         assertEquals("#DBBEC1", preview.manifest.colors.bottomBarTrimTint)
         assertEquals("#503B3B", preview.manifest.colors.bottomBarIconTint)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals("#DBBEC1", preview.manifest.colors.bottomBarTrimTint)
+        assertEquals("#503B3B", preview.manifest.colors.bottomBarIconTint)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         assertEquals("#C48E8F", preview.manifest.colors.bottomBarSelectedTint)
         assertEquals("#DBBEC1", preview.manifest.colors.topAtmosphereTint)
         assertEquals("assets/head_myself_squared_bg.jpg", preview.manifest.assets.homeProfileSquaredBackground)
@@ -874,6 +907,7 @@ class UiSkinPackageReaderTest {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     fun bilibiliSkinThemeArchive_missingThemeJsonReturnsReadableError() {
 =======
     fun bilibiliSkinThemeArchive_missingThemeJsonFallsBackToLocalPackageMetadata() {
@@ -887,10 +921,14 @@ class UiSkinPackageReaderTest {
 =======
     fun bilibiliSkinThemeArchive_missingThemeJsonFallsBackToLocalPackageMetadata() {
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+    fun bilibiliSkinThemeArchive_missingThemeJsonFallsBackToLocalPackageMetadata() {
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val bytes = bilibiliThemeArchive(
             "萧逸/萧逸_package.zip" to skinPackage("tail_bg.png" to pngBytes())
         )
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -906,12 +944,15 @@ class UiSkinPackageReaderTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
         val importPackage = UiSkinImportPackageResolver.resolve(bytes).getOrThrow()
         val preview = UiSkinPackageReader.preview(importPackage.packageBytes).getOrThrow()
 
         assertEquals(UiSkinImportSource.BILIBILI_SKIN_ARCHIVE, importPackage.source)
         assertEquals("local.bilibili_skin.local_package", preview.manifest.skinId)
         assertEquals("assets/tail_bg.png", preview.manifest.assets.bottomBarTrim)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -922,6 +963,8 @@ class UiSkinPackageReaderTest {
 >>>>>>> db33bc904932676056ad98e0e1e1b28be17a5d35
 =======
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
@@ -933,6 +976,7 @@ class UiSkinPackageReaderTest {
         val error = UiSkinImportPackageResolver.resolve(bytes).exceptionOrNull()
 
         assertNotNull(error)
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
@@ -950,6 +994,9 @@ class UiSkinPackageReaderTest {
 =======
         assertEquals("装扮资源包缺少可转换资源", error.message)
 >>>>>>> 55c583e2806c815fc9c4e72f2dceb0dbca7de20b
+=======
+        assertEquals("装扮资源包缺少可转换资源", error.message)
+>>>>>>> 0343aa5041362953f77d499b42593b95996095f8
     }
 
     @Test
