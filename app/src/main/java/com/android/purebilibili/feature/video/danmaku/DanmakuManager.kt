@@ -1176,6 +1176,7 @@ class DanmakuManager private constructor(
             scrollDurationSeconds = settings.scrollDurationSeconds,
             displayArea = settings.displayArea,
             strokeWidth = settings.strokeWidth,
+            darkBgAdaptiveStroke = settings.darkBgAdaptiveStroke,
             textColor = settings.textColor,
             lineHeight = settings.lineHeight,
             staticDurationSeconds = settings.staticDurationSeconds,
@@ -1205,6 +1206,7 @@ class DanmakuManager private constructor(
         scrollDurationSeconds: Float = this.scrollDurationSeconds,
         displayArea: Float = this.displayArea,
         strokeWidth: Float = this.strokeWidth,
+        darkBgAdaptiveStroke: Boolean = config.darkBgAdaptiveStroke,
         textColor: Int = this.textColor,
         lineHeight: Float = this.lineHeight,
         staticDurationSeconds: Float = this.staticDurationSeconds,
@@ -1249,6 +1251,7 @@ class DanmakuManager private constructor(
         config.scrollDurationSeconds = scrollDurationSeconds
         config.displayAreaRatio = displayArea
         config.strokeWidth = strokeWidth
+        config.darkBgAdaptiveStroke = darkBgAdaptiveStroke
         config.textColor = textColor
         config.lineHeight = lineHeight
         config.staticDurationSeconds = staticDurationSeconds
@@ -1319,6 +1322,12 @@ class DanmakuManager private constructor(
         if (config.hotBarReservedHeightPx == resolved) return
         config.hotBarReservedHeightPx = resolved
         applyConfigToController("hot_bar_slot")
+    }
+
+    fun updateAdaptiveLightBackground(lightBackground: Boolean) {
+        if (config.adaptiveLightBackground == lightBackground) return
+        config.adaptiveLightBackground = lightBackground
+        applyConfigToController("adaptive_contrast")
     }
 
     /** Hides only the rendered copies that the counted bar already shows; layout is untouched. */
@@ -1924,27 +1933,54 @@ class DanmakuManager private constructor(
                 newPosition: Player.PositionInfo,
                 reason: Int
             ) {
+                val isSameMediaItemRepeatLoop =
+                    reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION && (
+                        exoPlayer.repeatMode == Player.REPEAT_MODE_ONE ||
+                            (
+                                oldPosition.mediaItemIndex == newPosition.mediaItemIndex &&
+                                    newPosition.positionMs < oldPosition.positionMs
+                                )
+                        )
                 if (
                     resolveDanmakuActionForPositionDiscontinuity(
                         reason = reason,
-                        hasData = cachedDanmakuList != null
+                        hasData = cachedDanmakuList != null,
+                        isSameMediaItemRepeatLoop = isSameMediaItemRepeatLoop,
                     ) == DanmakuSyncAction.HardResync
                 ) {
                     if (isSeekScrubbing) return
+                    val discontinuityTag = if (isSameMediaItemRepeatLoop) "repeat_loop" else "seek_discontinuity"
                     val danmakuPositionMs = applyDanmakuTimeOffsetMs(newPosition.positionMs, timeOffsetMs)
                     cancelObsoleteWindowRequest(danmakuPositionMs)
-                    requestSpecialDanmakuWindow(danmakuPositionMs, "seek_discontinuity")
+                    requestSpecialDanmakuWindow(danmakuPositionMs, discontinuityTag)
                     requestWebMaskWindow(newPosition.positionMs)
-                    requestSegmentWindow(danmakuPositionMs, "seek_discontinuity", refreshSource = true)
-                    Log.w(TAG, " Seek detected: ${oldPosition.positionMs}ms -> ${newPosition.positionMs}ms")
-                    if (shouldSuppressFollowupHardResync(newPosition.positionMs)) {
-                        Log.w(TAG, " Skip duplicate danmaku hard resync after explicit seek at ${newPosition.positionMs}ms (seek_discontinuity)")
+                    requestSegmentWindow(danmakuPositionMs, discontinuityTag, refreshSource = true)
+                    Log.w(TAG, " Discontinuity ($discontinuityTag): ${oldPosition.positionMs}ms -> ${newPosition.positionMs}ms")
+                    if (!isSameMediaItemRepeatLoop && shouldSuppressFollowupHardResync(newPosition.positionMs)) {
+                        Log.w(TAG, " Skip duplicate danmaku hard resync after explicit seek at ${newPosition.positionMs}ms ($discontinuityTag)")
                     } else if (shouldReplaceDanmakuWindow(activeSegmentIndices, danmakuPositionMs, totalSegmentCount)) {
                         controller?.pause()
                         controller?.clear()
+                    } else if (isSameMediaItemRepeatLoop) {
+                        val shouldPlay = exoPlayer.isPlaying || exoPlayer.playWhenReady
+                        cachedDanmakuList?.let { list ->
+                            resyncDanmakuTimeline(
+                                list = list,
+                                positionMs = newPosition.positionMs,
+                                shouldPlay = shouldPlay,
+                                reason = discontinuityTag,
+                            )
+                            if (shouldPlay && isRenderingEnabled) {
+                                startDriftSync()
+                            }
+                        }
                     } else {
-                        controller?.seekTo(newPosition.positionMs)
-                        if (!exoPlayer.isPlaying) controller?.pause()
+                        controller?.seekTo(danmakuPositionMs)
+                        if (exoPlayer.isPlaying) {
+                            controller?.start(danmakuPositionMs)
+                        } else {
+                            controller?.pause()
+                        }
                     }
                 }
             }
@@ -3387,13 +3423,11 @@ class DanmakuManager private constructor(
         val view = danmakuView ?: return null
         val listener = danmakuClickListener ?: return null
         if (source == null || !source.isAttached || !view.isShown || !isRenderingEnabled) return null
-        // captureClick runs synchronously on the input thread. Dense long-video windows can
-        // contain tens of thousands of items, making a single tap scan exceed the ANR budget.
-        // Playback and ordinary player gestures remain available when click hit testing is
-        // skipped for that pathological window.
-        val visibleItemCount = (cachedDanmakuList?.size ?: 0) +
-            _advancedDanmakuFlow.value.size + _basDanmakuFlow.value.size
-        if (!shouldPerformDanmakuClickHitTest(visibleItemCount)) return null
+        // captureClick scans only currently active on-screen items, not the whole cached
+        // six-minute timeline window. Gate on active render count so dense long videos keep
+        // click interaction responsive without risking an ANR on pathological bursts.
+        val activeItemCount = controller?.activeRenderItemCount ?: 0
+        if (!shouldPerformDanmakuClickHitTest(activeItemCount)) return null
         // 优先在同棵 Compose 布局树内做相对坐标转换，避免横屏沉浸切换期间
         // AndroidComposeView 缓存的窗口偏移与 View.getLocationInWindow 短暂失步。
         val targetCoordinates = viewCoordinates[view]?.takeIf { it.isAttached }
@@ -3472,15 +3506,18 @@ class DanmakuManager private constructor(
                     val anchor = view?.let {
                         val location = IntArray(2)
                         it.getLocationInWindow(location)
-                        DanmakuTapAnchor(
-                            left = rect.left + location[0], top = rect.top + location[1],
-                            right = rect.right + location[0], bottom = rect.bottom + location[1],
-                            tapX = point.x + location[0],
-                            owner = tapSelectionOwner,
+                        createClampedDanmakuTapAnchor(
+                            itemLeftLocal = rect.left,
+                            itemTopLocal = rect.top,
+                            itemRightLocal = rect.right,
+                            itemBottomLocal = rect.bottom,
+                            tapXLocal = point.x,
+                            viewportOriginX = location[0].toFloat(),
+                            viewportOriginY = location[1].toFloat(),
+                            viewportWidth = it.width.toFloat(),
+                            viewportHeight = it.height.toFloat(),
                             likeCount = danmaku.likeCount.coerceIn(0L, Int.MAX_VALUE.toLong()).toInt(),
-                            viewportLeft = location[0].toFloat(), viewportTop = location[1].toFloat(),
-                            viewportRight = (location[0] + it.width).toFloat(),
-                            viewportBottom = (location[1] + it.height).toFloat(),
+                            owner = tapSelectionOwner,
                         )
                     }
                     callback(text, dmid, userHash, isSelf, anchor)

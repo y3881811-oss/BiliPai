@@ -316,6 +316,9 @@ internal class SettingsSharedContainerTransition(
                 // 仅在无手势且完全被前景遮挡静置时释放离屏模糊层，拖动过程绝不中途销毁重建。
                 !scope.isRunning && scope.relativeDepth.isFinite() && scope.relativeDepth >= 1f
             },
+            keepSessionAliveProvider = {
+                scope.isGestureActive || scope.isRunning
+            },
         )
 }
 
@@ -1809,8 +1812,10 @@ internal fun settingsSharedContainerDestination(
             scaleDestinationToWidth = scaleDestinationToWidth,
             deterministicGeometry = true,
         ).apply {
-            val isFreshPush = navScope.change == NavChange.Push && !navScope.isRemoving && navScope.relativeDepth <= 0f
-            hasOpened = !isFreshPush && navScope.relativeDepth >= 0f
+            androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation {
+                val isFreshPush = navScope.change == NavChange.Push && !navScope.isRemoving && navScope.relativeDepth <= 0f
+                hasOpened = !isFreshPush && navScope.relativeDepth >= 0f
+            }
         }
     }
     val graphicsContext = LocalGraphicsContext.current

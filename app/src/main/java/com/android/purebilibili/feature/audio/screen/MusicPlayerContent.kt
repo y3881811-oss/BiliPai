@@ -1,5 +1,8 @@
 package com.android.purebilibili.feature.audio.screen
 
+import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
+import androidx.lifecycle.repeatOnLifecycle
+import com.android.purebilibili.feature.audio.local.toPlaylistItem
 import com.android.purebilibili.core.ui.liquidglass.primitives.withGlassCorners
 import com.android.purebilibili.core.ui.components.PageAwareAsyncImage
 import androidx.compose.ui.res.stringResource
@@ -139,6 +142,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -152,6 +156,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import kotlinx.coroutines.flow.distinctUntilChanged
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -295,6 +300,10 @@ internal val LocalMusicPlayerMaterial = staticCompositionLocalOf {
         shadowColor = Color.Unspecified,
         likeColor = Color.Unspecified,
     )
+}
+
+internal val LocalMusicPlayerBackdropColorState = staticCompositionLocalOf<State<Color>> {
+    mutableStateOf(Color.Unspecified)
 }
 
 /** 当前听视频页前景色（随封面色板明暗切换，保证可读）。 */
@@ -447,6 +456,7 @@ internal fun MusicPlayerContent(
     onQueuePlayNext: ((Int) -> Unit)? = null,
     onQueueClear: (() -> Unit)? = null,
     onImportToQueue: ((List<com.android.purebilibili.feature.video.player.PlaylistItem>) -> Unit)? = null,
+    onAddLocalTracksToQueue: ((List<com.android.purebilibili.feature.video.player.PlaylistItem>, Boolean) -> Unit)? = null,
     onPlayFromHistory: ((bvid: String, cid: Long) -> Unit)? = null,
     onPlayModeChange: (PlayMode) -> Unit = {},
     onShuffleEnabledChange: (Boolean) -> Unit = {},
@@ -615,6 +625,7 @@ internal fun MusicPlayerContent(
     var showThemeColorPicker by remember { mutableStateOf(false) }
     var showLyricsSearch by remember { mutableStateOf(false) }
     var showImportDialog by remember { mutableStateOf(false) }
+    var showLocalQueuePicker by remember { mutableStateOf(false) }
     var showPlayHistory by remember { mutableStateOf(false) }
     var showStyleSwitcherMenu by remember { mutableStateOf(false) }
     var progressSeekRevision by remember { mutableIntStateOf(0) }
@@ -631,7 +642,7 @@ internal fun MusicPlayerContent(
     }
     val hasActiveOverlay = showActions || showQueue || showMoreMenuEditor || showLyricsOffsetSettings ||
         showAbLoopSheet || showAudioQuality || showAudioBluetoothDialog ||
-        showThemeColorPicker || showLyricsSearch || showImportDialog || showPlayHistory ||
+        showThemeColorPicker || showLyricsSearch || showImportDialog || showLocalQueuePicker || showPlayHistory ||
         showStyleSwitcherMenu
     LaunchedEffect(state.isPlaying, chromeInteractionTick, musicChromeVisible, hasActiveOverlay) {
         if (state.isPlaying && musicChromeVisible && !hasActiveOverlay) {
@@ -645,7 +656,7 @@ internal fun MusicPlayerContent(
             musicChromeHidden = true
         }
     }
-    val musicChromeAlpha by animateFloatAsState(
+    val musicChromeAlphaState = animateFloatAsState(
         targetValue = if (musicChromeVisible) 1f else 0.28f,
         animationSpec = if (reduceMotion) snap() else tween(400),
         label = "music_chrome_alpha"
@@ -785,14 +796,18 @@ internal fun MusicPlayerContent(
     } else {
         effectivePlayerPalette.accent
     }
-    val backgroundColor by animateColorAsState(
+    val backgroundColorState = animateColorAsState(
         targetValue = effectiveBaseColor,
         animationSpec = if (effectiveReduceMotion) snap() else AppMotionTokens.emphasizedSpec(),
         label = "music_palette"
     )
-    androidx.compose.runtime.SideEffect {
-        com.android.purebilibili.feature.audio.player.AudioNowPlayingSession
-            .publishImmersiveBackdropColor(backgroundColor)
+    LaunchedEffect(backgroundColorState) {
+        snapshotFlow { backgroundColorState.value }
+            .distinctUntilChanged()
+            .collect {
+                com.android.purebilibili.feature.audio.player.AudioNowPlayingSession
+                    .publishImmersiveBackdropColor(it)
+            }
     }
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose {
@@ -829,7 +844,7 @@ internal fun MusicPlayerContent(
         glassEnabled = glassEnabled,
         coverStyle = coverStyle
     )
-    val pageBackground = backgroundColor
+    val pageBackground = effectiveBaseColor
     val resolvedContentColor = Color.White
     // Immersive artwork owns this page's contrast; ordinary controls use one neutral foreground.
     val resolvedAccentColor = resolvedContentColor
@@ -843,7 +858,7 @@ internal fun MusicPlayerContent(
     val materialBorderColor = Color.White.copy(alpha = 0.28f)
     val musicMaterial = MusicPlayerMaterial(
         mode = materialMode,
-        backdropColor = backgroundColor,
+        backdropColor = effectiveBaseColor,
         surfaceColor = materialSurfaceColor,
         contentColor = resolvedContentColor,
         accentColor = resolvedAccentColor,
@@ -855,6 +870,7 @@ internal fun MusicPlayerContent(
     CompositionLocalProvider(
         com.android.purebilibili.feature.audio.lyrics.halcyon.LocalPlayerSurfaceActive provides playerSurfaceActive,
         LocalMusicPlayerMaterial provides musicMaterial,
+        LocalMusicPlayerBackdropColorState provides backgroundColorState,
         LocalMusicPlaybackPositionState provides livePositionState,
         LocalMusicPlaybackPlayer provides playbackPositionSource.takeIf {
             isPodcastPlayerUi && podcastVideoPreviewEnabled
@@ -864,7 +880,7 @@ internal fun MusicPlayerContent(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(pageBackground)
+            .drawBehind { drawRect(backgroundColorState.value) }
     ) {
         val availableWidthDp = maxWidth.value.roundToInt()
         val availableHeightDp = maxHeight.value.roundToInt()
@@ -920,7 +936,7 @@ internal fun MusicPlayerContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .then(musicBackdropSource.modifier)
-                    .background(pageBackground)
+                    .drawBehind { drawRect(backgroundColorState.value) }
             ) {
                 MusicArtworkBackground(
                     bitmap = artworkBitmap.takeIf {
@@ -928,7 +944,7 @@ internal fun MusicPlayerContent(
                     },
                     palette = effectivePlayerPalette,
                     glowColor = effectiveAccentColor,
-                    fallbackColor = backgroundColor,
+                    fallbackColor = effectiveBaseColor,
                     isPlaying = state.isPlaying,
                     atmosphereEnabled = audioSpectrumEnabled,
                     reduceMotion = effectiveReduceMotion,
@@ -1075,7 +1091,7 @@ internal fun MusicPlayerContent(
                                         onSeek(positionMs)
                                     },
                                     glassEnabled = glassEnabled,
-                                    glassTintColor = backgroundColor,
+                                    glassTintColor = effectiveBaseColor,
                                     isDarkEnvironment = isDarkEnvironment,
                                     miuixBackdrop = musicBackdrop,
                                     modifier = Modifier.fillMaxWidth(),
@@ -1122,7 +1138,7 @@ internal fun MusicPlayerContent(
                                 onOpenLyricsSearch = { showLyricsSearch = true },
                                 blurEffectsEnabled = lyricsBlurEffectsEnabled,
                                 reduceMotion = effectiveReduceMotion,
-                                glassTintColor = backgroundColor,
+                                glassTintColor = effectiveBaseColor,
                                 isDarkEnvironment = isDarkEnvironment,
                                 liquidGlassTuning = liquidGlassTuning,
                                 miuixBackdrop = musicBackdrop,
@@ -1146,7 +1162,7 @@ internal fun MusicPlayerContent(
                                     glassEnabled = glassEnabled,
                                     miuixBackdrop = musicBackdrop,
                                     liquidGlassTuning = liquidGlassTuning,
-                                    glassTintColor = backgroundColor,
+                                    glassTintColor = effectiveBaseColor,
                                     isDarkEnvironment = isDarkEnvironment,
                                     reduceMotion = effectiveReduceMotion,
                                     isLiked = isLiked,
@@ -1207,7 +1223,7 @@ internal fun MusicPlayerContent(
                                 onQueueClick = { showQueue = !showQueue },
                                 isQueueActive = showQueue,
                                 miuixBackdrop = musicBackdrop,
-                                glassTintColor = backgroundColor,
+                                glassTintColor = effectiveBaseColor,
                                 isDarkEnvironment = isDarkEnvironment,
                                 coverStyle = coverStyle,
                                 onToggleCoverStyle = {
@@ -1271,7 +1287,7 @@ internal fun MusicPlayerContent(
                                     glassEnabled = glassEnabled,
                                     miuixBackdrop = musicBackdrop,
                                     liquidGlassTuning = liquidGlassTuning,
-                                    glassTintColor = backgroundColor,
+                                    glassTintColor = effectiveBaseColor,
                                     isDarkEnvironment = isDarkEnvironment,
                                     reduceMotion = effectiveReduceMotion,
                                     isLiked = isLiked,
@@ -1338,7 +1354,7 @@ internal fun MusicPlayerContent(
                                 onQueueClick = { showQueue = !showQueue },
                                 isQueueActive = showQueue,
                                 miuixBackdrop = musicBackdrop,
-                                glassTintColor = backgroundColor,
+                                glassTintColor = effectiveBaseColor,
                                 isDarkEnvironment = isDarkEnvironment,
                                 coverStyle = coverStyle,
                                 onToggleCoverStyle = {
@@ -1360,7 +1376,7 @@ internal fun MusicPlayerContent(
                                 isHeadphoneAudioOutput = audioOutputDevice.isHeadphoneLike,
                                 onAudioOutputBadgeClick = { showAudioBluetoothDialog = true },
                                 onSpeedClick = onSpeedClick,
-                                chromeAlpha = musicChromeAlpha,
+                                chromeAlphaProvider = { musicChromeAlphaState.value },
                                 onChromeTap = { showMusicChrome() },
                                 titleCollapsed = musicTitleCollapsed,
                                 onToggleTitleCollapsed = { musicTitleCollapsed = !musicTitleCollapsed },
@@ -1384,7 +1400,7 @@ internal fun MusicPlayerContent(
                                 onOpenLyricsSearch = { showLyricsSearch = true },
                                 blurEffectsEnabled = lyricsBlurEffectsEnabled,
                                 reduceMotion = effectiveReduceMotion,
-                                glassTintColor = backgroundColor,
+                                glassTintColor = effectiveBaseColor,
                                 isDarkEnvironment = isDarkEnvironment,
                                 liquidGlassTuning = liquidGlassTuning,
                                 miuixBackdrop = musicBackdrop,
@@ -1455,7 +1471,7 @@ internal fun MusicPlayerContent(
                                             Row(
                                                 modifier = Modifier
                                                     .graphicsLayer {
-                                                        alpha = musicChromeAlpha
+                                                        alpha = musicChromeAlphaState.value
                                                         compositingStrategy = CompositingStrategy.ModulateAlpha
                                                     }
                                                     // 只约束外壳形状，不裁剪子按钮的弹性位移与缩放。
@@ -1614,7 +1630,7 @@ internal fun MusicPlayerContent(
                             onOpenLyricsSearch = { showLyricsSearch = true },
                             blurEffectsEnabled = lyricsBlurEffectsEnabled,
                             reduceMotion = effectiveReduceMotion,
-                            glassTintColor = backgroundColor,
+                            glassTintColor = effectiveBaseColor,
                             isDarkEnvironment = isDarkEnvironment,
                             liquidGlassTuning = liquidGlassTuning,
                             miuixBackdrop = musicBackdrop,
@@ -1641,7 +1657,7 @@ internal fun MusicPlayerContent(
                 glassEnabled = glassEnabled,
                 reduceMotion = effectiveReduceMotion,
                 lyricsBlurEffectsEnabled = lyricsBlurEffectsEnabled,
-                backgroundColor = backgroundColor,
+                backgroundColor = effectiveBaseColor,
                 musicBackdrop = musicBackdrop,
                 liquidGlassTuning = liquidGlassTuning,
                 progressSeekRevision = progressSeekRevision,
@@ -1760,7 +1776,7 @@ internal fun MusicPlayerContent(
                                     glassEnabled = glassEnabled,
                                     miuixBackdrop = musicBackdrop,
                                     liquidGlassTuning = liquidGlassTuning,
-                                    glassTintColor = backgroundColor,
+                                    glassTintColor = effectiveBaseColor,
                                     isDarkEnvironment = isDarkEnvironment,
                                     reduceMotion = effectiveReduceMotion,
                                     isLiked = isLiked,
@@ -1834,7 +1850,7 @@ internal fun MusicPlayerContent(
                                     }
                                 },
                                 miuixBackdrop = musicBackdrop,
-                                glassTintColor = backgroundColor,
+                                glassTintColor = effectiveBaseColor,
                                 isDarkEnvironment = isDarkEnvironment,
                                 coverStyle = coverStyle,
                                 onToggleCoverStyle = {
@@ -1884,7 +1900,7 @@ internal fun MusicPlayerContent(
                                                 onOpenLyricsSearch = { showLyricsSearch = true },
                                                 blurEffectsEnabled = lyricsBlurEffectsEnabled,
                                                 reduceMotion = effectiveReduceMotion,
-                                                glassTintColor = backgroundColor,
+                                                glassTintColor = effectiveBaseColor,
                                                 isDarkEnvironment = isDarkEnvironment,
                                                 liquidGlassTuning = liquidGlassTuning,
                                                 miuixBackdrop = musicBackdrop,
@@ -1908,7 +1924,7 @@ internal fun MusicPlayerContent(
                                                 glassEnabled = glassEnabled,
                                                 reduceMotion = effectiveReduceMotion,
                                                 miuixBackdrop = musicBackdrop,
-                                                glassTintColor = backgroundColor,
+                                                glassTintColor = effectiveBaseColor,
                                                 isDarkEnvironment = isDarkEnvironment,
                                                 liquidGlassTuning = liquidGlassTuning,
                                                 isPlaying = state.isPlaying,
@@ -1993,13 +2009,14 @@ internal fun MusicPlayerContent(
                     onQueuePlayNext = onQueuePlayNext,
                     onQueueClear = onQueueClear,
                     onImportClick = { showImportDialog = true },
+                    onAddLocalClick = onAddLocalTracksToQueue?.let { { showLocalQueuePicker = true } },
                     onClose = { showQueue = false },
                     isQueueCoverFlow = isQueueCoverFlow,
                     onToggleQueueCoverFlow = { isQueueCoverFlow = !isQueueCoverFlow },
                     glassEnabled = glassEnabled,
                     reduceMotion = effectiveReduceMotion,
                     miuixBackdrop = if (glassEnabled) queueBackdropSource.backdrop else musicBackdrop,
-                    glassTintColor = backgroundColor,
+                    glassTintColor = effectiveBaseColor,
                     liquidGlassTuning = liquidGlassTuning,
                     isDarkEnvironment = isDarkEnvironment,
                     modifier = Modifier
@@ -2015,7 +2032,7 @@ internal fun MusicPlayerContent(
                 glassEnabled = glassEnabled,
                 miuixBackdrop = musicBackdrop,
                 liquidGlassTuning = liquidGlassTuning,
-                glassTintColor = backgroundColor,
+                glassTintColor = effectiveBaseColor,
                 isDarkEnvironment = isDarkEnvironment,
                 onBack = onBack,
                 onMore = {
@@ -2268,7 +2285,7 @@ internal fun MusicPlayerContent(
                                     isSelected = lyricsShowTranslations,
                                     glassEnabled = glassEnabled,
                                     miuixBackdrop = musicBackdrop,
-                                    glassTintColor = backgroundColor,
+                                    glassTintColor = effectiveBaseColor,
                                     isDarkEnvironment = isDarkEnvironment,
                                     liquidGlassTuning = liquidGlassTuning,
                                     onClick = {
@@ -2283,7 +2300,7 @@ internal fun MusicPlayerContent(
                                     glassEnabled = glassEnabled,
                                     miuixBackdrop = musicBackdrop,
                                     liquidGlassTuning = liquidGlassTuning,
-                                    glassTintColor = backgroundColor,
+                                    glassTintColor = effectiveBaseColor,
                                     isDarkEnvironment = isDarkEnvironment,
                                     onClick = {
                                         showMusicChrome()
@@ -2322,7 +2339,7 @@ internal fun MusicPlayerContent(
                             glassEnabled = glassEnabled,
                             miuixBackdrop = musicBackdrop,
                             modifier = Modifier.graphicsLayer {
-                                alpha = if (isPodcastPlayerUi) 1f else musicChromeAlpha
+                                alpha = if (isPodcastPlayerUi) 1f else musicChromeAlphaState.value
                             },
                         )
                     }
@@ -2553,6 +2570,18 @@ internal fun MusicPlayerContent(
             }
         )
     }
+    if (showLocalQueuePicker && onAddLocalTracksToQueue != null) {
+        com.android.purebilibili.feature.audio.local.LocalAudioPickerSheet(
+            mode = com.android.purebilibili.feature.audio.local.LocalAudioPickerMode.QUEUE,
+            onDismiss = { showLocalQueuePicker = false },
+            onConfirm = { tracks ->
+                onAddLocalTracksToQueue(tracks.map { it.toPlaylistItem() }, false)
+            },
+            onConfirmPlayNext = { tracks ->
+                onAddLocalTracksToQueue(tracks.map { it.toPlaylistItem() }, true)
+            },
+        )
+    }
     if (showPlayHistory) {
         PlayHistorySheet(
             onPlay = { entry ->
@@ -2771,6 +2800,7 @@ private fun ImmersiveBottomQueueShelf(
     onQueuePlayNext: ((Int) -> Unit)?,
     onQueueClear: (() -> Unit)?,
     onImportClick: (() -> Unit)? = null,
+    onAddLocalClick: (() -> Unit)? = null,
     onClose: () -> Unit,
     isQueueCoverFlow: Boolean,
     onToggleQueueCoverFlow: () -> Unit,
@@ -2988,6 +3018,19 @@ private fun ImmersiveBottomQueueShelf(
                     }
                     if (onQueueClear != null && !isQueueCoverFlow) {
                         AppTextButton(onClick = { confirmClear = true }) { AppText(stringResource(R.string.pm_aud_clear_queue)) }
+                    }
+                    if (onAddLocalClick != null) {
+                        AppIconButton(
+                            onClick = onAddLocalClick,
+                            modifier = Modifier.size(48.dp)
+                        ) {
+                            AppIcon(
+                                imageVector = Icons.AutoMirrored.Outlined.PlaylistAdd,
+                                contentDescription = stringResource(R.string.local_audio_add_local_songs),
+                                tint = MusicContentColor.copy(alpha = 0.78f),
+                                modifier = Modifier.size(21.dp)
+                            )
+                        }
                     }
                     if (onImportClick != null && (isQueueCoverFlow || onQueueClear == null)) {
                         AppIconButton(
@@ -3465,6 +3508,7 @@ private fun PlayerPage(
     chromeHidden: Boolean = false,
     /** 第一段降透明系数（标题/点赞行沿用）。 */
     chromeAlpha: Float = 1f,
+    chromeAlphaProvider: (() -> Float)? = null,
     onChromeTap: (() -> Unit)? = null,
     titleCollapsed: Boolean = false,
     onToggleTitleCollapsed: (() -> Unit)? = null,
@@ -3561,43 +3605,14 @@ private fun PlayerPage(
                 }
                 if (showLyricsPreview) {
                     Spacer(Modifier.height(14.dp))
-                    val previewContext = LocalContext.current
-                    val lyricsUiStyle by remember(previewContext) {
-                        SettingsManager.getMusicLyricsUiStyle(previewContext)
-                    }.collectAsStateWithLifecycle(
-                        initialValue = SettingsManager.MusicLyricsUiStyle.ARC
+                    CoverLyricsPreviewHost(
+                        lyrics = state.lyrics,
+                        fallbackPositionMs = state.positionMs,
+                        isPlaying = state.isPlaying,
+                        playbackSpeed = state.playbackSpeed,
+                        reduceMotion = reduceMotion,
+                        onOpenLyrics = onOpenLyrics,
                     )
-                    val previewPositionMs = LocalMusicPlaybackPositionState.current?.value ?: state.positionMs
-                    if ((lyricsUiStyle == SettingsManager.MusicLyricsUiStyle.IMMERSIVE ||
-                            lyricsUiStyle == SettingsManager.MusicLyricsUiStyle.ARC) &&
-                        state.lyrics != null
-                    ) {
-                        // Immersive cover pane uses Halcyon PlayerMiniLyrics.
-                        val halcyonLines = remember(state.lyrics) {
-                            mapToHalcyonLyrics(state.lyrics!!.lines)
-                        }
-                        val miniIndex = remember(halcyonLines, previewPositionMs) {
-                            currentLyricIndexAt(
-                                positionMs = previewPositionMs - (state.lyrics?.offsetMs ?: 0L),
-                                lyrics = halcyonLines,
-                                suppressLeadingZero = true,
-                            ).index.coerceIn(0, (halcyonLines.size - 1).coerceAtLeast(0))
-                        }
-                        com.android.purebilibili.feature.audio.lyrics.halcyon.PlayerMiniLyrics(
-                            lines = halcyonLines,
-                            activeIndex = miniIndex,
-                            positionMs = previewPositionMs - (state.lyrics?.offsetMs ?: 0L),
-                            contentColor = MusicContentColor,
-                            showTranslation = true,
-                            onOpenLyrics = onOpenLyrics,
-                        )
-                    } else {
-                        PlayerLyricsPreview(
-                            lyrics = state.lyrics,
-                            positionMs = previewPositionMs,
-                            onOpenLyrics = onOpenLyrics
-                        )
-                    }
                 }
             }
 
@@ -3622,7 +3637,7 @@ private fun PlayerPage(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .graphicsLayer { alpha = chromeAlpha }
+                    .graphicsLayer { alpha = chromeAlphaProvider?.invoke() ?: chromeAlpha }
                     .pointerInput(onToggleTitleCollapsed, titleCollapsed, chromeVisible) {
                         if (onToggleTitleCollapsed == null) return@pointerInput
                         var accumulatedDrag = 0f
@@ -4595,6 +4610,51 @@ private fun PlaybackControls(
 }
 
 @Composable
+private fun CoverLyricsPreviewHost(
+    lyrics: LyricDocument?,
+    fallbackPositionMs: Long,
+    isPlaying: Boolean,
+    playbackSpeed: Float,
+    reduceMotion: Boolean,
+    onOpenLyrics: (() -> Unit)?,
+) {
+    val previewContext = LocalContext.current
+    val lyricsUiStyle by remember(previewContext) {
+        SettingsManager.getMusicLyricsUiStyle(previewContext)
+    }.collectAsStateWithLifecycle(
+        initialValue = SettingsManager.MusicLyricsUiStyle.ARC
+    )
+    val positionState = LocalMusicPlaybackPositionState.current
+    val pageVisible = com.android.purebilibili.core.ui.rememberVisualWorkActive()
+    if ((lyricsUiStyle == SettingsManager.MusicLyricsUiStyle.IMMERSIVE ||
+            lyricsUiStyle == SettingsManager.MusicLyricsUiStyle.ARC) &&
+        lyrics != null
+    ) {
+        val halcyonLines = remember(lyrics) {
+            mapToHalcyonLyrics(lyrics.lines)
+        }
+        val offsetMs = lyrics.offsetMs
+        com.android.purebilibili.feature.audio.lyrics.halcyon.PlayerMiniLyrics(
+            lines = halcyonLines,
+            positionProvider = { (positionState?.value ?: fallbackPositionMs) - offsetMs },
+            isPlaying = isPlaying,
+            playbackSpeed = playbackSpeed,
+            pageVisible = pageVisible,
+            reduceMotion = reduceMotion,
+            contentColor = MusicContentColor,
+            showTranslation = true,
+            onOpenLyrics = onOpenLyrics,
+        )
+    } else {
+        PlayerLyricsPreview(
+            lyrics = lyrics,
+            positionMs = positionState?.value ?: fallbackPositionMs,
+            onOpenLyrics = onOpenLyrics,
+        )
+    }
+}
+
+@Composable
 private fun PlayerLyricsPreview(
     lyrics: LyricDocument?,
     positionMs: Long,
@@ -5088,6 +5148,44 @@ private fun LyricsPage(
                 }
             }
         } else {
+            val classicVisualPositionMs = remember { androidx.compose.runtime.mutableLongStateOf(fallbackPositionMs) }
+            val classicSpeed = state.playbackSpeed.takeIf { it.isFinite() && it > 0f } ?: 1f
+            val classicLifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+            val classicWindowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+            val classicFrameActive = state.isPlaying && pageActive && !reduceMotion && classicWindowFocused
+            LaunchedEffect(classicFrameActive, classicSpeed, document.offsetMs, positionState, classicLifecycleOwner) {
+                var anchorRawMs = positionState?.value ?: fallbackPositionMs
+                var anchorFrameNs = 0L
+                classicVisualPositionMs.longValue = anchorRawMs - document.offsetMs
+                if (!classicFrameActive) return@LaunchedEffect
+                classicLifecycleOwner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
+                    anchorRawMs = positionState?.value ?: fallbackPositionMs
+                    anchorFrameNs = 0L
+                    classicVisualPositionMs.longValue = anchorRawMs - document.offsetMs
+                    while (true) {
+                        androidx.compose.runtime.withFrameNanos { frameNs ->
+                            val rawMs = positionState?.value ?: fallbackPositionMs
+                            if (rawMs != anchorRawMs || anchorFrameNs == 0L) {
+                                anchorRawMs = rawMs
+                                anchorFrameNs = frameNs
+                                classicVisualPositionMs.longValue = rawMs - document.offsetMs
+                            } else {
+                                val elapsedMs = ((frameNs - anchorFrameNs) / 1_000_000.0 * classicSpeed).toLong()
+                                classicVisualPositionMs.longValue = anchorRawMs + elapsedMs - document.offsetMs
+                            }
+                        }
+                    }
+                }
+            }
+            val classicPositionProvider: () -> Long = remember(classicVisualPositionMs, positionState, document.offsetMs, classicFrameActive) {
+                {
+                    if (classicFrameActive) {
+                        classicVisualPositionMs.longValue
+                    } else {
+                        (positionState?.value ?: fallbackPositionMs) - document.offsetMs
+                    }
+                }
+            }
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
@@ -5108,11 +5206,7 @@ private fun LyricsPage(
                     LyricLineContent(
                         line = line,
                         isCurrent = isCurrent,
-                        positionMs = if (isCurrent) {
-                            (positionState?.value ?: fallbackPositionMs) - document.offsetMs
-                        } else {
-                            Long.MIN_VALUE
-                        },
+                        positionProvider = if (isCurrent) classicPositionProvider else null,
                         showTranslations = showTranslations,
                         focusStyle = resolveMusicLyricFocusStyle(index, currentIndex, blurEnabled),
                         reduceMotion = reduceMotion,
@@ -5781,10 +5875,29 @@ private fun LyricsSettingsContent(
 }
 
 @Composable
+private fun ClassicActiveLyricText(
+    line: LyricLine,
+    positionProvider: () -> Long,
+    textStyle: androidx.compose.ui.text.TextStyle,
+    fontWeight: FontWeight,
+    lineHeight: androidx.compose.ui.unit.TextUnit,
+    textAlign: TextAlign,
+) {
+    AppText(
+        text = buildLyricText(line, isCurrent = true, positionMs = positionProvider(), contentColor = MusicContentColor),
+        color = MusicContentColor,
+        style = textStyle,
+        fontWeight = fontWeight,
+        lineHeight = lineHeight,
+        textAlign = textAlign,
+    )
+}
+
+@Composable
 private fun LyricLineContent(
     line: LyricLine,
     isCurrent: Boolean,
-    positionMs: Long,
+    positionProvider: (() -> Long)?,
     showTranslations: Boolean,
     focusStyle: MusicLyricFocusStyle,
     reduceMotion: Boolean,
@@ -5832,14 +5945,26 @@ private fun LyricLineContent(
             .appActionClickable(onClick = onClick),
         horizontalAlignment = if (centerAligned) Alignment.CenterHorizontally else Alignment.Start,
     ) {
-        AppText(
-            text = buildLyricText(line, isCurrent, positionMs, MusicContentColor),
-            color = MusicContentColor,
-            style = textStyle,
-            fontWeight = fontWeight,
-            lineHeight = lineHeight,
-            textAlign = if (centerAligned) TextAlign.Center else TextAlign.Start,
-        )
+        val textAlign = if (centerAligned) TextAlign.Center else TextAlign.Start
+        if (isCurrent && positionProvider != null) {
+            ClassicActiveLyricText(
+                line = line,
+                positionProvider = positionProvider,
+                textStyle = textStyle,
+                fontWeight = fontWeight,
+                lineHeight = lineHeight,
+                textAlign = textAlign,
+            )
+        } else {
+            AppText(
+                text = line.text,
+                color = MusicContentColor,
+                style = textStyle,
+                fontWeight = fontWeight,
+                lineHeight = lineHeight,
+                textAlign = textAlign,
+            )
+        }
         val (displayTranslation, displayRomanization) = resolveDisplaySecondaryRows(
             primaryText = line.text,
             translation = line.translations.firstOrNull(),

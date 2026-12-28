@@ -9,6 +9,7 @@ import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.unit.IntSize
 import com.android.purebilibili.danmaku.engine.DanmakuClickCapture
 import com.android.purebilibili.feature.video.danmaku.DanmakuTapAnchor
+import com.android.purebilibili.feature.video.danmaku.createClampedDanmakuTapAnchor
 import com.android.purebilibili.feature.video.danmaku.configureAsPassiveDanmakuOverlay
 import com.android.purebilibili.feature.live.components.LiveDanmakuActionToolbar
 import java.util.IdentityHashMap
@@ -82,6 +83,7 @@ fun LiveDanmakuOverlay(
     danmakuSettings: DanmakuSettings = DanmakuSettings(),
     useIndependentSurface: Boolean = false,
     surfaceVisible: Boolean = true,
+    videoSurfaceView: android.view.View? = null,
     targetFrameRate: @Composable (DanmakuRenderView?) -> Float = { 0f },
     modifier: Modifier = Modifier
 ) = key(sessionKey, useIndependentSurface) {
@@ -96,6 +98,13 @@ fun LiveDanmakuOverlay(
     val latestReport by rememberUpdatedState(onReport)
     var inViewport by remember { mutableStateOf(false) }
     val renderingActive = active && inViewport
+    val adaptiveLightBackground = com.android.purebilibili.feature.video.danmaku.rememberDanmakuAdaptiveLightBackground(
+        enabled = renderingActive &&
+            com.android.purebilibili.feature.video.danmaku.isDanmakuAutoContrastColor(danmakuSettings.textColor),
+        videoSurfaceView = videoSurfaceView,
+        displayAreaRatio = safeDisplayArea,
+    )
+    val latestAdaptiveLightBackground by rememberUpdatedState(adaptiveLightBackground)
     val effectiveInteractionEnabled = interactionEnabled && danmakuSettings.tapInteractionEnabled
     val latestRenderingActive by rememberUpdatedState(renderingActive)
     val sources = remember { IdentityHashMap<DanmakuItem, LiveDanmakuItem>() }
@@ -202,6 +211,7 @@ fun LiveDanmakuOverlay(
                 massiveMode = danmakuSettings.massiveMode,
                 staticDurationSeconds = danmakuSettings.staticDurationSeconds,
                 textColor = danmakuSettings.textColor,
+                adaptiveLightBackground = adaptiveLightBackground,
                 safeDisplayArea = safeDisplayArea,
                 isFullscreen = isFullscreen,
                 density = density,
@@ -218,6 +228,7 @@ fun LiveDanmakuOverlay(
                         density = density,
                         viewportWidthPx = viewportWidthPx,
                         viewportHeightPx = viewportHeightPx,
+                        adaptiveLightBackground = adaptiveLightBackground,
                     )
                 )
             }
@@ -253,14 +264,21 @@ fun LiveDanmakuOverlay(
                 } else {
                     val location = IntArray(2)
                     view.getLocationInWindow(location)
-                    selection = LiveOverlaySelection(rendered, source, DanmakuTapAnchor(
-                        left = rect.left + location[0], top = rect.top + location[1],
-                        right = rect.right + location[0], bottom = rect.bottom + location[1],
-                        tapX = point.x + location[0],
-                        viewportLeft = location[0].toFloat(), viewportTop = location[1].toFloat(),
-                        viewportRight = (location[0] + view.width).toFloat(),
-                        viewportBottom = (location[1] + view.height).toFloat(),
-                    ))
+                    selection = LiveOverlaySelection(
+                        rendered,
+                        source,
+                        createClampedDanmakuTapAnchor(
+                            itemLeftLocal = rect.left,
+                            itemTopLocal = rect.top,
+                            itemRightLocal = rect.right,
+                            itemBottomLocal = rect.bottom,
+                            tapXLocal = point.x,
+                            viewportOriginX = location[0].toFloat(),
+                            viewportOriginY = location[1].toFloat(),
+                            viewportWidth = view.width.toFloat(),
+                            viewportHeight = view.height.toFloat(),
+                        ),
+                    )
                 }
             }
             latestCaptureReady { windowPoint ->
@@ -321,7 +339,9 @@ fun LiveDanmakuOverlay(
                     )
                     val currentTypeface = resolveDanmakuTypeface(settings.fontWeight)
                     val currentStrokeWidth = resolveDanmakuStrokeWidthPx(density, settings.strokeWidth)
-                    val currentTextColorOverride = settings.textColor
+                    val currentTextColorOverride = com.android.purebilibili.feature.video.danmaku
+                        .resolveDanmakuTextPalette(settings.textColor, latestAdaptiveLightBackground)
+                        .textColorOverride
                     val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
                     val styleGeneration = bitmapStyleGenerationRef[0]
                     val batch = withContext(Dispatchers.Default) {
@@ -388,6 +408,7 @@ fun LiveDanmakuOverlay(
         danmakuSettings.fontWeight,
         danmakuSettings.strokeWidth,
         danmakuSettings.textColor,
+        adaptiveLightBackground,
         isFullscreen,
     ) {
         val currentEngine = engine ?: return@LaunchedEffect
@@ -401,7 +422,9 @@ fun LiveDanmakuOverlay(
         val textSizePx = resolveDanmakuTextSizePx(density, danmakuSettings.fontScale, isFullscreen)
         val typeface = resolveDanmakuTypeface(danmakuSettings.fontWeight)
         val strokeWidthPx = resolveDanmakuStrokeWidthPx(density, danmakuSettings.strokeWidth)
-        val textColorOverride = danmakuSettings.textColor
+        val textColorOverride = com.android.purebilibili.feature.video.danmaku
+            .resolveDanmakuTextPalette(danmakuSettings.textColor, adaptiveLightBackground)
+            .textColorOverride
         val staticToScroll = danmakuSettings.staticDanmakuToScroll
         val imageRequests = mutableListOf<() -> coil3.request.Disposable>()
         val styleGeneration = ++bitmapStyleGenerationRef[0]
@@ -507,6 +530,7 @@ private data class LiveDanmakuConfigKey(
     val massiveMode: Boolean,
     val staticDurationSeconds: Float,
     val textColor: Int,
+    val adaptiveLightBackground: Boolean,
     val safeDisplayArea: Float,
     val isFullscreen: Boolean,
     val density: Float,

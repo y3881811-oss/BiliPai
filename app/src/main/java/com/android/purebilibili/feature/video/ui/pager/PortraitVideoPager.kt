@@ -1146,9 +1146,14 @@ fun PortraitVideoPager(
             PlaylistManager.playlist.value.any { it.bvid == currentPlayingBvid }
 
     fun currentSeasonPlaybackInfo(externalPlaylist: Boolean = hasActiveExternalPlaylist()): ViewInfo? =
-        lastLoadedCollectionInfo
-            ?.takeIf { !externalPlaylist && it.bvid == currentPlayingBvid && it.isSeasonEpisode() }
-            ?.copy(cid = currentPlayingCid)
+        resolvePortraitActiveSeasonPlaybackInfo(
+            lastLoadedCollectionInfo = lastLoadedCollectionInfo,
+            currentPlayingBvid = currentPlayingBvid,
+            currentPlayingCid = currentPlayingCid,
+            initialEntryBvid = initialInfo.bvid,
+            activatedSeasonIds = activatedCollectionSeasonIds,
+            isExternalPlaylist = externalPlaylist,
+        )
 
     fun resolvePortraitSeasonTarget(info: ViewInfo): NextWatchSuggestion? =
         resolveCollectionNextWatch(
@@ -4217,6 +4222,17 @@ private fun VideoPageItem(
                 isPlaying = isPlaying && !portraitDanmakuPaused,
                 videoSurfaceView = playerViewRef?.videoSurfaceView,
             )
+        val portraitAdaptiveLightBackground = com.android.purebilibili.feature.video.danmaku
+            .rememberDanmakuAdaptiveLightBackground(
+                enabled = portraitDanmakuVisible &&
+                    !portraitDanmakuPaused &&
+                    com.android.purebilibili.feature.video.danmaku.isDanmakuAutoContrastColor(portraitDanmakuSettings.textColor),
+                videoSurfaceView = playerViewRef?.videoSurfaceView,
+                displayAreaRatio = portraitDanmakuSettings.displayArea,
+            )
+        androidx.compose.runtime.SideEffect {
+            danmakuManager.updateAdaptiveLightBackground(portraitAdaptiveLightBackground)
+        }
         val useIndependentPortraitDanmakuSurface = com.android.purebilibili.feature.video.danmaku
             .shouldUseIndependentDanmakuSurface(
                 useTextureVideoSurface = preferTexture,
@@ -6073,10 +6089,11 @@ private fun PortraitCommentComposer(
         mentionSearchError = mentionSearchState.errorMessage,
         onMentionSearchQueryChange = viewModel::searchCommentMentionUsers,
         initialText = commentDraft.text,
+        initialMentions = commentDraft.mentions,
         initialImageUris = commentDraft.imageUris,
         initialSyncToDynamic = commentDraft.syncToDynamic,
-        onDraftChange = { text, images, sync ->
-            viewModel.updateCommentDraft(draftVideoId, draftSessionId, draftReplyRpid, text, images, sync)
+        onDraftChange = { text, images, sync, mentions ->
+            viewModel.updateCommentDraft(draftVideoId, draftSessionId, draftReplyRpid, text, images, sync, mentions)
         },
         currentVideoPositionMsProvider = { exoPlayer.currentPosition.coerceAtLeast(0L) },
         bpxVideoContextProvider = { portraitComposerContext(viewModel) },

@@ -44,13 +44,13 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     get() = listOf(
     PlaybackSettingItem(
         settingId = SETTINGS_ASSISTANT_SETTING_ID,
-        title = localizedString(R.string.settings_ai_assistant_title, "AI 设置助手"),
+        title = "BiliPai AI",
         page = SettingsRootCategory.PLUGINS_EXTENSIONS,
         sectionKey = "plugins",
         observeValue = null,
         aliases = listOf(
-            "AI", "AI助手", "AI 助手", "AI 设置助手", "问设置", "智能助手",
-            "模型配置", "AI 配置", "API Key", "MCP", "DeepSeek", "OpenAI", "Claude", "Gemini", "OpenRouter", "Kimi", "Grok", "GLM", "通义千问", "硅基流动",
+            "AI", "BiliPai AI", "AI助手", "AI 助手", "AI 设置助手", "问设置", "智能助手", "自由对话", "自定义提示词", "视频 AI",
+            "模型配置", "AI 配置", "API Key", "DeepSeek", "OpenAI", "Claude", "Gemini", "OpenRouter", "Kimi", "Grok", "GLM", "通义千问", "硅基流动",
         ),
         target = SettingsSearchTarget.PLUGINS,
         openCategory = true,
@@ -394,6 +394,71 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
     PlaybackSettingItem("home.dynamic_image_preview_text_visible", localizedString(R.string.w16a_dir_dyn_img_text, "看动态图片时显示文字"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.SettingsManager.getDynamicImagePreviewTextVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem("home.dynamic_comment_preview_visible", localizedString(R.string.w16a_dir_dyn_reply_hint, "显示动态评论提示"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeCommentPreviewVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true, aliases = listOf("动态评论摘要", "动态评论预览", "相关评论")),
     PlaybackSettingItem("home.dynamic_up_list_visible", localizedString(R.string.w16a_dir_dyn_up_strip, "显示动态UP主头像栏"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpListVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
+    PlaybackSettingItem(
+        settingId = "home.live_tab_unified_search",
+        title = "直播区使用统一搜索",
+        page = SettingsRootCategory.HOME_RECOMMENDATION,
+        sectionKey = "home_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.home.HomeSettingsStore.observeLiveTabUnifiedSearch(context)
+                .map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }
+        },
+        aliases = listOf("直播搜索", "统一搜索", "直播区搜索", "通用搜索", "房间和主播", "搜索栏", "live search", "unified search"),
+        target = SettingsSearchTarget.HOME_FEED,
+        openCategory = true,
+    ),
+    PlaybackSettingItem(
+        settingId = "home.search_history_visible_limit",
+        title = "搜索历史默认展示条数",
+        page = SettingsRootCategory.HOME_RECOMMENDATION,
+        sectionKey = "home_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.home.HomeSettingsStore.observeSearchHistoryVisibleLimit(context)
+                .map { if (it == 0) "不限制" else "$it 条" }
+        },
+        aliases = listOf("搜索历史", "搜索历史条数", "搜索历史数量", "历史盒子", "搜索发现", "历史高度", "search history limit"),
+        target = SettingsSearchTarget.HOME_FEED,
+        openCategory = true,
+    ),
+    PlaybackSettingItem(
+        settingId = "home.recommend_dedupe_max_impressions",
+        title = "首页推荐去重次数上限",
+        page = SettingsRootCategory.HOME_RECOMMENDATION,
+        sectionKey = "home_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.home.HomeSettingsStore.observeRecommendDedupeConfig(context)
+                .map { if (it.maxImpressions == 0) "关闭" else "${it.maxImpressions} 次" }
+        },
+        aliases = listOf("推荐去重", "重复视频", "去重次数", "推荐次数上限", "重复推荐", "刷到次数", "recommend dedupe"),
+        target = SettingsSearchTarget.HOME_FEED,
+        openCategory = true,
+    ),
+    PlaybackSettingItem(
+        settingId = "home.recommend_dedupe_cooldown_days",
+        title = "推荐去重冷却天数",
+        page = SettingsRootCategory.HOME_RECOMMENDATION,
+        sectionKey = "home_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.home.HomeSettingsStore.observeRecommendDedupeConfig(context)
+                .map { "${it.cooldownDays} 天" }
+        },
+        aliases = listOf("去重天数", "冷却天数", "去重时间", "清零天数", "清空去重记录", "recommend cooldown"),
+        target = SettingsSearchTarget.HOME_FEED,
+        openCategory = true,
+    ),
+    PlaybackSettingItem(
+        settingId = "home.recommend_dedupe_show_count_badge",
+        title = "显示推荐次数角标",
+        page = SettingsRootCategory.HOME_RECOMMENDATION,
+        sectionKey = "home_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.home.HomeSettingsStore.observeRecommendDedupeConfig(context)
+                .map { if (it.showCountBadge) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }
+        },
+        aliases = listOf("推荐次数", "数字标", "角标", "推荐计数", "次数标记", "recommend count badge"),
+        target = SettingsSearchTarget.HOME_FEED,
+        openCategory = true,
+    ),
     PlaybackSettingItem("home.dynamic_up_update_red_dot_visible", localizedString(R.string.feed_dynamic_up_update_red_dot_title, "UP更新红点"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpUpdateRedDotVisible(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, aliases = listOf("UP主更新红点", "动态红点", "更新红点", "未读红点", "关闭红点", "隐藏红点"), target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem("home.dynamic_top_bar_collapse_on_scroll", localizedString(R.string.w16a_dir_dyn_hide_top, "浏览动态时收起顶部栏"), SettingsRootCategory.HOME_RECOMMENDATION, "home_options", { context -> com.android.purebilibili.core.store.SettingsManager.getDynamicTopBarCollapseOnScroll(context).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.HOME_FEED, openCategory = true),
     PlaybackSettingItem("privacy.search_hot_control", localizedString(R.string.w16a_dir_srch_trending, "显示大家都在搜"), SettingsRootCategory.NAVIGATION_INTERACTION, "navigation_search_display", { context -> com.android.purebilibili.core.store.SettingsManager.getSearchLandingSectionVisible(context, 0).map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") } }, target = SettingsSearchTarget.BOTTOM_BAR),
@@ -410,6 +475,48 @@ internal val additionalSettingsDirectory: List<PlaybackSettingItem>
                 .map { if (it) localizedString(R.string.vp_ov_enable, "开启") else localizedString(R.string.w15_off, "关闭") }
         },
         aliases = listOf("链接预览", "网页预览", "外链预览", "短链预览"),
+        target = SettingsSearchTarget.PRIVACY_PERMISSION,
+        openCategory = true,
+    ),
+    PlaybackSettingItem(
+        settingId = "privacy.link_preview_scope",
+        title = localizedString(R.string.link_preview_scope_title, "链接预览范围"),
+        page = SettingsRootCategory.PRIVACY_PERMISSION,
+        sectionKey = "privacy_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.SettingsManager.getLinkPreviewScope(context)
+                .map { scope ->
+                    when (scope) {
+                        com.android.purebilibili.core.store.SettingsManager.LinkPreviewScope.ALL_PUBLIC ->
+                            localizedString(R.string.link_preview_scope_all, "全部公开链接")
+                        com.android.purebilibili.core.store.SettingsManager.LinkPreviewScope.BILIBILI_ONLY ->
+                            localizedString(R.string.link_preview_scope_bilibili, "仅 B 站站内链接")
+                    }
+                }
+        },
+        aliases = listOf("仅B站", "站内链接", "外链预览", "链接范围", "link preview scope"),
+        target = SettingsSearchTarget.PRIVACY_PERMISSION,
+        openCategory = true,
+    ),
+    PlaybackSettingItem(
+        settingId = "privacy.link_preview_load_mode",
+        title = localizedString(R.string.link_preview_load_mode_title, "链接预览加载时机"),
+        page = SettingsRootCategory.PRIVACY_PERMISSION,
+        sectionKey = "privacy_options",
+        observeValue = { context ->
+            com.android.purebilibili.core.store.SettingsManager.getLinkPreviewLoadMode(context)
+                .map { mode ->
+                    when (mode) {
+                        com.android.purebilibili.core.store.SettingsManager.LinkPreviewLoadMode.AUTO ->
+                            localizedString(R.string.link_preview_load_auto, "自动加载")
+                        com.android.purebilibili.core.store.SettingsManager.LinkPreviewLoadMode.WIFI_ONLY ->
+                            localizedString(R.string.link_preview_load_wifi, "仅 Wi-Fi 自动")
+                        com.android.purebilibili.core.store.SettingsManager.LinkPreviewLoadMode.MANUAL ->
+                            localizedString(R.string.link_preview_load_manual, "手动点击加载")
+                    }
+                }
+        },
+        aliases = listOf("仅Wi-Fi", "仅WiFi", "手动加载", "省流量预览", "点击预览", "link preview load mode"),
         target = SettingsSearchTarget.PRIVACY_PERMISSION,
         openCategory = true,
     ),

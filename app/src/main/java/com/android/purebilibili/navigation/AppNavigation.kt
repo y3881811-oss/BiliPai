@@ -712,6 +712,17 @@ fun AppNavigation(
     }
     val linkPreviewEnabled by remember(context) { SettingsManager.getLinkPreviewEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
+    val linkPreviewScope by remember(context) { SettingsManager.getLinkPreviewScope(context) }
+        .collectAsStateWithLifecycle(initialValue = SettingsManager.LinkPreviewScope.ALL_PUBLIC)
+    val linkPreviewLoadMode by remember(context) { SettingsManager.getLinkPreviewLoadMode(context) }
+        .collectAsStateWithLifecycle(initialValue = SettingsManager.LinkPreviewLoadMode.AUTO)
+    val linkPreviewConfig = remember(linkPreviewEnabled, linkPreviewScope, linkPreviewLoadMode) {
+        com.android.purebilibili.feature.web.LinkPreviewConfig(
+            enabled = linkPreviewEnabled,
+            scope = linkPreviewScope,
+            loadMode = linkPreviewLoadMode,
+        )
+    }
     val searchAutocompleteEnabled by remember(context) { SettingsManager.getSearchAutocompleteEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = true)
     val homeCoverViewport = remember { HomeCoverViewport() }
@@ -719,6 +730,7 @@ fun AppNavigation(
             LocalHomeCoverViewport provides homeCoverViewport,
             LocalVideoSharedTransitionSpeedSettings provides videoSharedTransitionSpeedSettings,
             com.android.purebilibili.feature.web.LocalLinkPreviewEnabled provides linkPreviewEnabled,
+            com.android.purebilibili.feature.web.LocalLinkPreviewConfig provides linkPreviewConfig,
             LocalVideoTransitionAdaptiveInfo provides videoTransitionAdaptiveInfo,
             LocalLiquidGlassRenderConfig provides liquidGlassRenderConfig,
             com.android.purebilibili.feature.home.components.cards.LocalHomeCardDynamicTintEnabled provides
@@ -2803,6 +2815,11 @@ fun AppNavigation(
         }
         // 短链展开和分 P 定位期间，共用一个链接请求。
         val linkOpenGate = remember { com.android.purebilibili.feature.web.LinkOpenGate() }
+        val externalWebDarkTheme = com.android.purebilibili.core.ui.isAppInDarkTheme()
+        val externalWebSurfaceColor = com.android.purebilibili.core.ui.AppSurfaceTokens.surface().toArgb()
+        val externalWebTextColor = com.android.purebilibili.core.ui.AppContentColors.primaryText().toArgb()
+        val externalWebAccentColor = com.android.purebilibili.core.ui.AppContentColors.accent().toArgb()
+        val externalWebMiuix = com.android.purebilibili.core.theme.LocalAppUiStyle.current == AppUiStyle.MIUIX
         fun openBilibiliLinkInNavigation3(rawLink: String) {
             dispatchOpenBilibiliLink(
                 context = context,
@@ -2814,7 +2831,19 @@ fun AppNavigation(
                 canNavigate = { canNavigate(false) },
                 openNativeTarget = ::openBilibiliNativeTargetInNavigation3,
                 pushKey = { pushNavigation3Key(it) },
-                openExternalUri = { uriHandler.openUri(it) },
+                openExternalUri = { targetUrl ->
+                    val opened = com.android.purebilibili.feature.web.openExternalWebWithPrivacyFallback(
+                        context = context,
+                        url = targetUrl,
+                        title = com.android.purebilibili.feature.web.peekCachedPreviewTitle(targetUrl).orEmpty(),
+                        darkTheme = externalWebDarkTheme,
+                        surfaceColor = externalWebSurfaceColor,
+                        textColor = externalWebTextColor,
+                        accentColor = externalWebAccentColor,
+                        miuix = externalWebMiuix,
+                    )
+                    if (!opened) uriHandler.openUri(targetUrl)
+                },
             )
         }
         val submitSearchKeywordInNavigation3: (String) -> Unit = { keyword ->
@@ -3984,6 +4013,30 @@ fun AppNavigation(
                                 )
                             }
                         },
+                        onPlayPlaylistItems = { items, startIndex, shuffle ->
+                            if (items.isNotEmpty()) {
+                                val resolvedIndex = if (shuffle && items.size > 1) {
+                                    kotlin.random.Random.nextInt(items.size)
+                                } else {
+                                    startIndex.coerceIn(0, items.lastIndex)
+                                }
+                                PlaylistManager.setExternalPlaylist(
+                                    items = items,
+                                    startIndex = resolvedIndex,
+                                    source = ExternalPlaylistSource.FAVORITE,
+                                )
+                                if (shuffle) {
+                                    PlaylistManager.setShuffleEnabled(true)
+                                }
+                                val target = items[resolvedIndex]
+                                pushNavigation3Key(
+                                    BiliPaiNavKey.AudioMode(
+                                        sourceBvid = target.bvid,
+                                        sourceCid = target.cid,
+                                    )
+                                )
+                            }
+                        },
                         onLogin = { pushNavigation3Key(BiliPaiNavKey.Login) }
                     )
                 }
@@ -4028,6 +4081,15 @@ fun AppNavigation(
                         },
                         onOpenPersonalRecap = {
                             pushNavigation3Key(BiliPaiNavKey.PersonalRecap)
+                        },
+                        onOpenAiAnalysis = {
+                            com.android.purebilibili.feature.settings.AssistantPersonalContextEntryBus.stage(
+                                com.android.purebilibili.feature.settings.AssistantPersonalContextEntryRequest(
+                                    source = com.android.purebilibili.feature.settings.PersonalContextSource.WATCH_HISTORY,
+                                    accountGeneration = com.android.purebilibili.core.store.TokenManager.accountIdentity.value.generation,
+                                )
+                            )
+                            pushNavigation3Key(BiliPaiNavKey.SettingsAssistant)
                         },
                         onUpClick = { mid -> pushNavigation3Target(BiliPaiNavKey.Space(mid)) },
                         onVideoClick = { lookupKey, cid, cover, isVertical ->
@@ -5198,7 +5260,17 @@ fun AppNavigation(
                                     sourceCid = cid
                                 )
                             )
-                        }
+                        },
+                        onOpenAiAnalysis = { folderId ->
+                            com.android.purebilibili.feature.settings.AssistantPersonalContextEntryBus.stage(
+                                com.android.purebilibili.feature.settings.AssistantPersonalContextEntryRequest(
+                                    source = com.android.purebilibili.feature.settings.PersonalContextSource.FAVORITE_FOLDERS,
+                                    selectedFolderId = folderId,
+                                    accountGeneration = com.android.purebilibili.core.store.TokenManager.accountIdentity.value.generation,
+                                )
+                            )
+                            pushNavigation3Key(BiliPaiNavKey.SettingsAssistant)
+                        },
                     )
                 }
 
@@ -5224,6 +5296,15 @@ fun AppNavigation(
                         viewModel = likedVideosViewModel,
                         onBack = { performSystemBackAction() },
                         globalHazeState = mainHazeState,
+                        onOpenAiAnalysis = {
+                            com.android.purebilibili.feature.settings.AssistantPersonalContextEntryBus.stage(
+                                com.android.purebilibili.feature.settings.AssistantPersonalContextEntryRequest(
+                                    source = com.android.purebilibili.feature.settings.PersonalContextSource.LIKED_VIDEOS,
+                                    accountGeneration = com.android.purebilibili.core.store.TokenManager.accountIdentity.value.generation,
+                                )
+                            )
+                            pushNavigation3Key(BiliPaiNavKey.SettingsAssistant)
+                        },
                         onVideoClick = { bvid, cid, cover, isVertical ->
                             navigateToVideoInNavigation3(
                                 bvid = bvid,
@@ -5423,6 +5504,16 @@ fun AppNavigation(
                                 ownerName = seasonSeriesKey.ownerName,
                                 sharedElementTransition = seasonSeriesKey.sharedElementTransition
                             ),
+                            onOpenAiAnalysis = { folderId ->
+                                com.android.purebilibili.feature.settings.AssistantPersonalContextEntryBus.stage(
+                                    com.android.purebilibili.feature.settings.AssistantPersonalContextEntryRequest(
+                                        source = com.android.purebilibili.feature.settings.PersonalContextSource.FAVORITE_FOLDERS,
+                                        selectedFolderId = folderId ?: seasonSeriesKey.id,
+                                        accountGeneration = com.android.purebilibili.core.store.TokenManager.accountIdentity.value.generation,
+                                    )
+                                )
+                                pushNavigation3Key(BiliPaiNavKey.SettingsAssistant)
+                            },
                             onVideoClick = { bvid, cid, cover, isVertical ->
                                 navigateToVideoInNavigation3(
                                     bvid = bvid,
@@ -5474,6 +5565,11 @@ fun AppNavigation(
                     // This is the content-link destination only. RSS "open original"
                     // still calls WebViewScreen directly and keeps its external-browser policy.
                     if (com.android.purebilibili.feature.web.shouldAttemptInstantArticle(webKey.url)) {
+                        val fallbackDark = com.android.purebilibili.core.ui.isAppInDarkTheme()
+                        val fallbackSurface = com.android.purebilibili.core.ui.AppSurfaceTokens.surface().toArgb()
+                        val fallbackText = com.android.purebilibili.core.ui.AppContentColors.primaryText().toArgb()
+                        val fallbackAccent = com.android.purebilibili.core.ui.AppContentColors.accent().toArgb()
+                        val fallbackMiuix = com.android.purebilibili.core.theme.LocalAppUiStyle.current == AppUiStyle.MIUIX
                         com.android.purebilibili.feature.web.InstantArticleScreen(
                             url = webKey.url,
                             initialTitle = webKey.title,
@@ -5482,6 +5578,22 @@ fun AppNavigation(
                             onNativeRedirect = { url ->
                                 replaceNavigation3BackStack(popBiliPaiNavKey(navigation3BackStack))
                                 openBilibiliLinkInNavigation3(url)
+                            },
+                            onFallbackToBrowser = { fallbackUrl, fallbackTitle ->
+                                replaceNavigation3BackStack(popBiliPaiNavKey(navigation3BackStack))
+                                val opened = com.android.purebilibili.feature.web.openExternalWebWithPrivacyFallback(
+                                    context = context,
+                                    url = fallbackUrl,
+                                    title = fallbackTitle,
+                                    darkTheme = fallbackDark,
+                                    surfaceColor = fallbackSurface,
+                                    textColor = fallbackText,
+                                    accentColor = fallbackAccent,
+                                    miuix = fallbackMiuix,
+                                )
+                                if (!opened) {
+                                    runCatching { uriHandler.openUri(fallbackUrl) }
+                                }
                             },
                         )
                     } else com.android.purebilibili.feature.web.WebViewScreen(
@@ -5905,6 +6017,26 @@ fun AppNavigation(
                                 onNavigateToVideo = { bvid, cid, coverUrl ->
                                     navigateToVideoInNavigation3(bvid, cid, coverUrl)
                                 },
+                                privacyLocked = privacyAuthenticationEnabled && !privacySessionUnlocked,
+                                onRequestPrivacyUnlock = { onUnlocked ->
+                                    if (!privacyAuthenticationEnabled || privacySessionUnlocked) {
+                                        onUnlocked()
+                                    } else {
+                                        onPrivacyAuthenticationRequired(
+                                            PrivacyAuthenticationRequest(PrivacyAuthenticationReason.OPEN_PRIVACY_CONTENT),
+                                        ) { result ->
+                                            when (result) {
+                                                PrivacyAuthenticationResult.Success -> {
+                                                    privacySessionUnlocked = true
+                                                    onUnlocked()
+                                                }
+                                                is PrivacyAuthenticationResult.Failure -> {
+                                                    AppStatusPillBus.showOrToast(context, result.message)
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
                             )
                         BiliPaiNavEntryContentRole.WATCH_LATER ->
                             RenderWatchLaterEntryContent(key, isBottomPagerPageActive, isBottomPagerHosted)
@@ -6182,6 +6314,7 @@ fun AppNavigation(
                 // 必须画在内容之上：挂在内容之前会被首页不透明内容整块盖住，只在侧栏下方的透明缝隙露出。
                 AppUpdateHighlightsBridge(
                     mainBottomPagerState = mainBottomPagerState,
+                    homeFeedScrollInProgressState = homeFeedScrollInProgressState,
                     allowAutomaticBase = !entryDialogsBlocked &&
                         com.android.purebilibili.feature.settings.highlights.isHomeRouteForAutomaticHighlights(
                             isMainHostTop = currentNavigation3Key == BiliPaiNavKey.MainHost,
@@ -6190,6 +6323,8 @@ fun AppNavigation(
                             homeRoute = ScreenRoutes.Home.route,
                         ) &&
                         !foregroundSettling && !deferGlobalWallpaperPalette &&
+                        !companionSessionVisible && !sidebarAccountSwitcherVisible &&
+                        !isBottomBarSearchSelected &&
                         !isInPipMode && miniPlayerManager?.isPlaying != true &&
                         miniPlayerManager?.isMiniMode != true &&
                         !hasPendingExternalNavigation,
@@ -6399,7 +6534,8 @@ private fun dispatchOpenBilibiliLink(
             }
             is BilibiliLinkNavigationAction.External -> {
                 if (com.android.purebilibili.feature.web.shouldAttemptInstantArticle(action.url)) {
-                    pushKey(BiliPaiNavKey.Web(action.url))
+                    val cachedTitle = com.android.purebilibili.feature.web.peekCachedPreviewTitle(action.url).orEmpty()
+                    pushKey(BiliPaiNavKey.Web(action.url, title = cachedTitle))
                 } else {
                     runCatching { openExternalUri(action.url) }
                 }
@@ -7287,17 +7423,21 @@ private fun rememberAppNavigationAudioAndDockState(
                 (target in navigation3BackStack || origin.sharedBounds != null)
         }?.value
     } else null
-    val sharedNowPlayingTransitionVisible = activeSharedNowPlayingOrigin != null && (
-        videoCardChromeExposure in setOf(
-            VideoCardTransitionExposure.Opening,
-            VideoCardTransitionExposure.BackPreview,
-            VideoCardTransitionExposure.Returning,
-            VideoCardTransitionExposure.Restoring,
-        ) ||
-            activeSharedNowPlayingOrigin.sharedBounds?.navigationScope?.value?.let {
-                it.isRunning || it.isRemoving || it.gesture != null
-            } == true
-        )
+    val sharedNowPlayingTransitionVisible by remember(activeSharedNowPlayingOrigin, videoCardChromeExposure) {
+        derivedStateOf {
+            activeSharedNowPlayingOrigin != null && (
+                videoCardChromeExposure in setOf(
+                    VideoCardTransitionExposure.Opening,
+                    VideoCardTransitionExposure.BackPreview,
+                    VideoCardTransitionExposure.Returning,
+                    VideoCardTransitionExposure.Restoring,
+                ) ||
+                    activeSharedNowPlayingOrigin.sharedBounds?.navigationScope?.value?.let {
+                        it.isRunning || it.isRemoving || it.isGestureActive
+                    } == true
+                )
+        }
+    }
     val sharedNowPlayingOwnerOnBottomBar = activeSharedNowPlayingOrigin?.owner == BiliPaiNavKey.MainHost
     // 侧栏模式没有底栏：听视频/卡片转场不得临时挂载或揭示底栏。
     val dockTransitionRevealAllowed = !useSideNavigation
@@ -7777,6 +7917,7 @@ private fun AppNavigationChromeCompositionLocals(
                     )
                 com.android.purebilibili.feature.settings.highlights.UpdateHighlightAction.OPEN_SETTINGS ->
                     onPushKey(BiliPaiNavKey.Settings, null)
+                com.android.purebilibili.feature.settings.highlights.UpdateHighlightAction.REVIEW_AGREEMENT,
                 com.android.purebilibili.feature.settings.highlights.UpdateHighlightAction.OPEN_DONATE,
                 com.android.purebilibili.feature.settings.highlights.UpdateHighlightAction.PREVIEW_CMF -> Unit
             }
@@ -7841,11 +7982,13 @@ private fun RegisterBottomPagerFairMemoryState(
 @Composable
 private fun AppUpdateHighlightsBridge(
     mainBottomPagerState: MainBottomPagerState,
+    homeFeedScrollInProgressState: State<Boolean>,
     allowAutomaticBase: Boolean,
     onAnnualReport: (BiliPaiNavKey) -> Unit,
 ) {
     com.android.purebilibili.feature.settings.highlights.UpdateHighlightsHost(
         onAnnualReport = onAnnualReport,
+        isFeedScrolling = homeFeedScrollInProgressState.value,
         allowAutomatic = allowAutomaticBase && !mainBottomPagerState.isNavigating,
     )
 }

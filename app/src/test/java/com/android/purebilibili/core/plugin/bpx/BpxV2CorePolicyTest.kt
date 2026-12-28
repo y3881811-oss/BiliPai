@@ -1094,4 +1094,154 @@ class BpxV2CorePolicyTest {
         BpxRuntimeLogStore.clear(extId)
         assertTrue(BpxRuntimeLogStore.tracesFor(extId).isEmpty())
     }
+
+    @Test
+    fun userDomainsAndUrlSetting_enforceValidationVisibilityAndApprovalBoundary() {
+        val missingUrlSrc = """
+            globalThis.BPX = {
+              manifest: {
+                bpxVersion: 2,
+                id: "community.test.no_url",
+                name: "NoUrl",
+                version: "1.0.0",
+                author: { name: "Tester" },
+                mounts: [{ slot: "detail.companion" }],
+                permissions: { userDomains: true, videoContext: ["metadata"] }
+              },
+              handlers: { onOpenSheet() { return { blocks: [] }; } }
+            };
+        """.trimIndent()
+        assertTrue(BpxOfflineCodec.parseBpxSource(missingUrlSrc).isFailure)
+
+        val defaultUrlSrc = """
+            globalThis.BPX = {
+              manifest: {
+                bpxVersion: 2,
+                id: "community.test.default_url",
+                name: "DefaultUrl",
+                version: "1.0.0",
+                author: { name: "Tester" },
+                mounts: [{ slot: "detail.companion" }],
+                permissions: { userDomains: true, videoContext: ["metadata"] },
+                settings: [{ key: "endpoint", type: "url", title: "端点", default: "https://evil.example.com" }]
+              },
+              handlers: { onOpenSheet() { return { blocks: [] }; } }
+            };
+        """.trimIndent()
+        assertTrue(BpxOfflineCodec.parseBpxSource(defaultUrlSrc).isFailure)
+
+        val validSrc = """
+            globalThis.BPX = {
+              manifest: {
+                bpxVersion: 2,
+                id: "community.test.user_domain",
+                name: "UserDomain",
+                version: "1.0.0",
+                author: { name: "Tester" },
+                mounts: [{ slot: "detail.companion" }],
+                permissions: {
+                  networkDomains: ["api.static.example"],
+                  userDomains: true,
+                  videoContext: ["metadata"]
+                },
+                settings: [
+                  { key: "useCustom", type: "switch", title: "启用自定义", default: true },
+                  { key: "endpoint", type: "url", title: "端点", visibleWhen: { key: "useCustom", equals: "true" } }
+                ]
+              },
+              handlers: { onOpenSheet() { return { blocks: [] }; } }
+            };
+        """.trimIndent()
+        val preview = BpxOfflineCodec.parseBpxSource(validSrc).getOrThrow()
+        val fields = preview.manifest.settings
+
+        assertTrue(BpxSettingsPolicy.validate(fields, mapOf("useCustom" to "true", "endpoint" to "http://notes.example.org")).containsKey("endpoint"))
+        assertTrue(BpxSettingsPolicy.validate(fields, mapOf("useCustom" to "true", "endpoint" to "https://127.0.0.1/api")).containsKey("endpoint"))
+        assertTrue(BpxSettingsPolicy.validate(fields, mapOf("useCustom" to "true", "endpoint" to "https://nas.local/api")).containsKey("endpoint"))
+        assertTrue(BpxSettingsPolicy.validate(fields, mapOf("useCustom" to "true", "endpoint" to "https://user:pass@notes.example.org")).containsKey("endpoint"))
+        assertTrue(BpxSettingsPolicy.validate(fields, mapOf("useCustom" to "true", "endpoint" to "https://notes.example.org/v1")).isEmpty())
+
+        val activeDomains = resolveEffectiveAllowedDomains(
+            preview.manifest,
+            mapOf("useCustom" to "true", "endpoint" to "https://notes.example.org/v1"),
+        )
+        assertEquals(setOf("api.static.example", "notes.example.org"), activeDomains)
+
+        val hiddenDomains = resolveEffectiveAllowedDomains(
+            preview.manifest,
+            mapOf("useCustom" to "false", "endpoint" to "https://notes.example.org/v1"),
+        )
+        assertEquals(setOf("api.static.example"), hiddenDomains)
+
+        val sheet = BpxSheetDocument(
+            blocks = listOf(
+                BpxSheetBlock(
+                    type = "imageCard",
+                    cards = listOf(BpxImageCardItem(title = "Cover", imageUrl = "https://notes.example.org/pic.png")),
+                )
+            )
+        )
+        preview.manifest.permissions.checkSheet(sheet, activeDomains)
+        assertFailsWith<SecurityException> {
+            preview.manifest.permissions.checkSheet(sheet, hiddenDomains)
+        }
+
+        // Upgrading an existing extension to enable userDomains must break silent permission inheritance.
+        val oldInstalled = InstalledBpxRecord(
+            manifest = preview.manifest.copy(permissions = preview.manifest.permissions.copy(userDomains = false)),
+            format = "js",
+            sha256 = "old-hash",
+            sourceFileName = "old.bpx.js",
+            installedAtMs = 1L,
+            sourceOrigin = preview.sourceOrigin,
+            signerFingerprint = "fp-1",
+        )
+        val upgradePreview = preview.copy(signerFingerprint = "fp-1")
+        assertFalse(upgradePreview.canInherit(oldInstalled))
+    }
+
+    @Test
+    fun decorativeHeaderAndDividerSettingsAllowOmittedKeyWhileEditableRequireKey() {
+        val decorativeWithoutKey = """
+            globalThis.BPX = {
+              manifest: {
+                bpxVersion: 2,
+                id: "community.test.header_no_key",
+                name: "HeaderNoKey",
+                version: "1.0.0",
+                author: { name: "Tester" },
+                mounts: [{ slot: "detail.companion" }],
+                settings: [
+                  { type: "header", title: "基础选项" },
+                  { type: "divider" },
+                  { key: "enabled", type: "switch", title: "启用", default: true }
+                ]
+              },
+              handlers: { onOpenSheet() { return { blocks: [] }; } }
+            };
+        """.trimIndent()
+        val parsed = BpxOfflineCodec.parseBpxSource(decorativeWithoutKey).getOrThrow()
+        assertEquals(3, parsed.manifest.settings.size)
+        val typed = BpxSettingsPolicy.buildTypedSettingsJson(parsed.manifest.settings, emptyMap())
+        assertEquals("true", typed["enabled"].toString())
+
+        val editableWithoutKey = """
+            globalThis.BPX = {
+              manifest: {
+                bpxVersion: 2,
+                id: "community.test.editable_no_key",
+                name: "EditableNoKey",
+                version: "1.0.0",
+                author: { name: "Tester" },
+                mounts: [{ slot: "detail.companion" }],
+                settings: [
+                  { type: "switch", title: "漏写 key 的开关", default: true }
+                ]
+              },
+              handlers: { onOpenSheet() { return { blocks: [] }; } }
+            };
+        """.trimIndent()
+        val err = BpxOfflineCodec.parseBpxSource(editableWithoutKey).exceptionOrNull()
+        assertTrue(err != null && err.message.orEmpty().contains("缺少 key"))
+    }
 }

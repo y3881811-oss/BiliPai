@@ -81,6 +81,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.*
@@ -586,18 +587,31 @@ internal fun resolveReplyLikeCountSlot(
     )
 }
 
+internal fun resolveReplyLocationBadgeLabel(location: String?): String? {
+    if (location.isNullOrBlank()) return null
+    val cleanLocation = location
+        .trim()
+        .removePrefix("IP归属地：")
+        .removePrefix("IP归属地:")
+        .removePrefix("IP归属地")
+        .removePrefix("IP属地：")
+        .removePrefix("IP属地:")
+        .removePrefix("IP属地")
+        .removePrefix("IP屬地：")
+        .removePrefix("IP屬地:")
+        .removePrefix("IP屬地")
+        .removePrefix("IP Location:")
+        .removePrefix("IP:")
+        .trim()
+    return cleanLocation.takeIf { it.isNotEmpty() }
+}
+
 internal fun resolveReplyLocationText(
     location: String?,
     locationPrefix: String? = null,
 ): String? {
-    if (location.isNullOrBlank()) return null
-    val cleanLocation = location
-        .removePrefix("IP属地：")
-        .removePrefix("IP属地")
-        .trim()
-    return if (cleanLocation.isNotEmpty()) {
-        if (locationPrefix != null) locationPrefix.format(cleanLocation) else "IP归属地：$cleanLocation"
-    } else null
+    val cleanLocation = resolveReplyLocationBadgeLabel(location) ?: return null
+    return if (locationPrefix != null) locationPrefix.format(cleanLocation) else "IP归属地：$cleanLocation"
 }
 
 /** 评论时间后的附加信息：IP 归属地与性别，按开关组合，性别放 IP 后面。 */
@@ -1717,27 +1731,18 @@ fun ReplyItemView(
     val commentIpLocationEnabled = com.android.purebilibili.core.ui.LocalCommentIpLocationEnabled.current
     val commentSexEnabled = com.android.purebilibili.core.ui.LocalCommentSexEnabled.current
     val ipLocationFormat = stringResource(R.string.vp_cmt_ip_location)
-    val displayLocation = remember(location, item.member.sex, commentIpLocationEnabled, commentSexEnabled, ipLocationFormat) {
-        resolveReplyMetadataText(
-            location = location,
-            sex = item.member.sex,
-            showLocation = commentIpLocationEnabled,
-            showSex = commentSexEnabled,
-            locationPrefix = ipLocationFormat,
-        )
+    val locationBadgeLabel = remember(location, commentIpLocationEnabled) {
+        if (commentIpLocationEnabled) resolveReplyLocationBadgeLabel(location) else null
     }
-    val metadataText = remember(item.ctime, displayLocation, detailedCommentTimeEnabled) {
-        buildString {
-            append(
-                com.android.purebilibili.core.util.LocalizedFormatUtils.formatCommentTime(lfmtContext, 
-                    timestampSeconds = item.ctime,
-                    detailedTimeEnabled = detailedCommentTimeEnabled
-                )
-            )
-            if (!displayLocation.isNullOrEmpty()) {
-                append(" · $displayLocation")
-            }
-        }
+    val sexBadgeLabel = remember(item.member.sex, commentSexEnabled) {
+        if (commentSexEnabled) com.android.purebilibili.core.util.resolveUserSexLabel(item.member.sex) else null
+    }
+    val commentTimeText = remember(item.ctime, detailedCommentTimeEnabled) {
+        com.android.purebilibili.core.util.LocalizedFormatUtils.formatCommentTime(
+            lfmtContext,
+            timestampSeconds = item.ctime,
+            detailedTimeEnabled = detailedCommentTimeEnabled,
+        )
     }
     val showTopBadge = shouldShowReplyTopBadge(item = item, isPinned = isPinned)
     val layoutPolicy = remember { resolveReplyItemLayoutPolicy() }
@@ -1854,7 +1859,6 @@ fun ReplyItemView(
     val copyToClipboard = rememberClipboardCopyHandler()
     val blockedUpRepository = remember { BlockedUpRepository.getInstance(context) }
     var showActionSheet by remember(item.rpid) { mutableStateOf(false) }
-    // 入口不同决定菜单项集合：长按正文走精简白名单，三点按钮保留完整菜单。
     var actionSheetFromLongPress by remember(item.rpid) { mutableStateOf(false) }
     val glassActionsAvailable = com.android.purebilibili.core.ui.components.appGlassMenuAvailable()
     val actionButtonSource = if (glassActionsAvailable) {
@@ -2289,11 +2293,12 @@ fun ReplyItemView(
                             }
                         }
 
-                        AppText(
-                            text = metadataText,
-                            fontSize = VideoCommentTypographyTokens.metadata,
-                            lineHeight = VideoCommentTypographyTokens.metadataLineHeight,
-                            color = appearance.secondaryTextColor
+                        ReplyMetadataRow(
+                            timeText = commentTimeText,
+                            locationBadgeLabel = locationBadgeLabel,
+                            locationAccessibilityText = locationBadgeLabel?.let { ipLocationFormat.format(it) },
+                            sexBadgeLabel = sexBadgeLabel,
+                            secondaryTextColor = appearance.secondaryTextColor,
                         )
                     }
                 }
@@ -2462,7 +2467,7 @@ fun ReplyItemView(
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 4.dp)
+                                modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 6.dp, vertical = 4.dp)
                             ) {
                                 AppIcon(
                                     imageVector = Icons.Outlined.Translate,
@@ -2478,16 +2483,15 @@ fun ReplyItemView(
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
                     }
 
                     if (!specialLabelText.isNullOrEmpty()) {
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         ReplySpecialLabelChip(text = specialLabelText)
                     }
 
                     if (onConversationClick != null) {
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         AppText(
                             text = stringResource(R.string.vp_cmt_view_thread),
                             fontSize = VideoCommentTypographyTokens.action,
@@ -2513,32 +2517,17 @@ fun ReplyItemView(
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.width(8.dp))
                     }
 
-                    ReplyLikeAction(
+                    ReplyReactionActions(
                         replyId = item.rpid,
-                        effectiveIsLiked = effectiveIsLiked,
-                        displayLikeCount = displayLikeCount,
-                        likeTint = if (effectiveIsLiked) appearance.accentColor else appearance.actionTint,
-                        effectiveOnLikeClick = effectiveOnLikeClick,
+                        liked = effectiveIsLiked,
+                        hated = effectiveIsHated,
+                        likeCount = displayLikeCount,
+                        appearance = appearance,
+                        onLike = effectiveOnLikeClick,
+                        onHate = effectiveOnHateClick,
                     )
-
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Box(modifier = Modifier.size(48.dp)) {
-                        AppIconButton(
-                            onClick = { effectiveOnHateClick?.invoke() },
-                            enabled = effectiveOnHateClick != null
-                        ) {
-                            AppIcon(
-                                imageVector = if (effectiveIsHated) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
-                                contentDescription = stringResource(if (effectiveIsHated) R.string.vp_cmt_cancel_dislike else R.string.vp_cmt_dislike),
-                                tint = if (effectiveIsHated) AppContentColors.error() else appearance.actionTint,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-
                 }
 
                 // Sub-comments (Threaded view)
@@ -3326,6 +3315,7 @@ fun RichCommentText(
         PublicWebLinkText(
             text = annotatedString,
             enabled = showWebLinkPreviews,
+            density = com.android.purebilibili.feature.web.LinkPreviewDensity.COMPACT,
             resolveUrl = { (resolveRichCommentLinkAction(it.tag) as? RichCommentLinkAction.Url)?.url },
         ) { previewModifier, onPreviewTextLayout ->
             AppText(
@@ -3775,8 +3765,8 @@ internal fun ReplyTextAction(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .appActionClickable { onClick() }
-            .heightIn(min = 48.dp)
-            .padding(end = 8.dp)
+            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .padding(end = 4.dp)
     ) {
         AppIcon(
             imageVector = icon,
@@ -3828,7 +3818,7 @@ internal fun ReplyActionSheet(
     val canQueryAuthorHistory = queryAicu != null && queryAuthorUid > 0
     val sheetContext = LocalContext.current
     val sheetScope = rememberCoroutineScope()
-    //  [评论时间样式] 长按菜单直达开关：相对时间（默认，PiliPlus 规则）⇄ 绝对时间
+    //  [评论时间样式] 操作菜单直达开关：相对时间（默认，PiliPlus 规则）⇄ 绝对时间
     //  （yyyy-MM-dd HH:mm:ss）。设置项全局持久化，评论区经 CompositionLocal 即时刷新。
     val detailedTimeEnabled by SettingsManager
         .getDetailedCommentTimeEnabled(sheetContext)
@@ -4360,6 +4350,126 @@ private fun BoxScope.CommentPictureTopRightBadge(
             .padding(if (isGridCell) 4.dp else 6.dp)
             .height(if (isGridCell) 16.dp else 20.dp),
     )
+}
+
+/** 评论时间行：去掉「IP归属地：」前缀并以紧凑圆角标签展示 IP 与性别，避免窄屏或大字下拆字折行。 */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReplyMetadataRow(
+    timeText: String,
+    locationBadgeLabel: String?,
+    locationAccessibilityText: String?,
+    sexBadgeLabel: String?,
+    secondaryTextColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    if (locationBadgeLabel == null && sexBadgeLabel == null) {
+        AppText(
+            text = timeText,
+            fontSize = VideoCommentTypographyTokens.metadata,
+            lineHeight = VideoCommentTypographyTokens.metadataLineHeight,
+            color = secondaryTextColor,
+            modifier = modifier,
+        )
+        return
+    }
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        AppText(
+            text = timeText,
+            fontSize = VideoCommentTypographyTokens.metadata,
+            lineHeight = VideoCommentTypographyTokens.metadataLineHeight,
+            color = secondaryTextColor,
+            maxLines = 1,
+            softWrap = false,
+        )
+        if (locationBadgeLabel != null) {
+            ReplyMetaPillBadge(
+                text = locationBadgeLabel,
+                contentDescription = locationAccessibilityText,
+                textColor = secondaryTextColor,
+            )
+        }
+        if (sexBadgeLabel != null) {
+            ReplyMetaPillBadge(
+                text = sexBadgeLabel,
+                contentDescription = null,
+                textColor = secondaryTextColor,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReplyMetaPillBadge(
+    text: String,
+    contentDescription: String?,
+    textColor: Color,
+) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(textColor.copy(alpha = 0.10f))
+            .then(
+                if (!contentDescription.isNullOrBlank()) {
+                    Modifier.semantics(mergeDescendants = true) {
+                        this.contentDescription = contentDescription
+                    }
+                } else {
+                    Modifier
+                }
+            )
+            .padding(horizontal = 5.dp, vertical = 1.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        AppText(
+            text = text,
+            fontSize = 10.sp,
+            lineHeight = 13.sp,
+            color = textColor,
+            maxLines = 1,
+            softWrap = false,
+            tapToCopyEnabled = false,
+        )
+    }
+}
+
+/** 在 FlowRow 中作为一组换行，两个按钮分别保留独立的点击和读屏操作。 */
+@Composable
+private fun ReplyReactionActions(
+    replyId: Long,
+    liked: Boolean,
+    hated: Boolean,
+    likeCount: Int,
+    appearance: VideoCommentAppearance,
+    onLike: (() -> Unit)?,
+    onHate: (() -> Unit)?,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        ReplyLikeAction(
+            replyId = replyId,
+            effectiveIsLiked = liked,
+            displayLikeCount = likeCount,
+            likeTint = if (liked) appearance.accentColor else appearance.actionTint,
+            effectiveOnLikeClick = onLike,
+        )
+        AppIconButton(
+            modifier = Modifier.size(48.dp),
+            onClick = { onHate?.invoke() },
+            enabled = onHate != null,
+        ) {
+            AppIcon(
+                imageVector = if (hated) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
+                contentDescription = stringResource(if (hated) R.string.vp_cmt_cancel_dislike else R.string.vp_cmt_dislike),
+                tint = if (hated) AppContentColors.error() else appearance.actionTint,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
 }
 
 @Composable
