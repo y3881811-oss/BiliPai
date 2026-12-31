@@ -118,6 +118,15 @@ internal fun RenderAppSecondaryNavigationDestination(
                     onBack = actions.onBack,
                     onFansClick = { userMid -> actions.onPushKey(BiliPaiNavKey.Following(userMid, fans = true)) },
                     onUserClick = { userMid -> actions.onPushKey(BiliPaiNavKey.Space(userMid)) },
+                    onOpenAiAnalysis = {
+                        com.android.purebilibili.feature.settings.AssistantPersonalContextEntryBus.stage(
+                            com.android.purebilibili.feature.settings.AssistantPersonalContextEntryRequest(
+                                source = com.android.purebilibili.feature.settings.PersonalContextSource.FOLLOWINGS,
+                                accountGeneration = com.android.purebilibili.core.store.TokenManager.accountIdentity.value.generation,
+                            )
+                        )
+                        actions.onPushKey(BiliPaiNavKey.SettingsAssistant)
+                    },
                 )
             }
         }
@@ -470,6 +479,15 @@ internal fun RenderAppSecondaryNavigationDestination(
                 },
                 onSearchSelectedText = actions.onPushSearch,
                 onOpenSelectedVideo = actions.onOpenNativeTarget,
+                onSwitchLiveRoom = { targetRoomId, targetTitle, targetUname ->
+                    actions.onReplaceTop(
+                        BiliPaiNavKey.Live(
+                            roomId = targetRoomId.toString(),
+                            title = targetTitle,
+                            uname = targetUname,
+                        )
+                    )
+                },
             )
         }
         BiliPaiNavEntryContentRole.BANGUMI_REVIEW -> {

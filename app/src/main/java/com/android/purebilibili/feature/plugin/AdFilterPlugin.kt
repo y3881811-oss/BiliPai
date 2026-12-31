@@ -134,6 +134,17 @@ internal fun hasAnyEnabledVideoTagRules(): Boolean =
     PluginManager.getEnabledPlugin(AdFilterPlugin::class)?.hasVideoTagRules() == true ||
         PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)?.hasVideoTagRules() == true
 
+private fun emitAsyncFeedFilterEffectHint(removedCount: Int, pluginNames: List<String>) {
+    if (removedCount <= 0 || pluginNames.isEmpty()) return
+    com.android.purebilibili.core.plugin.PluginEffectHintBus.tryEmit(
+        com.android.purebilibili.core.plugin.resolveFeedFilterEffectHint(
+            removedCount = removedCount,
+            pluginNames = pluginNames,
+        ),
+        cooldownMs = com.android.purebilibili.core.plugin.PLUGIN_EFFECT_HINT_FEED_COOLDOWN_MS,
+    )
+}
+
 internal suspend fun <T> filterVideoTagMatches(
     items: List<T>,
     bvid: (T) -> String,
@@ -142,10 +153,16 @@ internal suspend fun <T> filterVideoTagMatches(
     if (items.isEmpty()) return items
     PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
     PluginManager.awaitPluginReady(BuiltinPluginIds.FEED_FILTER)
-    val afterAd = PluginManager.getEnabledPlugin(AdFilterPlugin::class)
-        ?.filterVideoTags(items, bvid, asVideoItem) ?: items
-    return PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)
-        ?.filterVideoTags(afterAd, bvid, asVideoItem) ?: afterAd
+    val adPlugin = PluginManager.getEnabledPlugin(AdFilterPlugin::class)
+    val feedPlugin = PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)
+    val afterAd = adPlugin?.filterVideoTags(items, bvid, asVideoItem) ?: items
+    val afterFeed = feedPlugin?.filterVideoTags(afterAd, bvid, asVideoItem) ?: afterAd
+    val hitPlugins = buildList {
+        if (afterAd.size < items.size && adPlugin != null) add(adPlugin.name)
+        if (afterFeed.size < afterAd.size && feedPlugin != null) add(feedPlugin.name)
+    }
+    emitAsyncFeedFilterEffectHint(items.size - afterFeed.size, hitPlugins)
+    return afterFeed
 }
 
 internal suspend fun <T> filterVideoTagMatchesFromCache(
@@ -156,10 +173,16 @@ internal suspend fun <T> filterVideoTagMatchesFromCache(
     if (items.isEmpty()) return items
     PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
     PluginManager.awaitPluginReady(BuiltinPluginIds.FEED_FILTER)
-    val afterAd = PluginManager.getEnabledPlugin(AdFilterPlugin::class)
-        ?.filterVideoTagsFromCache(items, bvid, asVideoItem) ?: items
-    return PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)
-        ?.filterVideoTagsFromCache(afterAd, bvid, asVideoItem) ?: afterAd
+    val adPlugin = PluginManager.getEnabledPlugin(AdFilterPlugin::class)
+    val feedPlugin = PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)
+    val afterAd = adPlugin?.filterVideoTagsFromCache(items, bvid, asVideoItem) ?: items
+    val afterFeed = feedPlugin?.filterVideoTagsFromCache(afterAd, bvid, asVideoItem) ?: afterAd
+    val hitPlugins = buildList {
+        if (afterAd.size < items.size && adPlugin != null) add(adPlugin.name)
+        if (afterFeed.size < afterAd.size && feedPlugin != null) add(feedPlugin.name)
+    }
+    emitAsyncFeedFilterEffectHint(items.size - afterFeed.size, hitPlugins)
+    return afterFeed
 }
 
 internal suspend fun <T> filterVideoTagMatchesCachedAndPrefetch(
@@ -170,10 +193,16 @@ internal suspend fun <T> filterVideoTagMatchesCachedAndPrefetch(
     if (items.isEmpty()) return items
     PluginManager.awaitPluginReady(BuiltinPluginIds.AD_FILTER)
     PluginManager.awaitPluginReady(BuiltinPluginIds.FEED_FILTER)
-    val afterAd = PluginManager.getEnabledPlugin(AdFilterPlugin::class)
-        ?.filterVideoTagsCachedAndPrefetch(items, bvid, asVideoItem) ?: items
-    return PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)
-        ?.filterVideoTagsCachedAndPrefetch(afterAd, bvid, asVideoItem) ?: afterAd
+    val adPlugin = PluginManager.getEnabledPlugin(AdFilterPlugin::class)
+    val feedPlugin = PluginManager.getEnabledPlugin(BiliPaiFeedFilterPlugin::class)
+    val afterAd = adPlugin?.filterVideoTagsCachedAndPrefetch(items, bvid, asVideoItem) ?: items
+    val afterFeed = feedPlugin?.filterVideoTagsCachedAndPrefetch(afterAd, bvid, asVideoItem) ?: afterAd
+    val hitPlugins = buildList {
+        if (afterAd.size < items.size && adPlugin != null) add(adPlugin.name)
+        if (afterFeed.size < afterAd.size && feedPlugin != null) add(feedPlugin.name)
+    }
+    emitAsyncFeedFilterEffectHint(items.size - afterFeed.size, hitPlugins)
+    return afterFeed
 }
 
 /**
@@ -217,9 +246,11 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     )
     internal val tagLookupUpdates: Flow<Unit> = _tagLookupUpdates
     private val videoTagFilter = VideoTagFilter(
-        loadTags = { bvid ->
+        loadTags = { rawId ->
+            val canonicalBvid = com.android.purebilibili.core.util.IdUtils.resolveCanonicalBvid(rawId)
+                ?: return@VideoTagFilter emptyList()
             val response = try {
-                NetworkModule.api.getVideoTags(bvid)
+                NetworkModule.api.getVideoTags(canonicalBvid)
             } catch (http: retrofit2.HttpException) {
                 throw VideoTagLookupException(
                     code = http.code(),
@@ -249,7 +280,13 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
         items: List<T>,
         bvid: (T) -> String,
         asVideoItem: (T) -> VideoItem,
-    ): List<T> = videoTagFilter.filter(items, config.blockedTagKeywords, bvid) { item, keyword ->
+    ): List<T> = videoTagFilter.filter(
+        items,
+        config.blockedTagKeywords,
+        bvid = { item ->
+            com.android.purebilibili.core.util.IdUtils.resolveCanonicalBvid(bvid(item), asVideoItem(item).aid).orEmpty()
+        },
+    ) { item, keyword ->
         filteredCount.incrementAndGet()
         recordFilteredItem(asVideoItem(item), AdFilterReasonType.TAG_KEYWORD, keyword)
     }
@@ -258,7 +295,13 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
         items: List<T>,
         bvid: (T) -> String,
         asVideoItem: (T) -> VideoItem,
-    ): List<T> = videoTagFilter.filterCached(items, config.blockedTagKeywords, bvid) { item, keyword ->
+    ): List<T> = videoTagFilter.filterCached(
+        items,
+        config.blockedTagKeywords,
+        bvid = { item ->
+            com.android.purebilibili.core.util.IdUtils.resolveCanonicalBvid(bvid(item), asVideoItem(item).aid).orEmpty()
+        },
+    ) { item, keyword ->
         filteredCount.incrementAndGet()
         recordFilteredItem(asVideoItem(item), AdFilterReasonType.TAG_KEYWORD, keyword)
     }
@@ -270,7 +313,9 @@ class AdFilterPlugin : BuiltinPlugin, FeedPlugin<VideoItem> {
     ): List<T> = videoTagFilter.filterCachedAndPrefetch(
         items,
         config.blockedTagKeywords,
-        bvid,
+        bvid = { item ->
+            com.android.purebilibili.core.util.IdUtils.resolveCanonicalBvid(bvid(item), asVideoItem(item).aid).orEmpty()
+        },
     ) { item, keyword ->
         filteredCount.incrementAndGet()
         recordFilteredItem(asVideoItem(item), AdFilterReasonType.TAG_KEYWORD, keyword)

@@ -99,7 +99,10 @@ import com.android.purebilibili.feature.video.note.VideoNoteEditorDocument
 import com.android.purebilibili.feature.video.note.VideoNoteLoadStatus
 import com.android.purebilibili.feature.video.note.VideoNotePublicPreview
 import com.android.purebilibili.feature.video.note.VideoNoteUiState
-import com.android.purebilibili.feature.video.note.buildVideoNoteDraftFromAiSummary
+import com.android.purebilibili.feature.video.note.afterPrivateNoteDeleted
+import com.android.purebilibili.feature.video.note.canSubmitVideoNote
+import com.android.purebilibili.feature.video.companion.CompanionTrack
+import com.android.purebilibili.feature.video.companion.companionChapters
 import com.android.purebilibili.feature.video.note.resolveVideoNoteConflictMessage
 import com.android.purebilibili.feature.video.note.resolveVideoNoteEditableDocument
 import com.android.purebilibili.feature.video.note.resolveVideoNoteSaveFeedback
@@ -265,6 +268,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     private val failedRecoveryTrackUrls = mutableSetOf<String>()
     private val missingMediaFiles = mutableSetOf<String>()
     private var recoveryQualityAttempted = false
+    private var mediaCacheRepairAttempted = false
     private val _playbackRecoveryUpdate = MutableStateFlow<PlaybackRecoveryUpdate?>(null)
     internal val playbackRecoveryUpdate = _playbackRecoveryUpdate.asStateFlow()
     private var playbackStallRecoveryJob: Job? = null
@@ -785,6 +789,14 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     val downloadProgress = _downloadProgress.asStateFlow()
     
     //  [新增] 视频章节/看点数据
+    private data class CompanionSource(
+        val bvid: String,
+        val cid: Long,
+        val account: AccountSessionIdentity,
+        val tracks: List<SubtitleItem>,
+        val chapters: List<ViewPoint>,
+    )
+    private var companionSource: CompanionSource? = null
     private val _viewPoints = MutableStateFlow<List<ViewPoint>>(emptyList())
     val viewPoints = _viewPoints.asStateFlow()
     private data class BpxSubtitleKey(
@@ -1090,6 +1102,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     private var videoshotJob: Job? = null
     private var videoshotRequest: VideoUiWorkMedia? = null
     private var videoNoteJob: Job? = null
+    private var noteAccount = TokenManager.accountIdentity.value
     
     //  Public Player Accessor
     val currentPlayer: Player?
@@ -1941,7 +1954,10 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 )
                 return
             }
-            if (com.android.purebilibili.core.player.isNetworkPlaybackError(error.errorCode)) {
+            if (
+                com.android.purebilibili.core.player.isNetworkPlaybackError(error.errorCode) ||
+                isTruncatedMediaCacheFailure(error)
+            ) {
                 recoverPlaybackSource(error)
             } else {
                 fallbackFromCdnRewrite(reason = "player_error")
@@ -1973,6 +1989,14 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 recoveryMedia = recoveryKey
             }
             playbackCdnFallbackJob?.cancel()
+            if (!mediaCacheRepairAttempted && isTruncatedMediaCacheFailure(error)) {
+                mediaCacheRepairAttempted = true
+                Logger.w("PlayerVM", "Playback cache is shorter than the media, clearing cached tracks: ${error.errorCodeName}")
+                removeCachedTracks(current)
+                // A plain reload resets mediaCacheRepairAttempted, which would let a still-failing repair loop.
+                if (isCurrentFailure()) retryPlayback(refreshingMediaSource = true)
+                return@launch
+            }
             val media = current.info.bvid to current.info.cid
             val responseFailure = generateSequence(error.cause) { it.cause }
                 .filterIsInstance<HttpDataSource.InvalidResponseCodeException>()
@@ -2036,6 +2060,18 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         recoveryMedia = null
         failedRecoveryTrackUrls.clear()
         recoveryQualityAttempted = false
+        mediaCacheRepairAttempted = false
+    }
+
+    private suspend fun removeCachedTracks(current: VideoPlaybackUiState.Success) {
+        val context = appContext ?: return
+        val keysByUrl = buildPlaybackCdnCacheKeys(
+            listOf(PlaybackCdnCandidate(current.playUrl, current.audioUrl, com.android.purebilibili.plugin.sdk.PlaybackCdnCandidateSource.ORIGINAL)),
+            current.adaptiveDashSource,
+        )
+        // Explicit track keys come from the CDN path, URL-derived keys from the other players and prefetch.
+        val keys = keysByUrl.values + keysByUrl.keys.map { com.android.purebilibili.core.player.buildPlaybackCacheKey(rawUri = it, explicitKey = null) }
+        withContext(Dispatchers.IO) { com.android.purebilibili.core.player.PlaybackMediaCache.removeResources(context, keys) }
     }
 
     private fun publishPlaybackRecovery(
@@ -2863,6 +2899,160 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     
     private var hasAppliedLinkStartPosition = false
 
+    private fun loadLocalAudioTrack(
+        trackId: String,
+        force: Boolean,
+        autoPlay: Boolean?,
+        ignoreSavedProgress: Boolean,
+        fallbackResumePositionMs: Long,
+    ) {
+        cancelSleepAfterCurrentForSwitch(trackId, 0L)
+        bootstrapContextIfNeeded()
+        val context = appContext ?: com.android.purebilibili.core.network.NetworkModule.appContext
+        val player = exoPlayer
+        val currentSuccess = _uiState.value as? VideoPlaybackUiState.Success
+        val isPlayerHealthy = player != null &&
+            player.playbackState in listOf(Player.STATE_READY, Player.STATE_BUFFERING) &&
+            player.playerError == null
+        if (!force && currentSuccess != null && currentSuccess.info.bvid == trackId && isPlayerHealthy &&
+            currentBvid == trackId
+        ) {
+            val shouldAutoPlay = autoPlay ?: player.playWhenReady
+            com.android.purebilibili.core.player.PlayerVolumeController.applyPreferredVolume(player)
+            if (shouldAutoPlay && !player.isPlaying) player.play() else if (!shouldAutoPlay) player.pause()
+            return
+        }
+
+        if (currentBvid.isNotEmpty() && currentBvid != trackId) {
+            flushPlaybackHeartbeatSnapshot(reason = "switch_video")
+            recordCreatorWatchProgressSnapshot()
+            saveCurrentPosition()
+        }
+        if (currentBvid != trackId) {
+            haltPlaybackForPendingMediaSwitch()
+        }
+
+        playbackRecoveryGeneration++
+        playbackSourceRecoveryJob?.cancel()
+        pageSwitchJob?.cancel()
+        pageSwitchJob = null
+        pendingPageSwitchCid = null
+        aiSummaryJob?.cancel()
+        videoshotJob?.cancel()
+        videoNoteJob?.cancel()
+        relatedLoadJob?.cancel()
+        relatedLoadJob = null
+        cancelRelatedPreload()
+        playerInfoJob?.cancel()
+        activeLoadJob?.cancel()
+
+        val playbackRequest = PlaybackRequest.create(
+            bvid = trackId,
+            aid = 0L,
+            cid = 0L,
+            force = force,
+            autoPlay = autoPlay,
+            ignoreSavedProgress = ignoreSavedProgress,
+        )
+        val requestContext = playbackSessionStore.beginLoadRequest(playbackRequest)
+        val requestToken = requestContext.requestToken
+        currentBvid = trackId
+        currentCid = 0L
+        _detailState.update { details ->
+            details.forNewRequest(
+                bvid = trackId,
+                cid = 0L,
+                token = requestToken,
+                playbackState = _uiState.value,
+            )
+        }
+
+        activeLoadJob = viewModelScope.launch {
+            _uiState.value = VideoPlaybackUiState.Loading.Initial
+            val queueMatch = com.android.purebilibili.feature.video.player.PlaylistManager.playlist.value
+                .firstOrNull { it.bvid == trackId }
+            val storedTrack = context?.let {
+                com.android.purebilibili.feature.audio.local.LocalAudioRepository.getTrackById(it, trackId)
+            }
+            if (currentLoadRequestToken != requestToken) return@launch
+
+            val contentUri = storedTrack?.contentUri?.takeIf { it.isNotBlank() }
+                ?: queueMatch?.localAudioUri?.takeIf { it.isNotBlank() }
+                ?: ""
+            val readable = context != null && contentUri.isNotBlank() &&
+                com.android.purebilibili.feature.audio.local.LocalAudioRepository.isUriReadable(context, contentUri)
+            if (currentLoadRequestToken != requestToken) return@launch
+
+            if (!readable) {
+                val msg = context?.getString(R.string.local_audio_file_unreadable)
+                    ?: "本地音频文件无法读取，可能已被移动、删除或权限已失效"
+                _uiState.value = VideoPlaybackUiState.Error(
+                    error = com.android.purebilibili.data.model.VideoLoadError.UnknownError(IllegalStateException(msg)),
+                    canRetry = true,
+                )
+                return@launch
+            }
+
+            val title = storedTrack?.title?.ifBlank { null }
+                ?: queueMatch?.title?.ifBlank { null }
+                ?: trackId
+            val artist = storedTrack?.artist?.ifBlank { null }
+                ?: queueMatch?.owner.orEmpty()
+            val album = storedTrack?.album?.ifBlank { null }
+                ?: queueMatch?.localAlbum.orEmpty()
+            val durationMs = storedTrack?.durationMs?.takeIf { it > 0L }
+                ?: (queueMatch?.duration?.times(1_000L) ?: 0L)
+            val coverUri = storedTrack?.displayCoverModel
+                ?: queueMatch?.cover?.takeIf { it.isNotBlank() }
+                ?: com.android.purebilibili.core.store.buildLocalAudioCoverUri(trackId)
+            val formatLabel = storedTrack?.formatLabel.orEmpty()
+            val desc = com.android.purebilibili.feature.audio.local.formatLocalAudioSubtitle(
+                artist = artist,
+                album = album,
+                formatLabel = formatLabel,
+                durationMs = durationMs,
+                unknownArtistLabel = context.getString(R.string.local_audio_unknown_artist),
+            )
+            val syntheticInfo = ViewInfo(
+                bvid = trackId,
+                aid = 0L,
+                cid = 0L,
+                title = title,
+                desc = desc,
+                pic = coverUri,
+                owner = Owner(mid = 0L, name = artist, face = ""),
+            )
+            val cachedPosition = if (ignoreSavedProgress) 0L else playbackUseCase.getCachedPosition(trackId, 0L)
+            val startPos = if (ignoreSavedProgress) {
+                0L
+            } else {
+                fallbackResumePositionMs.takeIf { it > 0L } ?: cachedPosition.coerceAtLeast(0L)
+            }
+            val shouldAutoPlay = autoPlay ?: true
+            val successState = VideoPlaybackUiState.Success(
+                info = syntheticInfo,
+                playUrl = contentUri,
+                audioUrl = null,
+                startPosition = startPos,
+                videoDurationMs = durationMs,
+            )
+            relatedPlaybackPreparedToken = requestToken
+            _detailState.update { state ->
+                if (state.requestToken == requestToken) state.copy(info = syntheticInfo) else state
+            }
+            publishSubjectSnapshot(successState)
+            _uiState.value = successState
+            exoPlayer?.let { activePlayer ->
+                PlayerHistorySessions.forPlayer(activePlayer).bindMedia(trackId, 0L, preserveStarted = true)
+            }
+            playbackUseCase.playVideo(
+                url = contentUri,
+                seekTo = startPos,
+                playWhenReady = shouldAutoPlay,
+            )
+        }
+    }
+
     // [修复] 添加 aid 参数支持，用于移动端推荐流（可能只返回 aid）
     // [Added] autoPlay override: null = use settings, true/false = force
     fun loadVideo(
@@ -2880,6 +3070,16 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         entryClickNs: Long? = null,
     ) {
         if (bvid.isBlank()) return
+        if (com.android.purebilibili.core.store.isLocalAudioId(bvid)) {
+            loadLocalAudioTrack(
+                trackId = bvid,
+                force = force,
+                autoPlay = autoPlay,
+                ignoreSavedProgress = ignoreSavedProgress,
+                fallbackResumePositionMs = fallbackResumePositionMs,
+            )
+            return
+        }
         // 详情恢复和转场解锁可能再次加载同一媒体，链接定位只消费一次。
         val explicitStartPosition = linkStartPositionMs.takeUnless { hasAppliedLinkStartPosition }
         cancelSleepAfterCurrentForSwitch(bvid, cid)
@@ -2899,6 +3099,21 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
             audioLang = audioLang,
             videoCodecOverride = videoCodecOverride
         )
+        loadVideoAttempt(
+            playbackRequest, explicitStartPosition, ignoreSavedProgress, fallbackResumePositionMs,
+            refreshingMediaSource, entryClickNs, retriedScopeChange = false,
+        )
+    }
+
+    private fun loadVideoAttempt(
+        playbackRequest: PlaybackRequest,
+        explicitStartPosition: Long?,
+        ignoreSavedProgress: Boolean,
+        fallbackResumePositionMs: Long,
+        refreshingMediaSource: Boolean,
+        entryClickNs: Long?,
+        retriedScopeChange: Boolean,
+    ) {
         playbackCoordinator.dismissResumeSuggestion()
         bootstrapContextIfNeeded()
         Logger.d(
@@ -3165,7 +3380,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         relatedLoadJob?.cancel()
         relatedLoadJob = null
         cancelRelatedPreload()
-        if (playbackRequest.force) {
+        if (playbackRequest.force && !retriedScopeChange) {
             VideoRepository.invalidateVideoLoadCaches(playbackRequest.bvid, playbackRequest.aid, playbackRequest.cid)
         }
         _detailState.update { details ->
@@ -3179,11 +3394,12 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         val canStartDataLoad = PlaybackCooldownManager.getCooldownStatus(playbackRequest.bvid) is
             com.android.purebilibili.core.cooldown.CooldownStatus.Ready
         
-        activeLoadJob = viewModelScope.launch {
+        // 先登记任务再启动，缓存同步返回时也能准确识别当前请求。
+        val loadJob = viewModelScope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
             if (!shouldApplyVideoLoadResult(
                     activeRequestToken = currentLoadRequestToken,
                     resultRequestToken = requestToken,
-                    expectedBvid = bvid,
+                    expectedBvid = playbackRequest.bvid,
                     currentBvid = currentBvid
                 )
             ) {
@@ -3218,7 +3434,8 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
             var provisionalSource: AdaptiveDashPlaybackSource? = null
             var provisionalConfirmed = false
             val preparationGeneration = TokenManager.accountIdentity.value.generation
-            val preparationAccount = com.android.purebilibili.data.repository.videoPlaybackAccountScope()
+            val preparationAccount = loadAccount
+            val playbackMid = VideoRepository.playbackAccount()?.mid
             
             try {
                 val loadPreferences = appContext?.let {
@@ -3763,6 +3980,31 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 )
             } catch (e: CancellationException) {
                 Logger.d("PlayerVM", "loadVideo canceled: bvid=${playbackRequest.bvid} token=$requestToken")
+                if (primaryLoad?.isActive != true || activeLoadJob !== primaryLoad ||
+                    currentLoadRequestToken != requestToken || _uiState.value !is VideoPlaybackUiState.Loading
+                ) throw e
+
+                val retry = playbackRequest.retryAfterScopeChange(
+                    scopeChanged = preparationAccount != com.android.purebilibili.data.repository.videoPlaybackAccountScope(),
+                    sameSession = preparationGeneration == TokenManager.accountIdentity.value.generation &&
+                        playbackMid == VideoRepository.playbackAccount()?.mid,
+                    alreadyRetried = retriedScopeChange,
+                    latestAutoPlay = activeLoadAutoPlay,
+                )
+                if (retry != null) {
+                    Logger.w("PlayerVM", "Playback account scope changed during load, reloading token=$requestToken")
+                    loadVideoAttempt(
+                        retry, explicitStartPosition, ignoreSavedProgress, fallbackResumePositionMs,
+                        refreshingMediaSource, entryClickNs, retriedScopeChange = true,
+                    )
+                    return@launch
+                }
+                // 当前任务仍活跃，但内部取流已取消。保留手动重试入口，继续传递取消。
+                _uiState.value = VideoPlaybackUiState.Error(
+                    error = VideoLoadError.UnknownError(e),
+                    canRetry = true,
+                    mediaSourceRefreshFailed = refreshingMediaSource,
+                )
                 throw e
             } catch (e: Exception) {
                 if (!shouldApplyVideoLoadResult(
@@ -3811,6 +4053,8 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 }
             }
         }
+        activeLoadJob = loadJob
+        loadJob.start()
         keepServiceForPlaybackContinuation(activeLoadJob)
     }
 
@@ -4990,7 +5234,8 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         replyRpid: Long?,
         text: String,
         imageUris: List<Uri>,
-        syncToDynamic: Boolean
+        syncToDynamic: Boolean,
+        mentions: List<CommentMention> = emptyList(),
     ) {
         val currentVideoId = (_uiState.value as? VideoPlaybackUiState.Success)?.info?.bvid.orEmpty()
         if (videoId.isBlank() || (currentVideoId.isNotBlank() && currentVideoId != videoId)) return
@@ -5005,7 +5250,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 comments = state.comments.update(
                     sessionId,
                     replyRpid,
-                    CommentComposerDraft(text, imageUris, syncToDynamic)
+                    CommentComposerDraft(text, imageUris, syncToDynamic, mentions)
                 )
             )
         }
@@ -5480,6 +5725,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                     replyRoot = replyTo?.root
                 )
                 val picturesResult = uploadCommentPictures(imageUris)
+                if (sendAccount != com.android.purebilibili.core.store.TokenManager.accountIdentity.value) return@launch
                 val pictures = picturesResult.getOrElse { uploadError ->
                     Logger.e(
                         "PlayerVM",
@@ -5493,6 +5739,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 com.android.purebilibili.data.repository.CommentRepository
                     .addComment(
                         aid = sendAid,
+                        atNameToMid = sentDraft.mentionIdsFor(message),
                         message = outgoingMessage,
                         root = root,
                         parent = parent,
@@ -5539,6 +5786,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                         ))
                     }
                     .onFailure { error ->
+                        if (sendAccount != com.android.purebilibili.core.store.TokenManager.accountIdentity.value) return@onFailure
                         Logger.e(
                             "PlayerVM",
                             "Comment send failed: aid=$sendAid, root=$root, parent=$parent, pictureCount=${pictures.size}, message=${error.message}",
@@ -6421,6 +6669,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
 
                     // 1. 处理章节信息
                     val points = data.viewPoints
+                    companionSource = CompanionSource(bvid, cid, account, data.subtitle?.subtitles.orEmpty(), points)
                     _viewPoints.value = points
                     if (points.isNotEmpty()) {
                         Logger.d("PlayerVM", "📖 Loaded ${points.size} chapter points")
@@ -7534,6 +7783,26 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
+    private fun syncNoteAccount(owner: AccountSessionIdentity) {
+        if (noteAccount == owner) return
+        val sameUser = noteAccount.mid != null && owner.mid == noteAccount.mid
+        noteAccount = owner
+        videoNoteJob?.cancel()
+        _uiState.update { state ->
+            val success = state as? VideoPlaybackUiState.Success ?: return@update state
+            val previous = success.videoNoteState
+            val next = if (sameUser) previous.copy(
+                saving = false,
+                deleting = false,
+                publicNotesLoadingMore = false,
+                saveResultUnverified = previous.saveResultUnverified || previous.saving,
+            ) else VideoNoteUiState()
+            success.copy(videoNoteState = next)
+        }
+        val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
+        loadVideoNote(current.info.bvid, current.info.aid)
+    }
+
     private fun loadVideoNote(
         loadedBvid: String,
         loadedAid: Long
@@ -7541,7 +7810,11 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         val videoNoteEnabled = appContext?.let {
             com.android.purebilibili.core.store.SettingsManager.getVideoNoteEnabledSync(it)
         } ?: true
-        if (!shouldLoadVideoNote(videoNoteEnabled, loadedAid)) return
+        val target = _uiState.value as? VideoPlaybackUiState.Success ?: return
+        val verify = target.videoNoteState.saveResultUnverified
+        if (!shouldLoadVideoNote(videoNoteEnabled || verify, loadedAid)) return
+        if (target.videoNoteState.saving || target.videoNoteState.deleting) return
+        val owner = noteAccount
         videoNoteJob?.cancel()
         videoNoteJob = viewModelScope.launch {
             _uiState.update { state ->
@@ -7556,8 +7829,9 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 )
             }
 
-            VideoNoteRepository.getVideoNoteSnapshot(loadedAid)
+            VideoNoteRepository.getVideoNoteSnapshot(loadedAid, verifyPrivateNote = verify)
                 .onSuccess { snapshot ->
+                    if (owner != TokenManager.accountIdentity.value) return@onSuccess
                     _uiState.update { state ->
                         val success = state as? VideoPlaybackUiState.Success ?: return@update state
                         if (success.info.bvid != loadedBvid || success.info.aid != loadedAid) return@update state
@@ -7568,6 +7842,10 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                                 content = it.content
                             )
                         }
+                        val existingNoteState = success.videoNoteState
+                        val preserveLocalDraft = existingNoteState.editorVisible ||
+                            existingNoteState.hasLocalDraftEdit ||
+                            com.android.purebilibili.feature.video.note.hasUnsavedVideoNoteDraft(existingNoteState)
                         success.copy(
                             videoNoteState = VideoNoteUiState(
                                 status = VideoNoteLoadStatus.READY,
@@ -7592,12 +7870,32 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                                         likes = note.likes
                                     )
                                 },
-                                publicNotesEnd = snapshot.publicNotes.size >= snapshot.publicNoteTotal
+                                publicNotesEnd = snapshot.publicNotes.size >= snapshot.publicNoteTotal,
+                                editorVisible = existingNoteState.editorVisible,
+                                editorDocument = if (preserveLocalDraft) {
+                                    existingNoteState.editorDocument
+                                } else {
+                                    privateDocument ?: VideoNoteEditorDocument()
+                                },
+                                hasLocalDraftEdit = preserveLocalDraft &&
+                                    existingNoteState.editorDocument != privateDocument,
+                                editorFromAiSummary = preserveLocalDraft && existingNoteState.editorFromAiSummary,
+                                pendingAppendUndo = if (preserveLocalDraft) existingNoteState.pendingAppendUndo else null,
+                                appliedAppendTokens = if (preserveLocalDraft) existingNoteState.appliedAppendTokens else emptySet(),
+                                saveResultUnverified = false,
+                                feedbackMessage = if (verify) {
+                                    when {
+                                        privateDocument == null -> "刷新后未发现已保存的笔记，请核对后再决定是否提交。"
+                                        privateDocument == existingNoteState.editorDocument -> "已核对，B 站笔记与当前草稿一致。"
+                                        else -> "远端笔记与当前草稿不同。更新会覆盖远端内容，请先核对。"
+                                    }
+                                } else existingNoteState.feedbackMessage,
                             )
                         )
                     }
                 }
                 .onFailure { throwable ->
+                    if (owner != TokenManager.accountIdentity.value) return@onFailure
                     _uiState.update { state ->
                         val success = state as? VideoPlaybackUiState.Success ?: return@update state
                         if (success.info.bvid != loadedBvid || success.info.aid != loadedAid) return@update state
@@ -7614,10 +7912,6 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
 
     fun retryVideoNote() {
         val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
-        val videoNoteEnabled = appContext?.let {
-            com.android.purebilibili.core.store.SettingsManager.getVideoNoteEnabledSync(it)
-        } ?: true
-        if (!shouldLoadVideoNote(videoNoteEnabled, current.info.aid)) return
         loadVideoNote(loadedBvid = current.info.bvid, loadedAid = current.info.aid)
     }
 
@@ -7710,7 +8004,23 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     fun updateVideoNoteEditorDocument(document: VideoNoteEditorDocument) {
         _uiState.update { state ->
             val success = state as? VideoPlaybackUiState.Success ?: return@update state
-            success.copy(videoNoteState = success.videoNoteState.copy(editorDocument = document))
+            val noteState = success.videoNoteState
+            val keepUndo = noteState.pendingAppendUndo?.takeIf { undo ->
+                document == undo.expectedMergedDocument ||
+                    (undo.appendedBlocks.isNotEmpty() &&
+                        document.blocks.size >= undo.appendedBlocks.size &&
+                        document.blocks.subList(
+                            document.blocks.size - undo.appendedBlocks.size,
+                            document.blocks.size
+                        ) == undo.appendedBlocks)
+            }
+            success.copy(
+                videoNoteState = noteState.copy(
+                    editorDocument = document,
+                    hasLocalDraftEdit = document != noteState.privateNoteDocument,
+                    pendingAppendUndo = keepUndo,
+                )
+            )
         }
     }
 
@@ -7726,31 +8036,185 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         )
     }
 
+    /**
+     * 主线程一次性读取当前分 P 的播放位置、已加载字幕轨及账号作用域快照，供 AI 视频伴读按需触发，
+     * 不持续订阅播放进度，切换分 P 时严格核对 subtitleOwnerBvid/Cid 避免跨分 P 串轨。
+     */
+    internal fun captureVideoCompanionSnapshot(): com.android.purebilibili.feature.video.companion.VideoCompanionPlaybackSnapshot? {
+        val current = _uiState.value as? VideoPlaybackUiState.Success ?: return null
+        if (pendingPageSwitchCid != null || currentBvid != current.info.bvid || currentCid != current.info.cid) return null
+        val positionMs = exoPlayer?.currentPosition?.coerceAtLeast(0L) ?: return null
+        val pageIndex = current.info.pages.indexOfFirst { it.cid == current.info.cid }.coerceAtLeast(0)
+        val pageTitle = current.info.pages.getOrNull(pageIndex)?.part.orEmpty()
+        val bvid = current.info.bvid
+        val cid = current.info.cid
+        val owner = TokenManager.accountIdentity.value
+        val source = companionSource?.takeIf {
+            it.bvid == bvid && it.cid == cid && it.account == owner
+        }
+        val duration = exoPlayer?.duration?.takeIf { it > 0 }
+            ?: (current.info.pages.firstOrNull { it.cid == cid }?.duration ?: 0L) * 1000L
+        val subtitleMatchesPage = source != null && current.subtitleOwnerBvid == current.info.bvid &&
+            current.subtitleOwnerCid == current.info.cid
+        val selectedTrack = if (subtitleMatchesPage) {
+            current.subtitleTracks.firstOrNull { it.trackKey == current.subtitlePrimaryTrackKey }
+        } else {
+            null
+        }
+        val activeCues = if (selectedTrack != null) current.subtitlePrimaryCues else emptyList()
+        val available = (if (subtitleMatchesPage) current.subtitleTracks else emptyList()) +
+            mapSubtitleTracksForPlayback(source?.tracks.orEmpty())
+        val tracks = available.distinctBy { it.trackKey }.map { track ->
+            val cached = when (track.trackKey) {
+                current.subtitlePrimaryTrackKey -> activeCues
+                current.subtitleSecondaryTrackKey -> if (subtitleMatchesPage) current.subtitleSecondaryCues else emptyList()
+                else -> emptyList()
+            }
+            CompanionTrack(track.trackKey, track.lanDoc.ifBlank { track.lan }) {
+                when {
+                    cached.isNotEmpty() -> cached
+                    track.subtitleUrl == BPX_EXTERNAL_SUBTITLE_URL ->
+                        bpxExternalSubtitleCuesByVideo[BpxSubtitleKey(bvid, cid)].orEmpty()
+                    else -> VideoRepository.getSubtitleCues(
+                        track.subtitleUrl, bvid, cid, track.id, track.idStr, track.lan
+                    ).getOrThrow()
+                }
+            }
+        }
+        return com.android.purebilibili.feature.video.companion.VideoCompanionPlaybackSnapshot(
+            bvid = current.info.bvid,
+            cid = current.info.cid,
+            pageIndex = pageIndex,
+            cidCount = current.info.pages.size.coerceAtLeast(1),
+            pageTitle = pageTitle,
+            videoTitle = current.info.title,
+            videoDescription = current.info.desc,
+            positionMs = positionMs,
+            trackKey = selectedTrack?.trackKey.orEmpty(),
+            trackLabel = selectedTrack?.lanDoc?.ifBlank { selectedTrack.lan }.orEmpty(),
+            cues = activeCues,
+            hasAlternateSubtitleTracks = tracks.size > 1,
+            tracks = tracks,
+            durationMs = duration,
+            chapters = companionChapters(duration, source?.chapters.orEmpty().map { it.fromMs to it.content }),
+            loadSource = if (source != null) null else suspend {
+                val info = VideoRepository.getPlayerInfo(bvid, cid).getOrThrow()
+                if (owner == TokenManager.accountIdentity.value && currentBvid == bvid && currentCid == cid) {
+                    companionSource = CompanionSource(bvid, cid, owner, info.subtitle?.subtitles.orEmpty(), info.viewPoints)
+                }
+                Unit
+            },
+            hasOfficialSummary = com.android.purebilibili.feature.video.ui.section.hasAiSummaryContent(current.aiSummary),
+            dataAccountScope = com.android.purebilibili.data.repository.videoMetadataAccountScope(),
+        )
+    }
+
+    internal fun hasActiveCompanionPlayer(): Boolean = exoPlayer != null
+
+    /**
+     * 按需截取当前详情页播放画面并缩放压缩为 JPEG Base64 附件（供用户显式开启多模态视觉伴读时使用）。
+     * 音频模式或画面未就绪时安全返回 null，并在后台线程释放原始截图位图。
+     */
+    internal suspend fun captureVideoCompanionFrame(): com.android.purebilibili.core.ai.AiImageAttachment? {
+        val current = _uiState.value as? VideoPlaybackUiState.Success ?: return null
+        val player = exoPlayer ?: return null
+        val view = com.android.purebilibili.feature.video.companion.ActiveDetailPlayerViewRegistry.current() ?: return null
+        val videoSize = player.videoSize
+        val rawBitmap = com.android.purebilibili.feature.video.util.captureVideoScreenshot(
+            playerView = view,
+            videoWidth = videoSize.width,
+            videoHeight = videoSize.height,
+        ) ?: return null
+        return try {
+            val posSec = ((player.currentPosition).coerceAtLeast(0L)) / 1000L
+            com.android.purebilibili.core.ai.encodeBitmapToAiImageAttachment(
+                source = rawBitmap,
+                label = "${current.info.bvid} @ ${com.android.purebilibili.feature.video.note.formatVideoNoteTimestamp(posSec)}",
+            )
+        } finally {
+            if (!rawBitmap.isRecycled) rawBitmap.recycle()
+        }
+    }
+
     fun createVideoNoteDraftFromAiSummary() {
         val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
         val aiSummary = current.aiSummary ?: return
         val pageIndex = current.info.pages.indexOfFirst { it.cid == current.info.cid }.coerceAtLeast(0)
-        val draft = buildVideoNoteDraftFromAiSummary(
-            title = current.videoNoteState.privateNoteDocument?.title ?: current.info.title,
+        val generatedBlocks = com.android.purebilibili.feature.video.note.buildAiSummaryNoteBlocks(
             aiSummary = aiSummary,
             cid = current.info.cid,
             pageIndex = pageIndex,
             cidCount = current.info.pages.size.coerceAtLeast(1),
-            existingDocument = current.videoNoteState.privateNoteDocument
         )
+        val appendToken = com.android.purebilibili.core.ai.AiSessionRuntime.allocateTaskId()
+        appendBlocksToCurrentVideoNoteDraft(
+            appendedBlocks = generatedBlocks,
+            bannerText = com.android.purebilibili.feature.video.note.resolveAiSummaryDraftBannerText(),
+            appendToken = appendToken,
+            markFromAiSummary = true,
+            feedbackProvider = { hadExisting ->
+                resolveVideoNoteConflictMessage(hasExistingPrivateNote = hadExisting)
+            }
+        )
+    }
+
+    fun appendBlocksToCurrentVideoNoteDraft(
+        appendedBlocks: List<VideoNoteBlock>,
+        bannerText: String? = null,
+        appendToken: Long = com.android.purebilibili.core.ai.AiSessionRuntime.allocateTaskId(),
+        markFromAiSummary: Boolean = true,
+        feedbackProvider: (hadExistingContent: Boolean) -> String = { hadExisting ->
+            if (hadExisting) {
+                "已追加到当前草稿末尾，尚未保存到 B 站。"
+            } else {
+                "已生成笔记草稿，确认后再保存到 B 站。"
+            }
+        },
+    ): Boolean {
+        val target = (_uiState.value as? VideoPlaybackUiState.Success)?.info ?: return false
+        val owner = noteAccount
+        while (true) {
+            val success = _uiState.value as? VideoPlaybackUiState.Success ?: return false
+            if (owner != TokenManager.accountIdentity.value ||
+                success.info.bvid != target.bvid || success.info.cid != target.cid
+            ) return false
+            val noteState = success.videoNoteState
+            if (noteState.forbidNoteEntrance || noteState.saving || noteState.deleting) return false
+            val hadExisting = com.android.purebilibili.feature.video.note.resolveVideoNoteDraftBaseDocument(noteState) != null
+            val outcome = com.android.purebilibili.feature.video.note.appendBlocksToVideoNoteDraft(
+                noteState = noteState,
+                defaultTitle = success.info.title,
+                appendedBlocks = appendedBlocks,
+                appendToken = appendToken,
+                bannerText = bannerText,
+                markFromAiSummary = markFromAiSummary,
+                feedbackMessage = feedbackProvider(hadExisting),
+            ) as? com.android.purebilibili.feature.video.note.VideoNoteAppendOutcome.Appended ?: return false
+            if (_uiState.compareAndSet(success, success.copy(videoNoteState = outcome.updatedState))) return true
+        }
+    }
+
+    fun undoLastVideoNoteAppend() {
         _uiState.update { state ->
             val success = state as? VideoPlaybackUiState.Success ?: return@update state
-            success.copy(
-                videoNoteState = success.videoNoteState.copy(
-                    editorVisible = true,
-                    editorDocument = draft,
-                    editorFromAiSummary = true,
-                    feedbackMessage = resolveVideoNoteConflictMessage(
-                        hasExistingPrivateNote = success.videoNoteState.privateNoteDocument != null
-                    ),
-                    errorMessage = null
+            when (
+                val outcome = com.android.purebilibili.feature.video.note.undoLastVideoNoteAppend(
+                    noteState = success.videoNoteState
                 )
-            )
+            ) {
+                is com.android.purebilibili.feature.video.note.VideoNoteUndoOutcome.Restored -> {
+                    success.copy(videoNoteState = outcome.updatedState)
+                }
+                com.android.purebilibili.feature.video.note.VideoNoteUndoOutcome.NotRecognizable -> {
+                    success.copy(
+                        videoNoteState = success.videoNoteState.copy(
+                            pendingAppendUndo = null,
+                            feedbackMessage = "追加内容已被手动修改，无法自动撤销该次追加。"
+                        )
+                    )
+                }
+                com.android.purebilibili.feature.video.note.VideoNoteUndoOutcome.NothingToUndo -> state
+            }
         }
     }
 
@@ -7758,11 +8222,6 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     fun openVideoNoteWithPostcard(quote: String, moodNote: String, positionMs: Long) {
         val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
         if (current.videoNoteState.forbidNoteEntrance) return
-        val noteState = current.videoNoteState
-        val baseDoc = resolveVideoNoteEditableDocument(
-            noteState = noteState,
-            defaultTitle = current.info.title
-        )
         val pageIndex = current.info.pages.indexOfFirst { it.cid == current.info.cid }.coerceAtLeast(0)
         val appendedBlocks = com.android.purebilibili.feature.video.postcard.buildPostcardNoteBlocks(
             quote = quote,
@@ -7772,25 +8231,22 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
             pageIndex = pageIndex,
             cidCount = current.info.pages.size.coerceAtLeast(1),
         )
-        val mergedDoc = baseDoc.copy(blocks = baseDoc.blocks + appendedBlocks)
-        _uiState.update { state ->
-            val success = state as? VideoPlaybackUiState.Success ?: return@update state
-            success.copy(
-                videoNoteState = success.videoNoteState.copy(
-                    editorVisible = true,
-                    editorDocument = mergedDoc,
-                    editorFromAiSummary = false,
-                    feedbackMessage = w10bStr(R.string.w10b_postcard_added_to_note_draft, "已将台词明信片摘录加入笔记草稿"),
-                    errorMessage = null,
-                )
-            )
-        }
+        appendBlocksToCurrentVideoNoteDraft(
+            appendedBlocks = appendedBlocks,
+            bannerText = null,
+            markFromAiSummary = false,
+            feedbackProvider = {
+                w10bStr(R.string.w10b_postcard_added_to_note_draft, "已将台词明信片摘录加入笔记草稿")
+            }
+        )
     }
 
     fun saveVideoNote(updatedDocument: VideoNoteEditorDocument? = null) {
         val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
+        val owner = noteAccount
+        if (owner != TokenManager.accountIdentity.value) return
         val noteState = current.videoNoteState
-        if (noteState.saving || noteState.forbidNoteEntrance) return
+        if (!noteState.canSubmitVideoNote()) return
         val sourceDocument = updatedDocument ?: noteState.editorDocument
         val document = sourceDocument.copy(
             title = sourceDocument.title.ifBlank { current.info.title }
@@ -7817,11 +8273,14 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                     content = encoded.content,
                     tags = encoded.tags,
                     contentLength = encoded.contentLength
-                )
+                ),
+                owner = owner,
             ).onSuccess { noteId ->
                 _uiState.update { state ->
                     val success = state as? VideoPlaybackUiState.Success ?: return@update state
-                    if (success.info.bvid != current.info.bvid) return@update state
+                    if (owner != TokenManager.accountIdentity.value || success.info.bvid != current.info.bvid ||
+                        success.info.aid != current.info.aid || !success.videoNoteState.saving
+                    ) return@update state
                     success.copy(
                         videoNoteState = success.videoNoteState.copy(
                             status = VideoNoteLoadStatus.READY,
@@ -7829,6 +8288,11 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                             privateNoteTitle = document.title,
                             privateNoteSummary = encoded.summary,
                             privateNoteDocument = document,
+                            editorDocument = document,
+                            hasLocalDraftEdit = false,
+                            pendingAppendUndo = null,
+                            appliedAppendTokens = emptySet(),
+                            saveResultUnverified = false,
                             editorVisible = false,
                             saving = false,
                             feedbackMessage = resolveVideoNoteSaveFeedback(noteState.editorFromAiSummary),
@@ -7837,12 +8301,21 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                     )
                 }
             }.onFailure { throwable ->
+                val timedOut = com.android.purebilibili.feature.video.note.isVideoNoteSaveTimeout(throwable)
                 _uiState.update { state ->
                     val success = state as? VideoPlaybackUiState.Success ?: return@update state
+                    if (owner != TokenManager.accountIdentity.value || success.info.bvid != current.info.bvid ||
+                        success.info.aid != current.info.aid || !success.videoNoteState.saving
+                    ) return@update state
                     success.copy(
                         videoNoteState = success.videoNoteState.copy(
                             saving = false,
-                            errorMessage = throwable.message ?: w10bStr(R.string.w10b_note_save_failed, "笔记保存失败")
+                            saveResultUnverified = timedOut,
+                            errorMessage = if (timedOut) {
+                                "保存请求超时，保存结果待核对。草稿已保留，请先刷新远端笔记确认后再决定是否重试。"
+                            } else {
+                                throwable.message ?: w10bStr(R.string.w10b_note_save_failed, "笔记保存失败")
+                            }
                         )
                     )
                 }
@@ -7852,25 +8325,24 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
 
     fun deleteVideoNote() {
         val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
+        val owner = noteAccount
+        if (owner != TokenManager.accountIdentity.value) return
         val noteId = current.videoNoteState.privateNoteId ?: return
-        if (current.videoNoteState.deleting) return
+        if (current.videoNoteState.deleting || current.videoNoteState.saving) return
         _uiState.update { state ->
             val success = state as? VideoPlaybackUiState.Success ?: return@update state
             success.copy(videoNoteState = success.videoNoteState.copy(deleting = true, errorMessage = null))
         }
         viewModelScope.launch {
-            VideoNoteRepository.deletePrivateNote(aid = current.info.aid, noteId = noteId)
+            VideoNoteRepository.deletePrivateNote(aid = current.info.aid, noteId = noteId, owner = owner)
                 .onSuccess {
                     _uiState.update { state ->
                         val success = state as? VideoPlaybackUiState.Success ?: return@update state
-                        if (success.info.bvid != current.info.bvid) return@update state
+                        if (owner != TokenManager.accountIdentity.value || success.info.bvid != current.info.bvid ||
+                            success.info.aid != current.info.aid || !success.videoNoteState.deleting
+                        ) return@update state
                         success.copy(
-                            videoNoteState = success.videoNoteState.copy(
-                                privateNoteId = null,
-                                privateNoteTitle = "",
-                                privateNoteSummary = "",
-                                privateNoteDocument = null,
-                                deleting = false,
+                            videoNoteState = success.videoNoteState.afterPrivateNoteDeleted().copy(
                                 feedbackMessage = w10bStr(R.string.w10b_note_deleted, "笔记已删除。")
                             )
                         )
@@ -7879,6 +8351,9 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 .onFailure { throwable ->
                     _uiState.update { state ->
                         val success = state as? VideoPlaybackUiState.Success ?: return@update state
+                        if (owner != TokenManager.accountIdentity.value || success.info.bvid != current.info.bvid ||
+                            success.info.aid != current.info.aid || !success.videoNoteState.deleting
+                        ) return@update state
                         success.copy(
                             videoNoteState = success.videoNoteState.copy(
                                 deleting = false,
@@ -10150,6 +10625,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         }
     }
     fun flushPlaybackHeartbeatSnapshot(reason: String = "manual") {
+        if (com.android.purebilibili.core.store.isLocalAudioId(currentBvid)) return
         if (!hasPlaybackHistoryStarted()) return
         val player = exoPlayer ?: return
         val info = (_uiState.value as? VideoPlaybackUiState.Success)?.info ?: return
@@ -10949,7 +11425,10 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
 
     init {
         viewModelScope.launch {
-            TokenManager.accountIdentity.collect { syncSponsorContributionAccount() }
+            TokenManager.accountIdentity.collect { identity ->
+                syncNoteAccount(identity)
+                syncSponsorContributionAccount()
+            }
         }
         viewModelScope.launch {
             combine(

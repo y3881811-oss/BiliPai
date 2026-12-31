@@ -66,6 +66,10 @@ import com.android.purebilibili.feature.video.ui.components.resolveReplyMemberMi
 import com.android.purebilibili.feature.video.viewmodel.mergeSentSubReplies
 import com.android.purebilibili.feature.video.viewmodel.withSentSubReply
 import com.android.purebilibili.feature.video.viewmodel.CommentComposerDraft
+import com.android.purebilibili.feature.video.viewmodel.CommentMention
+import com.android.purebilibili.feature.video.viewmodel.mentionIdsFor
+import com.android.purebilibili.feature.video.viewmodel.resolveCommentReplyMessage
+import com.android.purebilibili.feature.share.commentMentionIds
 import com.android.purebilibili.feature.video.viewmodel.CommentComposerDraftState
 import com.android.purebilibili.feature.video.viewmodel.CommentMentionSearchUiState
 import com.android.purebilibili.feature.video.viewmodel.commentComposerDraftKey
@@ -276,6 +280,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
 
     private var visibleUplistUpdateMids: Set<Long> = emptySet()
     private var sortAnchorUpdateMids: Set<Long> = emptySet()
+    private var lastServerUplistUpdates: Map<Long, Boolean> = emptyMap()
     private var dismissedUplistUpdateMids: Set<Long> = emptySet()
     private val seenUplistPosts = mutableMapOf<Long, DynamicPostMark>()
     private var uplistUpdatesJob: Job? = null
@@ -405,6 +410,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 cachedFollowings = emptyList()
                 visibleUplistUpdateMids = emptySet()
                 sortAnchorUpdateMids = emptySet()
+                lastServerUplistUpdates = emptyMap()
                 dismissedUplistUpdateMids = emptySet()
                 seenUplistPosts.clear()
                 uplistUpdatesJob = null
@@ -1463,6 +1469,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 if (csrf.isNullOrEmpty()) return@launchAccount
                 val updates = fetchDynamicUplistUpdates() ?: return@launchAccount
                 currentCoroutineContext().ensureActive()
+                lastServerUplistUpdates = updates
                 val (visibleMids, retainedDismissed) = reconcileDynamicUplistUpdateMids(
                     serverUpdates = updates,
                     dismissedMids = dismissedUplistUpdateMids,
@@ -1527,9 +1534,10 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         return legacyUpdates ?: portalUpdates
     }
 
-    //  加载完 UP 动态后清除该用户红点，并记录最新已读动态 ID 避免下拉刷新复现，同时在发新动态时可重新触发
+    //  加载完 UP 动态后清除该用户红点，并记录最新已读动态 ID 避免下拉刷新复现，同时通知服务端清零 has_update
     fun clearUplistUpdate(mid: Long) {
         if (mid <= 0L) return
+        val shouldAckServer = mid in visibleUplistUpdateMids || lastServerUplistUpdates[mid] == true
         dismissedUplistUpdateMids = dismissedUplistUpdateMids + mid
         val latest = _uiState.value.latestDynamicPosts(setOf(mid))[mid]
         val seen = seenUplistPosts[mid]
@@ -1538,6 +1546,18 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
             persistUplistSeenPosts()
         }
         visibleUplistUpdateMids = visibleUplistUpdateMids - mid
+        if (shouldAckServer && !TokenManager.csrfCache.isNullOrEmpty()) {
+            lastServerUplistUpdates = lastServerUplistUpdates + (mid to false)
+            launchAccount {
+                try {
+                    NetworkModule.dynamicApi.ackDynamicAuthorUpdate(hostMid = mid)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // 服务端已读回执为尽力而为，本地 seenUplistPosts 兜底防复活
+                }
+            }
+        }
         val nextSortAnchors = resolveSortAnchorUpdateMidsAfterClear(
             currentAnchors = sortAnchorUpdateMids,
             clearedMid = mid,
@@ -2882,6 +2902,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         text: String,
         imageUris: List<Uri>,
         syncToDynamic: Boolean,
+        mentions: List<CommentMention> = emptyList(),
     ) {
         _commentComposerDrafts.update { state ->
             if (state.sessionId != sessionId || sessionId <= state.completedSessionId) {
@@ -2890,7 +2911,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 state.update(
                     sessionId = sessionId,
                     replyRpid = replyRpid,
-                    draft = CommentComposerDraft(text, imageUris, syncToDynamic),
+                    draft = CommentComposerDraft(text, imageUris, syncToDynamic, mentions),
                 )
             }
         }
@@ -2996,10 +3017,14 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     return@launchAccount
                 }
                 val pictures = uploadCommentPictures(imageUris)
+                if (accountIdentity != TokenManager.accountIdentity.value) return@launchAccount
                 val response = CommentRepository.addCommentForSubject(
+                    atNameToMid = sentDraft.mentionIdsFor(message),
                     oid = target.oid,
                     type = target.type,
-                    message = message,
+                    message = resolveCommentReplyMessage(
+                        message, replyTarget?.uname, replyTarget?.takeIf { it.rootRpid != it.parentRpid }?.rootRpid
+                    ),
                     root = replyTarget?.rootRpid ?: 0L,
                     parent = replyTarget?.parentRpid ?: 0L,
                     pictures = pictures,
@@ -3598,7 +3623,9 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                     }
                     var message = w11DynStr(R.string.w11_repost_success, "转发成功")
                     if (syncComment) {
-                        val commentOk = commentTarget != null && postSourceDynamicComment(dynamicId, commentTarget, content)
+                        val commentOk = commentTarget != null && postSourceDynamicComment(
+                            dynamicId, commentTarget, content, richContents.commentMentionIds()
+                        )
                         message = if (commentOk) w11DynStr(R.string.w11_repost_with_comment_ok, "转发成功，已同步评论") else w11DynStr(R.string.w11_repost_comment_fail, "转发成功，评论同步失败")
                     }
                     if (identity != TokenManager.accountIdentity.value) return@launchAccount
@@ -3625,6 +3652,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
         dynamicId: String,
         target: DynamicCommentTarget,
         message: String,
+        atNameToMid: Map<String, Long>,
     ): Boolean {
         return try {
             val subjectSession = commentSubjectSession
@@ -3633,6 +3661,7 @@ class DynamicViewModel(application: Application) : AndroidViewModel(application)
                 oid = target.oid,
                 type = target.type,
                 message = message,
+                atNameToMid = atNameToMid,
                 root = 0L,
                 parent = 0L
             )

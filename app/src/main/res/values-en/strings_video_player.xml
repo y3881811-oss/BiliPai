@@ -145,6 +145,9 @@
     <string name="vp_dm_text_color">Text Color</string>
     <string name="vp_dm_color_original_full">Original (with color)</string>
     <string name="vp_dm_color_original_short">Original</string>
+    <string name="vp_dm_color_auto_contrast_short">Auto contrast</string>
+    <string name="vp_dm_color_auto_contrast_full">Auto invert by background</string>
+    <string name="vp_dm_color_auto_contrast_hint">Automatically switches text and stroke contrast by video brightness across video and live</string>
     <string name="vp_dm_color_unified_hex">Uniform · #%1$s</string>
     <string name="vp_dm_color_custom_hex">Custom #%1$s</string>
     <string name="vp_dm_color_custom_picker">Custom Color</string>
@@ -188,6 +191,11 @@
     <string name="vp_ov_follow_plus">+ Follow</string>
     <string name="vp_ov_related_videos">Recommended</string>
     <string name="vp_ov_collection_list">Collection</string>
+    <string name="vp_ov_up_videos">Videos</string>
+    <string name="vp_ov_view_up_videos_fmt">View videos by %1$s</string>
+    <string name="vp_ov_up_videos_empty">No videos found</string>
+    <string name="vp_ov_up_videos_load_failed">Failed to load videos</string>
+    <string name="vp_ov_up_videos_retry">Retry</string>
     <string name="vp_ov_like">Like</string>
     <string name="vp_ov_coin">Coin</string>
     <string name="vp_ov_favorite">Favorite</string>

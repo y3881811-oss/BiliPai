@@ -349,10 +349,11 @@ fun AudioModeScreen(
             )
         }
     }
-    val homeSettings by SettingsManager.getHomeSettings(context).collectAsStateWithLifecycle(
-        initialValue = remember { SettingsManager.getInitialHomeSettings() },
-        context = kotlin.coroutines.EmptyCoroutineContext
-    )
+    val homeSettings by remember(context) { SettingsManager.getHomeSettings(context) }
+        .collectAsStateWithLifecycle(
+            initialValue = remember { SettingsManager.getInitialHomeSettings() },
+            context = kotlin.coroutines.EmptyCoroutineContext
+        )
     val playerChromeProfile = rememberAppPlayerChromeProfile()
     val liquidPlayModeControlEnabled = shouldUseAudioModeLiquidPlayModeControl(
         supportsIndependentLiquidGlass =
@@ -379,6 +380,7 @@ fun AudioModeScreen(
     LaunchedEffect(subjectSnapshot, uiState) {
         val subject = subjectSnapshot ?: return@LaunchedEffect
         val ready = uiState as? VideoPlaybackUiState.Success ?: return@LaunchedEffect
+        if (com.android.purebilibili.core.store.isLocalAudioId(subject.bvid)) return@LaunchedEffect
         engagementViewModel.bindSubject(
             subject,
             ready.toEngagementSeed()
@@ -493,6 +495,9 @@ fun AudioModeScreen(
         )
     }
     DisposableEffect(viewModel) {
+        // 听视频页本身就是活跃播放宿主；若此前从视频页返回或收起过，需清除遗留的离开标记，
+        // 避免息屏切后台时被 MiniPlayerManager.onEnterBackground 误判为已离开而暂停。
+        MiniPlayerManager.getInstance(context).resetNavigationFlag()
         viewModel.setAudioMode(true)
         // 听视频没有画面入场过渡，媒体 prepare 不必等它；若沿用详情页入场时写入的
         // "暂不许 prepare"，切歌请求会挂起在准备阶段，表现为一直加载、切换不完成。

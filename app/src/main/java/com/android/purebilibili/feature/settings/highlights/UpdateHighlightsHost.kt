@@ -125,6 +125,7 @@ private fun isExistingInstallation(context: Context): Boolean {
 @Composable
 internal fun UpdateHighlightsHost(
     allowAutomatic: Boolean = false,
+    isFeedScrolling: Boolean = false,
     manualOpen: Boolean = false,
     onManualDismiss: () -> Unit = {},
     onAnnualReport: ((BiliPaiNavKey.Web) -> Unit)? = null,
@@ -136,7 +137,18 @@ internal fun UpdateHighlightsHost(
     val navigateToHighlight = onNavigateToHighlight ?: defaultNavigator
     // Observe lifecycle transitions even below STARTED, so a background pause cancels the invite delay.
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
-    val canShowAutomatically = allowAutomatic && lifecycleState == Lifecycle.State.RESUMED
+    val isWindowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+    val isResumed = lifecycleState == Lifecycle.State.RESUMED
+    val canTriggerAutomatically = shouldTriggerAutomaticUpdateHighlights(
+        allowAutomatic = allowAutomatic,
+        isResumed = isResumed,
+        isWindowFocused = isWindowFocused,
+        isFeedScrolling = isFeedScrolling,
+    )
+    val canKeepAutomaticSheetVisible = shouldKeepAutomaticUpdateHighlightsVisible(
+        allowAutomatic = allowAutomatic,
+        isResumed = isResumed,
+    )
     val settings by remember(context) { SettingsManager.getAppThemeSettings(context) }
         .collectAsStateWithLifecycle(initialValue = null)
     val history by remember(context) { UpdateHighlightsStore.history(context) }
@@ -148,6 +160,7 @@ internal fun UpdateHighlightsHost(
     var applied by rememberSaveable { mutableStateOf(false) }
     var applying by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    var reviewingAgreement by rememberSaveable { mutableStateOf(false) }
     var showDonateDialog by rememberSaveable { mutableStateOf(false) }
     val donationOrigin = remember { DonationDialogOrigin() }
     val glassEnabled = LocalAppThemeConfig.current.liquidGlassEnabled
@@ -181,7 +194,7 @@ internal fun UpdateHighlightsHost(
     val invite = !manualOpen && onAnnualReport != null && !reportHandled &&
         ANNUAL_REPORT_INVITE in history.pendingIds && (account.mid ?: 0L) > 0L &&
         annualReportAvailable()
-    if (initialized && canShowAutomatically && invite && automaticIds.isEmpty() && !showDonateDialog) {
+    if (initialized && canTriggerAutomatically && invite && automaticIds.isEmpty() && !showDonateDialog) {
         val invitedAccount = account
         AnnualReportInvitation { report ->
             if (!reportHandled && invitedAccount == TokenManager.accountIdentity.value) {
@@ -197,16 +210,24 @@ internal fun UpdateHighlightsHost(
             }
         }
     }
-    LaunchedEffect(initialized, canShowAutomatically, pending, manualOpen, invite) {
+    LaunchedEffect(initialized, canTriggerAutomatically, pending, manualOpen, invite) {
         if (invite) return@LaunchedEffect
-        if (!initialized || !canShowAutomatically || manualOpen || automaticIds.isNotEmpty() || pending.isEmpty()) {
+        if (!initialized || !canTriggerAutomatically || manualOpen || automaticIds.isNotEmpty() || pending.isEmpty()) {
             return@LaunchedEffect
         }
-        delay(1_200)
+        delay(AUTOMATIC_UPDATE_HIGHLIGHTS_IDLE_DELAY_MS)
+        androidx.compose.runtime.withFrameNanos { }
         // Only record the pending batch locally until the user actually dismisses or acts on the sheet,
         // so a transient pause/route jitter right after reveal cannot permanently swallow the highlights.
         pendingBatchIds = history.pendingIds - ANNUAL_REPORT_INVITE
         automaticIds = pending.joinToString(",") { it.id }
+    }
+    LaunchedEffect(manualOpen, canKeepAutomaticSheetVisible, showDonateDialog, reviewingAgreement) {
+        if (!manualOpen && !canKeepAutomaticSheetVisible && !showDonateDialog && !reviewingAgreement &&
+            automaticIds.isNotEmpty() && previewSnapshot == null && !applied
+        ) {
+            automaticIds = ""
+        }
     }
     // Already enabled features need no invitation if the user later switches away again.
     LaunchedEffect(currentSettings, history.pendingIds) {
@@ -246,7 +267,15 @@ internal fun UpdateHighlightsHost(
             onManualDismiss()
         },
     )
-    if ((!manualOpen && (!canShowAutomatically || automaticIds.isEmpty())) || currentSettings == null || showDonateDialog) return
+    val listScrollState = rememberScrollState()
+    if (reviewingAgreement) {
+        com.android.purebilibili.feature.agreement.UserAgreementReviewDialog(
+            startAtChanges = true,
+            onDismiss = { reviewingAgreement = false },
+        )
+        return
+    }
+    if ((!manualOpen && (!canKeepAutomaticSheetVisible || automaticIds.isEmpty())) || currentSettings == null || showDonateDialog) return
 
     val snapshot = previewSnapshot
     fun markAutomaticBatchConsumed() {
@@ -337,13 +366,13 @@ internal fun UpdateHighlightsHost(
     val editionLabel = remember(displayVersionName) { resolveReleaseEditionLabel(displayVersionName) }
     val maxScrollHeight = (LocalConfiguration.current.screenHeightDp * 0.56f).dp
     val entranceEnabled = LocalAppThemeConfig.current.uiEntranceAnimationEnabled
-    val listScrollState = rememberScrollState()
     val primaryTextColor = AppContentColors.primaryText()
     val secondaryTextColor = AppContentColors.secondaryText()
 
     fun handleFeatureClick(feature: UpdateHighlight) {
         val action = feature.action ?: return
         when (action) {
+            UpdateHighlightAction.REVIEW_AGREEMENT -> reviewingAgreement = true
             UpdateHighlightAction.PREVIEW_CMF -> {
                 previewSnapshot = currentSettings
                 message = null
@@ -683,6 +712,7 @@ private fun resolveUpdateHighlightIcon(feature: UpdateHighlight): ImageVector = 
     UpdateHighlightIcon.SEARCH -> rememberSettingsSemanticIcon(SettingsIconRole.PRIVACY_SEARCH_RECOMMENDATION)
     UpdateHighlightIcon.SWIPE_COLLAPSE -> rememberSettingsSemanticIcon(SettingsIconRole.HOME_HEADER_COLLAPSE)
     null -> when (feature.action) {
+        UpdateHighlightAction.REVIEW_AGREEMENT -> rememberSettingsSemanticIcon(SettingsIconRole.PERMISSION)
         UpdateHighlightAction.OPEN_DONATE -> Icons.Outlined.FavoriteBorder
         UpdateHighlightAction.OPEN_PLUGINS_SETTINGS -> Icons.Outlined.Speed
         UpdateHighlightAction.OPEN_DOWNLOAD_LIST -> Icons.Outlined.Download
