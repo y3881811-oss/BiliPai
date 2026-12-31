@@ -12,6 +12,7 @@ import com.android.purebilibili.core.store.SettingsManager.MiniPlayerMode
 import com.android.purebilibili.core.ui.resolveAppIconStylePreference
 import com.android.purebilibili.core.ui.resolveAppListItemStylePreference
 import com.android.purebilibili.core.store.home.dynamicUpListVisiblePreferencesKey
+import com.android.purebilibili.core.store.home.dynamicUpListShowSelfPreferencesKey
 import com.android.purebilibili.core.store.home.dynamicCommentPreviewVisiblePreferencesKey
 import com.android.purebilibili.core.store.home.glassPopupPalettePreferencesKey
 import com.android.purebilibili.core.store.home.liquidGlassReadabilityModePreferencesKey
@@ -365,6 +366,8 @@ internal object SettingsShareRegistry {
             IntShareablePreferenceDefinition(KEY_HOME_TOP_RIGHT_ACTION, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_HOME_AVATAR_DRAWER_ENABLED, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_HOME_TOP_TAB_SWIPE_DRAWER_ENABLED, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_HOME_DRAWER_ITEM_ORDER, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_HOME_DRAWER_HIDDEN_ITEMS, SettingsShareSection.APPEARANCE),
             StringShareablePreferenceDefinition(KEY_TOP_TAB_ORDER, SettingsShareSection.APPEARANCE),
             StringShareablePreferenceDefinition(KEY_TOP_TAB_VISIBLE_TABS, SettingsShareSection.APPEARANCE),
             StringShareablePreferenceDefinition(KEY_DYNAMIC_TAB_VISIBLE_TABS, SettingsShareSection.APPEARANCE),
@@ -372,6 +375,9 @@ internal object SettingsShareRegistry {
             IntShareablePreferenceDefinition(KEY_DYNAMIC_DETAIL_IMAGE_LAYOUT, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(KEY_DYNAMIC_FEED_LAYOUT_MODE, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(KEY_APP_FONT_SIZE_PRESET, SettingsShareSection.APPEARANCE),
+            IntShareablePreferenceDefinition(KEY_APP_FONT_WEIGHT, SettingsShareSection.APPEARANCE),
+            IntShareablePreferenceDefinition(KEY_APP_LINE_HEIGHT_PRESET, SettingsShareSection.APPEARANCE),
+            IntShareablePreferenceDefinition(KEY_APP_READING_FONT_SIZE_PRESET, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(KEY_APP_UI_SCALE_PRESET, SettingsShareSection.APPEARANCE),
             StringShareablePreferenceDefinition(KEY_SETTINGS_ICON_GLYPHS, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_HEADER_BLUR_ENABLED, SettingsShareSection.APPEARANCE),
@@ -433,6 +439,10 @@ internal object SettingsShareRegistry {
             ),
             FloatShareablePreferenceDefinition(
                 KEY_LIQUID_GLASS_CHROMATIC_ABERRATION,
+                SettingsShareSection.APPEARANCE,
+            ),
+            BooleanShareablePreferenceDefinition(
+                KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION,
                 SettingsShareSection.APPEARANCE,
             ),
             FloatShareablePreferenceDefinition(
@@ -552,6 +562,14 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_HOME_VIDEO_DURATION_BADGES_VISIBLE, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(KEY_HOME_DURATION_STYLE, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_SHOW_PROFILE_EDIT_BUTTON, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_DASHBOARD_ORDER, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_DASHBOARD_HIDDEN, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_QUICK_SHORTCUT_ORDER, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_QUICK_SHORTCUT_HIDDEN, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_TAB_ORDER, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_TAB_HIDDEN, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_HOME_ORDER, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(KEY_PROFILE_HOME_HIDDEN, SettingsShareSection.APPEARANCE),
 
             IntShareablePreferenceDefinition(KEY_LIVE_WIFI_QUALITY, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_LIVE_MOBILE_QUALITY, SettingsShareSection.PLAYBACK),
@@ -574,6 +592,8 @@ internal object SettingsShareRegistry {
             IntShareablePreferenceDefinition(KEY_SLEEP_TIMER_FADE_DURATION_SEC, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_AUDIO_SPECTRUM_ENABLED, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_LISTEN_VIDEO_AUTO_RESUME, SettingsShareSection.PLAYBACK),
+            StringShareablePreferenceDefinition(KEY_LISTEN_VIDEO_HIDDEN_SECTIONS, SettingsShareSection.PLAYBACK),
+            StringShareablePreferenceDefinition(KEY_LISTEN_VIDEO_DEFAULT_SECTION, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_AUDIO_NOW_PLAYING_BAR_ENABLED, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_ENABLED, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_STRENGTH, SettingsShareSection.PLAYBACK),
@@ -636,8 +656,12 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_SPONSOR_BLOCK_ENABLED, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_SPONSOR_BLOCK_AUTO_SKIP, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_DATA_SAVER_MODE, SettingsShareSection.PLAYBACK),
+            IntShareablePreferenceDefinition(KEY_PLAYBACK_MEDIA_CACHE_LIMIT_MB, SettingsShareSection.PLAYBACK),
+            IntShareablePreferenceDefinition(KEY_PLAYBACK_BANDWIDTH_LIMIT_PRESET, SettingsShareSection.PLAYBACK),
+            IntShareablePreferenceDefinition(KEY_PLAYBACK_BANDWIDTH_LIMIT_SCOPE, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_PORTRAIT_FULLSCREEN_ENABLED, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_VIDEO_PAGE_STORY, SettingsShareSection.PLAYBACK),
+            BooleanShareablePreferenceDefinition(KEY_SHOW_PHONE_THEATER_BUTTON, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_AUTO_PORTRAIT_FULLSCREEN, SettingsShareSection.PLAYBACK),
             FloatShareablePreferenceDefinition(KEY_VERTICAL_VIDEO_RATIO, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_FULLSCREEN_MODE, SettingsShareSection.PLAYBACK),
@@ -688,6 +712,7 @@ internal object SettingsShareRegistry {
                 SettingsShareSection.GESTURE,
             ),
             BooleanShareablePreferenceDefinition(KEY_LONG_PRESS_SPEED_HINT_HIDDEN, SettingsShareSection.GESTURE),
+            StringShareablePreferenceDefinition(KEY_LONG_PRESS_SPEED_HINT_STYLE, SettingsShareSection.GESTURE),
             FloatShareablePreferenceDefinition(
                 KEY_SUBTITLE_VERTICAL_OFFSET_FRACTION,
                 SettingsShareSection.GESTURE
@@ -804,6 +829,7 @@ internal object SettingsShareRegistry {
                 SettingsShareSection.NAVIGATION
             ),
             BooleanShareablePreferenceDefinition(dynamicUpListVisiblePreferencesKey, SettingsShareSection.NAVIGATION),
+            BooleanShareablePreferenceDefinition(dynamicUpListShowSelfPreferencesKey, SettingsShareSection.NAVIGATION),
             BooleanShareablePreferenceDefinition(
                 dynamicCommentPreviewVisiblePreferencesKey,
                 SettingsShareSection.NAVIGATION
@@ -842,6 +868,7 @@ internal object SettingsShareRegistry {
             glassPopupPalettePreferencesKey.name,
             KEY_LIQUID_GLASS_CONTENT_READABILITY.name,
             KEY_LIQUID_GLASS_CHROMATIC_ABERRATION.name,
+            KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION.name,
             KEY_LIQUID_GLASS_CONTENT_DISTORTION.name,
         )
         }
@@ -891,6 +918,7 @@ internal object SettingsShareRegistry {
             contentReadability = preferences[KEY_LIQUID_GLASS_CONTENT_READABILITY],
             chromaticAberration = preferences[KEY_LIQUID_GLASS_CHROMATIC_ABERRATION],
             contentDistortion = preferences[KEY_LIQUID_GLASS_CONTENT_DISTORTION],
+            fullEdgeDragDispersion = preferences[KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION],
         )
         return linkedMapOf(
             KEY_LIQUID_CONTROLS_USE_THEME_COLOR.name to JsonPrimitive(
@@ -936,6 +964,9 @@ internal object SettingsShareRegistry {
             ),
             KEY_LIQUID_GLASS_CHROMATIC_ABERRATION.name to JsonPrimitive(
                 advancedSettings.chromaticAberration
+            ),
+            KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION.name to JsonPrimitive(
+                advancedSettings.fullEdgeDragDispersion
             ),
             KEY_LIQUID_GLASS_CONTENT_DISTORTION.name to JsonPrimitive(
                 advancedSettings.contentDistortion
@@ -1161,6 +1192,9 @@ internal object SettingsShareRegistry {
             imported(KEY_LONG_PRESS_SPEED_LOCK_ENABLED, false)?.let { putBoolean(CACHE_KEY_LONG_PRESS_SPEED_LOCK_ENABLED, it) }
             imported(KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED, true)?.let { putBoolean(CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED, it) }
             imported(KEY_LONG_PRESS_SPEED_HINT_HIDDEN, false)?.let { putBoolean(CACHE_KEY_LONG_PRESS_SPEED_HINT_HIDDEN, it) }
+            imported(KEY_LONG_PRESS_SPEED_HINT_STYLE, LongPressSpeedHintStyle.RING.storageValue)?.let {
+                putString(CACHE_KEY_LONG_PRESS_SPEED_HINT_STYLE, LongPressSpeedHintStyle.fromStorageValue(it).storageValue)
+            }
         }.apply()
         fun syncToggle(key: Preferences.Key<Boolean>, file: String, cacheKey: String, default: Boolean) {
             imported(key, default)?.let {
@@ -1192,9 +1226,19 @@ internal object SettingsShareRegistry {
             imported(KEY_APP_LIST_ITEM_STYLE, resolveAppListItemStylePreference(null).name)?.let { putString("app_list_item_style", it) }
             imported(KEY_SETTINGS_ICON_GLYPHS, SettingsIconGlyphs.fromStorageValue(null).name)?.let { putString(KEY_SETTINGS_ICON_GLYPHS.name, it) }
         }.apply()
-        imported(KEY_DATA_SAVER_MODE, DataSaverMode.OFF.value)?.let {
-            context.getSharedPreferences("data_saver", Context.MODE_PRIVATE).edit().putInt("mode", it).apply()
-        }
+        val dataSaverPrefs = context.getSharedPreferences("data_saver", Context.MODE_PRIVATE)
+        dataSaverPrefs.edit().apply {
+            imported(KEY_DATA_SAVER_MODE, DataSaverMode.OFF.value)?.let { putInt("mode", it) }
+            imported(KEY_PLAYBACK_MEDIA_CACHE_LIMIT_MB, PlaybackMediaCacheLimitPreset.DEFAULT_LIMIT_MB)?.let {
+                putInt("playback_media_cache_limit_mb", it)
+            }
+            imported(KEY_PLAYBACK_BANDWIDTH_LIMIT_PRESET, PlaybackBandwidthLimitPreset.OFF.value)?.let {
+                putInt("playback_bandwidth_limit_preset", it)
+            }
+            imported(KEY_PLAYBACK_BANDWIDTH_LIMIT_SCOPE, PlaybackBandwidthLimitScope.FOLLOW_DATA_SAVER.value)?.let {
+                putInt("playback_bandwidth_limit_scope", it)
+            }
+        }.apply()
         imported(KEY_HW_DECODE, true)?.let { PlayerSettingsCache.setHwDecodeEnabled(context, it) }
         imported(KEY_RESUME_PLAYBACK_PROMPT_ENABLED, true)?.let {
             context.getSharedPreferences(RESUME_PROMPT_CACHE_PREFS, Context.MODE_PRIVATE).edit()

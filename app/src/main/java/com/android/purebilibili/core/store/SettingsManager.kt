@@ -38,6 +38,8 @@ import com.android.purebilibili.core.store.player.longPressSpeedPreferenceKey
 import com.android.purebilibili.core.store.player.playbackSpeedOptionsPreferenceKey
 import com.android.purebilibili.core.theme.AppFontWeightPreset
 import com.android.purebilibili.core.theme.AppFontSizePreset
+import com.android.purebilibili.core.theme.AppLineHeightPreset
+import com.android.purebilibili.core.theme.AppReadingFontSizePreset
 import com.android.purebilibili.core.ui.components.AppTagChipSize
 import com.android.purebilibili.core.theme.AppUiScalePreset
 import com.android.purebilibili.core.theme.AndroidNativeVariant
@@ -184,6 +186,7 @@ object SettingsManager {
     internal val KEY_PIP_NO_DANMAKU = booleanPreferencesKey("pip_no_danmaku")
     private val KEY_SHOW_PLAYER_CAST_BUTTON = booleanPreferencesKey("show_player_cast_button")
     private val KEY_SHOW_VIDEO_FOLLOW_BUTTON = booleanPreferencesKey("show_video_follow_button")
+    internal val KEY_SHOW_PHONE_THEATER_BUTTON = booleanPreferencesKey("show_phone_theater_button")
     private val KEY_PLAYER_PROGRESS_PLACEMENT = intPreferencesKey("player_progress_placement")
     private val KEY_COMPACT_PLAYER_CHROME = booleanPreferencesKey("compact_player_chrome")
     private val KEY_SEARCH_HOT_SECTION_ENABLED = booleanPreferencesKey("search_hot_section_enabled")
@@ -203,12 +206,16 @@ object SettingsManager {
         booleanPreferencesKey("long_press_speed_hint_close_enabled")
     internal val KEY_LONG_PRESS_SPEED_HINT_HIDDEN =
         booleanPreferencesKey("long_press_speed_hint_hidden")
+    internal val KEY_LONG_PRESS_SPEED_HINT_STYLE =
+        stringPreferencesKey("long_press_speed_hint_style")
     internal val KEY_LONG_PRESS_SPEED_LOCK_ENABLED =
         booleanPreferencesKey("long_press_speed_lock_enabled")
     internal val KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
         booleanPreferencesKey("long_press_speed_lock_feedback_enabled")
     private val KEY_LONG_PRESS_SPEED_LOCK_HINT_SHOWN =
         booleanPreferencesKey("long_press_speed_lock_hint_shown")
+    private val KEY_LONG_PRESS_SPEED_SLIDE_HINT_SHOWN =
+        booleanPreferencesKey("long_press_speed_slide_hint_shown")
     private val KEY_LONG_PRESS_SPEED_HINT_SCALE =
         floatPreferencesKey("long_press_speed_hint_scale")
     private val KEY_LONG_PRESS_SPEED_HINT_ALPHA =
@@ -231,7 +238,9 @@ object SettingsManager {
     private val KEY_LAST_PLAYBACK_SPEED = floatPreferencesKey("last_playback_speed")
     internal val KEY_THEME_COLOR_INDEX = intPreferencesKey("theme_color_index")
     internal val KEY_APP_FONT_SIZE_PRESET = intPreferencesKey("app_font_size_preset")
-private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
+    internal val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
+    internal val KEY_APP_LINE_HEIGHT_PRESET = intPreferencesKey("app_line_height_preset")
+    internal val KEY_APP_READING_FONT_SIZE_PRESET = intPreferencesKey("app_reading_font_size_preset")
     private val KEY_APP_FONT_FILE_NAME = stringPreferencesKey("app_font_file_name")
     private val KEY_APP_FONT_DISPLAY_NAME = stringPreferencesKey("app_font_display_name")
     internal val KEY_APP_UI_SCALE_PRESET = intPreferencesKey("app_ui_scale_preset")
@@ -258,6 +267,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_HOME_TOP_RIGHT_ACTION = intPreferencesKey("home_top_right_action")
     internal val KEY_HOME_AVATAR_DRAWER_ENABLED = booleanPreferencesKey("home_avatar_drawer_enabled")
     internal val KEY_HOME_TOP_TAB_SWIPE_DRAWER_ENABLED = booleanPreferencesKey("home_top_tab_swipe_drawer_enabled")
+    internal val KEY_HOME_DRAWER_ITEM_ORDER = stringPreferencesKey("home_drawer_item_order")
+    internal val KEY_HOME_DRAWER_HIDDEN_ITEMS = stringPreferencesKey("home_drawer_hidden_items")
     //  [新增] 顶部标签自定义 - 顺序和可见性
     internal val KEY_TOP_TAB_ORDER = stringPreferencesKey("top_tab_order")
     internal val KEY_TOP_TAB_VISIBLE_TABS = stringPreferencesKey("top_tab_visible_tabs")
@@ -276,6 +287,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_AUDIO_SPECTRUM_ENABLED = booleanPreferencesKey("audio_spectrum_enabled")
     private val KEY_STARTUP_AUTO_PLAY_ENABLED = booleanPreferencesKey("startup_auto_play_enabled")
     internal val KEY_LISTEN_VIDEO_AUTO_RESUME = booleanPreferencesKey("listen_video_auto_resume")
+    internal val KEY_LISTEN_VIDEO_HIDDEN_SECTIONS = stringPreferencesKey("listen_video_hidden_sections")
+    internal val KEY_LISTEN_VIDEO_DEFAULT_SECTION = stringPreferencesKey("listen_video_default_section")
     internal val KEY_DYNAMIC_IMAGE_PREVIEW_TEXT_VISIBLE =
         booleanPreferencesKey("dynamic_image_preview_text_visible")
     internal val KEY_DYNAMIC_DETAIL_IMAGE_LAYOUT = intPreferencesKey("dynamic_detail_image_layout")
@@ -538,6 +551,8 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         floatPreferencesKey("liquid_glass_content_readability")
     internal val KEY_LIQUID_GLASS_CHROMATIC_ABERRATION =
         floatPreferencesKey("liquid_glass_chromatic_aberration")
+    internal val KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION =
+        booleanPreferencesKey("liquid_glass_full_edge_drag_dispersion")
     internal val KEY_LIQUID_GLASS_CONTENT_DISTORTION =
         floatPreferencesKey("liquid_glass_content_distortion")
     internal val KEY_PROGRESSIVE_TOP_BLUR_ENABLED =
@@ -656,6 +671,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             contentReadability = preferences[KEY_LIQUID_GLASS_CONTENT_READABILITY],
             chromaticAberration = preferences[KEY_LIQUID_GLASS_CHROMATIC_ABERRATION],
             contentDistortion = preferences[KEY_LIQUID_GLASS_CONTENT_DISTORTION],
+            fullEdgeDragDispersion = preferences[KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION],
         )
         return HomeSettings(
             displayMode = preferences[KEY_DISPLAY_MODE] ?: 0,
@@ -671,6 +687,12 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             ),
             homeAvatarDrawerEnabled = preferences[KEY_HOME_AVATAR_DRAWER_ENABLED] ?: false,
             homeTopTabSwipeDrawerEnabled = preferences[KEY_HOME_TOP_TAB_SWIPE_DRAWER_ENABLED] ?: true,
+            homeDrawerItemOrder = com.android.purebilibili.feature.home.components.parseHomeDrawerItemOrder(
+                preferences[KEY_HOME_DRAWER_ITEM_ORDER]
+            ).map { it.id },
+            homeDrawerHiddenItems = com.android.purebilibili.feature.home.components.parseHomeDrawerHiddenItemIds(
+                preferences[KEY_HOME_DRAWER_HIDDEN_ITEMS]
+            ),
             homeTopLayoutOrder = HomeTopLayoutOrder.fromValue(
                 preferences[KEY_HOME_TOP_LAYOUT_ORDER] ?: HomeTopLayoutOrder.SEARCH_THEN_TABS.value
             ),
@@ -875,6 +897,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             longPressSpeedHintCloseEnabled =
                 preferences[KEY_LONG_PRESS_SPEED_HINT_CLOSE_ENABLED] ?: false,
             longPressSpeedHintHidden = preferences[KEY_LONG_PRESS_SPEED_HINT_HIDDEN] ?: false,
+            longPressSpeedHintStyle = LongPressSpeedHintStyle.fromStorageValue(
+                preferences[KEY_LONG_PRESS_SPEED_HINT_STYLE]
+            ),
             longPressSpeedHintScale = normalizeLongPressSpeedHintScale(
                 preferences[KEY_LONG_PRESS_SPEED_HINT_SCALE] ?: LONG_PRESS_SPEED_HINT_DEFAULT_SCALE
             ),
@@ -922,7 +947,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             pinchZoomSnapAndBadgeEnabled = preferences[KEY_PINCH_ZOOM_SNAP_AND_BADGE_ENABLED] ?: true,
             twoFingerChapterSkipEnabled = preferences[KEY_TWO_FINGER_CHAPTER_SKIP_ENABLED] ?: true,
             portraitSwipeDownMinimizeEnabled = preferences[KEY_PORTRAIT_SWIPE_DOWN_MINIMIZE_ENABLED] ?: true,
-            collectionSwipeSwitchEnabled = preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: true
+            collectionSwipeSwitchEnabled = preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: false
         )
     }
 
@@ -938,6 +963,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             PlayerControlVisibilitySettings(
                 showCastButton = preferences[KEY_SHOW_PLAYER_CAST_BUTTON] ?: true,
                 showFollowButton = preferences[KEY_SHOW_VIDEO_FOLLOW_BUTTON] ?: true,
+                showPhoneTheaterButton = preferences[KEY_SHOW_PHONE_THEATER_BUTTON] ?: true,
                 compactPlayerChrome = preferences[KEY_COMPACT_PLAYER_CHROME] ?: false
             )
         }
@@ -949,6 +975,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
 
     suspend fun setShowVideoFollowButton(context: Context, visible: Boolean) {
         context.settingsDataStore.edit { it[KEY_SHOW_VIDEO_FOLLOW_BUTTON] = visible }
+    }
+
+    suspend fun setShowPhoneTheaterButton(context: Context, visible: Boolean) {
+        context.settingsDataStore.edit { it[KEY_SHOW_PHONE_THEATER_BUTTON] = visible }
     }
 
     suspend fun setCompactPlayerChrome(context: Context, enabled: Boolean) {
@@ -986,9 +1016,11 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_FEEDBACK_ENABLED =
         "long_press_speed_lock_feedback_enabled"
     private const val CACHE_KEY_LONG_PRESS_SPEED_LOCK_HINT_SHOWN = "long_press_speed_lock_hint_shown"
+    private const val CACHE_KEY_LONG_PRESS_SPEED_SLIDE_HINT_SHOWN = "long_press_speed_slide_hint_shown"
     private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_CLOSE_ENABLED =
         "long_press_speed_hint_close_enabled"
     internal const val CACHE_KEY_LONG_PRESS_SPEED_HINT_HIDDEN = "long_press_speed_hint_hidden"
+    internal const val CACHE_KEY_LONG_PRESS_SPEED_HINT_STYLE = "long_press_speed_hint_style"
     private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_SCALE = "long_press_speed_hint_scale"
     private const val CACHE_KEY_LONG_PRESS_SPEED_HINT_ALPHA = "long_press_speed_hint_alpha"
     internal const val VIDEO_PAGE_STATUS_BAR_CACHE_PREFS = "video_page_status_bar_cache"
@@ -1394,6 +1426,12 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             ),
             appFontWeightPreset = AppFontWeightPreset.fromValue(
                 preferences[KEY_APP_FONT_WEIGHT] ?: AppFontWeightPreset.FOLLOW_THEME.value
+            ),
+            appLineHeightPreset = AppLineHeightPreset.fromValue(
+                preferences[KEY_APP_LINE_HEIGHT_PRESET] ?: AppLineHeightPreset.STANDARD.value
+            ),
+            appReadingFontSizePreset = AppReadingFontSizePreset.fromValue(
+                preferences[KEY_APP_READING_FONT_SIZE_PRESET] ?: AppReadingFontSizePreset.FOLLOW_APP.value
             ),
             appFontFileName = preferences[KEY_APP_FONT_FILE_NAME].orEmpty(),
             appUiScalePreset = AppUiScalePreset.fromValue(
@@ -1923,6 +1961,32 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
+    fun getAppLineHeightPreset(context: Context): Flow<AppLineHeightPreset> = context.settingsDataStore.data
+        .map { preferences ->
+            AppLineHeightPreset.fromValue(
+                preferences[KEY_APP_LINE_HEIGHT_PRESET] ?: AppLineHeightPreset.STANDARD.value
+            )
+        }.distinctUntilChanged()
+
+    suspend fun setAppLineHeightPreset(context: Context, preset: AppLineHeightPreset) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_APP_LINE_HEIGHT_PRESET] = preset.value
+        }
+    }
+
+    fun getAppReadingFontSizePreset(context: Context): Flow<AppReadingFontSizePreset> = context.settingsDataStore.data
+        .map { preferences ->
+            AppReadingFontSizePreset.fromValue(
+                preferences[KEY_APP_READING_FONT_SIZE_PRESET] ?: AppReadingFontSizePreset.FOLLOW_APP.value
+            )
+        }.distinctUntilChanged()
+
+    suspend fun setAppReadingFontSizePreset(context: Context, preset: AppReadingFontSizePreset) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_APP_READING_FONT_SIZE_PRESET] = preset.value
+        }
+    }
+
     fun getAppFontFileName(context: Context): Flow<String> = context.settingsDataStore.data
         .map { preferences -> preferences[KEY_APP_FONT_FILE_NAME].orEmpty() }.distinctUntilChanged()
 
@@ -2236,6 +2300,21 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             .getBoolean(CACHE_KEY_LONG_PRESS_SPEED_LOCK_HINT_SHOWN, false)
     }
 
+    suspend fun setLongPressSpeedSlideHintShown(context: Context, shown: Boolean) {
+        context.getSharedPreferences(LONG_PRESS_SPEED_LOCK_CACHE_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(CACHE_KEY_LONG_PRESS_SPEED_SLIDE_HINT_SHOWN, shown)
+            .apply()
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_LONG_PRESS_SPEED_SLIDE_HINT_SHOWN] = shown
+        }
+    }
+
+    fun getLongPressSpeedSlideHintShownSync(context: Context): Boolean {
+        return context.getSharedPreferences(LONG_PRESS_SPEED_LOCK_CACHE_PREFS, Context.MODE_PRIVATE)
+            .getBoolean(CACHE_KEY_LONG_PRESS_SPEED_SLIDE_HINT_SHOWN, false)
+    }
+
     /** 隐藏开关：是否在长按倍速浮层显示 ×。默认 false。不进入设置 UI。 */
     fun getLongPressSpeedHintCloseEnabled(context: Context): Flow<Boolean> =
         context.settingsDataStore.data
@@ -2273,6 +2352,28 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     fun getLongPressSpeedHintHiddenSync(context: Context): Boolean =
         context.getSharedPreferences(LONG_PRESS_SPEED_LOCK_CACHE_PREFS, Context.MODE_PRIVATE)
             .getBoolean(CACHE_KEY_LONG_PRESS_SPEED_HINT_HIDDEN, false)
+
+    fun getLongPressSpeedHintStyle(context: Context): Flow<LongPressSpeedHintStyle> =
+        context.settingsDataStore.data
+            .map { preferences ->
+                LongPressSpeedHintStyle.fromStorageValue(preferences[KEY_LONG_PRESS_SPEED_HINT_STYLE])
+            }.distinctUntilChanged()
+
+    suspend fun setLongPressSpeedHintStyle(context: Context, style: LongPressSpeedHintStyle) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_LONG_PRESS_SPEED_HINT_STYLE] = style.storageValue
+        }
+        context.getSharedPreferences(LONG_PRESS_SPEED_LOCK_CACHE_PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putString(CACHE_KEY_LONG_PRESS_SPEED_HINT_STYLE, style.storageValue)
+            .apply()
+    }
+
+    fun getLongPressSpeedHintStyleSync(context: Context): LongPressSpeedHintStyle =
+        LongPressSpeedHintStyle.fromStorageValue(
+            context.getSharedPreferences(LONG_PRESS_SPEED_LOCK_CACHE_PREFS, Context.MODE_PRIVATE)
+                .getString(CACHE_KEY_LONG_PRESS_SPEED_HINT_STYLE, null)
+        )
 
     fun getLongPressSpeedHintScale(context: Context): Flow<Float> = context.settingsDataStore.data
         .map { preferences ->
@@ -3926,6 +4027,47 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         }
     }
 
+    fun getHomeDrawerItemOrder(context: Context): Flow<List<String>> = context.settingsDataStore.data
+        .map { preferences ->
+            com.android.purebilibili.feature.home.components.parseHomeDrawerItemOrder(
+                preferences[KEY_HOME_DRAWER_ITEM_ORDER]
+            ).map { it.id }
+        }.distinctUntilChanged()
+
+    suspend fun setHomeDrawerItemOrder(context: Context, order: List<String>) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_HOME_DRAWER_ITEM_ORDER] =
+                com.android.purebilibili.feature.home.components.serializeHomeDrawerItemOrderIds(order)
+        }
+    }
+
+    fun getHomeDrawerHiddenItems(context: Context): Flow<Set<String>> = context.settingsDataStore.data
+        .map { preferences ->
+            com.android.purebilibili.feature.home.components.parseHomeDrawerHiddenItemIds(
+                preferences[KEY_HOME_DRAWER_HIDDEN_ITEMS]
+            )
+        }.distinctUntilChanged()
+
+    suspend fun setHomeDrawerMenuConfig(
+        context: Context,
+        order: List<String>,
+        hidden: Set<String>,
+    ) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_HOME_DRAWER_ITEM_ORDER] =
+                com.android.purebilibili.feature.home.components.serializeHomeDrawerItemOrderIds(order)
+            preferences[KEY_HOME_DRAWER_HIDDEN_ITEMS] =
+                com.android.purebilibili.feature.home.components.serializeHomeDrawerHiddenItemIds(hidden)
+        }
+    }
+
+    suspend fun resetHomeDrawerItemOrder(context: Context) {
+        context.settingsDataStore.edit { preferences ->
+            preferences.remove(KEY_HOME_DRAWER_ITEM_ORDER)
+            preferences.remove(KEY_HOME_DRAWER_HIDDEN_ITEMS)
+        }
+    }
+
     fun getHomeTopLayoutOrder(context: Context): Flow<HomeTopLayoutOrder> = context.settingsDataStore.data
         .map { preferences ->
             HomeTopLayoutOrder.fromValue(
@@ -4648,6 +4790,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                 contentReadability = preferences[KEY_LIQUID_GLASS_CONTENT_READABILITY],
                 chromaticAberration = preferences[KEY_LIQUID_GLASS_CHROMATIC_ABERRATION],
                 contentDistortion = preferences[KEY_LIQUID_GLASS_CONTENT_DISTORTION],
+                fullEdgeDragDispersion = preferences[KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION],
             )
         }.distinctUntilChanged()
 
@@ -4655,6 +4798,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         context: Context,
         settings: LiquidGlassAdvancedSettings,
         presetProgress: Float? = null,
+        preserveFullEdgeDragDispersion: Boolean = false,
     ) {
         context.settingsDataStore.edit { preferences ->
             // 一键预设同时提交材质与高级参数，避免出现半套配方。
@@ -4684,6 +4828,10 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                 normalizeLiquidGlassAdvancedValue(settings.chromaticAberration, 0.56f)
             preferences[KEY_LIQUID_GLASS_CONTENT_DISTORTION] =
                 normalizeLiquidGlassAdvancedValue(settings.contentDistortion, 0.45f)
+            if (!preserveFullEdgeDragDispersion) {
+                preferences[KEY_LIQUID_GLASS_FULL_EDGE_DRAG_DISPERSION] =
+                    settings.fullEdgeDragDispersion
+            }
         }
     }
 
@@ -5829,6 +5977,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             playerControlVisibility = PlayerControlVisibilitySettings(
                 showCastButton = preferences[KEY_SHOW_PLAYER_CAST_BUTTON] ?: true,
                 showFollowButton = preferences[KEY_SHOW_VIDEO_FOLLOW_BUTTON] ?: true,
+                showPhoneTheaterButton = preferences[KEY_SHOW_PHONE_THEATER_BUTTON] ?: true,
                 compactPlayerChrome = preferences[KEY_COMPACT_PLAYER_CHROME] ?: false,
             ),
             progressPlacement = PlayerProgressPlacement.fromValue(
@@ -5848,6 +5997,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         val longPressSpeed: Float = DEFAULT_LONG_PRESS_SPEED,
         val longPressSpeedHintCloseEnabled: Boolean = false,
         val longPressSpeedHintHidden: Boolean = false,
+        val longPressSpeedHintStyle: LongPressSpeedHintStyle = LongPressSpeedHintStyle.RING,
         val longPressSpeedHintScale: Float = LONG_PRESS_SPEED_HINT_DEFAULT_SCALE,
         val longPressSpeedHintAlpha: Float = LONG_PRESS_SPEED_HINT_DEFAULT_ALPHA,
         val doubleTapSeekEnabled: Boolean = false,
@@ -5872,6 +6022,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
                     ),
                     longPressSpeedHintCloseEnabled = preferences[KEY_LONG_PRESS_SPEED_HINT_CLOSE_ENABLED] ?: false,
                     longPressSpeedHintHidden = preferences[KEY_LONG_PRESS_SPEED_HINT_HIDDEN] ?: false,
+                    longPressSpeedHintStyle = LongPressSpeedHintStyle.fromStorageValue(
+                        preferences[KEY_LONG_PRESS_SPEED_HINT_STYLE]
+                    ),
                     longPressSpeedHintScale = normalizeLongPressSpeedHintScale(
                         preferences[KEY_LONG_PRESS_SPEED_HINT_SCALE] ?: LONG_PRESS_SPEED_HINT_DEFAULT_SCALE
                     ),
@@ -6431,12 +6584,23 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
             audioSpectrumEnabled = preferences[KEY_AUDIO_SPECTRUM_ENABLED] ?: false,
             startupAutoPlayEnabled = preferences[KEY_STARTUP_AUTO_PLAY_ENABLED] ?: false,
             listenVideoAutoResume = preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] ?: false,
+            listenVideoHiddenSectionsRaw = preferences[KEY_LISTEN_VIDEO_HIDDEN_SECTIONS].orEmpty(),
+            listenVideoDefaultSectionRaw = preferences[KEY_LISTEN_VIDEO_DEFAULT_SECTION].orEmpty(),
             wifiQuality = preferences[KEY_WIFI_QUALITY] ?: 80,
             mobileQuality = preferences[KEY_MOBILE_QUALITY] ?: 64,
             autoHighestQualityEnabled = preferences[KEY_AUTO_HIGHEST_QUALITY] ?: false,
             videoCodecPreference = preferences[KEY_VIDEO_CODEC] ?: "hev1",
             videoSecondCodecPreference = preferences[KEY_VIDEO_SECOND_CODEC] ?: "avc1",
             dataSaverMode = DataSaverMode.fromValue(preferences[KEY_DATA_SAVER_MODE] ?: DataSaverMode.OFF.value),
+            playbackMediaCacheLimitPreset = PlaybackMediaCacheLimitPreset.fromLimitMb(
+                preferences[KEY_PLAYBACK_MEDIA_CACHE_LIMIT_MB] ?: PlaybackMediaCacheLimitPreset.DEFAULT_LIMIT_MB
+            ),
+            playbackBandwidthLimitPreset = PlaybackBandwidthLimitPreset.fromValue(
+                preferences[KEY_PLAYBACK_BANDWIDTH_LIMIT_PRESET] ?: PlaybackBandwidthLimitPreset.OFF.value
+            ),
+            playbackBandwidthLimitScope = PlaybackBandwidthLimitScope.fromValue(
+                preferences[KEY_PLAYBACK_BANDWIDTH_LIMIT_SCOPE] ?: PlaybackBandwidthLimitScope.FOLLOW_DATA_SAVER.value
+            ),
             defaultAudioQuality = preferences[com.android.purebilibili.core.store.player.defaultAudioQualityPreferenceKey] ?: com.android.purebilibili.core.store.player.DEFAULT_AUDIO_QUALITY_FOLLOW_LAST,
             superIslandMediaShareEnabled = preferences[KEY_SUPER_ISLAND_MEDIA_SHARE_ENABLED] ?: true,
         )
@@ -6725,6 +6889,27 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     suspend fun setListenVideoAutoResume(context: Context, value: Boolean) {
         context.settingsDataStore.edit { preferences ->
             preferences[KEY_LISTEN_VIDEO_AUTO_RESUME] = value
+        }
+    }
+
+    fun getListenVideoHiddenSectionsRaw(context: Context): Flow<String> =
+        context.settingsDataStore.data.map { preferences ->
+            preferences[KEY_LISTEN_VIDEO_HIDDEN_SECTIONS].orEmpty()
+        }.distinctUntilChanged()
+
+    fun getListenVideoDefaultSectionRaw(context: Context): Flow<String> =
+        context.settingsDataStore.data.map { preferences ->
+            preferences[KEY_LISTEN_VIDEO_DEFAULT_SECTION].orEmpty()
+        }.distinctUntilChanged()
+
+    suspend fun updateListenVideoSectionPreferences(
+        context: Context,
+        hiddenSectionsRaw: String,
+        defaultSectionRaw: String,
+    ) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_LISTEN_VIDEO_HIDDEN_SECTIONS] = hiddenSectionsRaw
+            preferences[KEY_LISTEN_VIDEO_DEFAULT_SECTION] = defaultSectionRaw
         }
     }
 
@@ -7301,6 +7486,9 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     // ========== 📉 省流量模式 ==========
     
     internal val KEY_DATA_SAVER_MODE = intPreferencesKey("data_saver_mode")
+    internal val KEY_PLAYBACK_MEDIA_CACHE_LIMIT_MB = intPreferencesKey("playback_media_cache_limit_mb")
+    internal val KEY_PLAYBACK_BANDWIDTH_LIMIT_PRESET = intPreferencesKey("playback_bandwidth_limit_preset")
+    internal val KEY_PLAYBACK_BANDWIDTH_LIMIT_SCOPE = intPreferencesKey("playback_bandwidth_limit_scope")
     
     /**
      *  省流量模式
@@ -7360,6 +7548,58 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
      */
     fun isDataSaverActive(context: Context): Boolean {
         return DataSaverState.get(context).active.value
+    }
+
+    fun getPlaybackMediaCacheLimitPreset(context: Context): Flow<PlaybackMediaCacheLimitPreset> =
+        context.settingsDataStore.data
+            .map { preferences ->
+                PlaybackMediaCacheLimitPreset.fromLimitMb(
+                    preferences[KEY_PLAYBACK_MEDIA_CACHE_LIMIT_MB] ?: PlaybackMediaCacheLimitPreset.DEFAULT_LIMIT_MB
+                )
+            }
+            .distinctUntilChanged()
+
+    suspend fun setPlaybackMediaCacheLimitPreset(context: Context, preset: PlaybackMediaCacheLimitPreset) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_PLAYBACK_MEDIA_CACHE_LIMIT_MB] = preset.limitMb
+        }
+        context.getSharedPreferences("data_saver", Context.MODE_PRIVATE)
+            .edit().putInt("playback_media_cache_limit_mb", preset.limitMb).apply()
+        com.android.purebilibili.core.player.PlaybackMediaCache.updateMaxBytes(preset.maxBytes)
+    }
+
+    fun getPlaybackBandwidthLimitPreset(context: Context): Flow<PlaybackBandwidthLimitPreset> =
+        context.settingsDataStore.data
+            .map { preferences ->
+                PlaybackBandwidthLimitPreset.fromValue(
+                    preferences[KEY_PLAYBACK_BANDWIDTH_LIMIT_PRESET] ?: PlaybackBandwidthLimitPreset.OFF.value
+                )
+            }
+            .distinctUntilChanged()
+
+    suspend fun setPlaybackBandwidthLimitPreset(context: Context, preset: PlaybackBandwidthLimitPreset) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_PLAYBACK_BANDWIDTH_LIMIT_PRESET] = preset.value
+        }
+        context.getSharedPreferences("data_saver", Context.MODE_PRIVATE)
+            .edit().putInt("playback_bandwidth_limit_preset", preset.value).apply()
+    }
+
+    fun getPlaybackBandwidthLimitScope(context: Context): Flow<PlaybackBandwidthLimitScope> =
+        context.settingsDataStore.data
+            .map { preferences ->
+                PlaybackBandwidthLimitScope.fromValue(
+                    preferences[KEY_PLAYBACK_BANDWIDTH_LIMIT_SCOPE] ?: PlaybackBandwidthLimitScope.FOLLOW_DATA_SAVER.value
+                )
+            }
+            .distinctUntilChanged()
+
+    suspend fun setPlaybackBandwidthLimitScope(context: Context, scope: PlaybackBandwidthLimitScope) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_PLAYBACK_BANDWIDTH_LIMIT_SCOPE] = scope.value
+        }
+        context.getSharedPreferences("data_saver", Context.MODE_PRIVATE)
+            .edit().putInt("playback_bandwidth_limit_scope", scope.value).apply()
     }
     
     //  [新增] --- 底栏顺序配置 ---
@@ -7552,6 +7792,14 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     internal val KEY_SHOW_VIDEO_DETAIL_COMMENT_COUNT =
         booleanPreferencesKey("show_video_detail_comment_count")
     internal val KEY_SHOW_PROFILE_EDIT_BUTTON = booleanPreferencesKey("show_profile_edit_button")
+    internal val KEY_PROFILE_DASHBOARD_ORDER = stringPreferencesKey("profile_dashboard_order")
+    internal val KEY_PROFILE_DASHBOARD_HIDDEN = stringPreferencesKey("profile_dashboard_hidden")
+    internal val KEY_PROFILE_QUICK_SHORTCUT_ORDER = stringPreferencesKey("profile_quick_shortcut_order")
+    internal val KEY_PROFILE_QUICK_SHORTCUT_HIDDEN = stringPreferencesKey("profile_quick_shortcut_hidden")
+    internal val KEY_PROFILE_TAB_ORDER = stringPreferencesKey("profile_tab_order")
+    internal val KEY_PROFILE_TAB_HIDDEN = stringPreferencesKey("profile_tab_hidden")
+    internal val KEY_PROFILE_HOME_ORDER = stringPreferencesKey("profile_home_order")
+    internal val KEY_PROFILE_HOME_HIDDEN = stringPreferencesKey("profile_home_hidden")
     internal val KEY_COMMENT_COLLAPSED_REPLY_PREVIEW_LIMIT =
         intPreferencesKey("comment_collapsed_reply_preview_limit")
     private val KEY_PLAYER_DIAGNOSTIC_LOGGING_ENABLED =
@@ -8202,7 +8450,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     }
 
     fun getCollectionSwipeSwitchEnabled(context: Context): Flow<Boolean> = context.settingsDataStore.data
-        .map { preferences -> preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: true }.distinctUntilChanged()
+        .map { preferences -> preferences[KEY_COLLECTION_SWIPE_SWITCH_ENABLED] ?: false }.distinctUntilChanged()
 
     suspend fun setCollectionSwipeSwitchEnabled(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { preferences ->
@@ -8232,6 +8480,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         val tagSize: AppTagChipSize = AppTagChipSize.STANDARD,
         val hideChromeOnScroll: Boolean = true,
         val phoneTheaterMode: Boolean = false,
+        val showPhoneTheaterButton: Boolean = true,
         val tabletTheaterMode: Boolean = false,
         val secondaryDefaultTab: TabletSecondaryDefaultTab = TabletSecondaryDefaultTab.RELATED,
         val secondaryDanmakuActions: Boolean = true,
@@ -8252,6 +8501,7 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
         tagSize = AppTagChipSize.fromValue(preferences[KEY_VIDEO_TAG_SIZE_PRESET] ?: AppTagChipSize.STANDARD.value),
         hideChromeOnScroll = preferences[KEY_VIDEO_DETAIL_CHROME_SCROLL_HIDE_ENABLED] ?: true,
         phoneTheaterMode = preferences[KEY_PHONE_THEATER_MODE_ENABLED] ?: false,
+        showPhoneTheaterButton = preferences[KEY_SHOW_PHONE_THEATER_BUTTON] ?: true,
         tabletTheaterMode = preferences[KEY_TABLET_THEATER_MODE_ENABLED] ?: false,
         secondaryDefaultTab = TabletSecondaryDefaultTab.fromValue(
             preferences[KEY_TABLET_SECONDARY_DEFAULT_TAB] ?: TabletSecondaryDefaultTab.RELATED.value,
@@ -8299,6 +8549,112 @@ private val KEY_APP_FONT_WEIGHT = intPreferencesKey("app_font_weight")
     suspend fun setShowProfileEditButton(context: Context, enabled: Boolean) {
         context.settingsDataStore.edit { preferences ->
             preferences[KEY_SHOW_PROFILE_EDIT_BUTTON] = enabled
+        }
+    }
+
+    fun getProfileLayoutCustomization(
+        context: Context,
+    ): Flow<com.android.purebilibili.feature.profile.ProfileLayoutCustomization> =
+        context.settingsDataStore.data.map { preferences ->
+            com.android.purebilibili.feature.profile.parseProfileLayoutCustomization(
+                dashboardOrderRaw = preferences[KEY_PROFILE_DASHBOARD_ORDER],
+                hiddenDashboardRaw = preferences[KEY_PROFILE_DASHBOARD_HIDDEN],
+                homeOrderRaw = preferences[KEY_PROFILE_HOME_ORDER],
+                hiddenHomeRaw = preferences[KEY_PROFILE_HOME_HIDDEN],
+                quickShortcutOrderRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_ORDER],
+                hiddenQuickShortcutsRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_HIDDEN],
+                tabOrderRaw = preferences[KEY_PROFILE_TAB_ORDER],
+                hiddenTabsRaw = preferences[KEY_PROFILE_TAB_HIDDEN],
+            )
+        }.distinctUntilChanged()
+
+    suspend fun saveProfileLayoutCustomization(
+        context: Context,
+        customization: com.android.purebilibili.feature.profile.ProfileLayoutCustomization,
+    ) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_PROFILE_DASHBOARD_ORDER] =
+                com.android.purebilibili.feature.profile.serializeProfileDashboardOrder(customization.dashboardOrder)
+            preferences[KEY_PROFILE_DASHBOARD_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileDashboardHidden(customization.hiddenDashboardModules)
+            preferences[KEY_PROFILE_QUICK_SHORTCUT_ORDER] =
+                com.android.purebilibili.feature.profile.serializeProfileQuickShortcutOrder(customization.quickShortcutOrder)
+            preferences[KEY_PROFILE_QUICK_SHORTCUT_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileQuickShortcutHidden(customization.hiddenQuickShortcuts)
+            preferences[KEY_PROFILE_TAB_ORDER] =
+                com.android.purebilibili.feature.profile.serializeProfileTabOrder(customization.tabOrder)
+            preferences[KEY_PROFILE_TAB_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileTabHidden(customization.hiddenTabs)
+            preferences[KEY_PROFILE_HOME_ORDER] =
+                com.android.purebilibili.feature.profile.serializeProfileHomeOrder(customization.homeOrder)
+            preferences[KEY_PROFILE_HOME_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileHomeHidden(customization.hiddenHomeModules)
+        }
+    }
+
+    suspend fun hideProfileDashboardModule(
+        context: Context,
+        module: com.android.purebilibili.feature.profile.ProfileDashboardModule,
+    ) {
+        context.settingsDataStore.edit { preferences ->
+            val current = com.android.purebilibili.feature.profile.parseProfileLayoutCustomization(
+                dashboardOrderRaw = preferences[KEY_PROFILE_DASHBOARD_ORDER],
+                hiddenDashboardRaw = preferences[KEY_PROFILE_DASHBOARD_HIDDEN],
+                homeOrderRaw = preferences[KEY_PROFILE_HOME_ORDER],
+                hiddenHomeRaw = preferences[KEY_PROFILE_HOME_HIDDEN],
+                quickShortcutOrderRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_ORDER],
+                hiddenQuickShortcutsRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_HIDDEN],
+                tabOrderRaw = preferences[KEY_PROFILE_TAB_ORDER],
+                hiddenTabsRaw = preferences[KEY_PROFILE_TAB_HIDDEN],
+            )
+            preferences[KEY_PROFILE_DASHBOARD_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileDashboardHidden(
+                    current.hiddenDashboardModules + module
+                )
+        }
+    }
+
+    suspend fun hideProfileQuickShortcut(
+        context: Context,
+        shortcut: com.android.purebilibili.feature.profile.ProfileQuickShortcut,
+    ) {
+        context.settingsDataStore.edit { preferences ->
+            val current = com.android.purebilibili.feature.profile.parseProfileLayoutCustomization(
+                dashboardOrderRaw = preferences[KEY_PROFILE_DASHBOARD_ORDER],
+                hiddenDashboardRaw = preferences[KEY_PROFILE_DASHBOARD_HIDDEN],
+                homeOrderRaw = preferences[KEY_PROFILE_HOME_ORDER],
+                hiddenHomeRaw = preferences[KEY_PROFILE_HOME_HIDDEN],
+                quickShortcutOrderRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_ORDER],
+                hiddenQuickShortcutsRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_HIDDEN],
+                tabOrderRaw = preferences[KEY_PROFILE_TAB_ORDER],
+                hiddenTabsRaw = preferences[KEY_PROFILE_TAB_HIDDEN],
+            )
+            preferences[KEY_PROFILE_QUICK_SHORTCUT_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileQuickShortcutHidden(
+                    current.hiddenQuickShortcuts + shortcut
+                )
+        }
+    }
+
+    suspend fun hideProfileHomeModule(
+        context: Context,
+        module: com.android.purebilibili.feature.profile.ProfileHomeModule,
+    ) {
+        context.settingsDataStore.edit { preferences ->
+            val current = com.android.purebilibili.feature.profile.parseProfileLayoutCustomization(
+                dashboardOrderRaw = preferences[KEY_PROFILE_DASHBOARD_ORDER],
+                hiddenDashboardRaw = preferences[KEY_PROFILE_DASHBOARD_HIDDEN],
+                homeOrderRaw = preferences[KEY_PROFILE_HOME_ORDER],
+                hiddenHomeRaw = preferences[KEY_PROFILE_HOME_HIDDEN],
+                quickShortcutOrderRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_ORDER],
+                hiddenQuickShortcutsRaw = preferences[KEY_PROFILE_QUICK_SHORTCUT_HIDDEN],
+                tabOrderRaw = preferences[KEY_PROFILE_TAB_ORDER],
+                hiddenTabsRaw = preferences[KEY_PROFILE_TAB_HIDDEN],
+            )
+            preferences[KEY_PROFILE_HOME_HIDDEN] =
+                com.android.purebilibili.feature.profile.serializeProfileHomeHidden(
+                    current.hiddenHomeModules + module
+                )
         }
     }
 

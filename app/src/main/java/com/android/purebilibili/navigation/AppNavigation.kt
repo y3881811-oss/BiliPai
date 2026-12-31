@@ -2277,7 +2277,10 @@ fun AppNavigation(
                     fullscreen = fullscreen, startAudio = startAudio, autoPortrait = autoPortrait,
                     resumePositionMs = resumePositionMs, initialVertical = navigationVertical,
                     directPortraitEntry = directPortraitEntry, sourceRoute = sourceRoute,
-                ))) return
+                ))) {
+                onNavigationCommitted?.invoke()
+                return
+            }
             val transitionSession = pendingTransitionSession ?: captureVideoCardNavigationSession(
                 bvid = bvid,
                 sourceRoute = sourceRoute,
@@ -2841,6 +2844,7 @@ fun AppNavigation(
                         textColor = externalWebTextColor,
                         accentColor = externalWebAccentColor,
                         miuix = externalWebMiuix,
+                        preferNativeApp = true,
                     )
                     if (!opened) uriHandler.openUri(targetUrl)
                 },
@@ -3215,6 +3219,11 @@ fun AppNavigation(
                 if (!canReturnToNowPlayingBar(source, target) ||
                     miniPlayerMotion?.hasReturnSource(player) != true
                 ) return false
+                // 安卓共享元素容器已绑定当前详情页时，不在手势途中通过 nowPlayingBackPreview 卸载共享容器，
+                // 避免预测返回预览失效以及取消返回时重挂载容器导致闪屏；提交返回仍由 interceptVideoBackForPlaybackHandoff 接管。
+                if (sharedContainerFallbackEnabled && source in navigationSharedSources.sources) {
+                    return false
+                }
                 // 预测阶段保留页面预览。播放条封面在提交返回后才可测量。
                 nowPlayingBackPreview = true
                 return true
@@ -3310,6 +3319,7 @@ fun AppNavigation(
                         scrollChannels = scrollChannels,
                         hazeState = if (isBottomBarBlurEnabled) mainHazeState else null,
                         visibleItems = visibleBottomBarItems,
+                        homeSettings = bottomBarHomeSettings,
                         appNavigationSettings = appNavigationSettings,
                         uiSkinDecoration = bottomBarUiSkinDecoration,
                         onAccountSwitchClick = if (appNavigationSettings.sidebarAccountSwitcherEnabled) {
@@ -3937,6 +3947,7 @@ fun AppNavigation(
                         onWatchLaterClick = { pushNavigation3Target(BiliPaiNavKey.WatchLater) },
                         onDownloadClick = { pushNavigation3Target(BiliPaiNavKey.DownloadList) },
                         onInboxClick = { pushNavigation3Target(BiliPaiNavKey.Inbox) },
+                        onListenVideoClick = { pushNavigation3Target(BiliPaiNavKey.ListenVideo) },
                         onStoryClick = { pushNavigation3Key(BiliPaiNavKey.Story()) },
                         onSpaceClick = { mid ->
                             pushNavigation3Target(BiliPaiNavKey.Space(mid))
@@ -3973,7 +3984,8 @@ fun AppNavigation(
                                 BiliPaiNavKey.AudioMode(
                                     sourceBvid = bvid,
                                     sourceCid = cid,
-                                    sourceResumePositionMs = positionMs
+                                    sourceResumePositionMs = positionMs,
+                                    autoPlayOnEntry = true,
                                 )
                             )
                         },
@@ -3983,6 +3995,7 @@ fun AppNavigation(
                                     collectionMediaId = mediaId,
                                     collectionSeasonId = seasonId,
                                     collectionTitle = title,
+                                    autoPlayOnEntry = true,
                                 )
                             )
                         },
@@ -3992,8 +4005,17 @@ fun AppNavigation(
                             )
                         },
                         onPlayTracks = { tracks, clickedBvid ->
+                            val blocked = com.android.purebilibili.core.store.ListenVideoBlacklistStore.currentBlockedBvids()
+                            val playableTracks = if (blocked.isEmpty()) {
+                                tracks
+                            } else {
+                                tracks.filter { track ->
+                                    val bvid = track.bvid.trim()
+                                    bvid == clickedBvid.trim() || bvid !in blocked
+                                }
+                            }
                             val selection = resolveListenVideoPlaybackSelection(
-                                tracks = tracks,
+                                tracks = playableTracks,
                                 clickedBvid = clickedBvid
                             )
                             if (selection.items.isNotEmpty() && selection.startIndex >= 0) {
@@ -4008,7 +4030,8 @@ fun AppNavigation(
                                 pushNavigation3Key(
                                     BiliPaiNavKey.AudioMode(
                                         sourceBvid = clickedBvid,
-                                        sourceCid = clickedTrack?.cid ?: 0L
+                                        sourceCid = clickedTrack?.cid ?: 0L,
+                                        autoPlayOnEntry = true,
                                     )
                                 )
                             }
@@ -4033,6 +4056,7 @@ fun AppNavigation(
                                     BiliPaiNavKey.AudioMode(
                                         sourceBvid = target.bvid,
                                         sourceCid = target.cid,
+                                        autoPlayOnEntry = true,
                                     )
                                 )
                             }
@@ -4677,6 +4701,7 @@ fun AppNavigation(
                         resumePositionMsFromRoute = videoKey.resumePositionMs,
                         linkStartPositionMs = videoKey.linkStartPositionMs,
                         suppressPortraitAutoEnter = videoKey.suppressPortraitAutoEnter,
+                        initialAutoPlayFromRoute = videoKey.initialAutoPlay,
                         openCommentRootRpidFromRoute = videoKey.commentRootRpid,
                         openCommentTargetRpidFromRoute = videoKey.commentTargetRpid,
                         sourceRouteForSharedElement = videoKey.sourceRoute,
@@ -4869,6 +4894,7 @@ fun AppNavigation(
                             resumePositionMsFromRoute = videoKey.resumePositionMs,
                             linkStartPositionMs = videoKey.linkStartPositionMs,
                             suppressPortraitAutoEnter = videoKey.suppressPortraitAutoEnter,
+                            initialAutoPlayFromRoute = videoKey.initialAutoPlay,
                             openCommentRootRpidFromRoute = videoKey.commentRootRpid,
                             openCommentTargetRpidFromRoute = videoKey.commentTargetRpid,
                             sourceRouteForSharedElement = videoKey.sourceRoute,
@@ -5435,6 +5461,7 @@ fun AppNavigation(
                             initialBvid = bvid,
                             initialCid = cid,
                             initialResumePositionMs = initialLoadRequest?.resumePositionMs ?: 0L,
+                            autoPlayOnEntry = audioModeKey.autoPlayOnEntry,
                             titleOverride = audioModeKey.collectionTitle.takeIf { bvid.isBlank() && it.isNotBlank() },
                         )
                     }
@@ -5680,6 +5707,29 @@ fun AppNavigation(
                             ))
                         },
                         onOpenWeb = { url -> pushNavigation3Key(BiliPaiNavKey.Web(url, collectionKey.title)) },
+                    )
+                }
+
+                @Composable
+                fun RenderSubscriptionArticleEntryContent(key: BiliPaiNavKey) {
+                    val subArticleKey = key as BiliPaiNavKey.SubscriptionArticle
+                    com.android.purebilibili.feature.home.subscription.SubscriptionArticleRouteScreen(
+                        articleKey = subArticleKey.articleKey,
+                        onBack = { performSystemBackAction() },
+                        onNavigateArticle = { target ->
+                            val targetKey = com.android.purebilibili.core.plugin.feed.feedItemKey(target)
+                            val updated = navigation3BackStack.dropLast(1) +
+                                BiliPaiNavKey.SubscriptionArticle(articleKey = targetKey)
+                            replaceNavigation3BackStack(updated)
+                        },
+                        onOpenWeb = { url ->
+                            pushNavigation3Key(
+                                BiliPaiNavKey.Web(
+                                    url = url,
+                                    title = localizedString(R.string.w8h_sub_source_web, "原文网页"),
+                                )
+                            )
+                        },
                     )
                 }
 
@@ -5993,6 +6043,7 @@ fun AppNavigation(
                         BiliPaiNavEntryContentRole.PLUGIN_CENTER_DETAIL,
                         BiliPaiNavEntryContentRole.CONTENT_FILTER_HISTORY,
                         BiliPaiNavEntryContentRole.JS_PLUGIN_CONTENT,
+                        BiliPaiNavEntryContentRole.BPX_CHANNEL,
                         BiliPaiNavEntryContentRole.EXTERNAL_MEDIA,
                         BiliPaiNavEntryContentRole.BOTTOM_BAR_SETTINGS,
                         BiliPaiNavEntryContentRole.SETTINGS_SHARE,
@@ -6014,8 +6065,12 @@ fun AppNavigation(
                                 onSystemBack = performSystemBackAction,
                                 onPushKey = { pushNavigation3Key(it) },
                                 onPushTarget = { pushNavigation3Target(it) },
-                                onNavigateToVideo = { bvid, cid, coverUrl ->
-                                    navigateToVideoInNavigation3(bvid, cid, coverUrl)
+                                onNavigateToVideo = { bvid, cid, coverUrl, onCommitted ->
+                                    navigateToVideoInNavigation3(
+                                        bvid, cid, coverUrl,
+                                        skipPortraitStoryResolution = onCommitted != null,
+                                        onNavigationCommitted = onCommitted,
+                                    )
                                 },
                                 privacyLocked = privacyAuthenticationEnabled && !privacySessionUnlocked,
                                 onRequestPrivacyUnlock = { onUnlocked ->
@@ -6081,6 +6136,8 @@ fun AppNavigation(
                             RenderArticleCollectionEntryContent(key)
                         BiliPaiNavEntryContentRole.ARTICLE_DETAIL ->
                             RenderArticleDetailEntryContent(key)
+                        BiliPaiNavEntryContentRole.SUBSCRIPTION_ARTICLE ->
+                            RenderSubscriptionArticleEntryContent(key)
                         BiliPaiNavEntryContentRole.BANGUMI_DETAIL ->
                             RenderBangumiDetailEntryContent(key)
                     }
@@ -6269,6 +6326,12 @@ fun AppNavigation(
                                 com.android.purebilibili.feature.video.screen.LocalCompanionActiveVideoBvid provides
                                     (companionPlaybackIdentity?.first ?: companionVideoDetailKey?.bvid)
                                         .takeIf { companionSessionVisible && companionCanSplit },
+                                com.android.purebilibili.feature.plugin.bpx.LocalExternalMediaLauncher provides { launchId ->
+                                    pushNavigation3Key(BiliPaiNavKey.ExternalMedia(launchId))
+                                },
+                                com.android.purebilibili.feature.plugin.bpx.LocalBpxChannelLauncher provides { extensionId, mountId ->
+                                    pushNavigation3Key(BiliPaiNavKey.BpxChannel(extensionId, mountId))
+                                },
                             ) {
                                 RenderNavigationContent(key)
                             }
@@ -6345,6 +6408,7 @@ fun AppNavigation(
                     scrollChannels = scrollChannels,
                     hazeState = if (isBottomBarBlurEnabled) mainHazeState else null,
                     visibleItems = visibleBottomBarItems,
+                    homeSettings = bottomBarHomeSettings,
                     appNavigationSettings = appNavigationSettings,
                     uiSkinDecoration = bottomBarUiSkinDecoration,
                     onAccountSwitchClick = if (appNavigationSettings.sidebarAccountSwitcherEnabled) {
@@ -6930,6 +6994,7 @@ private fun NavigationRouteOrientationEffect(
         currentNavigation3Key is BiliPaiNavKey.BangumiPlayer ||
         currentNavigation3Key is BiliPaiNavKey.Live ||
         currentNavigation3Key is BiliPaiNavKey.OfflineVideoPlayer ||
+        currentNavigation3Key is BiliPaiNavKey.ExternalMedia ||
         currentNavigation3Key is BiliPaiNavKey.AudioMode
     LaunchedEffect(currentNavigation3Key, appOrientationPolicy) {
         latestOnSurfaceViewPlaybackRouteChanged(
@@ -6939,6 +7004,7 @@ private fun NavigationRouteOrientationEffect(
             previousOrientationDestination is BiliPaiNavKey.BangumiPlayer ||
             previousOrientationDestination is BiliPaiNavKey.Live ||
             previousOrientationDestination is BiliPaiNavKey.OfflineVideoPlayer ||
+            previousOrientationDestination is BiliPaiNavKey.ExternalMedia ||
             previousOrientationDestination is BiliPaiNavKey.AudioMode
         val keepLandscape = (previousOrientationDestination is BiliPaiNavKey.VideoDetail) &&
             orientationActivity?.let {
@@ -7371,14 +7437,19 @@ private fun rememberAppNavigationAudioAndDockState(
 ): AppNavigationAudioAndDockState {
     val audioNowPlayingBarEnabled by remember(context) { SettingsManager.getAudioNowPlayingBarEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = true)
-    val audioNowPlayingBarOpensAudioMode by remember(context) { SettingsManager.getAudioNowPlayingBarOpensAudioMode(context) }
-        .collectAsStateWithLifecycle(initialValue = false)
+    val audioNowPlayingBarOpensAudioModePreference by remember(context) {
+        SettingsManager.getAudioNowPlayingBarOpensAudioMode(context)
+    }.collectAsStateWithLifecycle(initialValue = false)
+    val audioNowPlayingPreferAudioMode by AudioNowPlayingSession.preferAudioModeReturn
+        .collectAsStateWithLifecycle()
+    val audioNowPlayingBarOpensAudioMode =
+        audioNowPlayingBarOpensAudioModePreference || audioNowPlayingPreferAudioMode
     val audioNowPlayingBarDeleteButton = remember(context) { SettingsManager.getAudioNowPlayingBarDeleteButton(context) }
         .collectAsStateWithLifecycle(initialValue = true)
     val audioNowPlayingActive by AudioNowPlayingSession.active.collectAsStateWithLifecycle()
-    val audioPlaylist by PlaylistManager.playlist.collectAsStateWithLifecycle()
-    val audioPlaylistIndex by PlaylistManager.currentIndex.collectAsStateWithLifecycle()
-    val audioNowPlayingItem = audioPlaylist.getOrNull(audioPlaylistIndex)
+    val audioNowPlayingItem = PlaylistManager.currentItem.collectAsStateWithLifecycle(
+        initialValue = PlaylistManager.currentItemSnapshot(),
+    ).value
     val audioNowPlayingCover = audioNowPlayingItem?.let { rememberAudioNowPlayingCover(it.bvid, it.cover) }
     val nowPlayingVideoHandoff = remember(miniPlayerMotion) {
         derivedStateOf { miniPlayerMotion?.handoff?.takeIf { it.nowPlayingLanding?.committed == true } }
@@ -8047,6 +8118,7 @@ private fun AppNavigationSideBarSlot(
     scrollChannels: AppNavigationScrollChannels,
     hazeState: dev.chrisbanes.haze.HazeState?,
     visibleItems: List<BottomNavItem>,
+    homeSettings: com.android.purebilibili.core.store.HomeSettings,
     appNavigationSettings: com.android.purebilibili.core.store.AppNavigationSettings,
     uiSkinDecoration: com.android.purebilibili.feature.home.components.BottomBarUiSkinDecoration?,
     onAccountSwitchClick: (() -> Unit)?,
@@ -8084,6 +8156,7 @@ private fun AppNavigationSideBarSlot(
                 visibleItems = visibleItems,
                 itemColorIndices = appNavigationSettings.bottomBarItemColors,
                 itemLabels = appNavigationSettings.bottomBarItemLabels,
+                homeSettings = homeSettings,
                 uiSkinDecoration = uiSkinDecoration,
                 sidebarExpanded = appNavigationSettings.sidebarExpanded,
                 isRightSidebar = isRightSidebar,

@@ -97,18 +97,33 @@ internal fun FavoriteData.toListenVideoTrackOrNull(): ListenVideoTrack? {
     )
 }
 
-internal fun mapListenVideoArtists(resources: List<FavoriteData>): List<ListenVideoArtist> {
-    return resources
+internal fun filterBlacklistedListenTracks(
+    tracks: List<ListenVideoTrack>,
+    blockedBvids: Set<String>,
+): List<ListenVideoTrack> {
+    if (blockedBvids.isEmpty() || tracks.isEmpty()) return tracks
+    return tracks.filterNot { track ->
+        val bvid = track.bvid.trim()
+        bvid.isNotEmpty() && bvid in blockedBvids
+    }
+}
+
+internal fun mapListenVideoArtists(
+    resources: List<FavoriteData>,
+    blockedBvids: Set<String> = emptySet(),
+): List<ListenVideoArtist> {
+    val tracks = resources
         .mapNotNull(FavoriteData::toListenVideoTrackOrNull)
         .distinctBy(ListenVideoTrack::bvid)
+    return filterBlacklistedListenTracks(tracks, blockedBvids)
         .groupBy(ListenVideoTrack::artistId)
-        .map { (mid, tracks) ->
-            val first = tracks.first()
+        .map { (mid, artistTracks) ->
+            val first = artistTracks.first()
             ListenVideoArtist(
                 mid = mid,
                 name = first.artistName,
                 avatarUrl = first.artistAvatarUrl,
-                tracks = tracks
+                tracks = artistTracks
             )
         }
         .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
@@ -174,4 +189,75 @@ internal fun filterListenVideoArtists(
         artist.name.contains(normalized, ignoreCase = true) ||
             artist.tracks.any { track -> track.title.contains(normalized, ignoreCase = true) }
     }
+}
+
+internal fun parseHiddenListenVideoSections(raw: String?): Set<ListenVideoSection> {
+    if (raw.isNullOrBlank()) return emptySet()
+    val byName = ListenVideoSection.entries.associateBy { it.name }
+    return raw.split(',')
+        .mapNotNull { token -> byName[token.trim().uppercase()] }
+        .toSet()
+}
+
+internal fun serializeHiddenListenVideoSections(hidden: Set<ListenVideoSection>): String =
+    ListenVideoSection.entries.filter { it in hidden }.joinToString(",") { it.name }
+
+internal fun resolveVisibleListenVideoSections(
+    hidden: Set<ListenVideoSection>,
+): List<ListenVideoSection> {
+    val visible = ListenVideoSection.entries.filter { it !in hidden }
+    return visible.ifEmpty { ListenVideoSection.entries }
+}
+
+internal fun resolveDefaultListenVideoSection(
+    rawDefault: String?,
+    visibleSections: List<ListenVideoSection>,
+): ListenVideoSection {
+    val safeVisible = visibleSections.ifEmpty { ListenVideoSection.entries }
+    val requested = rawDefault?.trim()?.uppercase()?.let { name ->
+        ListenVideoSection.entries.firstOrNull { it.name == name }
+    }
+    return if (requested != null && requested in safeVisible) requested else safeVisible.first()
+}
+
+internal fun reconcileListenVideoSectionPreferences(
+    rawHidden: String?,
+    rawDefault: String?,
+): ListenVideoSectionPreferences {
+    val parsedHidden = parseHiddenListenVideoSections(rawHidden)
+    val visible = resolveVisibleListenVideoSections(parsedHidden)
+    val effectiveHidden = if (visible.size == ListenVideoSection.entries.size) emptySet() else parsedHidden
+    val effectiveDefault = resolveDefaultListenVideoSection(rawDefault, visible)
+    return ListenVideoSectionPreferences(
+        hiddenSections = effectiveHidden,
+        visibleSections = visible,
+        defaultSection = effectiveDefault,
+    )
+}
+
+/** Returns null when attempting to hide the last remaining visible section. */
+internal fun toggleListenVideoSectionVisibility(
+    currentHidden: Set<ListenVideoSection>,
+    section: ListenVideoSection,
+    visible: Boolean,
+): Set<ListenVideoSection>? {
+    val nextHidden = if (visible) currentHidden - section else currentHidden + section
+    if (ListenVideoSection.entries.none { it !in nextHidden }) return null
+    return nextHidden
+}
+
+internal fun ListenVideoSection.displayTitle(context: android.content.Context): String = when (this) {
+    ListenVideoSection.PLAYLISTS -> context.getString(R.string.w13_aud_tab_playlists)
+    ListenVideoSection.ALBUMS -> context.getString(R.string.w13_aud_tab_albums)
+    ListenVideoSection.ARTISTS -> context.getString(R.string.w13_aud_tab_artists)
+    ListenVideoSection.LOCAL -> context.getString(R.string.local_audio_tab_title)
+}
+
+internal fun formatListenVideoVisibleSectionsSummary(
+    context: android.content.Context,
+    visibleSections: List<ListenVideoSection>,
+): String = if (visibleSections.size == ListenVideoSection.entries.size) {
+    "全部显示"
+} else {
+    visibleSections.joinToString("、") { it.displayTitle(context) }
 }

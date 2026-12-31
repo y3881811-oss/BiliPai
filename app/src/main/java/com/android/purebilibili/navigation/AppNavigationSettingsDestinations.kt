@@ -40,7 +40,7 @@ internal fun RenderAppSettingsNavigationDestination(
     onSystemBack: () -> Unit,
     onPushKey: (BiliPaiNavKey) -> Unit,
     onPushTarget: (BiliPaiNavKey) -> Unit,
-    onNavigateToVideo: (String, Long, String) -> Unit,
+    onNavigateToVideo: com.android.purebilibili.feature.settings.AssistantVideoNavigation,
     privacyLocked: Boolean = false,
     onRequestPrivacyUnlock: ((onUnlocked: () -> Unit) -> Unit)? = null,
 ) {
@@ -388,7 +388,7 @@ internal fun RenderAppSettingsNavigationDestination(
             ) {
                 com.android.purebilibili.feature.settings.screen.ContentFilterHistoryScreen(
                     onBack = onSystemBack,
-                    onVideoClick = { bvid -> onNavigateToVideo(bvid, 0L, "") },
+                    onVideoClick = { bvid -> onNavigateToVideo(bvid, 0L, "", null) },
                     onDynamicClick = { dynamicId -> onPushKey(BiliPaiNavKey.DynamicDetail(dynamicId)) },
                 )
             }
@@ -409,18 +409,21 @@ internal fun RenderAppSettingsNavigationDestination(
                 )
             }
         }
+        BiliPaiNavEntryContentRole.BPX_CHANNEL -> {
+            val channelKey = key as BiliPaiNavKey.BpxChannel
+            com.android.purebilibili.feature.plugin.bpx.BpxChannelScreen(
+                extensionId = channelKey.extensionId,
+                mountId = channelKey.mountId,
+                onBack = onSystemBack,
+                onOpenVideo = { bvid -> onNavigateToVideo(bvid, 0L, "", null) },
+            )
+        }
         BiliPaiNavEntryContentRole.EXTERNAL_MEDIA -> {
             val mediaKey = key as BiliPaiNavKey.ExternalMedia
-            SettingsTabletNavEntryShell(
-                key = key,
-                onSystemBack = onSystemBack,
-                onPushKey = onPushKey,
-            ) {
-                com.android.purebilibili.feature.plugin.js.ExternalMediaPlayerScreen(
-                    launchId = mediaKey.launchId,
-                    onBack = onSystemBack,
-                )
-            }
+            com.android.purebilibili.feature.plugin.js.ExternalMediaPlayerScreen(
+                launchId = mediaKey.launchId,
+                onBack = onSystemBack,
+            )
         }
         BiliPaiNavEntryContentRole.BOTTOM_BAR_SETTINGS -> {
             SettingsTabletNavEntryShell(

@@ -18,8 +18,6 @@ plugins {
     // 导航分发器被父级级联释放后，容忍子页面重复清理及延后的启用状态更新。
     id("com.android.bilipai.navigationevent-disposal-guard")
     id("com.android.bilipai.workmanager-namespace-guard")
-    // Room 数据库编译插件
-    id("com.google.devtools.ksp")
     // 🔥 Firebase 相关插件
     // id("com.google.gms.google-services")
     // id("com.google.firebase.crashlytics")
@@ -39,16 +37,6 @@ baselineProfile {
         exclude("com.google.android.datatransport.**")
         exclude("androidx.compose.runtime.tracing.**")
         exclude("androidx.tracing.**")
-    }
-}
-
-abstract class PrepareKspGeneratedDirTask : org.gradle.api.DefaultTask() {
-    @get:org.gradle.api.tasks.OutputDirectory
-    abstract val outputDir: org.gradle.api.file.DirectoryProperty
-
-    @org.gradle.api.tasks.TaskAction
-    fun prepare() {
-        outputDir.get().asFile.mkdirs()
     }
 }
 
@@ -157,8 +145,8 @@ android {
         targetSdk = 37
         // 版本名按发行计划确定；versionCode 每次发布单调 +1
         // 规范：docs/wiki/VERSIONING.md · 更新日志：CHANGELOG.md
-        versionCode = 703
-        versionName = "0.15.7"
+        versionCode = 711
+        versionName = "0.16.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -403,32 +391,6 @@ kotlin {
     }
 }
 
-ksp {
-    arg("room.incremental", "true")
-    arg("room.generateKotlin", "true")
-}
-
-// 每个 KSP 任务仅准备自己的目录；其他构建类型的生成文件不参与本任务的输出检查。
-val prepareKspGeneratedDirsByTaskName = listOf("debug", "release", "dev", "smooth")
-    .flatMap { buildType ->
-        listOf("", "UnitTest", "AndroidTest").map { suffix -> "$buildType$suffix" }
-    }
-    .associate { variantName ->
-        val capitalizedVariantName = variantName.replaceFirstChar { it.uppercaseChar() }
-        val prepareTask = tasks.register<PrepareKspGeneratedDirTask>(
-            "prepare${capitalizedVariantName}KspGeneratedDir"
-        ) {
-            outputDir.set(layout.buildDirectory.dir("generated/ksp/$variantName"))
-        }
-        "ksp${capitalizedVariantName}Kotlin" to prepareTask
-    }
-
-tasks.matching { task ->
-    task.name in prepareKspGeneratedDirsByTaskName
-}.configureEach {
-    dependsOn(prepareKspGeneratedDirsByTaskName.getValue(name))
-}
-
 composeCompiler {
     // 稳定性配置无条件生效。data/model 的属性约束由 BiliPaiModelStability Lint
     // 跨模块检查；List 是只读接口，不等于深度不可变，需要调用方保持所有权约定。
@@ -459,8 +421,8 @@ dependencies {
     implementation(project(":brand-motion"))
     val material3AdaptiveVersion = "1.3.0"
     val media3Version = "1.11.2"
-    val lifecycleVersion = "2.11.0"
-    val roomVersion = "2.8.4"
+    val lifecycleVersion = "2.11.1"
+    val roomVersion = "2.8.5"
     val hazeVersion = "2.3.0"
 
     implementation(project(":settings-core"))
@@ -479,7 +441,7 @@ dependencies {
     // --- 1. Compose UI ---
     // Stable Compose BOM 2026.12.00 aligns Compose 1.13.1 and Material 3 1.5.0 stable.
     implementation(platform(libs.androidx.compose.bom))
-    implementation("androidx.activity:activity-compose:1.13.0")
+    implementation("androidx.activity:activity-compose:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.1")  // 🚀 For AppCompatDelegate night mode
     implementation("androidx.webkit:webkit:1.18.0")
     implementation("androidx.biometric:biometric:1.1.0")
@@ -496,7 +458,7 @@ dependencies {
     implementation("androidx.compose.material3.adaptive:adaptive:$material3AdaptiveVersion")
     implementation("androidx.compose.material3.adaptive:adaptive-layout:$material3AdaptiveVersion")
     implementation("androidx.compose.material3.adaptive:adaptive-navigation3:$material3AdaptiveVersion")
-    implementation("androidx.navigation3:navigation3-ui:1.2.1")
+    implementation("androidx.navigation3:navigation3-ui:1.2.2")
     implementation(libs.miuix.ui)
     implementation(libs.miuix.preference)
     implementation(libs.miuix.blur)
@@ -514,8 +476,8 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     // Official converter since Retrofit 2.10; binary-compatible with Retrofit 3
     implementation("com.squareup.retrofit2:converter-kotlinx-serialization:3.0.0")
-    implementation("com.squareup.okhttp3:okhttp:5.5.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("org.jetbrains.kotlinx:kotlinx-collections-immutable:0.4.0")
     // 🔥 Brotli Decompression (for Bilibili Live Danmaku ProtoVer=3)
     implementation("org.brotli:dec:0.1.2")
@@ -560,7 +522,7 @@ dependencies {
     implementation("net.dankito.readability4j:readability4j:1.0.8")
     implementation("org.jsoup:jsoup:1.23.2")
     // Sandboxed lightweight QuickJS runtime for BPX v2 external extensions.
-    implementation("io.github.dokar3:quickjs-kt:1.1.3")
+    implementation("io.github.dokar3:quickjs-kt:1.1.5")
     
     // --- 4. Player (视频播放器 Media3) ---
     implementation("androidx.media3:media3-exoplayer:$media3Version")
@@ -585,9 +547,8 @@ dependencies {
     // --- 6. Database (Room 数据库) ---
     implementation("androidx.collection:collection:1.5.0")
     implementation("androidx.paging:paging-common:3.4.2")
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
+    implementation(project(":core-database"))
+    // Room runtime/ktx 由 :core-database 通过 api() 传递，KSP 仅在 :core-database 运行
 
     // --- 7. DataStore (本地存储 Cookie/设置) ---
     implementation("androidx.datastore:datastore-preferences:1.2.1")
@@ -617,7 +578,7 @@ dependencies {
     implementation("androidx.window:window:1.5.1")
 
     // --- 8.1 WorkManager (后台下载任务) ---
-    implementation("androidx.work:work-runtime-ktx:2.11.2")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
     // --- 8.2 Google Cast (CAF) ---
     implementation("com.google.android.gms:play-services-cast-framework:22.3.1")
     implementation("androidx.mediarouter:mediarouter:1.9.1")
@@ -691,7 +652,7 @@ configurations.configureEach {
     if (name.contains("UnitTest", ignoreCase = true)) {
         resolutionStrategy.dependencySubstitution {
             substitute(module("io.github.dokar3:quickjs-kt-android"))
-                .using(module("io.github.dokar3:quickjs-kt-jvm:1.1.3"))
+                .using(module("io.github.dokar3:quickjs-kt-jvm:1.1.5"))
                 .because("Host JVM unit tests require desktop QuickJS native binaries instead of Android .so.")
         }
     }

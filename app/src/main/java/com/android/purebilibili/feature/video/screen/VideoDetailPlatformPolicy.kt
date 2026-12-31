@@ -20,6 +20,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.Player
 import androidx.window.layout.WindowMetricsCalculator
 import kotlin.math.abs
+import com.android.purebilibili.core.store.AppOrientationPolicy
 import com.android.purebilibili.core.util.AppDisplayContext
 import com.android.purebilibili.core.util.applyPlayerRequestedOrientation
 
@@ -344,7 +345,16 @@ internal fun isActivityInMultiWindowOrFloatingMode(
         val calculator = WindowMetricsCalculator.getOrCreate()
         val currentBounds = calculator.computeCurrentWindowMetrics(activity).bounds
         val maximumBounds = calculator.computeMaximumWindowMetrics(activity).bounds
-        val isCoverWindow = displayContext?.isFoldableCoverWindow == true
+        val isCoverWindow = displayContext?.isFoldableCoverWindow ?: run {
+            val density = activity.resources.displayMetrics.density.takeIf { it > 0f } ?: 1f
+            com.android.purebilibili.core.util.isFoldableCoverWindow(
+                smallestScreenWidthDp = activity.resources.configuration.smallestScreenWidthDp,
+                currentWindowWidthDp = (currentBounds.width() / density).toInt(),
+                currentWindowHeightDp = (currentBounds.height() / density).toInt(),
+                maximumWidthDp = (maximumBounds.width() / density).toInt(),
+                maximumHeightDp = (maximumBounds.height() / density).toInt(),
+            )
+        }
         shouldInferFloatingWindowFromBounds(
             currentBoundsSmallerThanMaximum = isWindowBoundsSmallerThanMaximum(
                 currentWidth = currentBounds.width(),
@@ -363,12 +373,47 @@ internal enum class VideoDetailFullscreenRequest {
     SingleVideoPortrait,
 }
 
+internal fun shouldHoldPortraitAfterPhoneExit(
+    appOrientationPolicy: AppOrientationPolicy,
+    systemAutoRotateEnabled: Boolean,
+): Boolean = when (appOrientationPolicy) {
+    AppOrientationPolicy.AUTO -> true
+    AppOrientationPolicy.FOLLOW_SYSTEM -> systemAutoRotateEnabled
+    AppOrientationPolicy.LOCK_LANDSCAPE -> false
+}
+
+// 跟随系统时只借用传感器确认手动全屏后的横持姿态，随后由系统接管旋转。
+internal fun shouldHandManualFullscreenBackToSystem(
+    appOrientationPolicy: AppOrientationPolicy,
+    systemAutoRotateEnabled: Boolean,
+    manualFullscreenRequested: Boolean,
+): Boolean = appOrientationPolicy == AppOrientationPolicy.FOLLOW_SYSTEM &&
+    systemAutoRotateEnabled && manualFullscreenRequested
+
+// 直播和离线页单独保存全屏状态。手动请求结束后，窗口方向同时决定布局和方向归属。
+internal fun resolveSystemPlayerOrientationOverride(
+    policy: AppOrientationPolicy,
+    systemAutoRotateEnabled: Boolean,
+    orientationDriven: Boolean,
+    manualFullscreenRequested: Boolean,
+    manualPortraitHoldActive: Boolean,
+    isScreenLocked: Boolean,
+): Int? {
+    if (policy != AppOrientationPolicy.FOLLOW_SYSTEM || !systemAutoRotateEnabled ||
+        !orientationDriven || manualFullscreenRequested
+    ) return null
+    if (manualPortraitHoldActive) return ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+    if (isScreenLocked) return null
+    return ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+}
+
 internal fun toggleVideoDetailFullscreen(
     activity: Activity?,
     isOrientationDrivenFullscreen: Boolean,
     isFullscreenMode: Boolean,
     isCompactDevice: Boolean,
     fullscreenMode: com.android.purebilibili.core.store.FullscreenMode,
+    systemAutoRotateEnabled: Boolean,
     isVerticalVideo: Boolean,
     preferPortraitForFlatFoldable: Boolean = false,
     horizontalAdaptationEnabled: Boolean = false,
@@ -376,7 +421,8 @@ internal fun toggleVideoDetailFullscreen(
         com.android.purebilibili.core.store.AppOrientationPolicy.AUTO,
     displayContext: AppDisplayContext? = null,
     onFullscreenRequestChange: (VideoDetailFullscreenRequest) -> Unit,
-    onManualPortraitHoldActiveChange: (Boolean) -> Unit
+    onManualPortraitHoldActiveChange: (Boolean) -> Unit,
+    onOrientationApplied: ((Int) -> Unit)? = null,
 ) {
     if (activity == null) return
     val effectiveHorizontalAdaptation =
@@ -467,22 +513,23 @@ internal fun toggleVideoDetailFullscreen(
 
     if (isFullscreenMode) {
         onFullscreenRequestChange(VideoDetailFullscreenRequest.None)
-        if (appOrientationPolicy == com.android.purebilibili.core.store.AppOrientationPolicy.FOLLOW_SYSTEM) {
-            onManualPortraitHoldActiveChange(false)
-            activity.applyPlayerRequestedOrientation(
-                requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED,
+        val holdPortrait = shouldHoldPortraitAfterPhoneExit(appOrientationPolicy, systemAutoRotateEnabled)
+        onManualPortraitHoldActiveChange(holdPortrait)
+        val exitOrientation = if (holdPortrait) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            else com.android.purebilibili.core.util.resolveAppBaseRequestedOrientation(appOrientationPolicy)
+        if (activity.applyPlayerRequestedOrientation(
+                requestedOrientation = exitOrientation,
                 displayContext = displayContext,
             )
-            return
+        ) {
+            onOrientationApplied?.invoke(
+                if (holdPortrait || exitOrientation == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) {
+                    ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                } else {
+                    exitOrientation
+                }
+            )
         }
-        // 无条件置位竖屏保持：此前仅 isLandscape 时置位——退出瞬间配置已短暂
-        // 回竖屏时 hold=false，传感器在手机仍横持时会立刻把界面抢回横屏。
-        // hold 由「传感器读到稳定竖屏姿态」释放，退出后自然交还自动旋转。
-        onManualPortraitHoldActiveChange(true)
-        activity.applyPlayerRequestedOrientation(
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
-            displayContext = displayContext,
-        )
         return
     }
 
@@ -500,10 +547,13 @@ internal fun toggleVideoDetailFullscreen(
         }
     )
     onManualPortraitHoldActiveChange(false)
-    activity.applyPlayerRequestedOrientation(
-        requestedOrientation = targetOrientation,
-        displayContext = displayContext,
-    )
+    if (activity.applyPlayerRequestedOrientation(
+            requestedOrientation = targetOrientation,
+            displayContext = displayContext,
+        )
+    ) {
+        onOrientationApplied?.invoke(targetOrientation)
+    }
 }
 
 internal fun resolveNextPlayerHeightOffset(
@@ -766,6 +816,9 @@ internal fun resolvePhoneVideoRequestedOrientation(
         }
     }
     if (appOrientationPolicy == com.android.purebilibili.core.store.AppOrientationPolicy.FOLLOW_SYSTEM) {
+        if (manualPortraitHoldActive && systemAutoRotateEnabled && isOrientationDrivenFullscreen) {
+            return ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
         return if (manualFullscreenRequested) {
             val fullscreenOrientation = resolvePhoneFullscreenEnterOrientation(
                 fullscreenMode = fullscreenMode,
@@ -847,9 +900,12 @@ internal fun resolvePhoneVideoRequestedOrientation(
                 autoRotateEnabled = false
             )
         }
+    } else if (systemAutoRotateEnabled) {
+        // 系统自动旋转已开启且用户未手动锁竖屏或强制横屏时，交还系统方向（UNSPECIFIED），
+        // 由系统自然处理横竖屏双向切换，不再无条件锁死竖屏。
+        ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
     } else {
-        // 应用关闭自动横竖屏后，内嵌播放必须固定竖屏。USER 会继续跟随系统旋转，
-        // 绕过应用开关进入横屏，而自动返回竖屏的监听已关闭，导致单向切换。
+        // 系统与应用自动横竖屏均关闭时，内嵌播放固定竖屏并清理残留的横屏方向请求。
         ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
 }
@@ -880,7 +936,8 @@ internal fun resolvePhoneAutoRotateRequestedOrientation(
     landscapeEnterMinDegrees: Int = 60,
     landscapeEnterMaxDegrees: Int = 120,
     landscapeKeepMinDegrees: Int = 40,
-    landscapeKeepMaxDegrees: Int = 140
+    landscapeKeepMaxDegrees: Int = 140,
+    manualFullscreenRequested: Boolean = false,
 ): Int? {
     if (orientationDegrees == OrientationEventListener.ORIENTATION_UNKNOWN) return null
     val normalized = ((orientationDegrees % 360) + 360) % 360
@@ -907,6 +964,12 @@ internal fun resolvePhoneAutoRotateRequestedOrientation(
         minRightSideTopDegrees = landscapeKeepMinDegrees + 180,
         maxRightSideTopDegrees = landscapeKeepMaxDegrees + 180
     )
+
+    // 按钮可以先把窗口转横。只有手机进入横持角度才解除保护，不能用较宽的保持区间。
+    if (manualFullscreenRequested) {
+        if (exactLandscapeEntry == null) return null
+        return if (useExactLandscapeSide) exactLandscapeEntry else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+    }
 
     return when {
         // Track the physical side on phones and foldable covers. Some ROMs stop following

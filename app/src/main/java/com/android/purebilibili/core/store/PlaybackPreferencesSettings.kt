@@ -16,6 +16,8 @@ internal data class PlaybackPreferencesSettings(
     val audioSpectrumEnabled: Boolean,
     val startupAutoPlayEnabled: Boolean,
     val listenVideoAutoResume: Boolean,
+    val listenVideoHiddenSectionsRaw: String = "",
+    val listenVideoDefaultSectionRaw: String = "",
     val wifiQuality: Int,
     val mobileQuality: Int,
     val autoHighestQualityEnabled: Boolean,
@@ -23,6 +25,9 @@ internal data class PlaybackPreferencesSettings(
     val videoSecondCodecPreference: String,
     val defaultAudioQuality: Int,
     val dataSaverMode: SettingsManager.DataSaverMode,
+    val playbackMediaCacheLimitPreset: PlaybackMediaCacheLimitPreset = PlaybackMediaCacheLimitPreset.MB_256,
+    val playbackBandwidthLimitPreset: PlaybackBandwidthLimitPreset = PlaybackBandwidthLimitPreset.OFF,
+    val playbackBandwidthLimitScope: PlaybackBandwidthLimitScope = PlaybackBandwidthLimitScope.FOLLOW_DATA_SAVER,
     val superIslandMediaShareEnabled: Boolean = true,
 )
 

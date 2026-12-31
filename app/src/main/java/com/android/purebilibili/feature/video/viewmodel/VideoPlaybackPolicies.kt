@@ -86,6 +86,39 @@ data class SponsorSkipUiState(
     val label: String? = null
 )
 
+data class SponsorUndoSkipUiState(
+    val segmentId: String,
+    val categoryName: String,
+    val startMs: Long,
+    val endMs: Long,
+    val savedSeconds: Int,
+)
+
+data class SponsorMuteBannerUiState(
+    val segmentId: String,
+    val categoryName: String,
+    val untilMs: Long,
+)
+
+internal fun buildSponsorUndoSkipUiState(
+    segmentId: String?,
+    categoryName: String?,
+    startMs: Long?,
+    endMs: Long,
+): SponsorUndoSkipUiState? {
+    val id = segmentId?.takeIf { it.isNotBlank() } ?: return null
+    val start = startMs?.coerceAtLeast(0L) ?: return null
+    if (endMs <= start) return null
+    val savedSeconds = ((endMs - start) / 1_000L).coerceAtLeast(1L).toInt()
+    return SponsorUndoSkipUiState(
+        segmentId = id,
+        categoryName = categoryName.orEmpty().ifBlank { "广告/恰饭" },
+        startMs = start,
+        endMs = endMs,
+        savedSeconds = savedSeconds,
+    )
+}
+
 internal data class SponsorContributionRequest(
     val plugin: SponsorBlockSessionApi,
     val entry: PlayerPluginSessionEntry,
@@ -266,9 +299,16 @@ internal fun buildAudioModeCollectionAndPagePlaylist(
     currentCid: Long,
     videoTitle: String,
     cover: String,
-    owner: String
+    owner: String,
+    excludedBvids: Set<String> = emptySet(),
 ): AudioModePlaylist? {
-    val playableEpisodes = episodes.filter { it.bvid.isNotBlank() }.inPublishOrder()
+    val trimmedCurrentBvid = currentBvid.trim()
+    val playableEpisodes = episodes
+        .filter { episode ->
+            val bvid = episode.bvid.trim()
+            bvid.isNotEmpty() && (bvid == trimmedCurrentBvid || bvid !in excludedBvids)
+        }
+        .inPublishOrder()
     if (playableEpisodes.isEmpty()) {
         return buildAudioModePagePlaylist(
             pages = pages,
@@ -335,6 +375,7 @@ internal fun appendRemainingSpaceItemsAfterAudioCollection(
     spacePlaylist: List<PlaylistItem>,
     currentBvid: String,
     includeRemainingSpaceUploads: Boolean,
+    excludedBvids: Set<String> = emptySet(),
 ): List<PlaylistItem> {
     if (!includeRemainingSpaceUploads || collectionItems.isEmpty() || spacePlaylist.isEmpty()) {
         return collectionItems
@@ -347,7 +388,8 @@ internal fun appendRemainingSpaceItemsAfterAudioCollection(
         spacePlaylist
     }
     val remaining = tailCandidates.filter { item ->
-        item.bvid.isNotBlank() && collectionBvids.add(item.bvid)
+        val bvid = item.bvid.trim()
+        bvid.isNotEmpty() && bvid !in excludedBvids && collectionBvids.add(item.bvid)
     }
     return if (remaining.isEmpty()) collectionItems else collectionItems + remaining
 }
@@ -1005,6 +1047,27 @@ internal fun shouldTreatAsSamePlaybackRequest(
     }
 
     return effectiveCid > 0L && effectiveCid == requestCid
+}
+
+internal fun shouldReuseActiveLocalAudioPlayback(
+    trackId: String,
+    force: Boolean,
+    ignoreSavedProgress: Boolean,
+    isPlayerHealthy: Boolean,
+    currentBvid: String,
+    uiBvid: String?,
+    miniPlayerBvid: String?,
+    miniPlayerActive: Boolean,
+    isRemoteBackgroundAudioActive: Boolean,
+): Boolean {
+    if (trackId.isBlank() || force || ignoreSavedProgress || !isPlayerHealthy || isRemoteBackgroundAudioActive) {
+        return false
+    }
+    val effectiveBvid = currentBvid.takeIf { it.isNotBlank() }
+        ?: uiBvid?.takeIf { it.isNotBlank() }
+        ?: miniPlayerBvid?.takeIf { miniPlayerActive && it.isNotBlank() }
+        ?: return false
+    return effectiveBvid == trackId
 }
 
 internal fun shouldRestoreAttachedPlayerFromLoadedUi(
