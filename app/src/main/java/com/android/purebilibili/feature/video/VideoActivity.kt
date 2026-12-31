@@ -464,6 +464,8 @@ open class VideoActivity : FragmentActivity() {
                 colorContrast = themeSettings.colorContrast,
                 fontSizePreset = themeSettings.appFontSizePreset,
                 appFontWeightPreset = themeSettings.appFontWeightPreset,
+                appLineHeightPreset = themeSettings.appLineHeightPreset,
+                appReadingFontSizePreset = themeSettings.appReadingFontSizePreset,
                 appFontFileName = themeSettings.appFontFileName,
                 appIconStyle = themeSettings.appIconStyle,
                 appLineIconColor = themeSettings.appLineIconColor,
@@ -680,6 +682,9 @@ open class VideoActivity : FragmentActivity() {
 
     override fun onPause() {
         com.android.purebilibili.core.input.gamepad.GamepadControlEngine.detachActivity(this)
+        if (managesPlayback) {
+            MiniPlayerManager.getInstance(this).prepareForBackgroundTransition()
+        }
         super.onPause()
     }
 
@@ -711,9 +716,19 @@ open class VideoActivity : FragmentActivity() {
         return super.dispatchGenericMotionEvent(ev)
     }
 
+    private val primaryMouseTouchScrollAdapter =
+        com.android.purebilibili.core.ui.adaptive.PrimaryMouseTouchScrollAdapter()
+
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
         com.android.purebilibili.core.input.gamepad.GamepadControlEngine.observeActivityTouchEvent(ev)
-        return super.dispatchTouchEvent(ev)
+        val focused = currentFocus
+        val allowMouseTouchScroll = !isInMultiWindowMode &&
+            focused !is android.widget.EditText &&
+            focused !is android.webkit.WebView
+        return primaryMouseTouchScrollAdapter.dispatch(
+            event = ev,
+            allowRewrite = allowMouseTouchScroll,
+        ) { super.dispatchTouchEvent(it) }
     }
 
     override fun onProvideKeyboardShortcuts(

@@ -1,11 +1,16 @@
 package com.android.purebilibili.feature.settings
 
 import android.app.Application
+import com.android.purebilibili.core.ai.AiTokenUsage
 import com.android.purebilibili.core.ai.containsSensitiveAiSecret
 import com.android.purebilibili.core.store.AccountSessionIdentity
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -17,6 +22,24 @@ private const val MAX_PERSISTED_SESSIONS = 30
 private const val MAX_PERSISTED_TURNS_PER_SESSION = 24
 private const val MAX_PERSISTED_ANSWER_CHARS = 12_000
 private const val MAX_PERSISTED_REASONING_CHARS = 6_000
+
+@Serializable
+internal data class AssistantPersistedVideo(
+    val bvid: String,
+    val title: String,
+    val author: String = "",
+    val duration: Int = 0,
+    val cover: String = "",
+    val cid: Long = 0L,
+    val dateLabel: String = "",
+)
+
+@Serializable
+internal data class AssistantPersistedVideoCard(
+    val heading: String,
+    val videos: List<AssistantPersistedVideo> = emptyList(),
+    val playlist: Boolean = false,
+)
 
 @Serializable
 internal data class AssistantPersistedTurn(
@@ -32,6 +55,9 @@ internal data class AssistantPersistedTurn(
     val loadedSkills: List<String> = emptyList(),
     val toolActivities: List<String> = emptyList(),
     val usedNativeTools: Boolean = false,
+    val videoCard: AssistantPersistedVideoCard? = null,
+    val hadPersonalVideoCard: Boolean = false,
+    val usage: AiTokenUsage? = null,
 )
 
 @Serializable
@@ -41,6 +67,8 @@ internal data class AssistantSessionRecord(
     val updatedAtMs: Long,
     val pinned: Boolean = false,
     val turns: List<AssistantPersistedTurn> = emptyList(),
+    val sourceVideoBvid: String? = null,
+    val sourceVideoTitle: String? = null,
 )
 
 @Serializable
@@ -55,28 +83,71 @@ internal fun deriveAssistantSessionTitle(firstQuestion: String): String {
     return if (clean.length <= 28) clean else clean.take(28) + "…"
 }
 
-internal fun AssistantTurn.toPersistedTurn(): AssistantPersistedTurn = AssistantPersistedTurn(
-    id = id,
-    question = question.take(2_000),
-    answer = answer.take(MAX_PERSISTED_ANSWER_CHARS),
-    reasoning = reasoning.take(MAX_PERSISTED_REASONING_CHARS),
-    modelLabel = modelLabel.take(80),
-    statusName = when (status) {
-        AssistantStatus.GENERATING -> AssistantStatus.STOPPED.name
-        else -> status.name
-    },
-    truncated = truncated,
-    attachedImageCount = attachedImageCount,
-    attachedPersonalContextLabel = attachedPersonalContextLabel?.take(80),
-    loadedSkills = loadedSkills.take(4),
-    toolActivities = toolActivities.take(12),
-    usedNativeTools = usedNativeTools,
-)
+internal fun AssistantTurn.toPersistedTurn(): AssistantPersistedTurn {
+    val publicCard = videoCard?.takeUnless { it.personal }?.let { card ->
+        val safeVideos = card.videos.take(10)
+            .filterNot { containsSensitiveAiSecret(it.title, it.author) }
+            .map { video ->
+                AssistantPersistedVideo(
+                    bvid = video.bvid,
+                    title = video.title.take(96),
+                    author = video.author.take(32),
+                    duration = video.duration.coerceAtLeast(0),
+                    cover = video.cover.take(256),
+                    cid = video.cid,
+                    dateLabel = video.dateLabel.take(32),
+                )
+            }
+        AssistantPersistedVideoCard(
+            heading = card.heading.take(64),
+            videos = safeVideos,
+            playlist = card.playlist,
+        )
+    }
+    return AssistantPersistedTurn(
+        id = id,
+        question = question.take(2_000),
+        answer = answer.take(MAX_PERSISTED_ANSWER_CHARS),
+        reasoning = reasoning.take(MAX_PERSISTED_REASONING_CHARS),
+        modelLabel = modelLabel.take(80),
+        statusName = when (status) {
+            AssistantStatus.GENERATING -> AssistantStatus.STOPPED.name
+            else -> status.name
+        },
+        truncated = truncated,
+        attachedImageCount = attachedImageCount,
+        attachedPersonalContextLabel = attachedPersonalContextLabel?.take(80),
+        loadedSkills = loadedSkills.take(4),
+        toolActivities = toolActivities.take(12),
+        usedNativeTools = usedNativeTools,
+        videoCard = publicCard,
+        hadPersonalVideoCard = videoCard?.personal == true || personalVideoCardOmitted,
+        usage = usage,
+    )
+}
 
 internal fun AssistantPersistedTurn.toLiveTurn(): AssistantTurn {
     val parsedStatus = AssistantStatus.entries.firstOrNull { it.name == statusName }
         ?.takeUnless { it == AssistantStatus.GENERATING }
         ?: AssistantStatus.COMPLETE
+    val restoredCard = videoCard?.let { card ->
+        AssistantVideoCard(
+            heading = card.heading,
+            videos = card.videos.map { video ->
+                AssistantVideo(
+                    bvid = video.bvid,
+                    title = video.title,
+                    author = video.author,
+                    duration = video.duration,
+                    cover = video.cover,
+                    cid = video.cid,
+                    dateLabel = video.dateLabel,
+                )
+            },
+            personal = false,
+            playlist = card.playlist,
+        )
+    }
     return AssistantTurn(
         id = id,
         question = question,
@@ -89,7 +160,10 @@ internal fun AssistantPersistedTurn.toLiveTurn(): AssistantTurn {
         attachedPersonalContextLabel = attachedPersonalContextLabel,
         toolActivities = toolActivities,
         loadedSkills = loadedSkills,
+        videoCard = restoredCard,
+        personalVideoCardOmitted = hadPersonalVideoCard && restoredCard == null,
         usedNativeTools = usedNativeTools,
+        usage = usage,
     )
 }
 
@@ -116,12 +190,14 @@ internal fun sanitizeSessionForPersistence(session: AssistantSessionRecord): Ass
  */
 internal class SettingsAssistantHistoryStore(private val identity: AccountSessionIdentity) {
 
-    private companion object {
-        val ioMutex = Mutex()
-        val json = Json {
+    companion object {
+        private val ioMutex = Mutex()
+        private val json = Json {
             ignoreUnknownKeys = true
             encodeDefaults = true
         }
+        private val _archiveRevision = MutableStateFlow(0L)
+        val archiveRevision: StateFlow<Long> = _archiveRevision.asStateFlow()
     }
 
     private fun storageFile(context: Application): File {
@@ -150,6 +226,7 @@ internal class SettingsAssistantHistoryStore(private val identity: AccountSessio
             file.writeText(payload, Charsets.UTF_8)
             tmp.delete()
         }
+        _archiveRevision.update { it + 1L }
     }
 
     suspend fun loadSessions(context: Application): List<AssistantSessionRecord> = withContext(Dispatchers.IO) {
@@ -163,24 +240,46 @@ internal class SettingsAssistantHistoryStore(private val identity: AccountSessio
         sessionId: String?,
         turns: List<AssistantTurn>,
         nowMs: Long = System.currentTimeMillis(),
-    ): Pair<String, List<AssistantSessionRecord>>? = withContext(Dispatchers.IO) {
+    ): Pair<String, List<AssistantSessionRecord>>? {
         val persistedTurns = turns
             .filter { it.status != AssistantStatus.GENERATING }
             .map { it.toPersistedTurn() }
-        if (persistedTurns.isEmpty()) return@withContext null
+        return upsertPersistedSession(
+            context = context,
+            sessionId = sessionId,
+            title = null,
+            turns = persistedTurns,
+            nowMs = nowMs,
+        )
+    }
+
+    suspend fun upsertPersistedSession(
+        context: Application,
+        sessionId: String?,
+        title: String?,
+        turns: List<AssistantPersistedTurn>,
+        sourceVideoBvid: String? = null,
+        sourceVideoTitle: String? = null,
+        nowMs: Long = System.currentTimeMillis(),
+    ): Pair<String, List<AssistantSessionRecord>>? = withContext(Dispatchers.IO) {
+        if (turns.isEmpty()) return@withContext null
 
         ioMutex.withLock {
             val file = storageFile(context)
             val existing = readArchiveLocked(file).toMutableList()
             val resolvedId = sessionId?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
             val prev = existing.firstOrNull { it.id == resolvedId }
+            val resolvedTitle = prev?.title?.takeIf { it.isNotBlank() }
+                ?: title?.trim()?.takeIf { it.isNotBlank() }
+                ?: deriveAssistantSessionTitle(turns.first().question)
             val candidate = AssistantSessionRecord(
                 id = resolvedId,
-                title = prev?.title?.takeIf { it.isNotBlank() }
-                    ?: deriveAssistantSessionTitle(persistedTurns.first().question),
+                title = resolvedTitle,
                 updatedAtMs = nowMs,
                 pinned = prev?.pinned == true,
-                turns = persistedTurns,
+                turns = turns,
+                sourceVideoBvid = sourceVideoBvid?.takeIf { it.isNotBlank() } ?: prev?.sourceVideoBvid,
+                sourceVideoTitle = sourceVideoTitle?.take(80)?.takeIf { it.isNotBlank() } ?: prev?.sourceVideoTitle,
             )
             val sanitized = sanitizeSessionForPersistence(candidate) ?: return@withLock null
             existing.removeAll { it.id == resolvedId }

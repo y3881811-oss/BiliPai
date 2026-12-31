@@ -86,6 +86,8 @@ import com.android.purebilibili.core.store.ThemeModeRoleOverrides
 import com.android.purebilibili.core.store.ThemeRoleOverrides
 import com.android.purebilibili.core.theme.deleteStoredAppFont
 import com.android.purebilibili.core.theme.AppFontWeightPreset
+import com.android.purebilibili.core.theme.AppLineHeightPreset
+import com.android.purebilibili.core.theme.AppReadingFontSizePreset
 import com.android.purebilibili.core.theme.importAppFontFromUri
 import com.android.purebilibili.core.theme.resolveAppFontCoverageNotice
 import com.android.purebilibili.core.theme.*
@@ -1486,6 +1488,7 @@ private fun AppearanceSettingsContent(
                                         AppFontSizePreset.LARGER -> R.string.appearance_font_size_larger
                                         AppFontSizePreset.EXTRA_LARGE -> R.string.appearance_font_size_extra_large
                                         AppFontSizePreset.EXTRA_EXTRA_LARGE -> R.string.appearance_font_size_extra_extra_large
+                                        AppFontSizePreset.HUGE -> R.string.appearance_font_size_huge
                                     })) },
                                     selectedValue = state.appFontSizePreset,
                                     optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Typography(scale = value.multiplier)) },
@@ -1512,6 +1515,47 @@ private fun AppearanceSettingsContent(
                                     optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Typography(weight = value.fontWeight)) },
                                     onSelectionChange = { preset ->
                                         viewModel.setAppFontWeightPreset(preset)
+                                    }
+                                )
+                            }
+
+                            AppPreferenceDivider()
+
+                            SettingsItemAnchor("appearance.app_line_height_preset") {
+                                SettingsSingleChoicePreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.DYNAMIC_PREVIEW_TEXT),
+                                    title = context.getString(R.string.appearance_setting_line_height_title),
+                                    subtitle = context.getString(R.string.appearance_line_height_summary),
+                                    options = resolveAppLineHeightSegmentOptions().map { it.copy(label = context.getString(when (it.value) {
+                                        AppLineHeightPreset.COMPACT -> R.string.appearance_line_height_compact
+                                        AppLineHeightPreset.STANDARD -> R.string.appearance_line_height_standard
+                                        AppLineHeightPreset.COMFORTABLE -> R.string.appearance_line_height_comfortable
+                                        AppLineHeightPreset.RELAXED -> R.string.appearance_line_height_relaxed
+                                    })) },
+                                    selectedValue = state.appLineHeightPreset,
+                                    onSelectionChange = { preset ->
+                                        viewModel.setAppLineHeightPreset(preset)
+                                    }
+                                )
+                            }
+
+                            AppPreferenceDivider()
+
+                            SettingsItemAnchor("appearance.app_reading_font_size_preset") {
+                                SettingsSingleChoicePreference(
+                                    icon = rememberSettingsSemanticIcon(SettingsIconRole.INTERACTION_COMMENT),
+                                    title = context.getString(R.string.appearance_setting_reading_font_size_title),
+                                    subtitle = context.getString(R.string.appearance_reading_font_size_summary),
+                                    options = resolveAppReadingFontSizeSegmentOptions().map { it.copy(label = context.getString(when (it.value) {
+                                        AppReadingFontSizePreset.FOLLOW_APP -> R.string.appearance_reading_font_size_follow
+                                        AppReadingFontSizePreset.LARGE -> R.string.appearance_reading_font_size_large
+                                        AppReadingFontSizePreset.LARGER -> R.string.appearance_reading_font_size_larger
+                                        AppReadingFontSizePreset.EXTRA_LARGE -> R.string.appearance_reading_font_size_extra_large
+                                    })) },
+                                    selectedValue = state.appReadingFontSizePreset,
+                                    optionLeading = { value -> SettingsOptionPreviewThumb(SettingsOptionPreview.Typography(scale = value.multiplier)) },
+                                    onSelectionChange = { preset ->
+                                        viewModel.setAppReadingFontSizePreset(preset)
                                     }
                                 )
                             }
@@ -2854,6 +2898,63 @@ private fun AppearanceSettingsContent(
                         }
 
                         AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
+                        SettingsItemAnchor("appearance.profile_layout_customize") {
+                            var showProfileLayoutDialog by remember { mutableStateOf(false) }
+                            val profileLayout by remember(context) {
+                                SettingsManager.getProfileLayoutCustomization(context)
+                            }.collectAsStateWithLifecycle(
+                                initialValue = com.android.purebilibili.feature.profile.ProfileLayoutCustomization()
+                            )
+                            com.android.purebilibili.core.ui.components.AppPreference(
+                                icon = rememberSettingsVector(R.drawable.ph_list_24, R.drawable.ms_reorder_24),
+                                iconTint = AppContentColors.secondaryText(),
+                                title = stringResource(R.string.profile_layout_customize_title),
+                                subtitle = if (profileLayout.hiddenCount > 0) {
+                                    stringResource(R.string.profile_layout_hidden_count_fmt, profileLayout.hiddenCount)
+                                } else {
+                                    stringResource(R.string.profile_layout_customize_summary)
+                                },
+                                onClick = { showProfileLayoutDialog = true },
+                            )
+                            if (showProfileLayoutDialog) {
+                                com.android.purebilibili.feature.profile.ProfileLayoutCustomizeDialog(
+                                    current = profileLayout,
+                                    onSave = { next ->
+                                        scope.launch {
+                                            SettingsManager.saveProfileLayoutCustomization(context, next)
+                                        }
+                                    },
+                                    onDismiss = { showProfileLayoutDialog = false },
+                                )
+                            }
+                        }
+
+                        AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
+                        SettingsItemAnchor(com.android.purebilibili.feature.settings.ContentDisplaySetting.PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE) {
+                            val pullExpandMode by remember(context) {
+                                com.android.purebilibili.core.store.ContentDisplayPreferences
+                                    .profileSpacePullExpandMode(context)
+                            }.collectAsStateWithLifecycle(
+                                initialValue = com.android.purebilibili.core.store.ProfileSpacePullExpandMode.FULL_PREVIEW,
+                            )
+                            SettingsSingleChoicePreference(
+                                title = stringResource(R.string.profile_pull_expand_mode_title),
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE),
+                                subtitle = stringResource(R.string.profile_pull_expand_mode_desc),
+                                selectedValue = pullExpandMode,
+                                options = com.android.purebilibili.core.store.ProfileSpacePullExpandMode.entries.map { mode ->
+                                    AppSegmentOption(mode, mode.label)
+                                },
+                                onSelectionChange = { selected ->
+                                    scope.launch {
+                                        com.android.purebilibili.core.store.ContentDisplayPreferences
+                                            .setProfileSpacePullExpandMode(context, selected)
+                                    }
+                                },
+                            )
+                        }
+
+                        AppPreferenceDivider(modifier = Modifier.padding(start = 16.dp))
                         SettingsItemAnchor("appearance.sleep_reminder") {
                             val effectiveMinutes = if (sleepReminderConfig.bedtimeMinutesOfDay >= 0) {
                                 sleepReminderConfig.bedtimeMinutesOfDay
@@ -3379,6 +3480,18 @@ private fun resolveAppFontSizeSegmentOptions(): List<AppSegmentOption<AppFontSiz
 
 private fun resolveAppFontWeightSegmentOptions(): List<AppSegmentOption<AppFontWeightPreset>> {
     return AppFontWeightPreset.entries.map { preset ->
+        AppSegmentOption(value = preset, label = preset.label)
+    }
+}
+
+private fun resolveAppLineHeightSegmentOptions(): List<AppSegmentOption<AppLineHeightPreset>> {
+    return AppLineHeightPreset.entries.map { preset ->
+        AppSegmentOption(value = preset, label = preset.label)
+    }
+}
+
+private fun resolveAppReadingFontSizeSegmentOptions(): List<AppSegmentOption<AppReadingFontSizePreset>> {
+    return AppReadingFontSizePreset.entries.map { preset ->
         AppSegmentOption(value = preset, label = preset.label)
     }
 }

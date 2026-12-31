@@ -1902,6 +1902,7 @@ private fun VideoPlayerOverlayContent(
                 initialFontSize = danmakuComposerInitialFontSize,
                 initialText = danmakuComposerInitialText,
                 initialAttentionCommand = danmakuComposerInitialAttentionCommand,
+                vipColorAvailable = isVip,
                 onDraftChange = onDanmakuComposerDraftChange,
                 onSelectionChange = onDanmakuComposerSelectionChange
             )
@@ -2059,6 +2060,7 @@ private fun VideoPlayerOverlayContent(
                 actions = actions,
                 settingsUiStyle = settingsUiStyle,
                 activeMoreSource = activeMoreSource,
+                cachedPortraitMenuConfiguration = chromeSettings?.portraitMenu,
                 showPortraitMore = showPortraitMore,
                 showPortraitMoreEditor = showPortraitMoreEditor,
                 onShowPortraitMoreChange = { showPortraitMore = it },
@@ -2471,6 +2473,14 @@ private fun BoxScope.OverlaySideAndCenterIndicatorsHost(
             player.playbackState == Player.STATE_BUFFERING || player.playbackState == Player.STATE_ENDED) &&
         !isSeekScrubbing && !endDrawerVisible && !landscapeCommentPanelVisible && !showInsightDetailsState.value
 
+    OverlayBandwidthTelemetryBadge(
+        visible = showPlayerChrome && visualWorkActive && !portraitFullscreenChrome &&
+            !endDrawerVisible && !landscapeCommentPanelVisible && !showInsightDetailsState.value,
+        player = player,
+        topPadding = topSecondaryOverlayPaddingTop,
+        modifier = Modifier.align(Alignment.TopCenter),
+    )
+
     CenterPlaybackControl(
         visible = showCenterPlaybackControl,
         loading = showCenterLoadingBadge,
@@ -2570,6 +2580,7 @@ private fun OverlayPortraitMoreMenuHost(
     actions: VideoPlayerOverlayActions,
     settingsUiStyle: com.android.purebilibili.core.theme.AppUiStyle,
     activeMoreSource: com.android.purebilibili.core.ui.components.AppGlassMenuSource,
+    cachedPortraitMenuConfiguration: PlayerMenuConfiguration?,
     showPortraitMore: Boolean,
     showPortraitMoreEditor: Boolean,
     onShowPortraitMoreChange: (Boolean) -> Unit,
@@ -2599,6 +2610,7 @@ private fun OverlayPortraitMoreMenuHost(
     onShowSponsorSegments: () -> Unit,
 ) {
     val menuConfiguration = rememberPlayerMenuConfiguration(PlayerMenuStore.PORTRAIT)
+        ?: cachedPortraitMenuConfiguration
     val lfmtPortraitMenuCtx = androidx.compose.ui.platform.LocalContext.current
     val localizedPortraitTitles = PortraitMoreMenuEntry.entries.associateWith { it.localizedMenuEntryTitle() }
     val actionsByEntry = buildMap<PortraitMoreMenuEntry, PlayerMenuAction> {
@@ -2624,6 +2636,9 @@ private fun OverlayPortraitMoreMenuHost(
         add(PortraitMoreMenuEntry.SEND_DANMAKU, action = actions.onDanmakuInputClick)
         add(PortraitMoreMenuEntry.DANMAKU_SETTINGS, action = onShowDanmakuSettings)
         if (state.bvid.isNotBlank()) {
+            if (portraitFullscreenChrome) {
+                actions.onNotInterested?.let { add(PortraitMoreMenuEntry.NOT_INTERESTED, action = it) }
+            }
             if (showDislikeAction) {
                 add(
                     PortraitMoreMenuEntry.DISLIKE,
@@ -3254,6 +3269,10 @@ private fun OverlaySecondarySheetsHost(
             onSkip = actions.onSponsorSegmentSkip,
             onChangeCategory = sponsorSession.onChangeCategory,
             onDismiss = onDismissSponsorSegments,
+            upMid = sponsorSession.upMid,
+            upName = sponsorSession.upName,
+            isUpWhitelisted = sponsorSession.isUpWhitelisted,
+            onToggleUpWhitelist = sponsorSession.onToggleUpWhitelist,
         )
     }
 }
@@ -4996,9 +5015,25 @@ private fun rememberVideoPlayerOverlayInsightAndDiagnosticState(
     }
     val panelFrameRateLabel = rememberPanelFrameRateLabel(active = sampleInsightDetails)
     val debugRows = remember(context, sampleInsightDetails, effectiveDebugInfo, panelFrameRateLabel) {
-        if (!sampleInsightDetails) emptyList() else resolvePlaybackDebugRows(effectiveDebugInfo, context)
-            .plus(DebugStatRow("Panel rate", panelFrameRateLabel))
-            .filter { it.value.isNotBlank() }
+        if (!sampleInsightDetails) emptyList() else {
+            val bwSnapshot = com.android.purebilibili.core.player.PlaybackBandwidthLimiter.snapshot()
+            val cacheStats = com.android.purebilibili.core.player.PlaybackMediaCache.snapshotStats()
+            val extraRows = buildList {
+                add(DebugStatRow("Panel rate", panelFrameRateLabel))
+                val realtimeSpeed = formatPlaybackNetworkSpeed(bwSnapshot.realtimeBytesPerSec.takeIf { it > 0L })
+                if (realtimeSpeed != null) {
+                    val limitSuffix = formatPlaybackNetworkSpeed(bwSnapshot.effectiveLimitBytesPerSec.takeIf { it > 0L })
+                        ?.let { " / 限速 $it" }.orEmpty()
+                    add(DebugStatRow("Media rate", "$realtimeSpeed$limitSuffix"))
+                }
+                cacheStats.hitRatePercent?.let { hit ->
+                    add(DebugStatRow("Cache hit", "$hit%"))
+                }
+            }
+            resolvePlaybackDebugRows(effectiveDebugInfo, context)
+                .plus(extraRows)
+                .filter { it.value.isNotBlank() }
+        }
     }
     val insightPresentation = remember(context, sampleInsightDetails, effectiveDebugInfo) {
         if (sampleInsightDetails) resolvePlaybackInsightPresentation(effectiveDebugInfo, context)
@@ -5173,4 +5208,45 @@ private fun rememberVideoPlayerOverlayInsightAndDiagnosticState(
         dismissedPlaybackIssueTypesState = dismissedPlaybackIssueTypesState,
         exportDiagnosticReport = exportDiagnosticReport,
     )
+}
+
+@Composable
+private fun OverlayBandwidthTelemetryBadge(
+    visible: Boolean,
+    player: Player,
+    topPadding: Dp,
+    modifier: Modifier = Modifier,
+) {
+    if (!visible) return
+    var label by remember(player) { mutableStateOf<String?>(null) }
+    LaunchedEffect(visible, player) {
+        while (true) {
+            val snapshot = com.android.purebilibili.core.player.PlaybackBandwidthLimiter.snapshot()
+            if (snapshot.isActive) {
+                val forwardBufferMs = (player.bufferedPosition - player.currentPosition).coerceAtLeast(0L)
+                label = formatPlaybackBandwidthTelemetryLabel(
+                    forwardBufferMs = forwardBufferMs,
+                    realtimeBytesPerSec = snapshot.realtimeBytesPerSec,
+                    limitBytesPerSec = snapshot.effectiveLimitBytesPerSec,
+                )
+            } else {
+                label = null
+            }
+            delay(1000L)
+        }
+    }
+    val text = label ?: return
+    Surface(
+        color = Color.Black.copy(alpha = 0.56f),
+        shape = RoundedCornerShape(999.dp),
+        modifier = modifier.padding(top = topPadding + 4.dp),
+    ) {
+        AppText(
+            text = text,
+            color = Color.White.copy(alpha = 0.92f),
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+    }
 }

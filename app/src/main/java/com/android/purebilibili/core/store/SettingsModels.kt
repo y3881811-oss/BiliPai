@@ -7,6 +7,8 @@ import com.android.purebilibili.core.ui.components.AppSingleChoicePresentation
 import com.android.purebilibili.core.store.navigation.PhoneDockPlacement
 import com.android.purebilibili.core.theme.AppFontWeightPreset
 import com.android.purebilibili.core.theme.AppFontSizePreset
+import com.android.purebilibili.core.theme.AppLineHeightPreset
+import com.android.purebilibili.core.theme.AppReadingFontSizePreset
 import com.android.purebilibili.core.theme.AppUiScalePreset
 import com.android.purebilibili.core.theme.AndroidNativeVariant
 import com.android.purebilibili.core.theme.AppUiStyle
@@ -111,6 +113,7 @@ data class LiquidGlassAdvancedSettings(
     val contentReadability: Float = 0.62f,
     val chromaticAberration: Float = 0.56f,
     val contentDistortion: Float = 0.45f,
+    val fullEdgeDragDispersion: Boolean = true,
 )
 
 internal fun normalizeLiquidGlassAdvancedValue(value: Float, fallback: Float): Float =
@@ -167,12 +170,16 @@ internal fun resolveLiquidGlassAdvancedSettings(
     contentReadability: Float?,
     chromaticAberration: Float?,
     contentDistortion: Float?,
+    fullEdgeDragDispersion: Boolean? = null,
 ): LiquidGlassAdvancedSettings {
     val preset = presetValue
         ?.let(LiquidGlassAdvancedPreset::fromValue)
         ?: LiquidGlassAdvancedPreset.BALANCED
     val defaults = resolveLiquidGlassAdvancedPreset(preset)
-    if (preset != LiquidGlassAdvancedPreset.CUSTOM) return defaults
+    val resolvedFullEdgeDispersion = fullEdgeDragDispersion ?: defaults.fullEdgeDragDispersion
+    if (preset != LiquidGlassAdvancedPreset.CUSTOM) {
+        return defaults.copy(fullEdgeDragDispersion = resolvedFullEdgeDispersion)
+    }
     return defaults.copy(
         progressiveBlurRadius = normalizeLiquidGlassAdvancedValue(
             progressiveBlurRadius ?: defaults.progressiveBlurRadius,
@@ -198,6 +205,7 @@ internal fun resolveLiquidGlassAdvancedSettings(
             contentDistortion ?: defaults.contentDistortion,
             defaults.contentDistortion,
         ),
+        fullEdgeDragDispersion = resolvedFullEdgeDispersion,
     )
 }
 
@@ -644,6 +652,7 @@ enum class PlayerProgressPlacement(
 data class PlayerControlVisibilitySettings(
     val showCastButton: Boolean = true,
     val showFollowButton: Boolean = true,
+    val showPhoneTheaterButton: Boolean = true,
     /** 紧凑播放器控件：隐藏顶栏分享并收紧顶底栏间距。默认经典布局。 */
     val compactPlayerChrome: Boolean = false
 )
@@ -1198,6 +1207,7 @@ object CardTransitionPresetCodec {
     }
 }
 
+@androidx.compose.runtime.Immutable
 data class HomeSettings(
     val displayMode: Int = 0,              // 展示模式 (0=网格, 1=故事卡片)
     val isBottomBarFloating: Boolean = false,
@@ -1209,6 +1219,9 @@ data class HomeSettings(
     val homeTopRightAction: HomeTopRightAction = HomeTopRightAction.SETTINGS,
     val homeAvatarDrawerEnabled: Boolean = false,
     val homeTopTabSwipeDrawerEnabled: Boolean = true,
+    val homeDrawerItemOrder: List<String> =
+        com.android.purebilibili.feature.home.components.DEFAULT_HOME_DRAWER_ITEM_ORDER_IDS,
+    val homeDrawerHiddenItems: Set<String> = emptySet(),
     val homeTopLayoutOrder: HomeTopLayoutOrder = HomeTopLayoutOrder.SEARCH_THEN_TABS,
     val isHeaderBlurEnabled: Boolean = false,
     val headerBlurMode: HomeHeaderBlurMode = HomeHeaderBlurMode.ALWAYS_OFF,
@@ -1365,6 +1378,8 @@ data class AppThemeSettings(
     val themeColorIndex: Int = 0,
     val appFontSizePreset: AppFontSizePreset = AppFontSizePreset.DEFAULT,
     val appFontWeightPreset: AppFontWeightPreset = AppFontWeightPreset.FOLLOW_THEME,
+    val appLineHeightPreset: AppLineHeightPreset = AppLineHeightPreset.STANDARD,
+    val appReadingFontSizePreset: AppReadingFontSizePreset = AppReadingFontSizePreset.FOLLOW_APP,
     val appFontFileName: String = "",
     val appUiScalePreset: AppUiScalePreset = AppUiScalePreset.STANDARD,
     val appDpiOverridePercent: Int = 0,
@@ -1945,6 +1960,26 @@ enum class LongPressSpeedSlideMode(
     }
 }
 
+enum class LongPressSpeedHintStyle(
+    val storageValue: String,
+    private val defaultLabel: String,
+) {
+    PILL("pill", "经典胶囊"),
+    RING("ring", "圆环进度");
+
+    val label: String
+        get() = when (this) {
+            PILL -> localizedString(R.string.pb_enum_speed_hint_style_pill, defaultLabel)
+            RING -> localizedString(R.string.pb_enum_speed_hint_style_ring, defaultLabel)
+        }
+
+    companion object {
+        fun fromStorageValue(raw: String?): LongPressSpeedHintStyle {
+            return entries.firstOrNull { it.storageValue == raw } ?: RING
+        }
+    }
+}
+
 data class PlayerInteractionSettings(
     val gestureSensitivity: Float = 1.0f,
     val doubleTapLikeEnabled: Boolean = true,
@@ -1983,6 +2018,7 @@ data class PlayerInteractionSettings(
      */
     val longPressSpeedHintCloseEnabled: Boolean = false,
     val longPressSpeedHintHidden: Boolean = false,
+    val longPressSpeedHintStyle: LongPressSpeedHintStyle = LongPressSpeedHintStyle.RING,
     val longPressSpeedHintScale: Float = 1.0f,
     val longPressSpeedHintAlpha: Float = 0.5f,
     val subtitleVerticalOffsetFraction: Float = 0.0f,
@@ -2008,5 +2044,57 @@ data class PlayerInteractionSettings(
     val pinchZoomSnapAndBadgeEnabled: Boolean = true,
     val twoFingerChapterSkipEnabled: Boolean = true,
     val portraitSwipeDownMinimizeEnabled: Boolean = true,
-    val collectionSwipeSwitchEnabled: Boolean = true
+    val collectionSwipeSwitchEnabled: Boolean = false
 )
+
+enum class PlaybackMediaCacheLimitPreset(
+    val limitMb: Int,
+    val label: String,
+) {
+    MB_128(128, "128 MB"),
+    MB_256(256, "256 MB"),
+    MB_512(512, "512 MB"),
+    GB_1(1024, "1 GB");
+
+    val maxBytes: Long
+        get() = limitMb.toLong() * 1024L * 1024L
+
+    companion object {
+        const val DEFAULT_LIMIT_MB = 256
+
+        fun fromLimitMb(limitMb: Int): PlaybackMediaCacheLimitPreset =
+            entries.find { it.limitMb == limitMb } ?: MB_256
+    }
+}
+
+enum class PlaybackBandwidthLimitPreset(
+    val value: Int,
+    val label: String,
+    val bytesPerSec: Long,
+) {
+    OFF(0, "不限速", 0L),
+    AUTO_BITRATE(-1, "自适应（约 1.35× 码率）", -1L),
+    KB_200(200, "200 KB/s", 200L * 1024L),
+    KB_500(500, "500 KB/s", 500L * 1024L),
+    MB_1(1024, "1 MB/s", 1024L * 1024L),
+    MB_2(2048, "2 MB/s", 2048L * 1024L);
+
+    companion object {
+        fun fromValue(value: Int): PlaybackBandwidthLimitPreset =
+            entries.find { it.value == value } ?: OFF
+    }
+}
+
+enum class PlaybackBandwidthLimitScope(
+    val value: Int,
+    val label: String,
+) {
+    FOLLOW_DATA_SAVER(0, "跟随省流量模式"),
+    MOBILE_ONLY(1, "仅移动数据"),
+    ALWAYS(2, "始终开启");
+
+    companion object {
+        fun fromValue(value: Int): PlaybackBandwidthLimitScope =
+            entries.find { it.value == value } ?: FOLLOW_DATA_SAVER
+    }
+}

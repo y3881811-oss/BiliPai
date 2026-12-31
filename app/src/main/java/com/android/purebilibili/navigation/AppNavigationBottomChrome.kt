@@ -359,14 +359,24 @@ internal fun AppNavigationBottomBarDock(
                                     sourceRoute = nowPlayingSourceRoute,
                                     handoff = audioNowPlayingHandoff,
                                     onExpand = { hasRecordedSource ->
+                                        val shouldAutoPlayOnExpand = resolveAudioNowPlayingBarExpandAutoPlay(
+                                            isPlaying = playbackManager.isPlaying,
+                                            playWhenReady = playbackManager.activeMediaPlayer?.playWhenReady == true,
+                                            isPlayerActive = playbackManager.isActive || playbackManager.isRemoteAudioActive,
+                                        )
                                         val expandRoute = resolveAudioNowPlayingBarExpandRoute(
                                             opensAudioMode = audioNowPlayingBarOpensAudioMode,
                                             bvid = audioNowPlayingItem.bvid,
                                             cid = audioNowPlayingItem.cid,
                                             coverUrl = audioNowPlayingItem.cover,
                                             title = audioNowPlayingItem.title,
+                                            autoPlay = shouldAutoPlayOnExpand,
                                         )
-                                        if (audioNowPlayingBarOpensAudioMode) {
+                                        val expandsToAudioMode = shouldAudioNowPlayingBarExpandToAudioMode(
+                                            opensAudioMode = audioNowPlayingBarOpensAudioMode,
+                                            bvid = audioNowPlayingItem.bvid,
+                                        )
+                                        if (expandsToAudioMode) {
                                             onNavigateToSystemCardWindowOrPush(
                                                 legacyRouteToBiliPaiNavKey(expandRoute),
                                                 hasRecordedSource,
@@ -396,7 +406,11 @@ internal fun AppNavigationBottomBarDock(
                                         playbackManager.pausePlayback()
                                         AudioNowPlayingSession.dismiss()
                                     },
-                                    expandDestinationLabel = if (audioNowPlayingBarOpensAudioMode) {
+                                    expandDestinationLabel = if (shouldAudioNowPlayingBarExpandToAudioMode(
+                                            opensAudioMode = audioNowPlayingBarOpensAudioMode,
+                                            bvid = audioNowPlayingItem.bvid,
+                                        )
+                                    ) {
                                         stringResource(R.string.w15_listen_video)
                                     } else {
                                         stringResource(R.string.w15_video_detail_page)
@@ -779,14 +793,24 @@ internal fun AppNavigationIndependentAudioNowPlayingHost(
                 sourceRoute = nowPlayingSourceRoute,
                 handoff = audioNowPlayingHandoff,
                 onExpand = { hasRecordedSource ->
+                    val shouldAutoPlayOnExpand = resolveAudioNowPlayingBarExpandAutoPlay(
+                        isPlaying = playbackManager.isPlaying,
+                        playWhenReady = playbackManager.activeMediaPlayer?.playWhenReady == true,
+                        isPlayerActive = playbackManager.isActive || playbackManager.isRemoteAudioActive,
+                    )
                     val expandRoute = resolveAudioNowPlayingBarExpandRoute(
                         opensAudioMode = audioNowPlayingBarOpensAudioMode,
                         bvid = audioNowPlayingItem.bvid,
                         cid = audioNowPlayingItem.cid,
                         coverUrl = audioNowPlayingItem.cover,
                         title = audioNowPlayingItem.title,
+                        autoPlay = shouldAutoPlayOnExpand,
                     )
-                    if (audioNowPlayingBarOpensAudioMode) {
+                    val expandsToAudioMode = shouldAudioNowPlayingBarExpandToAudioMode(
+                        opensAudioMode = audioNowPlayingBarOpensAudioMode,
+                        bvid = audioNowPlayingItem.bvid,
+                    )
+                    if (expandsToAudioMode) {
                         onNavigateToSystemCardWindowOrPush(
                             legacyRouteToBiliPaiNavKey(expandRoute),
                             hasRecordedSource,
@@ -821,7 +845,11 @@ internal fun AppNavigationIndependentAudioNowPlayingHost(
                 } else {
                     null
                 },
-                expandDestinationLabel = if (audioNowPlayingBarOpensAudioMode) {
+                expandDestinationLabel = if (shouldAudioNowPlayingBarExpandToAudioMode(
+                        opensAudioMode = audioNowPlayingBarOpensAudioMode,
+                        bvid = audioNowPlayingItem.bvid,
+                    )
+                ) {
                     stringResource(R.string.w15_listen_video)
                 } else {
                     stringResource(R.string.w15_video_detail_page)

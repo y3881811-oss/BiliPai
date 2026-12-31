@@ -337,6 +337,11 @@ internal fun resolveMainActivityVideoRoute(
     )
 }
 
+internal fun shouldNavigateFromActivePlaybackNotification(
+    isInVideoDetail: Boolean,
+    isInAudioModeRoute: Boolean,
+): Boolean = !isInVideoDetail && !isInAudioModeRoute
+
 internal fun resolveActivePlaybackReturnRoute(
     isActive: Boolean,
     bvid: String?,
@@ -750,12 +755,16 @@ internal fun resolveSplashWallpaperUriForLaunch(
 
 internal fun shouldStartLocalProxyOnAppLaunch(): Boolean = false
 
+internal fun isNoIconSplashTargetClassName(className: String?): Boolean =
+    className == "com.android.purebilibili.MainActivitySplashNoIcon"
+
 internal fun shouldEnableSplashFlyoutAnimation(
     sdkInt: Int,
     agreementAccepted: Boolean,
-    splashIconAnimationEnabled: Boolean
+    splashIconAnimationEnabled: Boolean,
+    isNoIconSplash: Boolean = false,
 ): Boolean {
-    if (!splashIconAnimationEnabled) return false
+    if (!splashIconAnimationEnabled || isNoIconSplash) return false
     if (sdkInt < Build.VERSION_CODES.S) return false
     return agreementAccepted
 }
@@ -985,23 +994,22 @@ class MainActivity : AppCompatActivity() {
         //  安装 SplashScreen
         val splashScreen = installSplashScreen()
         val runColdStartSplash = shouldRunColdStartSplash(savedInstanceStatePresent = savedInstanceState != null)
+        if (!runColdStartSplash) {
+            systemSplashExited = true
+        }
         val splashIconVisible = SettingsManager.isSplashIconAnimationEnabledSync(this)
         val userAgreementAcked = UserAgreementStore.isAccepted(this)
+        val isNoIconSplash = isNoIconSplashTargetClassName(effectiveLauncherTargetClass)
         val splashFlyoutEnabled = runColdStartSplash && shouldEnableSplashFlyoutAnimation(
             sdkInt = Build.VERSION.SDK_INT,
             agreementAccepted = userAgreementAcked,
-            splashIconAnimationEnabled = splashIconVisible
+            splashIconAnimationEnabled = splashIconVisible,
+            isNoIconSplash = isNoIconSplash,
         ) && ValueAnimator.areAnimatorsEnabled()
-        val splashFlyoutIconResId = resolveLaunchIconResId(
-            context = this,
-            launchIntent = intent,
-            launcherInfo = launcherInfo,
-            forwardedTargetClassName = forwardedLauncherTargetClass,
-        )
         splashFlyoutEnabledAtCreate = splashFlyoutEnabled
         Logger.d(
             TAG,
-            "🚀 Splash setup. coldStart=$runColdStartSplash, iconVisible=$splashIconVisible, flyoutEnabled=$splashFlyoutEnabled, userAgreementAck=$userAgreementAcked, taskRoot=$isTaskRoot, savedState=${savedInstanceState != null}, intentFlags=0x${intent?.flags?.toString(16) ?: "0"}, launchIconResId=$splashFlyoutIconResId"
+            "🚀 Splash setup. coldStart=$runColdStartSplash, iconVisible=$splashIconVisible, noIcon=$isNoIconSplash, flyoutEnabled=$splashFlyoutEnabled, userAgreementAck=$userAgreementAcked, taskRoot=$isTaskRoot, savedState=${savedInstanceState != null}, intentFlags=0x${intent?.flags?.toString(16) ?: "0"}"
         )
         
         val launchIntent = intent
@@ -1079,7 +1087,6 @@ class MainActivity : AppCompatActivity() {
             exitSplash(
                 provider = provider,
                 animate = splashFlyoutEnabled && !isFinishing && !isDestroyed,
-                iconResId = splashFlyoutIconResId,
                 onBackgroundFade = { splashWallpaperExitStarted = true },
                 onRemoved = { systemSplashExited = true },
             )
@@ -1196,6 +1203,8 @@ class MainActivity : AppCompatActivity() {
             val themeColorIndex = appThemeSettings.themeColorIndex
             val appFontSizePreset = appThemeSettings.appFontSizePreset
             val appFontWeightPreset = appThemeSettings.appFontWeightPreset
+            val appLineHeightPreset = appThemeSettings.appLineHeightPreset
+            val appReadingFontSizePreset = appThemeSettings.appReadingFontSizePreset
             val appFontFileName = appThemeSettings.appFontFileName
             val appUiScalePreset = appThemeSettings.appUiScalePreset
             val appDpiOverridePercent = appThemeSettings.appDpiOverridePercent
@@ -1354,6 +1363,8 @@ class MainActivity : AppCompatActivity() {
                 colorContrast = colorContrast,
                 fontSizePreset = appFontSizePreset,
                 appFontWeightPreset = appFontWeightPreset,
+                appLineHeightPreset = appLineHeightPreset,
+                appReadingFontSizePreset = appReadingFontSizePreset,
                 appFontFileName = appFontFileName,
                 appIconStyle = appThemeSettings.appIconStyle,
                 appLineIconColor = appThemeSettings.appLineIconColor,
@@ -1799,9 +1810,9 @@ class MainActivity : AppCompatActivity() {
                     val audioNowPlayingBarEnabled by SettingsManager
                         .getAudioNowPlayingBarEnabled(context)
                         .collectAsStateWithLifecycle(initialValue = true)
-                    val audioPlaylist by PlaylistManager.playlist.collectAsStateWithLifecycle()
-                    val audioPlaylistIndex by PlaylistManager.currentIndex.collectAsStateWithLifecycle()
-                    val audioNowPlayingItem = audioPlaylist.getOrNull(audioPlaylistIndex)
+                    val audioNowPlayingItem by PlaylistManager.currentItem.collectAsStateWithLifecycle(
+                        initialValue = PlaylistManager.currentItemSnapshot(),
+                    )
                     val showAudioNowPlaying = resolveAudioNowPlayingVisible(
                         sessionActive = audioNowPlayingActive,
                         isOnAudioModeScreen = isInAudioModeRoute,
@@ -2018,6 +2029,18 @@ class MainActivity : AppCompatActivity() {
                         )
                     }
                     var showSplash by remember { mutableStateOf(showCustomSplashInitially) }
+                    LaunchedEffect(runColdStartSplash) {
+                        if (!runColdStartSplash) {
+                            systemSplashExited = true
+                            return@LaunchedEffect
+                        }
+                        if (systemSplashExited) return@LaunchedEffect
+                        kotlinx.coroutines.delay(splashExitWaitTimeoutMs())
+                        if (!systemSplashExited && !splashExitCallbackTriggered) {
+                            Logger.w(TAG, "System splash exit callback timed out; releasing splash gate")
+                            systemSplashExited = true
+                        }
+                    }
                     LaunchedEffect(showCustomSplashInitially) {
                         if (showCustomSplashInitially) {
                             val exitStarted = withTimeoutOrNull(splashExitWaitTimeoutMs()) {
@@ -2559,9 +2582,19 @@ class MainActivity : AppCompatActivity() {
         return super.dispatchGenericMotionEvent(ev)
     }
 
+    private val primaryMouseTouchScrollAdapter =
+        com.android.purebilibili.core.ui.adaptive.PrimaryMouseTouchScrollAdapter()
+
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
         com.android.purebilibili.core.input.gamepad.GamepadControlEngine.observeActivityTouchEvent(ev)
-        return super.dispatchTouchEvent(ev)
+        val focused = currentFocus
+        val allowMouseTouchScroll = !isInMultiWindowMode &&
+            focused !is android.widget.EditText &&
+            focused !is android.webkit.WebView
+        return primaryMouseTouchScrollAdapter.dispatch(
+            event = ev,
+            allowRewrite = allowMouseTouchScroll,
+        ) { super.dispatchTouchEvent(it) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -2700,6 +2733,7 @@ class MainActivity : AppCompatActivity() {
         pausedSinceLaunch = true
         com.android.purebilibili.core.input.gamepad.GamepadControlEngine.detachActivity(this)
         if (!startupRecoveryRedirected) {
+            miniPlayerManager.prepareForBackgroundTransition()
             StartupRecovery.onMainPaused(this)
         }
         super.onPause()
@@ -2898,17 +2932,29 @@ class MainActivity : AppCompatActivity() {
 
         if (intent.getBooleanExtra(EXTRA_OPEN_ACTIVE_PLAYBACK, false)) {
             val activePlayer = miniPlayerManager.player
+            val activeController = miniPlayerManager.activeMediaPlayer
             val activeBvid = miniPlayerManager.currentBvid
             val activeCid = miniPlayerManager.currentCid
-            val activePositionMs = activePlayer?.currentPosition
+            val activePositionMs = activeController?.currentPosition
                 ?.coerceAtLeast(0L)
                 ?: miniPlayerManager.currentPosition.coerceAtLeast(0L)
             val activePlaybackRoute = resolveActivePlaybackReturnRoute(
-                isActive = miniPlayerManager.isActive && activePlayer != null,
+                isActive = miniPlayerManager.isActive && activeController != null,
                 bvid = activeBvid,
                 cid = activeCid,
                 currentPositionMs = activePositionMs,
             )
+            if (!shouldNavigateFromActivePlaybackNotification(
+                    isInVideoDetail = isInVideoDetail,
+                    isInAudioModeRoute = isInAudioModeRoute,
+                )
+            ) {
+                Logger.d(
+                    TAG,
+                    "🎵 Already on active playback host (video=$isInVideoDetail, audio=$isInAudioModeRoute); keep playback untouched"
+                )
+                return
+            }
             if (activePlaybackRoute != null) {
                 // ON_PAUSE saved the position at the moment the app left the foreground. Refresh
                 // that cache before navigation so an emergency re-prepare cannot seek back to it
@@ -2924,9 +2970,7 @@ class MainActivity : AppCompatActivity() {
                         durationMs = activePlayer.duration.coerceAtLeast(0L),
                     )
                 }
-                if (!isInVideoDetail) {
-                    pendingNavigationRoute = activePlaybackRoute
-                }
+                pendingNavigationRoute = activePlaybackRoute
                 Logger.d(
                     TAG,
                     "🎵 Restore active playback from system media entry: " +
@@ -2944,7 +2988,13 @@ class MainActivity : AppCompatActivity() {
                 return
             }
         
-        Logger.d(TAG, "🔗 handleIntent: action=${intent.action}, data=${intent.data}")
+        val rawIntentUri = intent.data?.toString().orEmpty()
+        val isAiImportLink = com.android.purebilibili.core.ai.isSupportedAiImportDeepLink(rawIntentUri)
+        if (isAiImportLink) {
+            Logger.d(TAG, "🔗 handleIntent: action=${intent.action}, data=${intent.data?.scheme}://${intent.data?.host} (redacted)")
+        } else {
+            Logger.d(TAG, "🔗 handleIntent: action=${intent.action}, data=${intent.data}")
+        }
         
         when (intent.action) {
             Intent.ACTION_VIEW -> {
@@ -2953,6 +3003,14 @@ class MainActivity : AppCompatActivity() {
                 if (uri != null) {
                     val scheme = uri.scheme ?: ""
                     val host = uri.host ?: ""
+
+                    if (isAiImportLink) {
+                        com.android.purebilibili.core.ai.AiPendingImportBus.offer(rawIntentUri)
+                        pendingNavigationRoute = BiliPaiNavKey.BuiltinPluginSettings(
+                            com.android.purebilibili.core.plugin.BuiltinPluginIds.SETTINGS_ASSISTANT
+                        ).toLegacyRoute()
+                        return
+                    }
 
                     val pluginInstallRequest = resolvePluginInstallDeepLink(uri.toString())
                     if (pluginInstallRequest != null) {
@@ -2979,6 +3037,15 @@ class MainActivity : AppCompatActivity() {
                 // 分享文本到 app
                 val text = intent.getStringExtra(Intent.EXTRA_TEXT)
                 if (text != null) {
+                    val sharedAiImportLink = com.android.purebilibili.core.ai.extractSupportedAiImportDeepLink(text)
+                    if (sharedAiImportLink != null) {
+                        Logger.d(TAG, "📤 收到 AI 导入分享链接（已脱敏）")
+                        com.android.purebilibili.core.ai.AiPendingImportBus.offer(sharedAiImportLink)
+                        pendingNavigationRoute = BiliPaiNavKey.BuiltinPluginSettings(
+                            com.android.purebilibili.core.plugin.BuiltinPluginIds.SETTINGS_ASSISTANT
+                        ).toLegacyRoute()
+                        return
+                    }
                     Logger.d(TAG, "📤 收到分享文本: $text")
                     
                     val urls = BilibiliUrlParser.extractUrls(text)

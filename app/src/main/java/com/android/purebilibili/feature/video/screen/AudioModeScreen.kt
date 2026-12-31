@@ -277,6 +277,7 @@ fun AudioModeScreen(
     initialBvid: String = "",
     initialCid: Long = 0L,
     initialResumePositionMs: Long = 0L,
+    autoPlayOnEntry: Boolean = false,
     titleOverride: String? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -441,7 +442,9 @@ fun AudioModeScreen(
             viewModel = viewModel,
             bvid = initialBvid,
             cid = initialCid,
-            fallbackResumePositionMs = initialResumePositionMs
+            fallbackResumePositionMs = initialResumePositionMs,
+            defaultAutoPlay = true,
+            forceAutoPlayOnEntry = autoPlayOnEntry,
         )
     } else {
         null
@@ -495,16 +498,21 @@ fun AudioModeScreen(
         )
     }
     DisposableEffect(viewModel) {
+        val miniPlayerManager = MiniPlayerManager.getInstance(context)
         // 听视频页本身就是活跃播放宿主；若此前从视频页返回或收起过，需清除遗留的离开标记，
         // 避免息屏切后台时被 MiniPlayerManager.onEnterBackground 误判为已离开而暂停。
-        MiniPlayerManager.getInstance(context).resetNavigationFlag()
+        miniPlayerManager.resetNavigationFlag()
+        miniPlayerManager.setAudioModeHostActive(true)
         viewModel.setAudioMode(true)
         // 听视频没有画面入场过渡，媒体 prepare 不必等它；若沿用详情页入场时写入的
         // "暂不许 prepare"，切歌请求会挂起在准备阶段，表现为一直加载、切换不完成。
         viewModel.setPlaybackPreparationAllowed(true)
         viewModel.setPlaybackStartAllowed(true)
-        AudioNowPlayingSession.markListening()
-        onDispose { viewModel.setAudioMode(false) }
+        AudioNowPlayingSession.markListening(preferAudioMode = true)
+        onDispose {
+            miniPlayerManager.setAudioModeHostActive(false)
+            viewModel.setAudioMode(false)
+        }
     }
 
     if (displayState == null) {

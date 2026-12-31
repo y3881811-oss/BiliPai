@@ -741,6 +741,11 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
     private val _currentSponsorSegment = MutableStateFlow<SponsorSegment?>(null)
     val currentSponsorSegment = _currentSponsorSegment.asStateFlow()
     private val _sponsorSkipUiState = MutableStateFlow(SponsorSkipUiState())
+    private val _sponsorUndoSkipUiState = MutableStateFlow<SponsorUndoSkipUiState?>(null)
+    val sponsorUndoSkipUiState = _sponsorUndoSkipUiState.asStateFlow()
+    private val _sponsorMuteBannerUiState = MutableStateFlow<SponsorMuteBannerUiState?>(null)
+    val sponsorMuteBannerUiState = _sponsorMuteBannerUiState.asStateFlow()
+    private var sponsorUndoSkipDismissJob: Job? = null
     private val _sponsorProgressMarkers =
         MutableStateFlow<List<com.android.purebilibili.data.model.response.SponsorProgressMarker>>(emptyList())
     val sponsorProgressMarkers = _sponsorProgressMarkers.asStateFlow()
@@ -1137,6 +1142,17 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         }
         _isInAudioMode.value = enabled
         if (enabled) {
+            appContext?.let { ctx ->
+                viewModelScope.launch {
+                    val before = com.android.purebilibili.core.store.ListenVideoBlacklistStore.currentBlockedBvids()
+                    com.android.purebilibili.core.store.ListenVideoBlacklistStore.ensureLoaded(ctx)
+                    val after = com.android.purebilibili.core.store.ListenVideoBlacklistStore.currentBlockedBvids()
+                    if (after != before && _isInAudioMode.value) {
+                        val current = _uiState.value as? VideoPlaybackUiState.Success ?: return@launch
+                        updatePlaylist(current.info, current.related)
+                    }
+                }
+            }
             val current = _uiState.value as? VideoPlaybackUiState.Success ?: return
             updatePlaylist(current.info, current.related)
         }
@@ -2911,13 +2927,25 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         val context = appContext ?: com.android.purebilibili.core.network.NetworkModule.appContext
         val player = exoPlayer
         val currentSuccess = _uiState.value as? VideoPlaybackUiState.Success
+        val miniPlayerManager = context?.let { MiniPlayerManager.getInstance(it) }
         val isPlayerHealthy = player != null &&
             player.playbackState in listOf(Player.STATE_READY, Player.STATE_BUFFERING) &&
             player.playerError == null
-        if (!force && currentSuccess != null && currentSuccess.info.bvid == trackId && isPlayerHealthy &&
-            currentBvid == trackId
+        val reuseActiveLocalPlayback = shouldReuseActiveLocalAudioPlayback(
+            trackId = trackId,
+            force = force,
+            ignoreSavedProgress = ignoreSavedProgress,
+            isPlayerHealthy = isPlayerHealthy,
+            currentBvid = currentBvid,
+            uiBvid = currentSuccess?.info?.bvid,
+            miniPlayerBvid = miniPlayerManager?.currentBvid,
+            miniPlayerActive = miniPlayerManager?.isActive == true,
+            isRemoteBackgroundAudioActive = miniPlayerManager?.isRemoteAudioActive == true,
+        )
+        if (reuseActiveLocalPlayback && currentSuccess != null && currentSuccess.info.bvid == trackId &&
+            currentBvid == trackId && player != null
         ) {
-            val shouldAutoPlay = autoPlay ?: player.playWhenReady
+            val shouldAutoPlay = autoPlay ?: (player.playWhenReady || player.isPlaying)
             com.android.purebilibili.core.player.PlayerVolumeController.applyPreferredVolume(player)
             if (shouldAutoPlay && !player.isPlaying) player.play() else if (!shouldAutoPlay) player.pause()
             return
@@ -2928,7 +2956,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
             recordCreatorWatchProgressSnapshot()
             saveCurrentPosition()
         }
-        if (currentBvid != trackId) {
+        if (currentBvid != trackId && !reuseActiveLocalPlayback) {
             haltPlaybackForPendingMediaSwitch()
         }
 
@@ -3022,8 +3050,18 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 pic = coverUri,
                 owner = Owner(mid = 0L, name = artist, face = ""),
             )
+            val activePlayer = exoPlayer
+            val stillReusingActiveLocalPlayback = reuseActiveLocalPlayback &&
+                activePlayer != null &&
+                activePlayer.playbackState in listOf(Player.STATE_READY, Player.STATE_BUFFERING) &&
+                activePlayer.playerError == null &&
+                miniPlayerManager?.isActive == true &&
+                miniPlayerManager.currentBvid == trackId &&
+                !miniPlayerManager.isRemoteAudioActive
             val cachedPosition = if (ignoreSavedProgress) 0L else playbackUseCase.getCachedPosition(trackId, 0L)
-            val startPos = if (ignoreSavedProgress) {
+            val startPos = if (stillReusingActiveLocalPlayback && activePlayer != null) {
+                activePlayer.currentPosition.coerceAtLeast(0L)
+            } else if (ignoreSavedProgress) {
                 0L
             } else {
                 fallbackResumePositionMs.takeIf { it > 0L } ?: cachedPosition.coerceAtLeast(0L)
@@ -3042,14 +3080,22 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
             }
             publishSubjectSnapshot(successState)
             _uiState.value = successState
-            exoPlayer?.let { activePlayer ->
+            if (activePlayer != null) {
                 PlayerHistorySessions.forPlayer(activePlayer).bindMedia(trackId, 0L, preserveStarted = true)
             }
-            playbackUseCase.playVideo(
-                url = contentUri,
-                seekTo = startPos,
-                playWhenReady = shouldAutoPlay,
-            )
+            if (stillReusingActiveLocalPlayback && activePlayer != null) {
+                com.android.purebilibili.core.player.PlayerVolumeController.applyPreferredVolume(activePlayer)
+                val keepPlaying = autoPlay ?: (activePlayer.playWhenReady || activePlayer.isPlaying)
+                if (keepPlaying && !activePlayer.isPlaying) {
+                    activePlayer.play()
+                }
+            } else {
+                playbackUseCase.playVideo(
+                    url = contentUri,
+                    seekTo = startPos,
+                    playWhenReady = shouldAutoPlay,
+                )
+            }
         }
     }
 
@@ -4417,6 +4463,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 keepExternalPlaylist = false
             )
         ) {
+            val blockedListenBvids = com.android.purebilibili.core.store.ListenVideoBlacklistStore.currentBlockedBvids()
             val seasonEpisodes = currentInfo.ugc_season?.sections?.flatMap { it.episodes }.orEmpty()
             val audioPlaylist = buildAudioModeCollectionAndPagePlaylist(
                 episodes = seasonEpisodes,
@@ -4425,7 +4472,8 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 currentCid = currentInfo.cid,
                 videoTitle = currentInfo.title,
                 cover = currentInfo.pic,
-                owner = currentInfo.owner.name
+                owner = currentInfo.owner.name,
+                excludedBvids = blockedListenBvids,
             )
             if (audioPlaylist != null) {
                 val includeRemainingSpaceUploads = yieldSpaceToAudioCollection &&
@@ -4435,6 +4483,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                     spacePlaylist = currentPlaylist,
                     currentBvid = currentInfo.bvid,
                     includeRemainingSpaceUploads = includeRemainingSpaceUploads,
+                    excludedBvids = blockedListenBvids,
                 )
                 val keepAsSpaceExternal = includeRemainingSpaceUploads &&
                     resolvedItems.size > audioPlaylist.items.size
@@ -4479,7 +4528,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         val currentItemInList = currentPlaylist.getOrNull(currentIndex)
 
         // 转换推荐视频为播放项
-        val relatedItems = related.map { video ->
+        val rawRelatedItems = related.map { video ->
             PlaylistItem(
                 bvid = video.bvid,
                 cid = video.cid,
@@ -4489,6 +4538,15 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                 ownerFace = video.owner.face,
                 duration = video.duration.toLong()
             )
+        }
+        val relatedItems = if (_isInAudioMode.value) {
+            com.android.purebilibili.core.store.filterBlacklistedPlaylistItems(
+                items = rawRelatedItems,
+                blockedBvids = com.android.purebilibili.core.store.ListenVideoBlacklistStore.currentBlockedBvids(),
+                preserveBvid = currentInfo.bvid,
+            )
+        } else {
+            rawRelatedItems
         }
         
         // 创建当前视频的播放项 (updated with full info)
@@ -8082,6 +8140,8 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
             }
         }
         return com.android.purebilibili.feature.video.companion.VideoCompanionPlaybackSnapshot(
+            aid = current.info.aid,
+            upMid = current.info.owner.mid,
             bvid = current.info.bvid,
             cid = current.info.cid,
             pageIndex = pageIndex,
@@ -9677,6 +9737,24 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         }
         sponsorMutedOriginalVolume = null
         sponsorMuteRestoreAtMs = null
+        _sponsorMuteBannerUiState.value = null
+    }
+
+    private fun clearSponsorUndoSkipUi() {
+        sponsorUndoSkipDismissJob?.cancel()
+        sponsorUndoSkipDismissJob = null
+        _sponsorUndoSkipUiState.value = null
+    }
+
+    private fun showSponsorUndoSkipBanner(state: SponsorUndoSkipUiState) {
+        sponsorUndoSkipDismissJob?.cancel()
+        _sponsorUndoSkipUiState.value = state
+        sponsorUndoSkipDismissJob = viewModelScope.launch {
+            delay(5_000L)
+            if (_sponsorUndoSkipUiState.value?.segmentId == state.segmentId) {
+                _sponsorUndoSkipUiState.value = null
+            }
+        }
     }
 
     private fun onPlayerPluginSessionEnded(entry: PlayerPluginSessionEntry) {
@@ -9696,6 +9774,7 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         _sponsorProgressMarkers.value = emptyList()
         _sponsorSegmentInfo.value = emptyList()
         clearSponsorSkipUi()
+        clearSponsorUndoSkipUi()
         sponsorVideoLabels.value = emptyMap()
         _uiState.update { state ->
             if (state is VideoPlaybackUiState.Success && state.sponsorVideoLabel.isNotEmpty()) {
@@ -10046,7 +10125,20 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                                     endMs = resolvedTargetPositionMs,
                                     trigger = SponsorBlockSkipTrigger.AUTO
                                 )
-                                if (action.showToast) toast(action.reason)
+                                val showUndoBanner = (plugin as? SponsorBlockSessionApi)?.isSkipUndoBannerEnabled() == true
+                                val undoState = if (showUndoBanner) {
+                                    buildSponsorUndoSkipUiState(
+                                        segmentId = action.segmentId,
+                                        categoryName = action.categoryName,
+                                        startMs = action.startMs,
+                                        endMs = resolvedTargetPositionMs,
+                                    )
+                                } else null
+                                if (undoState != null) {
+                                    showSponsorUndoSkipBanner(undoState)
+                                } else if (action.showToast) {
+                                    toast(action.reason)
+                                }
                                 Logger.d(
                                     "PlayerVM",
                                     "Plugin ${entry.definition.name} skip: requested=${action.positionMs}ms, " +
@@ -10071,9 +10163,17 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
                                 if (sponsorMutedOriginalVolume == null) {
                                     sponsorMutedOriginalVolume = exoPlayer?.volume
                                     exoPlayer?.volume = 0f
-                                    if (action.showToast) toast(action.reason)
                                 }
                                 sponsorMuteRestoreAtMs = action.untilMs
+                                val mutedSegment = (plugin as? SponsorBlockSessionApi)?.getSegments()
+                                    ?.firstOrNull { it.UUID == action.segmentId }
+                                val label = mutedSegment?.categoryName
+                                    ?: action.reason.substringAfter(":", action.reason).trim().ifBlank { "广告/恰饭" }
+                                _sponsorMuteBannerUiState.value = SponsorMuteBannerUiState(
+                                    segmentId = action.segmentId.orEmpty(),
+                                    categoryName = label,
+                                    untilMs = action.untilMs,
+                                )
                             }
                             SkipAction.None -> {
                                 clearSponsorSkipUi()
@@ -10098,9 +10198,48 @@ class VideoPlaybackViewModel(application: Application) : AndroidViewModel(applic
         clearSponsorSkipUi()
     }
 
+    fun undoLastSponsorSkip() {
+        val undoState = _sponsorUndoSkipUiState.value ?: return
+        clearSponsorUndoSkipUi()
+        val plugin = currentSponsorSessionEntry()?.session as? SponsorBlockSessionApi
+        plugin?.suppressAutoSkipForSession(undoState.segmentId)
+        playbackUseCase.seekTo(
+            position = undoState.startMs,
+            resumePlayback = shouldResumePlaybackAfterSponsorBlockSkip(
+                playWhenReadyBeforeSkip = exoPlayer?.playWhenReady == true
+            ),
+        )
+        notifyPluginsOfExplicitSeek(undoState.startMs)
+        toast(w10bStr(R.string.w9v_sponsor_undo_done, "已撤销跳过，回到片段起点"))
+    }
+
+    fun dismissSponsorUndoSkip() {
+        clearSponsorUndoSkipUi()
+    }
+
+    fun voteSponsorUndoSkip(voteType: Int) {
+        val segmentId = _sponsorUndoSkipUiState.value?.segmentId ?: return
+        clearSponsorUndoSkipUi()
+        voteSponsorSegmentById(segmentId, voteType)
+    }
+
+    fun unmuteSponsorSegmentNow() {
+        val muteState = _sponsorMuteBannerUiState.value
+        restoreSponsorMutedVolume()
+        if (muteState != null && muteState.segmentId.isNotBlank()) {
+            (currentSponsorSessionEntry()?.session as? SponsorBlockSessionApi)
+                ?.suppressAutoSkipForSession(muteState.segmentId)
+        }
+        toast(w10bStr(R.string.w9v_sponsor_unmuted_done, "已恢复本段声音"))
+    }
+
     /** Explicit voting is only available for the segment the user is currently reviewing. */
     fun voteCurrentSponsorSegment(voteType: Int) {
         val segmentId = _sponsorSkipUiState.value.segmentId ?: return
+        voteSponsorSegmentById(segmentId, voteType)
+    }
+
+    private fun voteSponsorSegmentById(segmentId: String, voteType: Int) {
         val entry = currentSponsorSessionEntry() ?: return
         val plugin = entry.session as SponsorBlockSessionApi
         val isLocalSegment = plugin.isLocalModeOnly() ||

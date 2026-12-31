@@ -457,6 +457,22 @@ internal fun BangumiPlayerView(
         )
     }
 
+    val playerViewState = rememberUpdatedState(playerViewRef)
+    val anime4kWillTakeOverOnForeground = shouldRenderAnime4kPipeline ||
+        (anime4kBypassReason == com.android.purebilibili.feature.anime4k.Anime4KBypassReason.HOST_NOT_STARTED &&
+            videoSizeState.first > 0 && videoSizeState.second > 0)
+    BangumiPlayerForegroundRecoveryEffect(
+        context = context,
+        lifecycleOwner = lifecycleOwner,
+        exoPlayer = exoPlayer,
+        playbackIdentity = "${epId}_${cid}_${currentVideoUrl.hashCode()}",
+        playerViewState = playerViewState,
+        videoOutputRouter = videoOutputRouter,
+        danmakuManager = danmakuManager,
+        directVideoActive = !anime4kWillTakeOverOnForeground && !features.isAudioOnly && !features.isInPipMode,
+        isInPipMode = features.isInPipMode,
+    )
+
     val seekHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_SEEK)
     val latestSeekHaptic by rememberUpdatedState(seekHaptic)
     val seekHaptics = remember(exoPlayer, epId, cid) { SeekTickHapticPolicy() }
@@ -1135,6 +1151,8 @@ internal fun BangumiPlayerView(
                     gestureMotionSpec = bangumiGestureMotionSpec,
                     slideMode = playerInteractionSettings.longPressSpeedSlideMode,
                     isSlidingSpeed = longPressSpeedState.slideSession.isSlidingSpeed,
+                    hintStyle = playerInteractionSettings.longPressSpeedHintStyle,
+                    longPressSpeedLockEnabled = playerInteractionSettings.longPressSpeedLockEnabled,
                     onDismiss = {
                         if (longPressSpeedState.longPressSpeedLocked) {
                             longPressSpeedState.unlockLockedSpeed()
@@ -1584,6 +1602,7 @@ private fun BangumiDanmakuLayer(
         useTextureVideoSurface = useTextureVideoSurface,
         anime4kActive = anime4kActive,
         isInPipMode = false,
+        exposesLetterboxOutsideVideo = isFullscreen,
     )
     val targetFrameRateHz = rememberPlayerDanmakuTargetFrameRateHz(
         danmakuRenderLoad = manager.danmakuRenderLoad,
@@ -2141,14 +2160,17 @@ private fun rememberBangumiTapGestures(
                             accumulatedDragX += dragAmount.x
                             accumulatedDragY += dragAmount.y
                             if (
-                                !longPressState.longPressSpeedLocked &&
-                                kotlin.math.abs(accumulatedDragX) > kotlin.math.abs(accumulatedDragY)
+                                !longPressState.longPressSpeedLocked
                             ) {
-                                longPressState.slideSession.handleHorizontalSlide(
+                                longPressState.slideSession.handleSlide(
                                     mode = slideMode,
                                     baseSpeed = baseSpeed,
                                     currentSpeed = longPressState.effectiveLongPressSpeed,
                                     accumulatedDragXPx = accumulatedDragX,
+                                    accumulatedDragYPx = accumulatedDragY,
+                                    axisLockThresholdPx = com.android.purebilibili.feature.video.ui.section
+                                        .LONG_PRESS_SLIDE_AXIS_LOCK_DP.dp.toPx(),
+                                    allowVerticalSlide = !speedLockEnabled,
                                     deadzonePx = com.android.purebilibili.feature.video.ui.section
                                         .LONG_PRESS_CONTINUOUS_SPEED_DEADZONE_DP.dp.toPx(),
                                     continuousStepPx = com.android.purebilibili.feature.video.ui.section

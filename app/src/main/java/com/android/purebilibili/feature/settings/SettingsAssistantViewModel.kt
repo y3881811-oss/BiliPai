@@ -10,6 +10,7 @@ import com.android.purebilibili.R
 import com.android.purebilibili.core.ai.AiConfirmationExecutionResult
 import com.android.purebilibili.core.ai.AiConfirmationRegistry
 import com.android.purebilibili.core.ai.AiImageAttachment
+import com.android.purebilibili.core.ai.AiProviderProfileSnapshot
 import com.android.purebilibili.core.ai.AiProviderSlotSnapshot
 import com.android.purebilibili.core.ai.AiReasoningEffort
 import com.android.purebilibili.core.ai.AiSceneId
@@ -25,6 +26,8 @@ import com.android.purebilibili.core.ai.matchAutoTriggeredSkill
 import com.android.purebilibili.core.plugin.BuiltinPluginIds
 import com.android.purebilibili.core.plugin.PluginManager
 import com.android.purebilibili.core.plugin.bpx.BpxInstaller
+import com.android.purebilibili.core.store.AccountPurpose
+import com.android.purebilibili.core.store.AccountSessionStore
 import com.android.purebilibili.core.store.TokenManager
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -73,7 +76,9 @@ internal data class AssistantSendPreview(
 internal data class SettingsAssistantUiState(
     val config: SettingsAssistantModelConfig? = null,
     val configuredSlots: List<AiProviderSlotSnapshot> = emptyList(),
+    val configuredProfiles: List<AiProviderProfileSnapshot> = emptyList(),
     val fetchedModelsByProvider: Map<AssistantProvider, List<String>> = emptyMap(),
+    val fetchedModelsByProfileId: Map<String, List<String>> = emptyMap(),
     val fetchingModels: Boolean = false,
     val switchingProvider: Boolean = false,
     val loadFailed: Boolean = false,
@@ -99,6 +104,7 @@ internal data class SettingsAssistantUiState(
     val pendingOrgDialog: PendingOrganizationDialogState? = null,
     val lastUndoPlan: AssistantChangePlan? = null,
     val lastUndoTurnId: Long? = null,
+    val lastUndoPlanId: String? = null,
     val lastUndoOrgItems: List<PersonalOrganizationItem> = emptyList(),
     val lastUndoOrgTurnId: Long? = null,
     val planBusy: Boolean = false,
@@ -152,12 +158,26 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
             }
         }
         viewModelScope.launch {
-            SettingsAssistantStore.slotsFlow(application)
+            SettingsAssistantHistoryStore.archiveRevision.collect { rev ->
+                if (rev > 0L) {
+                    loadHistoryForIdentity(TokenManager.accountIdentity.value)
+                }
+            }
+        }
+        viewModelScope.launch {
+            SettingsAssistantStore.profilesWithBindingsFlow(application, AiSceneId.SETTINGS_ASSISTANT)
                 .catch {
                     reset()
-                    _state.update { it.copy(config = null, configuredSlots = emptyList(), loadFailed = true) }
+                    _state.update {
+                        it.copy(
+                            config = null,
+                            configuredSlots = emptyList(),
+                            configuredProfiles = emptyList(),
+                            loadFailed = true,
+                        )
+                    }
                 }
-                .collect { (config, slots) ->
+                .collect { (config, profiles, _) ->
                     val old = _state.value.config
                     if (old != null && old.identity != config.identity) {
                         reset(keepDraft = false, clearSessions = true)
@@ -169,10 +189,24 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                         planJob = null
                         _state.update { it.copy(pendingChangeDialog = null, planBusy = false) }
                     }
-                    val readySlots = slots.values
-                        .filter { it.isReady }
-                        .sortedWith(compareByDescending<AiProviderSlotSnapshot> { it.isActive }.thenBy { it.provider.ordinal })
-                    _state.update { it.copy(config = config, configuredSlots = readySlots, loadFailed = false) }
+                    val readyProfiles = profiles.filter { it.isReady }
+                    val readySlots = readyProfiles.map { snap ->
+                        AiProviderSlotSnapshot(
+                            provider = snap.profile.provider,
+                            endpoint = snap.profile.endpoint,
+                            model = snap.profile.model,
+                            hasApiKey = snap.hasApiKey,
+                            isActive = snap.isActive,
+                        )
+                    }
+                    _state.update {
+                        it.copy(
+                            config = config,
+                            configuredSlots = readySlots,
+                            configuredProfiles = readyProfiles,
+                            loadFailed = false,
+                        )
+                    }
                 }
         }
         viewModelScope.launch {
@@ -242,6 +276,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
     fun updatePrivacyLocked(locked: Boolean) {
         if (_state.value.privacyLocked == locked) return
         if (locked) {
+            if (_state.value.turns.lastOrNull()?.attachedPersonalContextLabel != null) stop()
             personalContextJob?.cancel()
             personalContextJob = null
             favoriteFoldersJob?.cancel()
@@ -249,7 +284,8 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         }
         _state.update { state ->
             if (locked) {
-                val invalidatedTurns = state.turns.map { turn ->
+                val invalidatedTurns = state.turns.map { existing ->
+                    val turn = if (existing.videoCard?.personal == true) existing.copy(videoCard = null) else existing
                     val pending = turn.pendingPersonalContextRequest
                     if (pending != null && (pending.status == PersonalContextAuthStatus.PENDING || pending.status == PersonalContextAuthStatus.LOADING)) {
                         turn.copy(
@@ -317,10 +353,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
 
     private fun readPersonalContextAuthStateSnapshot(): Map<String, String> {
         val identity = TokenManager.accountIdentity.value
-        val historyPurposeMid = com.android.purebilibili.core.store.AccountSessionStore.getPurposeAccountMid(
-            getApplication(),
-            com.android.purebilibili.core.store.AccountPurpose.WATCH_HISTORY,
-        )
+        val historyPurposeMid = AccountSessionStore.getPurposeAccountMid(getApplication(), AccountPurpose.WATCH_HISTORY)
         return mapOf(
             "privacyLocked" to _state.value.privacyLocked.toString(),
             "accountMid" to (identity.mid?.toString() ?: "guest"),
@@ -412,6 +445,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                                 granularity = granularity,
                                 historyWindow = pending.historyWindow,
                                 selectedFolderId = pending.selectedFolderId,
+                                historyQuery = pending.historyQuery,
                             )
                         },
                     )
@@ -576,6 +610,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         granularity: PersonalContextGranularity = PersonalContextGranularity.SUMMARY_ONLY,
         historyWindow: PersonalContextHistoryWindow = PersonalContextHistoryWindow.LAST_30_DAYS,
         selectedFolderId: Long? = null,
+        historyQuery: String = "",
         onAttached: (() -> Unit)? = null,
     ) {
         val before = _state.value
@@ -613,6 +648,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                 granularity = granularity,
                 historyWindow = historyWindow,
                 selectedFolderId = selectedFolderId,
+                historyQuery = historyQuery,
             )
             if (!isSessionCurrent(before) || _state.value.privacyLocked || TokenManager.accountIdentity.value != identity) {
                 return@launch
@@ -708,6 +744,33 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         }
     }
 
+    fun switchProfile(profileId: String) {
+        val before = _state.value
+        val config = before.config ?: return
+        if (before.generating || before.switchingProvider || config.activeProfileId == profileId) return
+        if (before.configuredProfiles.none { it.id == profileId && it.isReady }) return
+        viewModelScope.launch {
+            _state.update { it.copy(switchingProvider = true, inlineWarning = null) }
+            try {
+                withContext(Dispatchers.IO) {
+                    SettingsAssistantStore(config.identity).switchActiveProfileForScene(
+                        getApplication(),
+                        AiSceneId.SETTINGS_ASSISTANT,
+                        profileId,
+                    )
+                }
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (_: Exception) {
+                if (isSessionCurrent(before)) {
+                    _state.update { it.copy(inlineWarning = "切换配置失败，请重试或在设置页核对配置。") }
+                }
+            } finally {
+                _state.update { it.copy(switchingProvider = false) }
+            }
+        }
+    }
+
     fun updateReasoningEffort(effort: AiReasoningEffort) {
         val before = _state.value
         val config = before.config ?: return
@@ -740,7 +803,11 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
             _state.update { it.copy(switchingProvider = true, inlineWarning = null) }
             try {
                 withContext(Dispatchers.IO) {
-                    SettingsAssistantStore(config.identity).switchActiveModel(getApplication(), trimmed)
+                    SettingsAssistantStore(config.identity).switchActiveModelForScene(
+                        getApplication(),
+                        AiSceneId.SETTINGS_ASSISTANT,
+                        trimmed,
+                    )
                 }
             } catch (cancel: CancellationException) {
                 throw cancel
@@ -767,13 +834,20 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                         endpoint = config.endpoint,
                         apiKey = "",
                         provider = config.provider,
+                        apiFormat = config.apiFormat,
+                        customHeaders = config.customHeaders,
+                        profileId = config.activeProfileId.ifBlank { null },
                     )
                 }
                 if (isSessionCurrent(before)) {
                     _state.update { state ->
+                        val nextByProfile = if (config.activeProfileId.isNotBlank()) {
+                            state.fetchedModelsByProfileId + (config.activeProfileId to list)
+                        } else state.fetchedModelsByProfileId
                         state.copy(
                             fetchingModels = false,
                             fetchedModelsByProvider = state.fetchedModelsByProvider + (config.provider to list),
+                            fetchedModelsByProfileId = nextByProfile,
                         )
                     }
                 }
@@ -782,7 +856,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
             } catch (_: Exception) {
                 if (isSessionCurrent(before)) {
                     _state.update {
-                        it.copy(fetchingModels = false, inlineWarning = "拉取模型列表失败，可直接选用内置推荐模型。")
+                        it.copy(fetchingModels = false, inlineWarning = "拉取模型列表失败，可直接选用已保存或推荐模型。")
                     }
                 }
             }
@@ -796,6 +870,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         settingsState: SettingsUiState = SettingsUiState(),
         overrideProvider: AssistantProvider? = null,
         overrideModel: String? = null,
+        overrideProfileId: String? = null,
     ) {
         val before = _state.value
         val baseConfig = before.config ?: return
@@ -803,13 +878,17 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         val index = before.turns.indexOfFirst { it.id == turnId }
         if (index < 0) return
         val target = before.turns[index]
-        val replaceInPlace = index == before.turns.lastIndex && overrideProvider == null && overrideModel == null
+        val replaceInPlace = index == before.turns.lastIndex &&
+            overrideProvider == null &&
+            overrideModel == null &&
+            overrideProfileId == null
         val history = before.turns.take(index)
         val baseTurns = if (replaceInPlace) before.turns.dropLast(1) else before.turns
 
-        val needsProviderSwitch = overrideProvider != null && overrideProvider != baseConfig.provider
-        val needsModelSwitch = !needsProviderSwitch && !overrideModel.isNullOrBlank() && overrideModel.trim() != baseConfig.model
-        if (!needsProviderSwitch && !needsModelSwitch) {
+        val needsProfileSwitch = !overrideProfileId.isNullOrBlank() && overrideProfileId != baseConfig.activeProfileId
+        val needsProviderSwitch = !needsProfileSwitch && overrideProvider != null && overrideProvider != baseConfig.provider
+        val needsModelSwitch = !needsProfileSwitch && !needsProviderSwitch && !overrideModel.isNullOrBlank() && overrideModel.trim() != baseConfig.model
+        if (!needsProfileSwitch && !needsProviderSwitch && !needsModelSwitch) {
             launchQuestion(
                 question = target.question,
                 results = results,
@@ -827,13 +906,15 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
             try {
                 val store = SettingsAssistantStore(baseConfig.identity)
                 val updated = withContext(Dispatchers.IO) {
-                    var cfg = if (needsProviderSwitch && overrideProvider != null) {
-                        store.switchActiveProvider(getApplication(), overrideProvider)
-                    } else {
-                        baseConfig
+                    var cfg = when {
+                        needsProfileSwitch && !overrideProfileId.isNullOrBlank() ->
+                            store.switchActiveProfileForScene(getApplication(), AiSceneId.SETTINGS_ASSISTANT, overrideProfileId)
+                        needsProviderSwitch && overrideProvider != null ->
+                            store.switchActiveProvider(getApplication(), overrideProvider)
+                        else -> baseConfig
                     }
                     if (!overrideModel.isNullOrBlank() && overrideModel.trim() != cfg.model) {
-                        cfg = store.switchActiveModel(getApplication(), overrideModel.trim())
+                        cfg = store.switchActiveModelForScene(getApplication(), AiSceneId.SETTINGS_ASSISTANT, overrideModel.trim())
                     }
                     cfg
                 }
@@ -879,6 +960,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                 pendingOrgDialog = null,
                 lastUndoPlan = null,
                 lastUndoTurnId = null,
+                lastUndoPlanId = null,
                 lastUndoOrgItems = emptyList(),
                 lastUndoOrgTurnId = null,
                 planBusy = false,
@@ -1042,6 +1124,10 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                             val idx = kind.options.indexOfFirst { it.rawValue.equals(currentRaw, ignoreCase = true) }
                             kind.options[(idx + 1) % kind.options.size].rawValue
                         }
+                        is NativeSettingValueKind.IntRangeKind,
+                        is NativeSettingValueKind.FloatRangeKind,
+                        is NativeSettingValueKind.BezierKind,
+                        -> currentRaw
                     }
                     buildAssistantSettingChangeItem(
                         control = control,
@@ -1108,7 +1194,6 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                     return@launch
                 }
                 val refreshedPlan = plan.copy(
-                    planId = UUID.randomUUID().toString(),
                     items = refreshedItems,
                 )
                 openChangePlanDialogInternal(before, turnId, refreshedPlan)
@@ -1209,6 +1294,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                         handleBatchApplyResult(
                             result = execResult.value,
                             turnId = dialog.turnId,
+                            appliedPlanId = dialog.plan.planId,
                             isUndo = false,
                         )
                     }
@@ -1236,6 +1322,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         }
         val undoPlan = before.lastUndoPlan ?: return
         val turnId = before.lastUndoTurnId
+        val undonePlanId = before.lastUndoPlanId
         if (before.planBusy || !isSessionCurrent(before)) return
         planJob?.cancel()
         planJob = viewModelScope.launch {
@@ -1250,7 +1337,12 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                     )
                 }
                 if (!isSessionCurrent(before)) return@launch
-                handleBatchApplyResult(result = result, turnId = turnId, isUndo = true)
+                handleBatchApplyResult(
+                    result = result,
+                    turnId = turnId,
+                    appliedPlanId = undonePlanId,
+                    isUndo = true,
+                )
             } catch (cancel: CancellationException) {
                 throw cancel
             } catch (_: Exception) {
@@ -1505,29 +1597,66 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
     private fun handleBatchApplyResult(
         result: AssistantBatchApplyResult,
         turnId: Long?,
+        appliedPlanId: String?,
         isUndo: Boolean,
     ) {
         when (result) {
             is AssistantBatchApplyResult.Applied -> _state.update { state ->
                 val updatedTurns = if (turnId != null) {
                     state.turns.updateTurnById(turnId) { turn ->
+                        val nextStatus = if (isUndo) AssistantChangePlanStatus.UNDONE else AssistantChangePlanStatus.APPLIED
+                        val nextMap = if (!appliedPlanId.isNullOrBlank()) {
+                            buildMap {
+                                turn.planStatusesById.forEach { (id, status) ->
+                                    put(
+                                        id,
+                                        if (!isUndo && status == AssistantChangePlanStatus.APPLIED && id != appliedPlanId) {
+                                            AssistantChangePlanStatus.PROPOSED
+                                        } else {
+                                            status
+                                        },
+                                    )
+                                }
+                                put(appliedPlanId, nextStatus)
+                            }
+                        } else {
+                            turn.planStatusesById
+                        }
+                        val nextSingleStatus = if (appliedPlanId == null || turn.proposedPlan?.planId == appliedPlanId) {
+                            nextStatus
+                        } else if (!isUndo && turn.planStatus == AssistantChangePlanStatus.APPLIED) {
+                            AssistantChangePlanStatus.PROPOSED
+                        } else {
+                            turn.planStatus
+                        }
                         turn.copy(
-                            planStatus = if (isUndo) AssistantChangePlanStatus.UNDONE else AssistantChangePlanStatus.APPLIED,
+                            planStatus = nextSingleStatus,
+                            planStatusesById = nextMap,
                         )
                     }
                 } else {
                     state.turns
                 }
+                val planTitle = result.appliedPlan.title.trim()
                 val summaryMsg = if (isUndo) {
-                    if (result.appliedCount > 1) "已撤销最近 ${result.appliedCount} 项设置修改" else null
+                    when {
+                        planTitle.isNotBlank() -> "已撤销「${planTitle.removePrefix("撤销：")}」（${result.appliedCount} 项设置）"
+                        result.appliedCount > 1 -> "已撤销最近 ${result.appliedCount} 项设置修改"
+                        else -> null
+                    }
                 } else {
-                    if (result.appliedCount > 1) "已应用并回读确认 ${result.appliedCount} 项设置修改" else null
+                    when {
+                        planTitle.isNotBlank() -> "已应用「$planTitle」并回读确认（${result.appliedCount} 项设置）"
+                        result.appliedCount > 1 -> "已应用并回读确认 ${result.appliedCount} 项设置修改"
+                        else -> null
+                    }
                 }
                 state.copy(
                     planBusy = false,
                     turns = updatedTurns,
                     lastUndoPlan = if (isUndo) null else result.undoPlan,
                     lastUndoTurnId = if (isUndo) null else turnId,
+                    lastUndoPlanId = if (isUndo) null else appliedPlanId,
                     planFeedback = AssistantPlanFeedback(
                         messageRes = if (isUndo) R.string.settings_ai_action_undone else R.string.settings_ai_action_applied,
                         rawMessage = summaryMsg,
@@ -1540,6 +1669,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                     planBusy = false,
                     lastUndoPlan = null,
                     lastUndoTurnId = null,
+                    lastUndoPlanId = null,
                     planFeedback = AssistantPlanFeedback(
                         rawMessage = "「${result.settingTitle}」或关联设置已被手动修改，已取消操作以避免覆盖最新选择。",
                         isError = true,
@@ -1551,6 +1681,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                     planBusy = false,
                     lastUndoPlan = null,
                     lastUndoTurnId = null,
+                    lastUndoPlanId = null,
                     planFeedback = AssistantPlanFeedback(
                         rawMessage = "回读「${result.settingTitle}」时发现与目标不一致，请进入对应设置页核对。",
                         isError = true,
@@ -1632,10 +1763,8 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
         val config = explicitConfig ?: before.config ?: return
         if (!config.isReady || before.generating || question.isBlank()) return
         if (config.identity != TokenManager.accountIdentity.value) return
-        fun current(): Boolean = isSessionCurrent(before) && _state.value.config == config &&
-            config.identity == TokenManager.accountIdentity.value
-        if (!current()) return
-        val recentHistory = assistantHistory(history)
+        if (!isSessionCurrent(before) || before.config != config) return
+        val recentHistory = assistantHistory(history).filterNot { before.privacyLocked && it.attachedPersonalContextLabel != null }
         val pluginSummary = if (shouldAttachPluginSummary(question)) {
             buildPluginPermissionSummary(
                 builtinPlugins = PluginManager.pluginsFlow.value,
@@ -1650,6 +1779,16 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
             clearDraft -> before.personalContext?.takeIf { it.accountGeneration == before.generation }
             else -> null
         }
+        // The history loader has already initialized the in-memory purpose account snapshot.
+        fun historyScopeCurrent(): Boolean = attachedPersonal?.source != PersonalContextSource.WATCH_HISTORY ||
+            AccountSessionStore.getPurposeAccountMid(getApplication(), AccountPurpose.WATCH_HISTORY) == attachedPersonal.historyPurposeMid
+        if (!historyScopeCurrent()) {
+            _state.update { it.copy(personalContext = null, inlineWarning = "观看历史账号已变化，请重新选择历史记录。") }
+            return
+        }
+        fun current(): Boolean = isSessionCurrent(before) && _state.value.config == config &&
+            config.identity == TokenManager.accountIdentity.value && historyScopeCurrent() &&
+            (attachedPersonal == null || !_state.value.privacyLocked)
         val personalContextBlock = attachedPersonal?.let { renderPersonalContextForModel(it) }.orEmpty()
         val initialEntries = entries.take(6).map { it.copy(subtitle = it.subtitle.take(300)) }
         if (containsAssistantSecret(question, recentHistory, initialEntries, pluginSummary, personalContextBlock)) {
@@ -1678,7 +1817,13 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                 null
             }
         val attachments = if (clearDraft) before.attachedImages else emptyList()
-        val handlers = buildNativeToolHandlers(settingsState, activeSkills)
+        val videoSession = AssistantVideoSession(
+            attachment = attachedPersonal,
+            question = question,
+            previousPublicVideos = recentHistory.lastOrNull()?.videoCard?.takeUnless { it.personal }?.videos.orEmpty(),
+            search = { request -> searchAssistantVideos(config.identity, request) },
+        )
+        val handlers = buildNativeToolHandlers(settingsState, activeSkills, videoSession)
 
         _state.update {
             it.copy(
@@ -1775,7 +1920,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                             val token = confirmationRegistry.issue(
                                 surface = AiToolEntrySurface.IN_APP_SETTINGS_ASSISTANT,
                                 toolInternalId = PERSONAL_REQUEST_CONTEXT_TOOL_INTERNAL_ID,
-                                normalizedArgsJson = "${req.source.name}:${req.historyWindow.name}:${req.selectedFolderId ?: "all"}",
+                                normalizedArgsJson = "${req.source.name}:${req.historyWindow.name}:${req.selectedFolderId ?: "all"}:${req.historyQuery}",
                                 targetId = req.requestId,
                                 expectedStateSnapshot = stateSnap,
                                 accountGeneration = before.generation,
@@ -1791,7 +1936,9 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                     if (!current()) return@launch
                     updateTurn(id) {
                         it.copy(
-                            answer = response.answer,
+                            answer = response.answer.ifBlank {
+                                if (videoSession.card != null) "请查看视频卡片。" else ""
+                            },
                             reasoning = response.reasoning.ifBlank { it.reasoning },
                             status = AssistantStatus.COMPLETE,
                             thinking = false,
@@ -1799,14 +1946,18 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                             truncated = response.truncated,
                             relatedActions = rankedActions,
                             proposedPlan = response.proposedPlan,
+                            proposedPlans = response.proposedPlans,
                             pendingPersonalContextRequest = issuedPersonalRequest,
                             proposedOrganizationPlan = response.proposedOrganizationPlan?.takeUnless { _state.value.privacyLocked },
                             organizationPlanStatus = PersonalOrganizationPlanStatus.PROPOSED,
                             liveWidgets = response.liveWidgets.ifEmpty { it.liveWidgets },
+                            videoCard = videoSession.card?.takeUnless { card -> card.personal && _state.value.privacyLocked },
                             planStatus = AssistantChangePlanStatus.PROPOSED,
+                            planStatusesById = emptyMap(),
                             toolActivities = response.toolActivities,
                             loadedSkills = combinedSkills,
                             usedNativeTools = response.usedNativeTools,
+                            usage = response.usage,
                         )
                     }
                     persistActiveSessionAsync()
@@ -1821,8 +1972,15 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                             status = AssistantStatus.FAILED,
                             errorRes = message,
                             thinking = false,
+                            videoCard = videoSession.card?.takeUnless { card -> card.personal && _state.value.privacyLocked },
                             activeToolHint = null,
                         )
+                    }
+                }
+            } finally {
+                if (!historyScopeCurrent()) {
+                    updateTurn(id) {
+                        it.copy(status = AssistantStatus.STOPPED, thinking = false, activeToolHint = null, videoCard = null)
                     }
                 }
             }
@@ -1832,9 +1990,11 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
     private fun buildNativeToolHandlers(
         settingsState: SettingsUiState,
         activeSkills: List<AiSkill>,
+        videoSession: AssistantVideoSession,
     ): NativeSettingsToolHandlers {
         val app = getApplication<Application>()
         return NativeSettingsToolHandlers(
+            videoSession = videoSession,
             querySettings = { query, rawCategory, limit ->
                 withContext(Dispatchers.IO) {
                     val categoryFilter = resolveSettingsCategoryFilter(rawCategory)
@@ -1863,6 +2023,24 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                 withContext(Dispatchers.IO) {
                     if (!settingId.isNullOrBlank()) {
                         if (isSensitiveSettingId(settingId)) return@withContext emptyList()
+                        val expandedIds = resolveExpandableControlGroupIds(settingId)
+                        if (expandedIds.isNotEmpty()) {
+                            return@withContext expandedIds.mapNotNull { id ->
+                                val control = NativeSettingsAssistantRegistry.findControl(id) ?: return@mapNotNull null
+                                val liveVal = runCatching { control.valueKind.displayLabel(control.readRaw(app)) }
+                                    .getOrDefault("未知")
+                                NativeSettingsQueryItem(
+                                    settingId = control.settingId,
+                                    title = control.title,
+                                    category = control.category.title,
+                                    currentValue = liveVal,
+                                    subtitle = settingSearchDescription(control.settingId),
+                                    writable = true,
+                                    options = control.valueKind.optionsSummary(),
+                                    coupledWith = control.coupledSettingIds,
+                                )
+                            }
+                        }
                         val control = NativeSettingsAssistantRegistry.findControl(settingId)
                         val dirItem = settingsItemById(settingId)
                         val liveVal = readSafeLiveSettingValue(app, settingId, settingsState)
@@ -1881,7 +2059,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                         )
                     } else {
                         val categoryFilter = resolveSettingsCategoryFilter(rawCategory)
-                        val controls = NativeSettingsAssistantRegistry.listByCategory(categoryFilter).take(12)
+                        val controls = NativeSettingsAssistantRegistry.listByCategory(categoryFilter).take(24)
                         controls.map { control ->
                             val liveVal = runCatching { control.valueKind.displayLabel(control.readRaw(app)) }
                                 .getOrDefault("未知")
@@ -1983,6 +2161,16 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                 merged.putIfAbsent(direct.settingId, direct)
                 continue
             }
+            val parentFallbackId = when {
+                id.startsWith("$CARD_TRANSITION_MOTION_SETTING_ID.") -> CARD_TRANSITION_MOTION_SETTING_ID
+                id.startsWith("glass.") -> "appearance.effective_liquid_glass_enabled"
+                else -> null
+            }
+            val parentHit = parentFallbackId?.let { catalogById[it] }
+            if (parentHit != null) {
+                merged.putIfAbsent(parentHit.settingId, parentHit)
+                continue
+            }
             val control = NativeSettingsAssistantRegistry.findControl(id)
             if (control != null) {
                 val legacyHit = control.legacyIds.firstNotNullOfOrNull { catalogById[it] }
@@ -2060,6 +2248,7 @@ internal class SettingsAssistantViewModel(application: Application) : AndroidVie
                 pendingOrgDialog = null,
                 lastUndoPlan = null,
                 lastUndoTurnId = null,
+                lastUndoPlanId = null,
                 lastUndoOrgItems = emptyList(),
                 lastUndoOrgTurnId = null,
                 planBusy = false,
