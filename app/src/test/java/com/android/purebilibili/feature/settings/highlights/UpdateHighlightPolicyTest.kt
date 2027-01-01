@@ -746,6 +746,50 @@ class UpdateHighlightPolicyTest {
     }
 
     @Test
+    fun upgradeFrom712Shows0164HighlightsFor713() {
+        val highlights = latestReleaseHighlights(713)
+        assertEquals(5, highlights.size)
+        assertTrue(highlights.all { it.introducedVersionCode == 713 })
+        assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights.first().action)
+        val icons = highlights.map { it.icon }
+        assertTrue(icons.all { it != null })
+        assertEquals(highlights.size, icons.toSet().size)
+
+        val upgraded = prepareUpdateHighlights(
+            history = UpdateHighlightHistory(lastVersionCode = 712),
+            currentVersionCode = 713,
+            isExistingInstall = true,
+        )
+        assertEquals(
+            highlights,
+            resolveAutomaticReleaseHighlights(713, upgraded.pendingIds, AppThemeSettings()),
+        )
+    }
+
+    @Test
+    fun upgradeFrom711ShowsNewYear2027HighlightsAndEditionLabelFor0163() {
+        val highlights = latestReleaseHighlights(712)
+        assertEquals(5, highlights.size)
+        assertTrue(highlights.all { it.introducedVersionCode == 712 })
+        assertTrue(highlights.first().title.contains("2027"))
+        assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights[1].action)
+        assertEquals("2027 新年祝福", resolveReleaseEditionLabel("0.16.3"))
+        val icons = highlights.map { it.icon }
+        assertTrue(icons.all { it != null })
+        assertEquals(highlights.size, icons.toSet().size)
+
+        val upgraded = prepareUpdateHighlights(
+            history = UpdateHighlightHistory(lastVersionCode = 711),
+            currentVersionCode = 712,
+            isExistingInstall = true,
+        )
+        assertEquals(
+            highlights,
+            resolveAutomaticReleaseHighlights(712, upgraded.pendingIds, AppThemeSettings()),
+        )
+    }
+
+    @Test
     fun build659ShowsSupportFirstAfterUpgradingFromEither0127Build() {
         val highlights = latestReleaseHighlights(659)
         assertEquals(UpdateHighlightAction.OPEN_DONATE, highlights.first().action)

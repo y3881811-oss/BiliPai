@@ -352,6 +352,9 @@ open class VideoActivity : FragmentActivity() {
             val scrollFeedbackPreset by remember(this@VideoActivity) {
                 ContentDisplayPreferences.spring(this@VideoActivity)
             }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.store.ScrollFeedbackPreset.STANDARD)
+            val pagerSwipeSensitivity by remember(this@VideoActivity) {
+                SettingsManager.getPagerSwipeSensitivity(this@VideoActivity)
+            }.collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.ui.common.PagerSwipeSensitivity.STANDARD)
             val calculator = remember { WindowMetricsCalculator.getOrCreate() }
             val currentWindowMetrics = remember(
                 configuration.screenWidthDp,
@@ -443,10 +446,44 @@ open class VideoActivity : FragmentActivity() {
                 )
             }
             val systemReduceMotion = com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion()
+            val themeStateKey = remember(
+                themeSettings.uiStyle,
+                liquidGlassEnabled,
+                themeSettings.themeMode,
+                themePreference.useDarkTheme,
+                themePreference.useAmoledDarkTheme,
+                themeSettings.themeColorIndex,
+                themeSettings.md3ColorSource,
+                themeSettings.md3CustomColorHex,
+                themeSettings.themeRoleOverrides,
+                themeSettings.seedPaletteStyle,
+                themeSettings.colorStyle,
+                themeSettings.colorSpec,
+                themeSettings.colorContrast,
+            ) {
+                listOf(
+                    themeSettings.uiStyle,
+                    liquidGlassEnabled,
+                    themeSettings.themeMode,
+                    themePreference.useDarkTheme,
+                    themePreference.useAmoledDarkTheme,
+                    themeSettings.themeColorIndex,
+                    themeSettings.md3ColorSource,
+                    themeSettings.md3CustomColorHex,
+                    themeSettings.themeRoleOverrides,
+                    themeSettings.seedPaletteStyle,
+                    themeSettings.colorStyle,
+                    themeSettings.colorSpec,
+                    themeSettings.colorContrast,
+                )
+            }
+            val paletteTransitionEnabled = uiEntranceAnimationEnabled &&
+                themeSettings.themeSwitchTransitionStyle != com.android.purebilibili.core.theme.ThemeSwitchTransitionStyle.NONE
             com.android.purebilibili.core.theme.ThemeSwitchSnapshotHost(
                 preferredStyle = themeSettings.themeSwitchTransitionStyle,
                 animationsEnabled = uiEntranceAnimationEnabled,
                 systemReduceMotion = systemReduceMotion,
+                themeStateKey = themeStateKey,
             ) {
             com.android.purebilibili.core.theme.PureBiliBiliTheme(
                 uiStyle = themeSettings.uiStyle,
@@ -471,7 +508,7 @@ open class VideoActivity : FragmentActivity() {
                 appLineIconColor = themeSettings.appLineIconColor,
                 appListItemStyle = themeSettings.appListItemStyle,
                 liquidGlassEnabled = liquidGlassEnabled,
-                themeTransitionEnabled = uiEntranceAnimationEnabled,
+                themeTransitionEnabled = paletteTransitionEnabled,
             ) {
                 // 与 MainActivity 对齐：没有这两个 provider 时，overlay 里的每个
                 // unifiedBlur 会各起一个 DataStore 收集器，且完全读不到运行时视觉守卫。
@@ -505,6 +542,7 @@ open class VideoActivity : FragmentActivity() {
                     LocalContentImageDarkTheme provides themePreference.useDarkTheme,
                     LocalContentImageSettings provides contentImages,
                     com.android.purebilibili.core.ui.components.LocalScrollFeedbackPreset provides scrollFeedbackPreset,
+                    com.android.purebilibili.core.ui.common.LocalPagerSwipeSensitivity provides pagerSwipeSensitivity,
                     androidx.compose.ui.platform.LocalDensity provides effectiveDensity,
                     com.android.purebilibili.core.theme.LocalDisplayMetricsSnapshot provides displayMetricsSnapshot,
                     com.android.purebilibili.core.ui.components.LocalAppSingleChoicePresentation provides

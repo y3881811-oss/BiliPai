@@ -197,6 +197,12 @@ fun BangumiDetailScreen(
                     }
                 }
                 is BangumiDetailState.Success -> {
+                    val detailContext = LocalContext.current
+                    val localLastEpisodeId = remember(detailContext, state.detail.seasonId, trackedPlayback) {
+                        com.android.purebilibili.core.player.PlaybackProgressManager
+                            .getInstance(detailContext)
+                            .getBangumiLastEpisode(state.detail.seasonId)
+                    }
                     val actionSeasonId = resolveBangumiActionSeasonId(
                         routeSeasonId = seasonId,
                         detailSeasonId = state.detail.seasonId
@@ -208,6 +214,7 @@ fun BangumiDetailScreen(
                                 ?.takeIf { it.seasonId == state.detail.seasonId }
                                 ?.episodeId
                                 ?: 0L,
+                        localLastEpisodeId = localLastEpisodeId,
                     )
                     if (LocalWindowSizeClass.current.shouldUseSplitLayout) {
                         TabletBangumiDetailContent(
@@ -464,9 +471,22 @@ private fun TabletBangumiDetailContent(
                 // Action Buttons
                 item {
                     val isCourse = detail.seasonType == 10
-                    val targetEpisode = remember(detail) {
-                        val lastEpId = detail.userStatus?.progress?.lastEpId ?: 0L
-                        detail.episodes?.firstOrNull { it.id == lastEpId } ?: detail.episodes?.firstOrNull()
+                    val detailContext = LocalContext.current
+                    val localLastEpId = remember(detailContext, detail.seasonId, currentEpisodeId) {
+                        com.android.purebilibili.core.player.PlaybackProgressManager
+                            .getInstance(detailContext)
+                            .getBangumiLastEpisode(detail.seasonId)
+                    }
+                    val hasWatchProgress = localLastEpId > 0L || (detail.userStatus?.progress?.lastEpId ?: 0L) > 0L
+                    val targetEpisode = remember(detail, localLastEpId) {
+                        val targetId = resolveBangumiCurrentEpisodeId(
+                            detail = detail,
+                            routeEpisodeId = 0L,
+                            localLastEpisodeId = localLastEpId,
+                        )
+                        bangumiAllEpisodes(detail).firstOrNull { it.id == targetId }
+                            ?: detail.episodes?.firstOrNull()
+                            ?: bangumiAllEpisodes(detail).firstOrNull()
                     }
                     val actionButtonMinWidth = (120f * LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
                     BangumiDetailActionRow(
@@ -496,9 +516,9 @@ private fun TabletBangumiDetailContent(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 val playLabel = if (isCourse) {
-                                    stringResource(if ((detail.userStatus?.progress?.lastEpId ?: 0L) > 0L) R.string.sm_bgm_continue_learn else R.string.sm_bgm_start_learn)
+                                    stringResource(if (hasWatchProgress) R.string.sm_bgm_continue_learn else R.string.sm_bgm_start_learn)
                                 } else {
-                                    stringResource(if ((detail.userStatus?.progress?.lastEpId ?: 0L) > 0L) R.string.sm_bgm_continue_watch else R.string.sm_bgm_play_now)
+                                    stringResource(if (hasWatchProgress) R.string.sm_bgm_continue_watch else R.string.sm_bgm_play_now)
                                 }
                                 AppText(
                                     text = playLabel,
@@ -908,9 +928,22 @@ private fun MobileBangumiDetailContent(
             // 操作按钮
             item {
                 val isCourse = detail.seasonType == 10
-                val targetEpisode = remember(detail) {
-                    val lastEpId = detail.userStatus?.progress?.lastEpId ?: 0L
-                    detail.episodes?.firstOrNull { it.id == lastEpId } ?: detail.episodes?.firstOrNull()
+                val detailContext = LocalContext.current
+                val localLastEpId = remember(detailContext, detail.seasonId, currentEpisodeId) {
+                    com.android.purebilibili.core.player.PlaybackProgressManager
+                        .getInstance(detailContext)
+                        .getBangumiLastEpisode(detail.seasonId)
+                }
+                val hasWatchProgress = localLastEpId > 0L || (detail.userStatus?.progress?.lastEpId ?: 0L) > 0L
+                val targetEpisode = remember(detail, localLastEpId) {
+                    val targetId = resolveBangumiCurrentEpisodeId(
+                        detail = detail,
+                        routeEpisodeId = 0L,
+                        localLastEpisodeId = localLastEpId,
+                    )
+                    bangumiAllEpisodes(detail).firstOrNull { it.id == targetId }
+                        ?: detail.episodes?.firstOrNull()
+                        ?: bangumiAllEpisodes(detail).firstOrNull()
                 }
                 val actionButtonMinWidth = (120f * LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
                 BangumiDetailActionRow(
@@ -942,9 +975,9 @@ private fun MobileBangumiDetailContent(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             val playLabel = if (isCourse) {
-                                stringResource(if ((detail.userStatus?.progress?.lastEpId ?: 0L) > 0L) R.string.sm_bgm_continue_learn else R.string.sm_bgm_start_learn)
+                                stringResource(if (hasWatchProgress) R.string.sm_bgm_continue_learn else R.string.sm_bgm_start_learn)
                             } else {
-                                stringResource(if ((detail.userStatus?.progress?.lastEpId ?: 0L) > 0L) R.string.sm_bgm_continue_watch else R.string.sm_bgm_play_now)
+                                stringResource(if (hasWatchProgress) R.string.sm_bgm_continue_watch else R.string.sm_bgm_play_now)
                             }
                             AppText(
                                 text = playLabel,
@@ -1636,13 +1669,23 @@ internal fun EpisodeSelectionSheet(
                 )
             }
             StatusBarScrollableContent(episodeGridState, overlay = true)
+            val episodeSortTransitionModifier =
+                com.android.purebilibili.core.ui.components.rememberListSortBlurTransitionModifier(
+                    sortKey = episodesDescending,
+                    scopeKey = detail.seasonId to safeSelectedSectionIndex,
+                    direction = com.android.purebilibili.core.ui.components.resolveListSortDirection(
+                        descending = episodesDescending,
+                    ),
+                )
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(172.dp),
                 state = episodeGridState,
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .then(episodeSortTransitionModifier)
             ) {
                 items(
                     count = displayEpisodes.size,

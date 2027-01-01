@@ -110,6 +110,7 @@ internal fun BangumiPlayerOverlayHost(
     pages: List<Page>,
     currentPageIndex: Int,
     onPageSelect: (Int) -> Unit,
+    onPageStep: (Int, Boolean) -> Unit,
     isLiked: Boolean,
     likeStatusKnown: Boolean,
     coinCount: Int,
@@ -138,7 +139,17 @@ internal fun BangumiPlayerOverlayHost(
     }
     val context = LocalContext.current
     val seekHaptic = rememberHapticFeedback(com.android.purebilibili.core.ui.AppHapticScene.PLAYER_SEEK)
-    val seekHaptics = remember(player, epId, bvid, cid) { SeekTickHapticPolicy() }
+    val seekAdaptiveTickHaptic = com.android.purebilibili.core.ui.rememberVelocityAdaptiveTickHaptic(
+        scene = com.android.purebilibili.core.ui.AppHapticScene.PLAYER_SEEK,
+        pattern = com.android.purebilibili.core.ui.AppRichHapticPattern.SEEK_TICK,
+        minIntervalMs = com.android.purebilibili.feature.video.ui.overlay.SEEK_ADAPTIVE_TICK_MIN_INTERVAL_MS,
+        crispIntervalMs = com.android.purebilibili.feature.video.ui.overlay.SEEK_ADAPTIVE_TICK_CRISP_INTERVAL_MS,
+    )
+    val seekHaptics = remember(player, epId, bvid, cid) {
+        SeekTickHapticPolicy(
+            minIntervalMs = com.android.purebilibili.feature.video.ui.overlay.SEEK_ADAPTIVE_TICK_MIN_INTERVAL_MS,
+        )
+    }
     val settingsScope = rememberCoroutineScope()
     val danmakuSettingsScope = resolveDanmakuSettingsScope(isFullscreen)
     val settings by SettingsManager.getDanmakuSettings(context, danmakuSettingsScope)
@@ -307,7 +318,7 @@ internal fun BangumiPlayerOverlayHost(
             },
             onSeekDragUpdate = { position ->
                 if (seekHaptics.update(position, SystemClock.uptimeMillis())) {
-                    seekHaptic(HapticType.GESTURE_STEP)
+                    seekAdaptiveTickHaptic()
                 }
                 seekSession = updatePlaybackSeekInteraction(seekSession, position)
             },
@@ -440,6 +451,7 @@ internal fun BangumiPlayerOverlayHost(
             onSaveCover = features.onSaveCover,
             onDownloadAudio = features.onDownloadAudio,
             onPageSelect = onPageSelect,
+            onPageStep = onPageStep,
             onToggleLike = onToggleLike,
             onDislike = {
                 onShowMessage(

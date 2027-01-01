@@ -590,12 +590,22 @@ private fun ProfileScreenContent(
             )
         }
     }
-    val toggleThemeMode: () -> Unit = {
-        profileActionScope.launch {
-            SettingsManager.setThemeMode(
-                context,
-                if (isDarkTheme) AppThemeMode.LIGHT else AppThemeMode.DARK,
-            )
+    val themeSwitchTransitionController = com.android.purebilibili.core.theme.LocalThemeSwitchTransitionController.current
+    val toggleThemeMode: (androidx.compose.ui.geometry.Offset) -> Unit = { anchor ->
+        val commit = {
+            profileActionScope.launch {
+                SettingsManager.setThemeMode(
+                    context,
+                    if (isDarkTheme) AppThemeMode.LIGHT else AppThemeMode.DARK,
+                )
+            }
+            Unit
+        }
+        val controller = themeSwitchTransitionController
+        if (controller != null) {
+            controller.runTransition(anchorInWindow = anchor, onCommit = commit)
+        } else {
+            commit()
         }
     }
     val isImmersiveMobileProfile = !windowSizeClass.shouldUseSplitLayout &&
@@ -1551,7 +1561,7 @@ private fun ProfileSpaceContent(
     onSearchClick: () -> Unit,
     privacyModeEnabled: Boolean,
     onPrivacyClick: () -> Unit,
-    onThemeClick: () -> Unit,
+    onThemeClick: (androidx.compose.ui.geometry.Offset) -> Unit,
     hazeState: HazeState?,
     paddingValues: PaddingValues,
     isTablet: Boolean,
@@ -2008,7 +2018,9 @@ private fun ProfileSpaceContent(
             },
     ) {
         if (isTablet) {
-            val bottomDockClearance = LocalBottomBarContentPadding.current
+            val bottomDockClearance = (
+                LocalBottomBarContentPadding.current - paddingValues.calculateBottomPadding()
+            ).coerceAtLeast(0.dp)
             val tabletMotionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
                 !com.android.purebilibili.core.ui.motion.rememberSystemReduceMotion()
             val tabletEntrance = remember(user.mid) {
@@ -2213,7 +2225,12 @@ private fun ProfileSpaceContent(
                         modifier = Modifier
                             .fillMaxSize()
                             .onGloballyPositioned { mobileFeedRootTopPx = it.boundsInRoot().top },
-                        contentPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding() + 120.dp),
+                        contentPadding = PaddingValues(
+                            bottom = maxOf(
+                                paddingValues.calculateBottomPadding() + 24.dp,
+                                LocalBottomBarContentPadding.current + 24.dp,
+                            ),
+                        ),
                     ) {
                         item(key = "hero", contentType = "profile_hero") {
                             Box(
@@ -2440,7 +2457,7 @@ private fun ProfilePinnedSpaceTopBar(
     onInboxClick: () -> Unit,
     onPrivacyClick: () -> Unit,
     onAccountManageClick: () -> Unit,
-    onThemeClick: () -> Unit,
+    onThemeClick: (androidx.compose.ui.geometry.Offset) -> Unit,
     onSettingsClick: () -> Unit,
     onCustomizeLayoutClick: (() -> Unit)? = null,
     onWallpaperClick: () -> Unit,
@@ -2542,7 +2559,10 @@ private fun ProfilePinnedSpaceTopBar(
                     AppWindowAction(
                         label = stringResource(R.string.profile_menu_theme_wallpaper),
                         children = listOf(
-                            AppWindowAction(label = stringResource(R.string.profile_menu_switch_theme), onClick = onThemeClick),
+                            AppWindowAction(
+                                label = stringResource(R.string.profile_menu_switch_theme),
+                                onClick = { onThemeClick(androidx.compose.ui.geometry.Offset.Unspecified) },
+                            ),
                             AppWindowAction(label = stringResource(R.string.profile_menu_change_wallpaper), onClick = onWallpaperClick),
                         ),
                     ),
@@ -2711,7 +2731,7 @@ private fun ProfileTopActions(
     onInboxClick: () -> Unit,
     onPrivacyClick: () -> Unit,
     onAccountClick: () -> Unit,
-    onThemeClick: () -> Unit,
+    onThemeClick: (androidx.compose.ui.geometry.Offset) -> Unit,
     onSettingsClick: () -> Unit,
     tint: Color,
     onWallpaperClick: (() -> Unit)? = null,
@@ -2747,7 +2767,13 @@ private fun ProfileTopActions(
         AppIconButton(onClick = accountAction.onClick, modifier = accountAction.modifier) {
             AppIcon(rememberAppProfileAddIcon(), contentDescription = stringResource(R.string.home_switch_account), tint = tint)
         }
-        AppIconButton(onClick = onThemeClick) {
+        var themeToggleAnchor by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Unspecified) }
+        AppIconButton(
+            onClick = { onThemeClick(themeToggleAnchor) },
+            modifier = Modifier.onGloballyPositioned { coordinates ->
+                themeToggleAnchor = coordinates.boundsInWindow().center
+            },
+        ) {
             AppIcon(Icons.Rounded.DarkMode, contentDescription = stringResource(R.string.profile_menu_switch_theme), tint = tint)
         }
         ProfileNavigationIconButton(BiliPaiNavKey.Settings, onSettingsClick) {
@@ -2769,7 +2795,12 @@ private fun ProfileTopActions(
                     )
                     add(AppWindowAction(label = stringResource(R.string.home_switch_account), onClick = onAccountClick))
                     addAll(ledgerMenuActions(openLedger, openComments))
-                    add(AppWindowAction(label = stringResource(R.string.profile_menu_switch_theme), onClick = onThemeClick))
+                    add(
+                        AppWindowAction(
+                            label = stringResource(R.string.profile_menu_switch_theme),
+                            onClick = { onThemeClick(androidx.compose.ui.geometry.Offset.Unspecified) },
+                        ),
+                    )
                     onWallpaperClick?.let { action ->
                         add(AppWindowAction(label = stringResource(R.string.profile_menu_change_wallpaper), onClick = action))
                     }
@@ -7460,12 +7491,12 @@ internal fun AccountSwitchDialog(
             }
         },
         confirmButton = {
-            AppTextButton(onClick = onAddAccount) {
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onAddAccount) {
                 AppText(stringResource(R.string.profile_add_account))
             }
         },
         dismissButton = {
-            AppTextButton(onClick = onDismiss) {
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onDismiss) {
                 AppText(stringResource(R.string.common_close))
             }
         }

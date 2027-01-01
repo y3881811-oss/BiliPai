@@ -27,6 +27,8 @@ import com.android.purebilibili.core.ui.AppSpacingTokens
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -190,6 +192,8 @@ fun DynamicScreen(
     onBack: () -> Unit,
     onLoginClick: () -> Unit = {},
     onHomeClick: () -> Unit = {},
+    onOpenWatchLaterPage: (() -> Unit)? = null,
+    onOpenHistoryPage: (() -> Unit)? = null,
     publishSkinDecoration: com.android.purebilibili.feature.home.components.DynamicPublishSkinDecoration? = null,
     globalHazeState: dev.chrisbanes.haze.HazeState? = null  // [新增] 全局底栏模糊状态
 ) {
@@ -200,6 +204,8 @@ fun DynamicScreen(
     val videoListState = rememberCompatibleStaggeredGridState()
     val pgcListState = rememberCompatibleStaggeredGridState()
     val articleListState = rememberCompatibleStaggeredGridState()
+    val watchLaterListState = rememberCompatibleStaggeredGridState()
+    val historyListState = rememberCompatibleStaggeredGridState()
     // Author switches start a fresh masonry layout; category timelines retain their own state.
     val userListState = rememberDynamicUserGridState(selectedUserId)
     val userVideoListState = rememberDynamicUserGridState(selectedUserId)
@@ -209,6 +215,8 @@ fun DynamicScreen(
         videoListState,
         pgcListState,
         articleListState,
+        watchLaterListState,
+        historyListState,
         userListState,
         userVideoListState,
         userArticleListState,
@@ -218,7 +226,9 @@ fun DynamicScreen(
             0 to if (selectedUserId != null) userListState else allListState,
             1 to if (selectedUserId != null) userVideoListState else videoListState,
             2 to pgcListState,
-            3 to if (selectedUserId != null) userArticleListState else articleListState
+            3 to if (selectedUserId != null) userArticleListState else articleListState,
+            DYNAMIC_TAB_INDEX_WATCH_LATER to watchLaterListState,
+            DYNAMIC_TAB_INDEX_HISTORY to historyListState,
         )
     }
     val sidebarUserListState = rememberLazyListState()
@@ -448,9 +458,6 @@ fun DynamicScreen(
     }
     val isSidebarExpanded by viewModel.isSidebarExpanded.collectAsStateWithLifecycle()
     val selectedTab by viewModel.selectedTab.collectAsStateWithLifecycle()
-    val selectedUserName = remember(displayUsers, selectedUserId) {
-        displayUsers.firstOrNull { it.uid == selectedUserId }?.name.orEmpty()
-    }
 
     //  [新增] 点赞/转发状态
     val likedDynamics by viewModel.likedDynamics.collectAsStateWithLifecycle()
@@ -553,6 +560,13 @@ fun DynamicScreen(
     val displayedTabIndex = pagerState.settledPage.coerceIn(0, visibleTabs.lastIndex.coerceAtLeast(0))
     val displayedLogicalTab = resolveDynamicSettledLogicalTab(displayedTabIndex, visibleTabs)
         ?: activeSelectedTab
+    val displayedTabKind = resolveDynamicTabKind(displayedLogicalTab)
+    val isDynamicFeedTabActive = shouldShowDynamicUpListForTab(displayedLogicalTab)
+    val hasEmbeddedCollectionTabs = remember(visibleTabs) {
+        visibleTabs.any { it.kind != DynamicTabKind.FEED }
+    }
+    val embeddedCollectionViewModel: com.android.purebilibili.feature.dynamic.components.DynamicEmbeddedCollectionViewModel? =
+        if (hasEmbeddedCollectionTabs) viewModel() else null
     val activeListState = listStates[displayedLogicalTab]
     val pagerMotionSpec = AppMotionTokens.emphasizedSpec<Float>()
 
@@ -599,7 +613,7 @@ fun DynamicScreen(
     val upListRedDotSink by remember(context) {
         com.android.purebilibili.core.store.home.DynamicSettingsStore.observeUpListRedDotSink(context)
     }.collectAsStateWithLifecycle(initialValue = false)
-    val shouldShowHorizontalUserList = upListVisible && displayMode.isHorizontalUserList()
+    val shouldShowHorizontalUserList = upListVisible && displayMode.isHorizontalUserList() && isDynamicFeedTabActive
 
     val appThemeConfig = com.android.purebilibili.core.ui.LocalAppThemeConfig.current
     // 顶部高斯模糊使用独立 Haze 源；液态玻璃的 Backdrop 渐进模糊仍单独由
@@ -1060,11 +1074,11 @@ fun DynamicScreen(
                  // 移除光晕 Canvas，保持纯净背景
             }
 
-            //  [新增] 模式切换动画
-            val modeEnterFadeSpec = AppMotionTokens.emphasizedSpec<Float>()
-            val modeExitFadeSpec = AppMotionTokens.standardSpec<Float>()
+            //  [新增] 模式切换动画（接入与全站一致的光学虚化柔焦过渡）
             val modeMotionEnabled = com.android.purebilibili.core.ui.LocalComponentMotionEnabled.current &&
                 !com.android.purebilibili.core.ui.LocalSystemReduceMotion.current
+            val modeBlurAllowed = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S &&
+                !com.android.purebilibili.core.ui.performance.isLowBlurBudgetForced()
             var activeDynamicBackdrop by remember { mutableStateOf<Backdrop?>(null) }
             AnimatedContent(
                 targetState = displayMode,
@@ -1073,21 +1087,84 @@ fun DynamicScreen(
                         (androidx.compose.animation.EnterTransition.None togetherWith
                             androidx.compose.animation.ExitTransition.None).using(null)
                     } else {
+                        val enterFade = tween<Float>(
+                            durationMillis = 360,
+                            easing = com.android.purebilibili.core.ui.motion.AppMotionEasing.IosEaseInOut,
+                        )
+                        val exitFade = tween<Float>(
+                            durationMillis = 180,
+                            easing = com.android.purebilibili.core.ui.motion.AppMotionEasing.EmphasizedExit,
+                        )
+                        val enterSlide = tween<androidx.compose.ui.unit.IntOffset>(
+                            durationMillis = 360,
+                            easing = com.android.purebilibili.core.ui.motion.AppMotionEasing.IosEaseInOut,
+                        )
+                        val exitSlide = tween<androidx.compose.ui.unit.IntOffset>(
+                            durationMillis = 180,
+                            easing = com.android.purebilibili.core.ui.motion.AppMotionEasing.EmphasizedExit,
+                        )
                         //  根据切换方向使用不同动画
                         val slideDirection = if (targetState.isHorizontalUserList()) {
                             // 从侧边栏切换到横向：向左滑出+淡出，向左滑入+淡入
-                            (slideInHorizontally { -it / 4 } + fadeIn(animationSpec = modeEnterFadeSpec)) togetherWith
-                            (slideOutHorizontally { it / 4 } + fadeOut(animationSpec = modeExitFadeSpec))
+                            (slideInHorizontally(enterSlide) { -it / 6 } + fadeIn(animationSpec = enterFade)) togetherWith
+                            (slideOutHorizontally(exitSlide) { it / 6 } + fadeOut(animationSpec = exitFade))
                         } else {
                             // 从横向切换到侧边栏：向右滑出+淡出，向右滑入+淡入
-                            (slideInHorizontally { it / 4 } + fadeIn(animationSpec = modeEnterFadeSpec)) togetherWith
-                            (slideOutHorizontally { -it / 4 } + fadeOut(animationSpec = modeExitFadeSpec))
+                            (slideInHorizontally(enterSlide) { it / 6 } + fadeIn(animationSpec = enterFade)) togetherWith
+                            (slideOutHorizontally(exitSlide) { -it / 6 } + fadeOut(animationSpec = exitFade))
                         }
                         slideDirection.using(SizeTransform(clip = false))
                     }
                 },
                 label = "displayModeTransition"
             ) { targetMode ->
+                val modeBlurProgress = transition.animateFloat(
+                    transitionSpec = {
+                        if (!modeMotionEnabled) {
+                            tween(0)
+                        } else if (targetState == androidx.compose.animation.EnterExitState.Visible) {
+                            tween(
+                                durationMillis = 360,
+                                easing = com.android.purebilibili.core.ui.motion.AppMotionEasing.IosEaseInOut,
+                            )
+                        } else {
+                            tween(
+                                durationMillis = 180,
+                                easing = com.android.purebilibili.core.ui.motion.AppMotionEasing.EmphasizedExit,
+                            )
+                        }
+                    },
+                    label = "displayModeBlurProgress",
+                ) { enterExit ->
+                    if (enterExit == androidx.compose.animation.EnterExitState.Visible) 0f else 1f
+                }
+                val modeBlurCache = remember { com.android.purebilibili.core.ui.transition.BlurRenderEffectCache() }
+                val modeTransitionModifier = if (modeMotionEnabled) {
+                    Modifier.graphicsLayer {
+                        val raw = modeBlurProgress.value.coerceIn(0f, 1f)
+                        if (raw > 0.001f) {
+                            val frame = com.android.purebilibili.core.ui.components.resolveListSortBlurVisualFrame(
+                                progress = raw,
+                                direction = 0,
+                                blurAllowed = modeBlurAllowed,
+                                exiting = false,
+                            )
+                            scaleX = frame.scale
+                            scaleY = frame.scale
+                            renderEffect = if (frame.blurRadiusDp > 0.05f) {
+                                modeBlurCache.resolve(frame.blurRadiusDp * this.density)
+                            } else {
+                                null
+                            }
+                        } else {
+                            scaleX = 1f
+                            scaleY = 1f
+                            renderEffect = null
+                        }
+                    }
+                } else {
+                    Modifier
+                }
                 // Each animated layout owns one source; outgoing/incoming trees must not share it.
                 val dynamicDockSource = if (
                     appThemeConfig.progressiveTopBlurEnabled ||
@@ -1108,6 +1185,7 @@ fun DynamicScreen(
                         activeDynamicBackdrop = dynamicDockBackdrop
                     }
                 }
+                Box(modifier = Modifier.fillMaxSize().then(modeTransitionModifier)) {
                 //  根据布局模式选择不同布局
                 when (targetMode) {
                     DynamicDisplayMode.SIDEBAR,
@@ -1136,6 +1214,7 @@ fun DynamicScreen(
                                 showHiddenUsers = showHiddenUsers,
                                 hiddenCount = effectiveHiddenCount,
                                 uplistUpdateMids = state.uplistUpdateMids,
+                                upListSortMode = upListSortMode,
                                 onToggleShowHidden = { viewModel.toggleShowHiddenUsers() },
                                 onTogglePin = { viewModel.togglePinUser(it) },
                                 onToggleHidden = { viewModel.toggleHiddenUser(it) },
@@ -1155,7 +1234,7 @@ fun DynamicScreen(
                                 .fillMaxSize()
                                 .padding(padding)
                         ) {
-                        if (!sidebarOnRight && (!targetMode.isDrawer() || isSidebarExpanded)) {
+                        if (isDynamicFeedTabActive && !sidebarOnRight && (!targetMode.isDrawer() || isSidebarExpanded)) {
                             UpPanelSidebar()
                         }
 
@@ -1199,6 +1278,42 @@ fun DynamicScreen(
                                 ) {
                                 val tab = visibleTabs.getOrNull(page) ?: return@CompositionLocalProvider
                                 val pageListState = requireNotNull(listStates[tab.logicalIndex])
+                                val pageListTopExtra = resolveDynamicListTopPaddingExtraDp(
+                                    isHorizontalMode = false,
+                                    actionDockCollapsed = dynamicTopActionsCollapsed,
+                                    fontScale = density.fontScale,
+                                ).dp
+                                if (tab.kind == DynamicTabKind.WATCH_LATER && embeddedCollectionViewModel != null) {
+                                    com.android.purebilibili.feature.dynamic.components.DynamicEmbeddedWatchLaterPane(
+                                        viewModel = embeddedCollectionViewModel,
+                                        isActiveTab = isPageEffectivelyActive && displayedLogicalTab == tab.logicalIndex,
+                                        listState = pageListState,
+                                        statusBarHeight = statusBarHeight,
+                                        topPaddingExtra = pageListTopExtra,
+                                        bottomPadding = dynamicListBottomPadding,
+                                        onVideoClick = onVideoClick,
+                                        onLoginClick = onLoginClick,
+                                        onOpenFullPage = onOpenWatchLaterPage,
+                                        onFeedback = showFeedback,
+                                        modifier = Modifier.nestedScroll(bottomBarScrollConnection),
+                                    )
+                                } else if (tab.kind == DynamicTabKind.HISTORY && embeddedCollectionViewModel != null) {
+                                    com.android.purebilibili.feature.dynamic.components.DynamicEmbeddedHistoryPane(
+                                        viewModel = embeddedCollectionViewModel,
+                                        isActiveTab = isPageEffectivelyActive && displayedLogicalTab == tab.logicalIndex,
+                                        listState = pageListState,
+                                        statusBarHeight = statusBarHeight,
+                                        topPaddingExtra = pageListTopExtra,
+                                        bottomPadding = dynamicListBottomPadding,
+                                        onVideoClick = onVideoClick,
+                                        onBangumiClick = onBangumiClick,
+                                        onLiveClick = onLiveClick,
+                                        onArticleClick = onArticleClick,
+                                        onLoginClick = onLoginClick,
+                                        onOpenFullPage = onOpenHistoryPage,
+                                        modifier = Modifier.nestedScroll(bottomBarScrollConnection),
+                                    )
+                                } else {
                                 val pagePresentation = remember(
                                     state,
                                     tab.logicalIndex,
@@ -1238,11 +1353,6 @@ fun DynamicScreen(
                                 } else {
                                     stringResource(R.string.sm_dyn_prev_tab, tab.localizedTitle())
                                 }
-                                val pageListTopExtra = resolveDynamicListTopPaddingExtraDp(
-                                    isHorizontalMode = false,
-                                    actionDockCollapsed = dynamicTopActionsCollapsed,
-                                    fontScale = density.fontScale,
-                                ).dp
                                 // Overlay top bar (not Scaffold-padded) — anchor indicator under chrome.
                                 val dynamicRefreshIndicatorTopInset =
                                     statusBarHeight + pageListTopExtra
@@ -1262,11 +1372,7 @@ fun DynamicScreen(
                                         hasMore = pagePresentation.hasMore,
                                         isSelectedUserTabActive = pagePresentation.isSelectedUserFeed,
                                         selectedUserId = selectedUserId,
-                                        selectedUserName = selectedUserName,
                                         logicalTab = tab.logicalIndex,
-                                        onOpenSelectedUser = {
-                                            selectedUserId?.takeIf { it > 0L }?.let(onUserClick)
-                                        },
                                         filteredItems = pageFilteredItems,
                                         listState = pageListState,
                                         statusBarHeight = statusBarHeight,
@@ -1324,6 +1430,7 @@ fun DynamicScreen(
                                     )
                                 }
                                 }
+                                }
                             }
                             }
 
@@ -1341,22 +1448,37 @@ fun DynamicScreen(
                                     displayMode = displayMode,
                                     onDisplayModeChange = { viewModel.setDisplayMode(it) },
                                     authorSearchSource = authorSearchSource,
-                                    onFilterClick = openFilterSheet,
+                                    onFilterClick = if (isDynamicFeedTabActive) openFilterSheet else null,
                                     isFilterActive = feedFilterState.isActive,
-                                    onUpdateWindowClick = openUpUpdateWindowSheet,
-                                    onAuthorSearchClick = {
-                                        // 侧栏入口是普通作者搜索，不能带上次底栏预填的关键词；
-                                        // 不在 dialog dismiss 时清，避免冲掉用户正在输入的词。
-                                        // 宿主空闲时行为与原来一致；若恰好 busy 则同样挂起，避免被拒。
-                                        requestAuthorSearch("")
+                                    onUpdateWindowClick = if (isDynamicFeedTabActive) openUpUpdateWindowSheet else null,
+                                    onAuthorSearchClick = if (isDynamicFeedTabActive) {
+                                        {
+                                            // 侧栏入口是普通作者搜索，不能带上次底栏预填的关键词；
+                                            // 不在 dialog dismiss 时清，避免冲掉用户正在输入的词。
+                                            // 宿主空闲时行为与原来一致；若恰好 busy 则同样挂起，避免被拒。
+                                            requestAuthorSearch("")
+                                        }
+                                    } else null,
+                                    onPublishClick = if (isDynamicFeedTabActive) {
+                                        {
+                                            editingReplyOid = null
+                                            editingReplyType = 0
+                                            editingDynamicId = null
+                                            editingDraft = com.android.purebilibili.feature.dynamic.components.DynamicDraftStore.load(context, selfUid)
+                                                ?: com.android.purebilibili.data.model.response.DynamicPublishDraft(text = "")
+                                            showPublishDialog = true
+                                        }
+                                    } else null,
+                                    showDynamicMoreActions = isDynamicFeedTabActive,
+                                    onOpenFullCollectionClick = when (displayedTabKind) {
+                                        DynamicTabKind.WATCH_LATER -> onOpenWatchLaterPage
+                                        DynamicTabKind.HISTORY -> onOpenHistoryPage
+                                        DynamicTabKind.FEED -> null
                                     },
-                                    onPublishClick = {
-                                        editingReplyOid = null
-                                        editingReplyType = 0
-                                        editingDynamicId = null
-                                        editingDraft = com.android.purebilibili.feature.dynamic.components.DynamicDraftStore.load(context, selfUid)
-                                            ?: com.android.purebilibili.data.model.response.DynamicPublishDraft(text = "")
-                                        showPublishDialog = true
+                                    openFullCollectionLabel = when (displayedTabKind) {
+                                        DynamicTabKind.WATCH_LATER -> "打开完整稍后再看"
+                                        DynamicTabKind.HISTORY -> "打开完整历史记录"
+                                        DynamicTabKind.FEED -> null
                                     },
                                     actionDockCollapsed = dynamicTopActionsCollapsed,
                                     onActionDockCollapsedChange = onDynamicTopActionsCollapsedChange,
@@ -1368,6 +1490,7 @@ fun DynamicScreen(
                                 )
                             }
 
+                            if (isDynamicFeedTabActive) {
                             // 错误提示
                             ErrorOverlay(
                                 error = activeError,
@@ -1382,8 +1505,9 @@ fun DynamicScreen(
                                 },
                                 modifier = Modifier.align(Alignment.Center)
                             )
+                            }
 
-                            if (targetMode.isDrawer() && !isSidebarExpanded) {
+                            if (isDynamicFeedTabActive && targetMode.isDrawer() && !isSidebarExpanded) {
                                 AppSmallFloatingActionButton(
                                     onClick = { viewModel.toggleSidebar() },
                                     modifier = Modifier
@@ -1397,7 +1521,7 @@ fun DynamicScreen(
                                 }
                             }
                         }
-                        if (sidebarOnRight && (!targetMode.isDrawer() || isSidebarExpanded)) {
+                        if (isDynamicFeedTabActive && sidebarOnRight && (!targetMode.isDrawer() || isSidebarExpanded)) {
                             UpPanelSidebar()
                         }
                     }
@@ -1444,6 +1568,43 @@ fun DynamicScreen(
                             ) {
                             val tab = visibleTabs.getOrNull(page) ?: return@CompositionLocalProvider
                             val pageListState = requireNotNull(listStates[tab.logicalIndex])
+                            val pageListTopExtra = resolveDynamicListTopPaddingExtraDp(
+                                isHorizontalMode = tab.kind == DynamicTabKind.FEED,
+                                actionDockCollapsed = dynamicTopActionsCollapsed,
+                                fontScale = density.fontScale,
+                                shouldShowHorizontalUserList = shouldShowHorizontalUserList && tab.kind == DynamicTabKind.FEED,
+                            ).dp
+                            if (tab.kind == DynamicTabKind.WATCH_LATER && embeddedCollectionViewModel != null) {
+                                com.android.purebilibili.feature.dynamic.components.DynamicEmbeddedWatchLaterPane(
+                                    viewModel = embeddedCollectionViewModel,
+                                    isActiveTab = isPageEffectivelyActive && displayedLogicalTab == tab.logicalIndex,
+                                    listState = pageListState,
+                                    statusBarHeight = statusBarHeight,
+                                    topPaddingExtra = pageListTopExtra,
+                                    bottomPadding = dynamicListBottomPadding,
+                                    onVideoClick = onVideoClick,
+                                    onLoginClick = onLoginClick,
+                                    onOpenFullPage = onOpenWatchLaterPage,
+                                    onFeedback = showFeedback,
+                                    modifier = Modifier.nestedScroll(bottomBarScrollConnection),
+                                )
+                            } else if (tab.kind == DynamicTabKind.HISTORY && embeddedCollectionViewModel != null) {
+                                com.android.purebilibili.feature.dynamic.components.DynamicEmbeddedHistoryPane(
+                                    viewModel = embeddedCollectionViewModel,
+                                    isActiveTab = isPageEffectivelyActive && displayedLogicalTab == tab.logicalIndex,
+                                    listState = pageListState,
+                                    statusBarHeight = statusBarHeight,
+                                    topPaddingExtra = pageListTopExtra,
+                                    bottomPadding = dynamicListBottomPadding,
+                                    onVideoClick = onVideoClick,
+                                    onBangumiClick = onBangumiClick,
+                                    onLiveClick = onLiveClick,
+                                    onArticleClick = onArticleClick,
+                                    onLoginClick = onLoginClick,
+                                    onOpenFullPage = onOpenHistoryPage,
+                                    modifier = Modifier.nestedScroll(bottomBarScrollConnection),
+                                )
+                            } else {
                             val pagePresentation = remember(
                                 state,
                                 tab.logicalIndex,
@@ -1483,12 +1644,6 @@ fun DynamicScreen(
                             } else {
                                 stringResource(R.string.sm_dyn_prev_tab, tab.localizedTitle())
                             }
-                            val pageListTopExtra = resolveDynamicListTopPaddingExtraDp(
-                                isHorizontalMode = true,
-                                actionDockCollapsed = dynamicTopActionsCollapsed,
-                                fontScale = density.fontScale,
-                                shouldShowHorizontalUserList = shouldShowHorizontalUserList,
-                            ).dp
                             val dynamicRefreshIndicatorTopInset =
                                 statusBarHeight + pageListTopExtra
                             val pagePullRefreshState = rememberPullToRefreshState()
@@ -1507,11 +1662,7 @@ fun DynamicScreen(
                                     hasMore = pagePresentation.hasMore,
                                     isSelectedUserTabActive = pagePresentation.isSelectedUserFeed,
                                     selectedUserId = selectedUserId,
-                                    selectedUserName = selectedUserName,
                                     logicalTab = tab.logicalIndex,
-                                    onOpenSelectedUser = {
-                                        selectedUserId?.takeIf { it > 0L }?.let(onUserClick)
-                                    },
                                     filteredItems = pageFilteredItems,
                                     listState = pageListState,
                                     statusBarHeight = statusBarHeight,
@@ -1572,6 +1723,7 @@ fun DynamicScreen(
                                 )
                             }
                             }
+                            }
                         }
                         }
 
@@ -1595,22 +1747,37 @@ fun DynamicScreen(
                                     displayMode = displayMode,
                                     onDisplayModeChange = { viewModel.setDisplayMode(it) },
                                     authorSearchSource = authorSearchSource,
-                                    onFilterClick = openFilterSheet,
+                                    onFilterClick = if (isDynamicFeedTabActive) openFilterSheet else null,
                                     isFilterActive = feedFilterState.isActive,
-                                    onUpdateWindowClick = openUpUpdateWindowSheet,
-                                    onAuthorSearchClick = {
-                                        // 侧栏入口是普通作者搜索，不能带上次底栏预填的关键词；
-                                        // 不在 dialog dismiss 时清，避免冲掉用户正在输入的词。
-                                        // 宿主空闲时行为与原来一致；若恰好 busy 则同样挂起，避免被拒。
-                                        requestAuthorSearch("")
+                                    onUpdateWindowClick = if (isDynamicFeedTabActive) openUpUpdateWindowSheet else null,
+                                    onAuthorSearchClick = if (isDynamicFeedTabActive) {
+                                        {
+                                            // 侧栏入口是普通作者搜索，不能带上次底栏预填的关键词；
+                                            // 不在 dialog dismiss 时清，避免冲掉用户正在输入的词。
+                                            // 宿主空闲时行为与原来一致；若恰好 busy 则同样挂起，避免被拒。
+                                            requestAuthorSearch("")
+                                        }
+                                    } else null,
+                                    onPublishClick = if (isDynamicFeedTabActive) {
+                                        {
+                                            editingReplyOid = null
+                                            editingReplyType = 0
+                                            editingDynamicId = null
+                                            editingDraft = com.android.purebilibili.feature.dynamic.components.DynamicDraftStore.load(context, selfUid)
+                                                ?: com.android.purebilibili.data.model.response.DynamicPublishDraft(text = "")
+                                            showPublishDialog = true
+                                        }
+                                    } else null,
+                                    showDynamicMoreActions = isDynamicFeedTabActive,
+                                    onOpenFullCollectionClick = when (displayedTabKind) {
+                                        DynamicTabKind.WATCH_LATER -> onOpenWatchLaterPage
+                                        DynamicTabKind.HISTORY -> onOpenHistoryPage
+                                        DynamicTabKind.FEED -> null
                                     },
-                                    onPublishClick = {
-                                        editingReplyOid = null
-                                        editingReplyType = 0
-                                        editingDynamicId = null
-                                        editingDraft = com.android.purebilibili.feature.dynamic.components.DynamicDraftStore.load(context, selfUid)
-                                            ?: com.android.purebilibili.data.model.response.DynamicPublishDraft(text = "")
-                                        showPublishDialog = true
+                                    openFullCollectionLabel = when (displayedTabKind) {
+                                        DynamicTabKind.WATCH_LATER -> "打开完整稍后再看"
+                                        DynamicTabKind.HISTORY -> "打开完整历史记录"
+                                        DynamicTabKind.FEED -> null
                                     },
                                     actionDockCollapsed = dynamicTopActionsCollapsed,
                                     onActionDockCollapsedChange = onDynamicTopActionsCollapsedChange,
@@ -1651,6 +1818,7 @@ fun DynamicScreen(
                             }
                         }
 
+                        if (isDynamicFeedTabActive) {
                         ErrorOverlay(
                             error = activeError,
                             activeItemsCount = filteredItems.size,
@@ -1664,8 +1832,10 @@ fun DynamicScreen(
                             },
                             modifier = Modifier.align(Alignment.Center)
                         )
+                        }
                     }
                     }
+                }
                 }
             }
 
@@ -1989,9 +2159,7 @@ internal fun DynamicList(
     hasMore: Boolean,
     isSelectedUserTabActive: Boolean,
     selectedUserId: Long?,
-    selectedUserName: String,
     logicalTab: Int,
-    onOpenSelectedUser: () -> Unit,
     filteredItems: List<com.android.purebilibili.data.model.response.DynamicItem>,
     listState: LazyStaggeredGridState,
     statusBarHeight: androidx.compose.ui.unit.Dp,
@@ -2154,20 +2322,6 @@ internal fun DynamicList(
         verticalItemSpacing = resolveDynamicTimelineVerticalSpacing(),
         modifier = Modifier.fillMaxSize()
     ) {
-        if (isSelectedUserTabActive) {
-            item(
-                key = "dynamic_selected_user_header",
-                contentType = "dynamic_selected_user_header",
-                span = StaggeredGridItemSpan.FullLine,
-            ) {
-                DynamicSelectedUserFeedHeader(
-                    userName = selectedUserName,
-                    logicalTab = logicalTab,
-                    onOpenUser = onOpenSelectedUser,
-                )
-            }
-        }
-
         if (showSkeleton) {
             items(
                 count = com.android.purebilibili.feature.dynamic.components.DYNAMIC_FEED_SKELETON_ITEM_COUNT,
@@ -2304,44 +2458,6 @@ internal fun DynamicList(
         }
     }
     }
-    }
-}
-
-@Composable
-private fun DynamicSelectedUserFeedHeader(
-    userName: String,
-    logicalTab: Int,
-    onOpenUser: () -> Unit,
-) {
-    val contentName = when (logicalTab) {
-        1 -> stringResource(R.string.sm_dyn_type_uploads)
-        3 -> stringResource(R.string.sm_dyn_type_articles)
-        else -> stringResource(R.string.sm_dyn_type_dynamics)
-    }
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = AppSpacingTokens.Large, vertical = AppSpacingTokens.Small),
-        verticalArrangement = Arrangement.spacedBy(AppSpacingTokens.ExtraSmall),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AppText(
-                text = when {
-                    userName == "我" -> stringResource(R.string.sm_dyn_header_mine, contentName)
-                    userName.isNotBlank() -> stringResource(R.string.sm_dyn_header_user, userName, contentName)
-                    else -> stringResource(R.string.sm_dyn_header_up, contentName)
-                },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-            )
-            com.android.purebilibili.core.ui.components.AppTextButton(onClick = onOpenUser) {
-                AppText(stringResource(R.string.sm_dyn_view_space))
-            }
-        }
     }
 }
 

@@ -50,6 +50,7 @@ internal enum class SettingsIconRole(
     PREVIEW_IMAGE_ROTATE(R.drawable.ic_settings_rotation_sensitivity_24),
     PROFILE_SPACE_PULL_EXPAND_FULL_IMAGE(R.drawable.ms_open_in_full_24, R.drawable.ph_arrows_out_24),
     SCROLL_FEEDBACK(R.drawable.ic_settings_scroll_feedback_24),
+    PAGER_SWIPE_SENSITIVITY(R.drawable.ms_swipe_24, R.drawable.ph_arrows_left_right_24),
     PLAYER_CONTROLS_TIMEOUT(R.drawable.ic_settings_player_controls_timeout_24),
     REFRESH_LOCATOR_BUTTON(R.drawable.ph_crosshair_simple_24),
     REFRESH_LOCATOR_DURATION(R.drawable.ic_settings_refresh_locator_duration_24),
@@ -418,6 +419,7 @@ internal enum class SettingsIconRole(
     MODAL_SHEET_DEPTH(R.drawable.ms_dialogs_24, R.drawable.ph_app_window_24),
     INTERACTIVE_IME_SCROLL(R.drawable.ms_keyboard_24, R.drawable.ph_keyboard_24),
     SEEK_PREVIEW_PENDULUM(R.drawable.ic_settings_progress_relative_drag_24),
+    COMMENT_SORT_BLUR(R.drawable.ms_chat_bubble_outline_24, R.drawable.ph_chat_circle_24),
     APP_ORIENTATION_POLICY(R.drawable.ms_screen_rotation_24, R.drawable.ph_device_rotate_24),
 }
 

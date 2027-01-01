@@ -1386,11 +1386,14 @@ internal fun VideoContentSection(
                     currentCid = info.cid,
                     inlinePanel = true,
                     onDismiss = { showCollectionSheet = false },
-                    onEpisodeClick = { episode ->
+                    onEpisodeClick = { episode, forward ->
                         showCollectionSheet = false
                         onRelatedVideoClick(
                             episode.bvid,
-                            buildVideoNavigationOptions(targetCid = episode.cid)
+                            buildVideoNavigationOptions(
+                                targetCid = episode.cid,
+                                forward = forward,
+                            )
                         )
                     }
                 )
@@ -1852,6 +1855,18 @@ internal fun VideoCommentTab(
             if (foldedReplyIds.isEmpty() || bpxShowFoldedReplies) replies
             else replies.filterNot { it.rpid in foldedReplyIds }
         }
+        val commentSortBlurEnabled =
+            com.android.purebilibili.core.ui.components.rememberCommentSortBlurTransitionEnabled()
+        val commentSortTransitionModifier =
+            com.android.purebilibili.core.ui.components.rememberListSortBlurTransitionModifier(
+                sortKey = sortMode,
+                scopeKey = bvid,
+                direction = com.android.purebilibili.core.ui.components.resolveListSortDirection(
+                    descending = sortMode == CommentSortMode.NEWEST,
+                ),
+                loading = isRepliesLoading,
+                enabled = commentSortBlurEnabled,
+            )
         VideoCommentRefreshContainer(
             isRefreshing = isRepliesRefreshing,
             onRefresh = onRefreshReplies,
@@ -1863,7 +1878,8 @@ internal fun VideoCommentTab(
             LazyColumn(
                 state = listState,
                 modifier = Modifier
-                    .fillMaxSize(),
+                    .fillMaxSize()
+                    .then(commentSortTransitionModifier),
                 contentPadding = commentContentPadding
             ) {
             if (scrollingHeader != null) {

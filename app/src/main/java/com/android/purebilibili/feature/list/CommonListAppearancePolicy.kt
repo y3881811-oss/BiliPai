@@ -18,6 +18,46 @@ internal data class CommonListVideoCardAppearance(
 internal fun resolveCommonListSingleColumnMaxWidth(): Dp =
     com.android.purebilibili.core.util.resolveSingleColumnFeedMaxWidth()
 
+internal fun resolveCommonListWideHeaderSearchMaxWidth(windowWidthDp: Int): Dp? =
+    if (windowWidthDp >= 840) 360.dp else null
+
+internal fun shouldUseWideInlineListHeader(windowWidthDp: Int): Boolean =
+    windowWidthDp >= 840
+
+internal fun shouldShowCompactManualRefreshAction(windowWidthDp: Int): Boolean =
+    windowWidthDp >= 600
+
+internal fun resolveCommonListTabsVisibleOnScroll(
+    firstVisibleItem: Int,
+    scrollOffset: Int,
+    lastFirstVisibleItem: Int,
+    lastScrollOffset: Int,
+    mode: CommonListHeaderCollapseMode,
+    currentVisible: Boolean,
+): Boolean {
+    if (mode == CommonListHeaderCollapseMode.ALWAYS_VISIBLE) return true
+    if (firstVisibleItem == 0 && scrollOffset < 100) return true
+    val isScrollingDown = when {
+        firstVisibleItem > lastFirstVisibleItem -> true
+        firstVisibleItem < lastFirstVisibleItem -> false
+        else -> scrollOffset > lastScrollOffset + 50
+    }
+    val isScrollingUp = when {
+        firstVisibleItem < lastFirstVisibleItem -> true
+        firstVisibleItem > lastFirstVisibleItem -> false
+        else -> scrollOffset < lastScrollOffset - 50
+    }
+    return when (mode) {
+        CommonListHeaderCollapseMode.SHOW_AT_TOP_ONLY -> false
+        CommonListHeaderCollapseMode.SHOW_ON_REVERSE_SCROLL -> when {
+            isScrollingDown -> false
+            isScrollingUp -> true
+            else -> currentVisible
+        }
+        CommonListHeaderCollapseMode.ALWAYS_VISIBLE -> true
+    }
+}
+
 internal fun resolveCommonListGridMinColumnWidth(isExpandedScreen: Boolean): Dp =
     if (isExpandedScreen) 240.dp else 170.dp
 
@@ -178,7 +218,7 @@ internal fun resolveCommonListFavoriteHeaderLayout(
             CommonListFavoriteHeaderLayout(
                 searchBarHeightDp = compactChrome.primaryHeightDp,
                 searchBarHorizontalPaddingDp = 16,
-                searchBarVerticalPaddingDp = 6,
+                searchBarVerticalPaddingDp = 4,
                 browseToggleHeightDp = compactChrome.primaryHeightDp,
                 browseToggleIndicatorHeightDp = 30,
                 browseToggleLabelFontSizeSp = 14,
@@ -197,7 +237,7 @@ internal fun resolveCommonListFavoriteHeaderLayout(
             CommonListFavoriteHeaderLayout(
                 searchBarHeightDp = compactChrome.primaryHeightDp,
                 searchBarHorizontalPaddingDp = 16,
-                searchBarVerticalPaddingDp = 6,
+                searchBarVerticalPaddingDp = 4,
                 browseToggleHeightDp = compactChrome.primaryHeightDp,
                 browseToggleIndicatorHeightDp = 30,
                 browseToggleLabelFontSizeSp = 14,
@@ -216,7 +256,7 @@ internal fun resolveCommonListFavoriteHeaderLayout(
             CommonListFavoriteHeaderLayout(
                 searchBarHeightDp = compactChrome.primaryHeightDp,
                 searchBarHorizontalPaddingDp = 16,
-                searchBarVerticalPaddingDp = 6,
+                searchBarVerticalPaddingDp = 4,
                 browseToggleHeightDp = compactChrome.primaryHeightDp,
                 browseToggleIndicatorHeightDp = 30,
                 browseToggleLabelFontSizeSp = 14,
