@@ -141,6 +141,7 @@ import androidx.compose.ui.graphics.shadow.Shadow as ComposeShadow
 import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -240,14 +241,6 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import com.android.purebilibili.core.ui.toCachedImageVector
 import top.yukonga.miuix.kmp.icon.symbol.Search
 import top.yukonga.miuix.kmp.basic.NavigationBarDefaults as MiuixNavigationBarDefaults
-private val iosIndicatorSpecular = EdgeStroke(
-    width = AppSpacingTokens.Micro / 2,
-    bevel = AppSpacingTokens.Micro,
-    color = OpticalContrastPalette.Highlight.copy(alpha = 0.12f),
-    primary = EdgeLightSource(0.5f, -0.3f, -0.05f, OpticalContrastPalette.Highlight),
-    secondary = EdgeLightSource(0.5f, 0.8f, -0.5f, OpticalContrastPalette.Highlight, intensity = 0.4f),
-    peak = EdgePeak.Dual,
-)
 
 /**
  * 底部导航项枚举。图标由当前主题的导航图标策略统一解析。
@@ -4073,7 +4066,7 @@ internal fun rememberFloatingBottomBarSelectionColors(
     val nativeSelectionColors = AppInteractionColors.rememberMaterialNavigationSelection()
     val baseSelectedColor = when {
         useNativeMiuixNavigation -> nativeNavigationColors?.selectedContent
-            ?: top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onSurfaceContainer
+            ?: AppSurfaceTokens.onSurface()
         themedMd3Selection -> nativeSelectionColors.contentColor
         else -> AppContentColors.selectionAccent(glassEnabled)
     }
@@ -5330,13 +5323,9 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
     } else null
     val latestOpticalProgress = rememberUpdatedState(opticalProgressProvider)
     val highlightActive = if (glassEnabled) {
-        if (swapMotionAxes) {
-            effectivePressProgress > 0.001f
-        } else {
-            remember {
-                derivedStateOf { latestOpticalProgress.value() > 0.001f }
-            }.value
-        }
+        remember {
+            derivedStateOf { latestOpticalProgress.value() > 0.001f }
+        }.value
     } else false
     val pillHighlight = if (glassEnabled) {
         rememberBiliPaiGravityHighlight(
@@ -5397,7 +5386,6 @@ internal fun BoxScope.BiliPaiMiuixBottomBarIndicatorLayer(
                         highlightProvider = { pillHighlight?.value },
                         highlightAlphaProvider = {
                             when {
-                                swapMotionAxes -> effectivePressProgress.coerceIn(0f, 1f)
                                 glassEnabled -> opticalProgressProvider()
                                 isDragging -> opticalProgress
                                 else -> 0f
@@ -6443,30 +6431,32 @@ private fun BottomBarReminderBadgeAnchor(
     val badgeSize = if (badgeText == "•") 7.dp else 18.dp
     val badgeTopOverhang = badgeSize / 2f + if (floatingCompact) 0.dp else 1.dp
     val badgeEndOverhang = badgeSize - 1.dp
-    Box(
+    // 角标不撑大锚点测量边界，避免在 NavigationBarItem / 顶对齐 Column 中把图标和文字顶下去；
+    // 仍以相对图标右上角偏移的方式绘制，保持与相邻标签像素级对齐。
+    Layout(
         modifier = modifier,
-        contentAlignment = Alignment.Center
-    ) {
-        // 徽标必须整体落在锚点边界内，否则越界部分会被玻璃捕获层和原生容器裁切成月牙形。
-        // 预留空间只在有徽标时出现，且上下、左右对称分布：图标始终居中，
-        // 徽标悬在图标右上角，不出锚点，也不让图标在徽标出现时跳位。
-        if (badgeText != null) {
-            Box(
-                modifier = Modifier.padding(
-                    horizontal = badgeEndOverhang / 2,
-                    // MD3 显式增加对称预留，让角标相对图标上移；图标保持居中，
-                    // 角标仍在锚点测量边界内，不用负偏移突破裁剪区域。
-                    vertical = badgeTopOverhang / 2 + badgeLift.coerceAtLeast(0.dp),
-                )
-            ) {
-                content()
+        content = {
+            Box(contentAlignment = Alignment.Center, content = content)
+            if (badgeText != null) {
+                BottomBarReminderBadge(badgeText = badgeText)
             }
-            BottomBarReminderBadge(
-                badgeText = badgeText,
-                modifier = Modifier.align(Alignment.TopEnd),
-            )
-        } else {
-            content()
+        },
+    ) { measurables, constraints ->
+        val contentPlaceable = measurables[0].measure(constraints)
+        val badgePlaceable = measurables.getOrNull(1)?.measure(
+            constraints.copy(minWidth = 0, minHeight = 0),
+        )
+        layout(contentPlaceable.width, contentPlaceable.height) {
+            contentPlaceable.placeRelative(0, 0)
+            if (badgePlaceable != null) {
+                val liftPx = badgeLift.coerceAtLeast(0.dp).roundToPx()
+                val padX = badgeEndOverhang.roundToPx() / 2
+                val padY = badgeTopOverhang.roundToPx() / 2 + liftPx
+                badgePlaceable.placeRelative(
+                    x = contentPlaceable.width + padX - badgePlaceable.width,
+                    y = -padY,
+                )
+            }
         }
     }
 }
@@ -6479,12 +6469,19 @@ private fun BottomBarReminderBadge(
     val isDot = badgeText == "•"
     Box(
         modifier = modifier
-            .size(if (isDot) 7.dp else 18.dp)
+            .then(
+                if (isDot) {
+                    Modifier.size(7.dp)
+                } else {
+                    Modifier.defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
+                },
+            )
             .background(iOSRed, CircleShape)
-            .border(1.dp, AppSurfaceTokens.cardContainer(), CircleShape),
+            .border(1.dp, AppSurfaceTokens.cardContainer(), CircleShape)
+            .then(if (isDot) Modifier else Modifier.padding(horizontal = 4.dp, vertical = 1.dp)),
         contentAlignment = Alignment.Center,
     ) {
-        // 红点模式直接画实心圆；数字模式限制为 99+，保持等宽等高的正圆。
+        // 红点模式画实心圆；数字模式保持最小 18dp 胶囊并在大字号下随内容延展避免裁切。
         if (!isDot) {
             AppText(
                 text = badgeText,
@@ -6492,9 +6489,10 @@ private fun BottomBarReminderBadge(
                 color = OpticalContrastPalette.Highlight,
                 style = appTabularNumberTextStyle(),
                 fontSize = 9.sp,
-                lineHeight = 10.sp,
+                lineHeight = 11.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
+                softWrap = false,
             )
         }
     }

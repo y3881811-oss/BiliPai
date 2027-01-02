@@ -598,6 +598,17 @@ private fun LiveRoomScreen(
         }
     }
 
+    val assistLiveRoomId = successState?.roomInfo?.roomId?.takeIf { it > 0L } ?: bilibiliRoomId
+    com.android.purebilibili.feature.video.assist.BindAssistPageContext(
+        context = com.android.purebilibili.feature.video.assist.AssistPageContext.Live(
+            roomId = assistLiveRoomId,
+            siteId = siteId,
+            title = successState?.roomInfo?.title?.takeIf { it.isNotBlank() } ?: title,
+            hostName = anchorInfo.uname.takeIf { it.isNotBlank() } ?: uname,
+            coverUrl = successState?.roomInfo?.cover,
+        ),
+    )
+
     val exoPlayer = rememberLivePlayer(roomId, miniPlayerManager)
     val backgroundSession = com.android.purebilibili.feature.video.player.rememberPlayerBackgroundPlaybackSession(exoPlayer, "live:$bilibiliRoomId")
     com.android.purebilibili.feature.video.screen.VideoDetailKeepScreenOnEffect(
@@ -720,7 +731,7 @@ private fun LiveRoomScreen(
         drawVideoDirectly = true,
     )
 
-    val liveCover = liveCoverForUi
+    val liveCover = roomInfo.cover.ifBlank { roomInfo.background }
     val liveTitle = liveRoomTitle
     LiveRoomAudioTimerAndNearbyEffects(
         context = context,
@@ -877,7 +888,7 @@ private fun LiveRoomScreen(
                 livePlayerBackdrop, "$siteId:$roomId", successState?.isDanmakuEnabled == true,
                 isLiveAudioOnly, effectiveSharedSurfaceVisible, liveLayoutMode, isFullscreen, pipPresentation,
                 liveDanmakuVisualWorkActive, liveVisualWorkActive, miniPlayerManager,
-                useTextureSurfaceForLivePlayer, onUserClick,
+                useTextureSurfaceForLivePlayer, liveHdrSurfaceRequired, onUserClick,
                 onReport = { item ->
                     if (canInteractWithRoom) panels.reportTarget = item
                     else showLiveFeedback(context.getString(R.string.sm_live_login_required))
@@ -1002,7 +1013,8 @@ private fun LiveRoomScreen(
                     isOverlay = isOverlay,
                     compact = landscapeInteractionAvailable,
                     landscapeInteractionVisible = landscapeInteractionVisible,
-                    active = liveChatWorkActive && !miniPlayerManager.isMiniMode && !pipPresentation,
+                    active = liveChatWorkActive && !miniPlayerManager.isMiniMode && !pipPresentation &&
+                        !isFullscreen && liveLayoutMode != LiveRoomLayoutMode.LandscapeOverlay,
                     onUserClick = onUserClick,
                     openDanmakuInput = { openDanmakuInput() },
                     addLiveBlockKeyword = ::addLiveBlockKeyword,
@@ -1015,6 +1027,7 @@ private fun LiveRoomScreen(
                     LiveSuperChatSection(
                         items = superChatItems,
                         active = chatState.selectedTab == 1 && liveChatWorkActive &&
+                            !isFullscreen && liveLayoutMode != LiveRoomLayoutMode.LandscapeOverlay &&
                             (!landscapeInteractionAvailable || !chatState.collapsed),
                         listState = chatState.superChats,
                         onCountdownPauseChange = onSuperChatCountdownPauseChange,
@@ -1539,6 +1552,7 @@ private fun LiveDanmakuPreferencesDialog(
             allowTop = liveDanmakuSettings.allowTop,
             allowBottom = liveDanmakuSettings.allowBottom,
             allowColorful = liveDanmakuSettings.allowColorful,
+            mergeDuplicates = liveDanmakuSettings.mergeDuplicates,
             superChatEnabled = preferences.superChatEnabled,
             onSuperChatEnabledChange = { enabled ->
                 coroutineScope.launch { SettingsManager.setLiveSuperChatEnabled(context, enabled) }
@@ -1588,6 +1602,11 @@ private fun LiveDanmakuPreferencesDialog(
             onToggleAllowColorful = {
                 coroutineScope.launch {
                     SettingsManager.setDanmakuAllowColorful(context, !liveDanmakuSettings.allowColorful, preferences.scope)
+                }
+            },
+            onMergeDuplicatesChanged = { enabled ->
+                coroutineScope.launch {
+                    SettingsManager.setDanmakuMergeDuplicates(context, enabled, preferences.scope)
                 }
             },
             onToggleSuperChatFlash = {
@@ -2018,6 +2037,7 @@ private fun LiveDanmakuSettingsDialog(
     allowTop: Boolean,
     allowBottom: Boolean,
     allowColorful: Boolean,
+    mergeDuplicates: Boolean,
     superChatEnabled: Boolean,
     onSuperChatEnabledChange: (Boolean) -> Unit,
     superChatPanelEnabled: Boolean,
@@ -2039,6 +2059,7 @@ private fun LiveDanmakuSettingsDialog(
     onToggleAllowTop: () -> Unit,
     onToggleAllowBottom: () -> Unit,
     onToggleAllowColorful: () -> Unit,
+    onMergeDuplicatesChanged: (Boolean) -> Unit,
     onToggleSuperChatFlash: () -> Unit,
     onToggleSuperChatPersistent: () -> Unit,
     onToggleKeyboardControls: () -> Unit,
@@ -2146,6 +2167,11 @@ private fun LiveDanmakuSettingsDialog(
                             com.android.purebilibili.core.ui.components.AppFilterChip(!allowBottom, onToggleAllowBottom, label = { AppText(stringResource(R.string.sm_live_dm_bottom)) })
                             com.android.purebilibili.core.ui.components.AppFilterChip(!allowColorful, onToggleAllowColorful, label = { AppText(stringResource(R.string.sm_live_dm_color)) })
                         }
+                        LiveSettingSwitchRow(
+                            title = stringResource(R.string.vp_dm_merge_duplicates),
+                            checked = mergeDuplicates,
+                            onCheckedChange = onMergeDuplicatesChanged,
+                        )
                     }
                     1 -> LiveDanmakuAdvancedSettings(
                         settings = advancedSettings,
@@ -3192,7 +3218,7 @@ private fun LiveRoomPlaybackEffects(
     val bilibiliRoomId = roomId.toLongOrNull() ?: 0L
     val roomInfo = successState?.roomInfo ?: RoomInfo()
     val liveTitle = roomInfo.title.ifBlank { title }
-    val liveCover = roomInfo.background.ifBlank { roomInfo.cover }
+    val liveCover = roomInfo.cover.ifBlank { roomInfo.background }
     val requested by rememberUpdatedState(fullscreenRequested)
     val currentToggleFullscreen by rememberUpdatedState(toggleFullscreen)
     val autoEnterFullscreenEnabled by remember(context) {
@@ -3501,6 +3527,7 @@ private fun LiveRoomDanmakuLayer(
     liveVisualWorkActive: Boolean,
     miniPlayerManager: MiniPlayerManager,
     useTextureSurfaceForLivePlayer: Boolean,
+    liveHdrSurfaceRequired: Boolean,
     onUserClick: (Long) -> Unit,
     onReport: (LiveDanmakuItem) -> Unit,
 ) {
@@ -3512,6 +3539,13 @@ private fun LiveRoomDanmakuLayer(
         )
     val showLiveDanmakuOverlay = sharedSurfaceVisible &&
         (liveLayoutMode != LiveRoomLayoutMode.PortraitVerticalOverlay || isFullscreen || pipPresentation)
+    val liveHdrPresentation = com.android.purebilibili.feature.video.playback.policy.rememberVideoHdrPresentationEffect(
+        requiresHdrSurface = liveHdrSurfaceRequired,
+        controlsVisible = { controls.visible && !pipPresentation },
+        shouldShowDanmakuLayer = liveDanmakuLayerEnabled && showLiveDanmakuOverlay,
+    )
+    val liveDanmakuBrightnessFactorState =
+        com.android.purebilibili.feature.video.playback.policy.rememberHdrDanmakuBrightnessFactor(liveHdrPresentation)
     val liveDanmakuInPip = pipPresentation
     if (liveDanmakuLayerEnabled) {
         val liveDanmakuActive = showLiveDanmakuOverlay && (
@@ -3539,6 +3573,7 @@ private fun LiveRoomDanmakuLayer(
             danmakuSettings = preferences.danmaku,
             useIndependentSurface = useIndependentLiveDanmakuSurface,
             surfaceVisible = showLiveDanmakuOverlay,
+            brightnessFactor = liveDanmakuBrightnessFactorState.value,
             videoSurfaceView = playerViewRefState.value?.videoSurfaceView,
             targetFrameRate = { view ->
                 rememberPlayerDanmakuTargetFrameRateHz(
@@ -3797,7 +3832,7 @@ private fun liveRoomKeyboardModifier(
                         true
                     }
                     PlayerKeyAction.ToggleMute -> {
-                        exoPlayer.volume = if (exoPlayer.volume > 0f) 0f else 1f
+                        com.android.purebilibili.core.player.PlayerVolumeController.toggleMuted(exoPlayer)
                         true
                     }
                     PlayerKeyAction.ToggleFullscreen -> {

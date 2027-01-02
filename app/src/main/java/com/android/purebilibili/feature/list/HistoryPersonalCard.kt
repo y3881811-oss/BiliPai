@@ -4,6 +4,7 @@ import com.android.purebilibili.core.ui.components.VideoStatusBadges
 import com.android.purebilibili.core.ui.components.wallpaperAwareMediaCardBackground
 import com.android.purebilibili.core.ui.AppContentColors
 
+import com.android.purebilibili.feature.personal.PersonalCardCoverBottomScrim
 import com.android.purebilibili.feature.personal.PersonalMediaCardFrame
 import com.android.purebilibili.feature.personal.rememberPersonalCardVideoTransition
 import coil3.request.crossfade
@@ -316,9 +317,8 @@ internal fun HistoryPersonalCard(
                             ),
                         ),
                     ),
-                    modifier = Modifier.size(29.dp),
-                    // 菜单源使用紧凑锚点；可见字形由外层
-                    // 严格叠放在锚点右下角，绕开 IconButton 内容居中/裁切的内部布局。
+                    modifier = Modifier.size(44.dp),
+                    // 保障 ≥44dp 无障碍触控热区，同时把可见图标稳贴在右下角避免挤压元信息。
                     anchorModifier = Modifier.fillMaxSize(),
                 ) {
                     Spacer(Modifier)
@@ -330,7 +330,7 @@ internal fun HistoryPersonalCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(end = 2.dp, bottom = 2.dp)
-                        .size(17.dp),
+                        .size(18.dp),
                 )
             }
         }
@@ -369,6 +369,7 @@ internal fun HistoryPersonalCard(
                 )
             },
             coverOverlayContent = {
+                PersonalCardCoverBottomScrim()
                 VideoStatusBadges(
                     labels = video.statusLabels + listOfNotNull(sponsorStatusLabel),
                     modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.ExtraSmall),
@@ -422,6 +423,7 @@ internal fun HistoryPersonalCard(
             )
         },
         coverOverlayContent = {
+            PersonalCardCoverBottomScrim()
             VideoStatusBadges(
                 labels = video.statusLabels + listOfNotNull(sponsorStatusLabel),
                 modifier = Modifier.align(Alignment.TopEnd).padding(AppSpacingTokens.ExtraSmall),

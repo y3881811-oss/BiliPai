@@ -178,7 +178,7 @@ import com.android.purebilibili.feature.video.ui.section.shouldIgnoreVideoPlayer
 import com.android.purebilibili.feature.video.ui.section.shouldIgnoreVideoPlayerHorizontalEdgeDragStart
 import com.android.purebilibili.feature.video.ui.section.shouldLockLongPressSpeedInTargetZone
 import com.android.purebilibili.feature.video.ui.section.shouldTriggerFullscreenBySwipe
-import com.android.purebilibili.feature.video.ui.section.shouldUnlockLockedLongPressSpeedFromRightDownDrag
+import com.android.purebilibili.feature.video.ui.section.shouldUnlockLockedLongPressSpeed
 import com.android.purebilibili.feature.video.viewmodel.resolvePlaybackCompletionRepeatMode
 import kotlinx.coroutines.flow.first
 import com.android.purebilibili.feature.video.ui.section.VideoGestureMode
@@ -520,7 +520,7 @@ fun OfflineVideoPlayerScreen(
             .experimentalSetDynamicSchedulingEnabled(true)
             .applyAppPlaybackDefaults(
                 context = context,
-                wakeMode = if (SettingsManager.getStopPlaybackOnExitSync(context)) C.WAKE_MODE_NONE else C.WAKE_MODE_LOCAL,
+                wakeMode = if (SettingsManager.getBackgroundPlaybackEnabledSync(context)) C.WAKE_MODE_LOCAL else C.WAKE_MODE_NONE,
             )
             .build()
             .withAppVideoDecoderDiagnostics(context)
@@ -1327,6 +1327,10 @@ fun OfflineVideoPlayerScreen(
     }
 
     // 半开折叠姿态：媒体与控件整体收进首个安全区，不跨物理铰链（对齐主视频/番剧/直播）。
+    val offlineVolumeCapHaptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val offlineIsDarkTheme = com.android.purebilibili.core.ui.isAppInDarkTheme()
+    val offlineVolumeCapScope = rememberCoroutineScope()
+    val offlineVolumeCapSession = remember { com.android.purebilibili.feature.video.ui.section.VolumeGestureCapSession() }
     val offlinePlayerSurface: @Composable () -> Unit = {
         Box(
             modifier = Modifier
@@ -1388,10 +1392,12 @@ fun OfflineVideoPlayerScreen(
                             totalDragDistanceX = 0f
 
                             startVolume = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+                            offlineVolumeCapSession.onStart(if (maxVolume > 0) startVolume.toFloat() / maxVolume else 0f)
                             startPosition = player.currentPosition
                             seekTargetTime = startPosition
                         },
                         onDragEnd = {
+                            offlineVolumeCapSession.onEnd(gestureMode == VideoGestureMode.Volume)
                             when (gestureMode) {
                                 VideoGestureMode.Brightness -> {
                                     if (playerInteractionSettings.setSystemBrightnessEnabled) {
@@ -1430,6 +1436,7 @@ fun OfflineVideoPlayerScreen(
                             gestureMode = VideoGestureMode.None
                         },
                         onDragCancel = {
+                            offlineVolumeCapSession.onCancel()
                             fullscreenSwipeProgress = 0f
                             isGestureVisible = false
                             gestureMode = VideoGestureMode.None
@@ -1535,13 +1542,29 @@ fun OfflineVideoPlayerScreen(
                                         }
                                     }
                                     VideoGestureMode.Volume -> {
-                                        val newVolPercent = com.android.purebilibili.feature.video.ui.section
+                                        val proposedVolPercent = com.android.purebilibili.feature.video.ui.section
                                             .resolveIncrementalLevelGestureValue(
                                                 currentFraction = gesturePercent,
                                                 dragDeltaY = dragAmount.y,
                                                 gestureHeightPx = gestureHeightPx,
                                                 gestureSensitivity = playerInteractionSettings.gestureSensitivity,
                                             )
+                                        val capFraction = com.android.purebilibili.feature.video.ui.section
+                                            .resolveEffectiveVolumeGestureCapFraction(
+                                                maxPercent = playerInteractionSettings.volumeGestureMaxPercent,
+                                                darkCapEnabled = playerInteractionSettings.volumeGestureDarkCapEnabled,
+                                                darkMaxPercent = playerInteractionSettings.volumeGestureDarkMaxPercent,
+                                                isDarkTheme = offlineIsDarkTheme,
+                                            )
+                                        val newVolPercent = offlineVolumeCapSession.applyDrag(
+                                            currentFraction = gesturePercent,
+                                            proposedFraction = proposedVolPercent,
+                                            capFraction = capFraction,
+                                            context = context,
+                                            scope = offlineVolumeCapScope,
+                                            haptic = offlineVolumeCapHaptic,
+                                            isStillInVolumeGesture = { gestureMode == VideoGestureMode.Volume },
+                                        )
                                         gesturePercent = newVolPercent
                                         val targetVol = com.android.purebilibili.feature.video.ui.section
                                             .resolveVolumeStreamStepFromContinuousFraction(
@@ -1630,7 +1653,7 @@ fun OfflineVideoPlayerScreen(
                                     )
                                 }
                                 if (speedLockEnabled) {
-                                    if (shouldUnlockLockedLongPressSpeedFromRightDownDrag(
+                                    if (shouldUnlockLockedLongPressSpeed(
                                             longPressSpeedLocked = longPressSpeedLocked,
                                             isLongPressing = isLongPressing,
                                             lockedAtGestureStart = lockedAtGestureStart,
@@ -1638,8 +1661,11 @@ fun OfflineVideoPlayerScreen(
                                             startY = startY,
                                             currentY = change.position.y,
                                             containerWidthPx = size.width.toFloat(),
+                                            containerHeightPx = size.height.toFloat(),
+                                            lockZoneHeightPx = lockZonePx,
+                                            accumulatedDragYPx = accumulatedDragY,
                                             holdDurationMs = SystemClock.elapsedRealtime() - startedAt,
-                                            minDownDragPx = minDragPx,
+                                            minDragDistancePx = minDragPx,
                                         )
                                     ) {
                                         longPressSpeedLocked = false
@@ -1990,6 +2016,7 @@ fun OfflineVideoPlayerScreen(
                 seekFeedbackText = seekFeedbackText,
                 uiLayoutPolicy = uiLayoutPolicy,
                 modifier = Modifier.align(Alignment.Center),
+                generation = seekFeedbackGeneration,
             )
 
             VideoPlayerJumpAheadChip(
@@ -2038,6 +2065,7 @@ fun OfflineVideoPlayerScreen(
                 isSlidingSpeed = longPressSlideSession.isSlidingSpeed,
                 hintStyle = playerInteractionSettings.longPressSpeedHintStyle,
                 longPressSpeedLockEnabled = speedLockEnabled,
+                isLongPressing = isLongPressing,
                 longPressSpeedHintScale = playerInteractionSettings.longPressSpeedHintScale,
                 longPressSpeedHintAlpha = playerInteractionSettings.longPressSpeedHintAlpha,
                 longPressSpeedHintCloseEnabled = playerInteractionSettings.longPressSpeedHintCloseEnabled,

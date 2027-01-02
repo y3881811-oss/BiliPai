@@ -94,7 +94,9 @@ private fun localizedAnimationSettingTitle(settingId: String): String {
             "animation.app_navigation_settings.miuix_transition_blur_enabled" -> R.string.animation_title_back_blur
             "animation.full_screen_swipe_back_enabled" -> R.string.animation_title_fullscreen_swipe_back
             "animation.video_free_drag_return_enabled" -> R.string.animation_title_video_free_drag_return
+            "animation.pager_swipe_sensitivity" -> R.string.animation_title_pager_swipe_sensitivity
             "animation.skeleton_breathing_enabled" -> R.string.animation_title_skeleton
+            "animation.comment_sort_blur_enabled" -> R.string.animation_title_comment_sort_blur
             "animation.header_blur_enabled" -> R.string.animation_title_header_blur
             "animation.progressive_top_blur_enabled" -> R.string.animation_title_progressive_blur
             "animation.progressive_top_fade_enabled" -> R.string.animation_title_progressive_fade
@@ -268,6 +270,8 @@ private fun AnimationSettingsContent(
         .collectAsStateWithLifecycle(initialValue = true)
     val seekPreviewPendulumEnabled by remember(context) { SettingsManager.getSeekPreviewPendulumEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = true)
+    val commentSortBlurEnabled by remember(context) { SettingsManager.getCommentSortBlurEnabled(context) }
+        .collectAsStateWithLifecycle(initialValue = true)
     val skeletonBreathingEnabled = com.android.purebilibili.core.ui.skeleton.rememberSkeletonBreathingEnabled()
     val appNavigationSettings = rememberSettingsNavigationConfiguration()
     val transitionWindowConfiguration = LocalConfiguration.current
@@ -319,6 +323,8 @@ private fun AnimationSettingsContent(
         .collectAsStateWithLifecycle(initialValue = false)
     val videoFreeDragReturnEnabled by remember(context) { SettingsManager.getVideoFreeDragReturnEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = false)
+    val pagerSwipeSensitivity by remember(context) { SettingsManager.getPagerSwipeSensitivity(context) }
+        .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.core.ui.common.PagerSwipeSensitivity.STANDARD)
     val effectiveEntranceSpec = rememberEffectiveEntranceMotionSpec()
     // 开关开着、但有效参数被降级为不动画 → 系统减弱动效在生效。
     val entranceDowngradedBySystem = uiEntranceAnimationEnabled && !effectiveEntranceSpec.animate
@@ -332,24 +338,6 @@ private fun AnimationSettingsContent(
         AppSegmentOption(true, stringResource(R.string.animation_settings_container_morph)),
         AppSegmentOption(false, stringResource(R.string.animation_settings_container_default)),
     )
-    val basePredictiveBackStyleOptions = listOf(
-            AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.MIUIX, "Miuix"),
-            AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.AOSP, "AOSP"),
-            AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.IOS, stringResource(R.string.animation_page_ios)),
-            AppSegmentOption(BiliPaiPredictiveBackAnimationStyle.FADE, stringResource(R.string.animation_page_fade)),
-            AppSegmentOption(
-                value = BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION,
-                label = stringResource(R.string.animation_page_instant),
-                description = stringResource(R.string.animation_page_instant_summary),
-            ),
-    )
-    val predictiveBackStyleOptions = remember(predictiveBackStyle, basePredictiveBackStyleOptions) {
-        if (basePredictiveBackStyleOptions.any { it.value == predictiveBackStyle }) {
-            basePredictiveBackStyleOptions
-        } else {
-            basePredictiveBackStyleOptions + AppSegmentOption(predictiveBackStyle, predictiveBackStyle.name)
-        }
-    }
     val predictiveBackExitDirection = remember(appNavigationSettings.predictiveBackExitDirection) {
         BiliPaiPredictiveBackExitDirection.fromStorageValue(
             appNavigationSettings.predictiveBackExitDirection
@@ -366,6 +354,164 @@ private fun AnimationSettingsContent(
         sectionKeys = page?.keys ?: listOf("animation_glass_title", "animation_switches", "animation_links"),
     )
 
+    if (page == SettingsDetail.Glass && isLiquidGlassAvailable) {
+        val previewBottomBarItems = remember(
+            appNavigationSettings.orderedVisibleTabIds,
+            homeConfiguration.isBottomBarSearchEnabled,
+            homeConfiguration.bottomBarSearchLayoutMode,
+        ) {
+            resolveBottomBarVisibleItemsForSearchMode(
+                visibleItems = resolveVisibleBottomBarItems(
+                    appNavigationSettings.orderedVisibleTabIds
+                ),
+                bottomBarSearchEnabled = homeConfiguration.isBottomBarSearchEnabled,
+                searchLayoutMode = homeConfiguration.bottomBarSearchLayoutMode,
+            )
+        }
+        val liquidControlsUseThemeColor by remember(context) {
+            SettingsManager.getLiquidControlsUseThemeColor(context)
+        }.collectAsStateWithLifecycle(initialValue = themeConfiguration.liquidControlsUseThemeColor)
+        LiquidGlassAdjustmentPanel(
+            alwaysShowAdvanced = false,
+            persistedProgress = state.liquidGlassProgress,
+            previewImageUri = liquidGlassPreviewImageUri,
+            persistedAdvancedSettings = liquidGlassAdvancedSettings,
+            persistedReadabilityMode = homeConfiguration.liquidGlassReadabilityMode,
+            bottomBarItems = previewBottomBarItems,
+            bottomBarSearchEnabled = state.bottomBarSearchEnabled,
+            onProgressCommitted = viewModel::setLiquidGlassProgress,
+            onPresetCommitted = viewModel::applyLiquidGlassPreset,
+            onPickPreviewImage = pickPreviewImage,
+            onPreviewImageChanged = viewModel::setLiquidGlassPreviewImageUri,
+            advancedSettingSearchToken = focusRequest?.takeIf {
+                it.target == SettingsSearchTarget.ANIMATION && isLiquidGlassAdvancedSetting(it.settingId)
+            }?.token,
+            onAdvancedSettingsCommitted = viewModel::setLiquidGlassAdvancedSettings,
+            onReadabilityModeChanged = viewModel::setLiquidGlassReadabilityMode,
+            onImportSettings = {
+                liquidGlassImportLauncher.launch(
+                    arrayOf(
+                        "application/json",
+                        "text/json",
+                        "text/plain",
+                    )
+                )
+            },
+            isImportingSettings = isLiquidGlassImporting,
+            onShareSettings = {
+                scope.launch {
+                    liquidGlassShareService
+                        .createLiquidGlassShareUri()
+                        .onSuccess { shareUri ->
+                            runCatching {
+                                val shareIntent = Intent(
+                                    Intent.ACTION_SEND
+                                ).apply {
+                                    type = "application/json"
+                                    putExtra(
+                                        Intent.EXTRA_STREAM,
+                                        shareUri,
+                                    )
+                                    putExtra(
+                                        Intent.EXTRA_TEXT,
+                                        context.getString(
+                                            R.string.animation_glass_share_text,
+                                            context.getString(R.string.animation_effects_title),
+                                            context.getString(R.string.animation_glass_section_title),
+                                        ),
+                                    )
+                                    addFlags(
+                                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                    )
+                                }
+                                context.startActivity(
+                                    Intent.createChooser(
+                                        shareIntent,
+                                        context.getString(R.string.animation_glass_share_title),
+                                    )
+                                )
+                            }.onFailure { error ->
+                                AppStatusPillBus.showOrToast(
+                                    context,
+                                    error.message ?: context.getString(R.string.animation_glass_share_failed),
+                                )
+                            }
+                        }
+                        .onFailure { error ->
+                            AppStatusPillBus.showOrToast(
+                                context,
+                                error.message ?: context.getString(R.string.animation_glass_export_failed),
+                            )
+                        }
+                }
+            },
+            modifier = modifier.fillMaxSize(),
+            listState = listState,
+            topContentPadding = LocalSettingsTopContentPadding.current,
+            bottomContentPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+            behaviorPreferencesContent = {
+                com.android.purebilibili.feature.settings.LiquidGlassScenePreference(
+                    enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
+                    supported = isLiquidGlassAvailable,
+                )
+                AppPreferenceDivider()
+                SettingsItemAnchor("appearance.liquid_controls_use_theme_color") {
+                    AppSwitchPreference(
+                        icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_CONTROLS_THEME_COLOR),
+                        title = context.getString(R.string.appearance_liquid_controls_theme_title),
+                        subtitle = context.getString(R.string.appearance_liquid_controls_theme_summary),
+                        checked = liquidControlsUseThemeColor,
+                        enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
+                        onCheckedChange = { enabled ->
+                            scope.launch { SettingsManager.setLiquidControlsUseThemeColor(context, enabled) }
+                        },
+                    )
+                }
+                AppPreferenceDivider()
+                SettingsItemAnchor("appearance.switch_thumb_mode") {
+                    val settingsSwitchesUseGlass = isLiquidGlassAvailable && themeConfiguration.liquidGlassEnabled
+                    val switchThumbModeAvailable = isLiquidGlassAvailable && (
+                        themeConfiguration.liquidGlassEnabled ||
+                            themeConfiguration.playerGlassEnabled ||
+                            themeConfiguration.popupGlassEnabled
+                        )
+                    SettingsSingleChoicePreference(
+                        icon = rememberSettingsSemanticIcon(SettingsIconRole.SWITCH_THUMB_MODE),
+                        title = settingItemTitle("appearance.switch_thumb_mode"),
+                        subtitle = stringResource(
+                            when {
+                                !isLiquidGlassAvailable -> R.string.appearance_liquid_glass_unsupported
+                                settingsSwitchesUseGlass -> R.string.appearance_switch_thumb_mode_summary
+                                else -> R.string.appearance_switch_thumb_mode_settings_scene_summary
+                            }
+                        ),
+                        options = com.android.purebilibili.core.ui.LiquidSwitchThumbMode.entries.map {
+                            AppSegmentOption(it, it.localizedLabel())
+                        },
+                        selectedValue = themeConfiguration.liquidSwitchThumbMode,
+                        enabled = switchThumbModeAvailable,
+                        onSelectionChange = { mode ->
+                            scope.launch { SettingsManager.setLiquidSwitchThumbMode(context, mode) }
+                        },
+                    )
+                }
+                AppPreferenceDivider()
+                SettingsItemAnchor("animation.app_navigation_settings.liquid_indicator_wobble_enabled") {
+                    AppSwitchPreference(
+                        icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_INDICATOR_WOBBLE),
+                        title = stringResource(R.string.animation_indicator_wobble_title),
+                        subtitle = stringResource(R.string.animation_indicator_wobble_summary),
+                        checked = appNavigationSettings.liquidIndicatorWobbleEnabled,
+                        enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
+                        onCheckedChange = { enabled ->
+                            scope.launch { SettingsManager.setLiquidIndicatorWobbleEnabled(context, enabled) }
+                        },
+                        iconTint = AppContentColors.secondaryText(),
+                    )
+                }
+            },
+        )
+    } else {
     EntranceGroup {
     LazyColumn(
         state = listState,
@@ -439,7 +585,7 @@ private fun AnimationSettingsContent(
                 val textureLabel = hapticTexture.localizedLabel()
                 SettingsDetailLinks(navigation.links, navigation.open) { detail ->
                     when (detail) {
-                        SettingsDetail.Return -> predictiveBackStyleOptions.firstOrNull { it.value == predictiveBackStyle }?.label
+                        SettingsDetail.Return -> predictiveBackStyle.pageTransitionLabel()
                         SettingsDetail.Touch -> textureLabel
                         SettingsDetail.Transition -> motionTierLabel
                         else -> null
@@ -447,166 +593,13 @@ private fun AnimationSettingsContent(
                 }
             }
         }
-        if (page == SettingsDetail.Glass) {
+        if (page == SettingsDetail.Glass && !isLiquidGlassAvailable) {
             item(key = "animation_glass", contentType = "settings_preference_group") {
-                val liquidControlsUseThemeColor by remember(context) { SettingsManager.getLiquidControlsUseThemeColor(context) }
-                    .collectAsStateWithLifecycle(initialValue = themeConfiguration.liquidControlsUseThemeColor)
                 AppPreferenceGroup(segment = AppPreferenceGroupSegment.FIRST) {
                     com.android.purebilibili.feature.settings.LiquidGlassScenePreference(
-                        enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
-                        supported = isLiquidGlassAvailable,
+                        enabled = false,
+                        supported = false,
                     )
-                    AppPreferenceDivider()
-                    SettingsItemAnchor("appearance.liquid_controls_use_theme_color") {
-                        AppSwitchPreference(
-                            icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_CONTROLS_THEME_COLOR),
-                            title = context.getString(R.string.appearance_liquid_controls_theme_title),
-                            subtitle = context.getString(R.string.appearance_liquid_controls_theme_summary),
-                            checked = liquidControlsUseThemeColor,
-                            enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
-                            onCheckedChange = { enabled ->
-                                scope.launch { SettingsManager.setLiquidControlsUseThemeColor(context, enabled) }
-                            },
-                        )
-                    }
-                    AppPreferenceDivider()
-                    SettingsItemAnchor("appearance.switch_thumb_mode") {
-                        val settingsSwitchesUseGlass = isLiquidGlassAvailable && themeConfiguration.liquidGlassEnabled
-                        val switchThumbModeAvailable = isLiquidGlassAvailable && (
-                            themeConfiguration.liquidGlassEnabled ||
-                                themeConfiguration.playerGlassEnabled ||
-                                themeConfiguration.popupGlassEnabled
-                            )
-                        SettingsSingleChoicePreference(
-                            icon = rememberSettingsSemanticIcon(SettingsIconRole.SWITCH_THUMB_MODE),
-                            title = settingItemTitle("appearance.switch_thumb_mode"),
-                            subtitle = stringResource(
-                                when {
-                                    !isLiquidGlassAvailable -> R.string.appearance_liquid_glass_unsupported
-                                    settingsSwitchesUseGlass -> R.string.appearance_switch_thumb_mode_summary
-                                    else -> R.string.appearance_switch_thumb_mode_settings_scene_summary
-                                }
-                            ),
-                            options = com.android.purebilibili.core.ui.LiquidSwitchThumbMode.entries.map {
-                                AppSegmentOption(it, it.localizedLabel())
-                            },
-                            selectedValue = themeConfiguration.liquidSwitchThumbMode,
-                            enabled = switchThumbModeAvailable,
-                            onSelectionChange = { mode ->
-                                scope.launch { SettingsManager.setLiquidSwitchThumbMode(context, mode) }
-                            },
-                        )
-                    }
-                    AppPreferenceDivider()
-                    SettingsItemAnchor("animation.app_navigation_settings.liquid_indicator_wobble_enabled") {
-                        AppSwitchPreference(
-                            icon = rememberSettingsSemanticIcon(SettingsIconRole.LIQUID_INDICATOR_WOBBLE),
-                            title = stringResource(R.string.animation_indicator_wobble_title),
-                            subtitle = stringResource(R.string.animation_indicator_wobble_summary),
-                            checked = appNavigationSettings.liquidIndicatorWobbleEnabled,
-                            enabled = state.androidNativeLiquidGlassEnabled && isLiquidGlassAvailable,
-                            onCheckedChange = { enabled ->
-                                scope.launch { SettingsManager.setLiquidIndicatorWobbleEnabled(context, enabled) }
-                            },
-                            iconTint = AppContentColors.secondaryText(),
-                        )
-                    }
-                }
-            }
-            if (isLiquidGlassAvailable) {
-                item(key = ANIMATION_GLASS_PREVIEW, contentType = "settings_preference_group") {
-                    val previewBottomBarItems = remember(
-                        appNavigationSettings.orderedVisibleTabIds,
-                        homeConfiguration.isBottomBarSearchEnabled,
-                        homeConfiguration.bottomBarSearchLayoutMode,
-                    ) {
-                        resolveBottomBarVisibleItemsForSearchMode(
-                            visibleItems = resolveVisibleBottomBarItems(
-                                appNavigationSettings.orderedVisibleTabIds
-                            ),
-                            bottomBarSearchEnabled = homeConfiguration.isBottomBarSearchEnabled,
-                            searchLayoutMode = homeConfiguration.bottomBarSearchLayoutMode,
-                        )
-                    }
-                    AppPreferenceGroup(segment = AppPreferenceGroupSegment.LAST) {
-                        LiquidGlassAdjustmentPanel(
-                            alwaysShowAdvanced = false,
-                            persistedProgress = state.liquidGlassProgress,
-                            previewImageUri = liquidGlassPreviewImageUri,
-                            persistedAdvancedSettings = liquidGlassAdvancedSettings,
-                            persistedReadabilityMode = homeConfiguration.liquidGlassReadabilityMode,
-                            bottomBarItems = previewBottomBarItems,
-                            bottomBarSearchEnabled = state.bottomBarSearchEnabled,
-                            onProgressCommitted = viewModel::setLiquidGlassProgress,
-                            onPresetCommitted = viewModel::applyLiquidGlassPreset,
-                            onPickPreviewImage = pickPreviewImage,
-                            onPreviewImageChanged = viewModel::setLiquidGlassPreviewImageUri,
-                            advancedSettingSearchToken = focusRequest?.takeIf {
-                                it.target == SettingsSearchTarget.ANIMATION && isLiquidGlassAdvancedSetting(it.settingId)
-                            }?.token,
-                            onAdvancedSettingsCommitted =
-                                viewModel::setLiquidGlassAdvancedSettings,
-                            onReadabilityModeChanged =
-                                viewModel::setLiquidGlassReadabilityMode,
-                            onImportSettings = {
-                                liquidGlassImportLauncher.launch(
-                                    arrayOf(
-                                        "application/json",
-                                        "text/json",
-                                        "text/plain",
-                                    )
-                                )
-                            },
-                            isImportingSettings = isLiquidGlassImporting,
-                            onShareSettings = {
-                                scope.launch {
-                                    liquidGlassShareService
-                                        .createLiquidGlassShareUri()
-                                        .onSuccess { shareUri ->
-                                            runCatching {
-                                                val shareIntent = Intent(
-                                                    Intent.ACTION_SEND
-                                                ).apply {
-                                                    type = "application/json"
-                                                    putExtra(
-                                                        Intent.EXTRA_STREAM,
-                                                        shareUri,
-                                                    )
-                                                    putExtra(
-                                                        Intent.EXTRA_TEXT,
-                                                        context.getString(
-                                                            R.string.animation_glass_share_text,
-                                                            context.getString(R.string.animation_effects_title),
-                                                            context.getString(R.string.animation_glass_section_title),
-                                                        ),
-                                                    )
-                                                    addFlags(
-                                                        Intent.FLAG_GRANT_READ_URI_PERMISSION
-                                                    )
-                                                }
-                                                context.startActivity(
-                                                    Intent.createChooser(
-                                                        shareIntent,
-                                                        context.getString(R.string.animation_glass_share_title),
-                                                    )
-                                                )
-                                            }.onFailure { error ->
-                                                AppStatusPillBus.showOrToast(
-                                                    context,
-                                                    error.message ?: context.getString(R.string.animation_glass_share_failed),
-                                                )
-                                            }
-                                        }
-                                        .onFailure { error ->
-                                            AppStatusPillBus.showOrToast(
-                                                context,
-                                                error.message ?: context.getString(R.string.animation_glass_export_failed),
-                                            )
-                                        }
-                                }
-                            },
-                        )
-                    }
                 }
             }
         }
@@ -900,23 +893,17 @@ private fun AnimationSettingsContent(
                         )
                     }
                     AppPreferenceDivider()
+                    PageTransitionLivePreview(
+                        style = predictiveBackStyle,
+                        exitDirection = predictiveBackExitDirection,
+                        blurEnabled = appNavigationSettings.miuixTransitionBlurEnabled,
+                    )
                     SettingsItemAnchor("animation.page_transition_style") {
-                        SettingsSingleChoicePreference(
-                            icon = rememberSettingsSemanticIcon(SettingsIconRole.PREDICTIVE_BACK),
-                            title = stringResource(R.string.animation_back_title),
-                            subtitle = stringResource(R.string.animation_back_summary),
-                            options = predictiveBackStyleOptions,
-                            selectedValue = predictiveBackStyle,
-                            onSelectionChange = { style ->
-                                scope.launch {
-                                    SettingsManager.setPredictiveBackAnimationStyle(
-                                        context,
-                                        style.storageValue,
-                                    )
-                                }
-                            },
-                            iconTint = AppContentColors.secondaryText()
-                        )
+                        PageTransitionPreference(predictiveBackStyle) { style ->
+                            scope.launch {
+                                SettingsManager.setPredictiveBackAnimationStyle(context, style.storageValue)
+                            }
+                        }
                     }
                     if (predictiveBackStyle != BiliPaiPredictiveBackAnimationStyle.NONE &&
                         predictiveBackStyle != BiliPaiPredictiveBackAnimationStyle.NO_TRANSITION
@@ -1020,6 +1007,40 @@ private fun AnimationSettingsContent(
                 Box(modifier = Modifier.entrance()) {
                     AppPreferenceGroup {
                         com.android.purebilibili.feature.settings.ScrollFeedbackPreference()
+                        AppPreferenceDivider()
+                        SettingsItemAnchor("animation.pager_swipe_sensitivity") {
+                            val pagerSwipeOptions = listOf(
+                                AppChoiceOption(
+                                    com.android.purebilibili.core.ui.common.PagerSwipeSensitivity.HIGH,
+                                    stringResource(R.string.animation_pager_swipe_high),
+                                ),
+                                AppChoiceOption(
+                                    com.android.purebilibili.core.ui.common.PagerSwipeSensitivity.STANDARD,
+                                    stringResource(R.string.animation_pager_swipe_standard),
+                                ),
+                                AppChoiceOption(
+                                    com.android.purebilibili.core.ui.common.PagerSwipeSensitivity.LOW,
+                                    stringResource(R.string.animation_pager_swipe_low),
+                                ),
+                                AppChoiceOption(
+                                    com.android.purebilibili.core.ui.common.PagerSwipeSensitivity.DISABLED,
+                                    stringResource(R.string.animation_pager_swipe_disabled),
+                                ),
+                            )
+                            AppSingleChoicePreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.PAGER_SWIPE_SENSITIVITY),
+                                title = localizedAnimationSettingTitle("animation.pager_swipe_sensitivity"),
+                                subtitle = stringResource(R.string.animation_pager_swipe_sensitivity_summary),
+                                options = pagerSwipeOptions,
+                                selectedValue = pagerSwipeSensitivity,
+                                onValueChange = { sensitivity ->
+                                    scope.launch {
+                                        SettingsManager.setPagerSwipeSensitivity(context, sensitivity)
+                                    }
+                                },
+                                iconTint = AppContentColors.secondaryText(),
+                            )
+                        }
                         AppPreferenceDivider()
                         SettingsItemAnchor("animation.ui_entrance_animation_enabled") {
                             AppSwitchPreference(
@@ -1137,6 +1158,25 @@ private fun AnimationSettingsContent(
                         }
                         // 「点按文字复制」唯一入口位于「界面外观 -> 文字与显示大小」。
                         // 加载占位动画不是玻璃/模糊效果,归入页面动效分组。
+                        AppPreferenceDivider()
+                        SettingsItemAnchor("animation.comment_sort_blur_enabled") {
+                            AppSwitchPreference(
+                                icon = rememberSettingsSemanticIcon(SettingsIconRole.COMMENT_SORT_BLUR),
+                                title = localizedAnimationSettingTitle("animation.comment_sort_blur_enabled"),
+                                subtitle = if (commentSortBlurEnabled) {
+                                    stringResource(R.string.animation_comment_sort_blur_on)
+                                } else {
+                                    stringResource(R.string.animation_comment_sort_blur_off)
+                                },
+                                checked = commentSortBlurEnabled,
+                                onCheckedChange = { enabled ->
+                                    scope.launch {
+                                        SettingsManager.setCommentSortBlurEnabled(context, enabled)
+                                    }
+                                },
+                                iconTint = AppContentColors.secondaryText(),
+                            )
+                        }
                         AppPreferenceDivider()
                         SettingsItemAnchor("animation.skeleton_breathing_enabled") {
                             AppSwitchPreference(
@@ -1333,6 +1373,11 @@ private fun AnimationSettingsContent(
                     HapticScenePreference(enabled = true)
                 }
             }
+            item(key = "animation_touch_diagnostics", contentType = "settings_diagnostics_card") {
+                com.android.purebilibili.feature.settings.HapticHardwareDiagnosticsCard(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
         }
             //  提示
             if (page == SettingsDetail.Blur || page == SettingsDetail.Motion) {
@@ -1369,6 +1414,7 @@ private fun AnimationSettingsContent(
             }
             item { Spacer(modifier = Modifier.height(32.dp)) }
         }
+    }
     }
 
     val importSession = pendingLiquidGlassImport

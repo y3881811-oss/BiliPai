@@ -17,9 +17,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -96,6 +96,7 @@ import com.android.purebilibili.core.ui.AppShapes
 import com.android.purebilibili.core.ui.ContainerLevel
 import com.android.purebilibili.core.ui.components.AppCircularProgressIndicator
 import com.android.purebilibili.core.ui.components.AppDropdownMenuItem
+import com.android.purebilibili.core.ui.components.AppExactTouchTargets
 import com.android.purebilibili.core.ui.components.AppGlassMenu
 import com.android.purebilibili.core.ui.components.AppGlassMenuAnchor
 import com.android.purebilibili.core.ui.components.AppIcon
@@ -129,10 +130,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
-import top.yukonga.miuix.kmp.basic.ListPopupDefaults
+import com.android.purebilibili.core.ui.components.withTabularNumbers
 import top.yukonga.miuix.kmp.basic.PopupPositionProvider
 import top.yukonga.miuix.kmp.blur.Backdrop as MiuixBackdrop
-import top.yukonga.miuix.kmp.window.WindowListPopup
 
 /**
  * 顶栏模式切换胶囊（如「听视频 ▾」），复用玻璃菜单与原生弹窗双路径。
@@ -282,53 +282,39 @@ private fun <T> PodcastAnchoredOptionMenu(
                     footerContent?.invoke()
                 }
             }
-        } else if (expanded) {
-            val menuContent: @Composable () -> Unit = {
-                Column(modifier = Modifier.widthIn(min = 148.dp, max = 240.dp)) {
-                    options.forEach { option ->
-                        val selected = option.value == selectedValue
-                        AppDropdownMenuItem(
-                            text = {
-                                AppText(
-                                    text = option.label,
-                                    color = AppContentColors.primaryText(),
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+        } else {
+            com.android.purebilibili.core.ui.components.AppDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = onDismissRequest,
+                enableGlass = false,
+                miuixAlignment = fallbackAlignment,
+                miuixEnableWindowDim = false,
+                modifier = Modifier.widthIn(min = 148.dp, max = 240.dp),
+            ) {
+                options.forEach { option ->
+                    val selected = option.value == selectedValue
+                    AppDropdownMenuItem(
+                        text = {
+                            AppText(
+                                text = option.label,
+                                color = AppContentColors.primaryText(),
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                            )
+                        },
+                        trailingIcon = if (selected) {
+                            {
+                                AppIcon(
+                                    imageVector = Icons.Rounded.Check,
+                                    contentDescription = stringResource(R.string.w9u_podcast_selected_cd),
+                                    tint = AppContentColors.accent(),
+                                    modifier = Modifier.size(18.dp),
                                 )
-                            },
-                            trailingIcon = if (selected) {
-                                {
-                                    AppIcon(
-                                        imageVector = Icons.Rounded.Check,
-                                        contentDescription = stringResource(R.string.w9u_podcast_selected_cd),
-                                        tint = AppContentColors.accent(),
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
-                            } else null,
-                            onClick = { onSelect(option.value) },
-                        )
-                    }
-                    footerContent?.invoke()
+                            }
+                        } else null,
+                        onClick = { onSelect(option.value) },
+                    )
                 }
-            }
-            if (com.android.purebilibili.core.theme.LocalAppUiStyle.current == com.android.purebilibili.core.theme.AppUiStyle.MATERIAL3) {
-                com.android.purebilibili.core.ui.components.AppDropdownMenu(
-                    expanded = true,
-                    onDismissRequest = onDismissRequest,
-                ) { menuContent() }
-            } else {
-                WindowListPopup(
-                    show = expanded,
-                    onDismissRequest = onDismissRequest,
-                    alignment = fallbackAlignment,
-                    popupPositionProvider = ListPopupDefaults.dropdownPositionProvider(
-                        verticalMargin = 8.dp,
-                        horizontalMargin = 12.dp,
-                    ),
-                    enableWindowDim = false,
-                ) {
-                    menuContent()
-                }
+                footerContent?.invoke()
             }
         }
     }
@@ -1399,44 +1385,46 @@ private fun PodcastEngagementSpeedRow(
         AppGlassMenuAnchor(
             onOpen = openSpeedMenu,
         ) {
-            AppSurface(
-                onClick = openSpeedMenu,
-                enabled = onSpeedSelected != null || onSpeedClick != null,
-                shape = speedShape,
-                color = if (useGlass) Color.Transparent else speedSurfaceColor,
-                modifier = Modifier
-                    .appElasticPress()
-                    .then(
-                        if (useGlass) {
-                            Modifier.biliPaiFloatingDockShell(
-                                backdrop = miuixBackdrop,
-                                containerColor = resolveBiliPaiBottomBarContainerColor(
-                                    darkTheme = isDarkEnvironment,
-                                    liquidGlassTuning = liquidGlassTuning,
-                                ),
-                                pressProgress = 0f,
-                                shape = speedShape,
-                                enabled = true,
-                                blurEnabled = false,
-                                liquidGlassTuning = liquidGlassTuning,
-                            )
-                        } else {
-                            Modifier.border(
-                                width = 0.5.dp,
-                                color = MusicContentColor.copy(alpha = 0.14f),
-                                shape = speedShape,
-                            )
-                        }
+            AppExactTouchTargets {
+                AppSurface(
+                    onClick = openSpeedMenu,
+                    enabled = onSpeedSelected != null || onSpeedClick != null,
+                    shape = speedShape,
+                    color = if (useGlass) Color.Transparent else speedSurfaceColor,
+                    border = if (useGlass) null else BorderStroke(
+                        width = 0.5.dp,
+                        color = MusicContentColor.copy(alpha = 0.14f),
                     ),
-            ) {
-                AppText(
-                    text = formatPodcastSpeedLabel(playbackSpeed),
-                    color = MusicContentColor,
-                    style = com.android.purebilibili.core.ui.appCompactChipBaseTextStyle(),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                )
+                    modifier = Modifier
+                        .appElasticPress()
+                        .then(
+                            if (useGlass) {
+                                Modifier.biliPaiFloatingDockShell(
+                                    backdrop = miuixBackdrop,
+                                    containerColor = resolveBiliPaiBottomBarContainerColor(
+                                        darkTheme = isDarkEnvironment,
+                                        liquidGlassTuning = liquidGlassTuning,
+                                    ),
+                                    pressProgress = 0f,
+                                    shape = speedShape,
+                                    enabled = true,
+                                    blurEnabled = false,
+                                    liquidGlassTuning = liquidGlassTuning,
+                                )
+                            } else {
+                                Modifier
+                            }
+                        ),
+                ) {
+                    AppText(
+                        text = formatPodcastSpeedLabel(playbackSpeed),
+                        color = MusicContentColor,
+                        style = com.android.purebilibili.core.ui.appCompactChipBaseTextStyle(),
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                }
             }
             if (onSpeedSelected != null) {
                 PodcastAnchoredOptionMenu(
@@ -1537,15 +1525,16 @@ private fun PodcastProgressSection(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            val timeTextStyle = MaterialTheme.typography.labelSmall.withTabularNumbers()
             AppText(
                 text = formatMusicTime(displayedPositionMs),
                 color = MusicContentColor.copy(alpha = 0.65f),
-                style = MaterialTheme.typography.labelSmall,
+                style = timeTextStyle,
             )
             AppText(
                 text = formatMusicTime(state.durationMs.coerceAtLeast(0L)),
                 color = MusicContentColor.copy(alpha = 0.65f),
-                style = MaterialTheme.typography.labelSmall,
+                style = timeTextStyle,
             )
         }
     }

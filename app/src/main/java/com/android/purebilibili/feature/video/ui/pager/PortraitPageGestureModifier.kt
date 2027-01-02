@@ -20,6 +20,7 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.ExoPlayer
 import com.android.purebilibili.core.player.SeekTickHapticPolicy
 import com.android.purebilibili.core.store.PlayerInteractionSettings
+import com.android.purebilibili.core.store.PortraitSingleTapAction
 import com.android.purebilibili.core.util.HapticType
 import com.android.purebilibili.feature.video.danmaku.DanmakuManager
 import com.android.purebilibili.feature.video.ui.gesture.detectEdgeSafeHorizontalDragGestures
@@ -43,6 +44,22 @@ import com.android.purebilibili.feature.video.usecase.seekPlayerFromUserAction
 import com.android.purebilibili.feature.video.usecase.togglePlayerPlaybackFromUserAction
 import kotlin.math.abs
 
+internal enum class PortraitSingleTapOutcome {
+    ExitCleanScreen,
+    ToggleControls,
+    TogglePlayPauseAndEnsureControlsVisible,
+}
+
+internal fun resolvePortraitSingleTapOutcome(
+    cleanScreen: Boolean,
+    singleTapAction: PortraitSingleTapAction,
+): PortraitSingleTapOutcome = when {
+    cleanScreen -> PortraitSingleTapOutcome.ExitCleanScreen
+    singleTapAction == PortraitSingleTapAction.TOGGLE_PLAY_PAUSE ->
+        PortraitSingleTapOutcome.TogglePlayPauseAndEnsureControlsVisible
+    else -> PortraitSingleTapOutcome.ToggleControls
+}
+
 internal data class PortraitPageGestureCallbacks(
     val getScale: () -> Float,
     val setScale: (Float) -> Unit,
@@ -60,6 +77,7 @@ internal data class PortraitPageGestureCallbacks(
         containerHeightPx: Float,
     ) -> Unit = { _, _, _, _ -> },
     val onZoomSnappedToFill: () -> Unit = {},
+    val onZoomDetentCrossed: (com.android.purebilibili.feature.video.ui.section.PlayerPinchDetentCue) -> Unit = {},
     val onCancelZoomSettle: () -> Unit = {},
     val onAnimateZoomRelease: ((targetScale: Float, targetPanX: Float, targetPanY: Float) -> Unit)? = null,
     val onToggleOverlay: (Boolean) -> Unit,
@@ -114,6 +132,7 @@ internal fun Modifier.portraitPageGestures(
                 var totalZoom = 1f
                 var totalPan = Offset.Zero
                 val touchSlop = viewConfiguration.touchSlop
+                val detentPolicy = com.android.purebilibili.feature.video.ui.section.PlayerPinchDetentHapticPolicy()
 
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
@@ -138,6 +157,7 @@ internal fun Modifier.portraitPageGestures(
 
                     if (!observedMultiTouch) {
                         observedMultiTouch = true
+                        detentPolicy.start(callbacks.getScale())
                         if (callbacks.isLongPressing()) callbacks.onCancelLongPress()
                         continue
                     }
@@ -165,6 +185,7 @@ internal fun Modifier.portraitPageGestures(
                     }
                     if (zoomFactor == 1f && panDelta == Offset.Zero) continue
                     val updatedScale = applyPlayerPinchRubberBandScale(oldScale, zoomFactor)
+                    detentPolicy.update(oldScale, updatedScale)?.let(callbacks.onZoomDetentCrossed)
                     val (nextX, nextY) = resolvePlayerPinchPan(
                         currentPan = Offset(callbacks.getPanX(), callbacks.getPanY()),
                         previousCentroid = event.calculateCentroid() - panDelta,
@@ -354,13 +375,22 @@ internal fun Modifier.portraitPageGestures(
             },
             onTap = {
                 if (!playerGesturesEnabled || !isCurrentPage) return@detectPlayerTapGestures
-                if (cleanScreenState.value) {
-                    callbacks.onExitCleanScreen()
-                } else {
-                    callbacks.triggerLockHaptic(HapticType.LIGHT)
-                    togglePlayerPlaybackFromUserAction(exoPlayer)
-                    if (!overlayVisibleState.value) {
-                        callbacks.onToggleOverlay(true)
+                when (
+                    resolvePortraitSingleTapOutcome(
+                        cleanScreen = cleanScreenState.value,
+                        singleTapAction = playerInteractionSettingsState.value.portraitSingleTapAction,
+                    )
+                ) {
+                    PortraitSingleTapOutcome.ExitCleanScreen -> callbacks.onExitCleanScreen()
+                    PortraitSingleTapOutcome.ToggleControls -> {
+                        callbacks.onToggleOverlay(!overlayVisibleState.value)
+                    }
+                    PortraitSingleTapOutcome.TogglePlayPauseAndEnsureControlsVisible -> {
+                        callbacks.triggerLockHaptic(HapticType.LIGHT)
+                        togglePlayerPlaybackFromUserAction(exoPlayer)
+                        if (!overlayVisibleState.value) {
+                            callbacks.onToggleOverlay(true)
+                        }
                     }
                 }
             },

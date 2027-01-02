@@ -2,8 +2,11 @@
 package com.android.purebilibili.feature.bangumi
 
 import com.android.purebilibili.feature.video.viewmodel.PlaybackEndResult
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.sync.withPermit
 import com.android.purebilibili.feature.download.allDownloadAudioTracks
 import com.android.purebilibili.feature.download.downloadAudioBackupUrls
 import com.android.purebilibili.feature.download.downloadVideoBackupUrls
@@ -432,6 +435,12 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         _toastEvent.trySend(localizedString(R.string.w12_pgm_skipped_kind_fmt, "已跳过${action.kind.label}", action.kind.localizedLabel()))
     }
     
+    private fun ensureProgressManager(): PlaybackProgressManager? {
+        return progressManager ?: NetworkModule.appContext?.let { context ->
+            PlaybackProgressManager.getInstance(context).also { progressManager = it }
+        }
+    }
+
     /**
      * 绑定播放器
      */
@@ -439,9 +448,7 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         com.android.purebilibili.core.util.Logger.d("BangumiPlayerVM", "🔗 attachPlayer called, player hashCode: ${player.hashCode()}")
         this.exoPlayer?.takeIf { it !== player }?.removeListener(playbackEndListener)
         super.attachPlayer(player)
-        NetworkModule.appContext?.let { context ->
-            progressManager = PlaybackProgressManager.getInstance(context)
-        }
+        ensureProgressManager()
         player.removeListener(playbackEndListener)
         player.addListener(playbackEndListener)
     }
@@ -517,10 +524,11 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
             ) {
                 val restorePositionMs = resolveBangumiPlaybackStartPositionMs(
                     routeResumePositionMs = startPositionMs,
-                    savedEpisodePositionMs = progressManager?.getCachedPosition(
+                    savedEpisodePositionMs = ensureProgressManager()?.getBangumiEpisodePosition(
+                        epId = cachedState.currentEpisode.id,
                         bvid = cachedState.currentEpisode.bvid,
-                        cid = cachedState.currentEpisode.cid
-                    ) ?: 0L
+                        cid = cachedState.currentEpisode.cid,
+                    ) ?: 0L,
                 )
                 val isCoursePlayback = isCourse || cachedState.seasonDetail.seasonType == 10
                 val cachedReferer = if (isCoursePlayback) {
@@ -537,6 +545,7 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
                         isHevcSupported = MediaUtils.isHevcSupportedForPlayback(NetworkModule.appContext),
                         isAv1Supported = MediaUtils.isAv1SupportedForPlayback(NetworkModule.appContext),
                         isDolbyVisionSupported = MediaUtils.isDolbyVisionSupported(NetworkModule.appContext),
+                        isDolbyVisionCodecSupported = MediaUtils.dolbyVisionCodecPredicate(NetworkModule.appContext),
                     )
                     val cachedAudio = dash.audio.orEmpty().firstOrNull {
                         it.getValidUrl() == cachedState.audioUrl
@@ -598,21 +607,19 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!acceptsFollowSession(followSession)) return@launch
             detailResult.onSuccess { detail ->
+                val localLastEpId = ensureProgressManager()?.getBangumiLastEpisode(detail.seasonId) ?: 0L
                 val resumeTarget = resolveBangumiInitialEpisode(
                     detail = detail,
                     preferredAid = preferredAid.takeIf { isCourse || detail.seasonType == 10 } ?: 0L,
                     routeEpId = epId,
-                    autoResumeEnabled = true
+                    autoResumeEnabled = true,
+                    localLastEpisodeId = localLastEpId,
                 )
                 val targetEpId = resumeTarget?.epId ?: epId
-                val targetResumeMs = if (startPositionMs > 0L) {
-                    startPositionMs
-                } else {
-                    resumeTarget?.resumePositionMs ?: 0L
-                }
+                val serverResumeMs = resumeTarget?.resumePositionMs ?: 0L
 
-                // 找到当前剧集 (优先 targetEpId，否则首集)
-                val episode = bangumiAllEpisodes(detail).find { it.id == targetEpId }
+                // 找到当前剧集 (优先精确匹配 targetEpId，否则首集)
+                val episode = bangumiAllEpisodes(detail).find { it.matchesEpisodeId(targetEpId) }
                     ?: bangumiAllEpisodes(detail).firstOrNull()
                 
                 if (episode == null) {
@@ -620,7 +627,8 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
                     return@onSuccess
                 }
                 
-                val episodeIndex = resolveBangumiPlaybackEpisodes(detail, episode.id).indexOfFirst { it.id == episode.id }
+                val episodeIndex = resolveBangumiPlaybackEpisodes(detail, episode.resolvedEpId)
+                    .indexOfFirst { it.matchesEpisodeId(episode.resolvedEpId) }
                 
                 // 2. 获取播放地址
                 val playInitialEpisode = autoPlay ?: playOnOpen
@@ -631,11 +639,13 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
                     episodeIndex = episodeIndex,
                     followSession = followSession,
                     startPositionMs = resolveBangumiPlaybackStartPositionMs(
-                        routeResumePositionMs = targetResumeMs,
-                        savedEpisodePositionMs = progressManager?.getCachedPosition(
+                        routeResumePositionMs = startPositionMs,
+                        savedEpisodePositionMs = ensureProgressManager()?.getBangumiEpisodePosition(
+                            epId = episode.id,
                             bvid = episode.bvid,
-                            cid = episode.cid
-                        ) ?: 0L
+                            cid = episode.cid,
+                        ) ?: 0L,
+                        serverResumePositionMs = serverResumeMs,
                     ),
                     shouldPlay = { playInitialEpisode },
                 )
@@ -730,7 +740,7 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         val isCourse = detail.seasonType == 10
         var requestedQn = resolveBangumiInitialQuality()
         var playUrlResult = BangumiRepository.getBangumiPlayUrl(
-            epId = episode.id,
+            epId = episode.resolvedEpId,
             qn = requestedQn,
             cid = episode.cid,
             bvid = episode.bvid,
@@ -748,7 +758,7 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
             )
             requestedQn = 80
             playUrlResult = BangumiRepository.getBangumiPlayUrl(
-                epId = episode.id,
+                epId = episode.resolvedEpId,
                 qn = requestedQn,
                 cid = episode.cid,
                 bvid = episode.bvid,
@@ -1011,6 +1021,7 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
             }
             
             updateEpisodePlaybackMetadata(detail, episode)
+            ensureProgressManager()?.saveBangumiLastEpisode(detail.seasonId, episode.id)
 
             //  [重构] 使用基类方法加载弹幕
             //  UI 层 (BangumiPlayerScreen) 已经通过 DanmakuManager 加载了弹幕，此处无需重复加载
@@ -1131,8 +1142,23 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         exoPlayer?.clearMediaItems()
 
         val timerVersion = continuingPlayer?.let(PlayerBackgroundPlaybackSessions::timerPauseVersion)
+        val resumeForManualSwitchMs = if (continuingPlayer == null) {
+            ensureProgressManager()?.getBangumiEpisodePosition(
+                epId = episode.id,
+                bvid = episode.bvid,
+                cid = episode.cid,
+            ) ?: 0L
+        } else {
+            0L
+        }
         val load = viewModelScope.launch(start = CoroutineStart.LAZY) {
-            fetchPlayUrl(seasonDetail, episode, newIndex, followSession = session) {
+            fetchPlayUrl(
+                detail = seasonDetail,
+                episode = episode,
+                episodeIndex = newIndex,
+                followSession = session,
+                startPositionMs = resumeForManualSwitchMs,
+            ) {
                 continuingPlayer == null ||
                     (exoPlayer === continuingPlayer && continuingPlayer.playWhenReady &&
                         PlayerBackgroundPlaybackSessions.timerPauseVersion(continuingPlayer) == timerVersion)
@@ -1199,6 +1225,8 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         }
     }
 
+    private var batchDownloadEnqueueJob: kotlinx.coroutines.Job? = null
+
     internal fun downloadEpisodesBatch(
         qualityId: Int,
         options: DownloadOptions = DownloadOptions(),
@@ -1207,53 +1235,84 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         val state = _uiState.value as? BangumiPlayerState.Success ?: return
         val detail = state.seasonDetail
         val episodes = bangumiAllEpisodes(detail)
-        val selected = candidates.filter { it.selected }
+        val selected = candidates.filter { it.selected }.distinctBy { it.id }
         if (selected.isEmpty()) return
-        viewModelScope.launch {
-            val tasksToEnqueue = mutableListOf<DownloadTask>()
-            var skippedExisting = 0
-            var failed = 0
-            val audioOnly = isBatchAudioDownloadQuality(qualityId)
-            selected.forEach { candidate ->
-                val ep = episodes.firstOrNull { item ->
-                    item.cid == candidate.cid &&
-                        (item.bvid.ifBlank { "ep${item.id}" } == candidate.bvid)
+        if (batchDownloadEnqueueJob?.isActive == true) {
+            _toastEvent.trySend(localizedString(R.string.w13_dl_enqueueing, "正在加入队列…"))
+            return
+        }
+        val pillKey = "bangumi_batch_download_enqueue"
+        val total = selected.size
+        batchDownloadEnqueueJob = viewModelScope.launch {
+            var completed = false
+            com.android.purebilibili.core.ui.AppStatusPillBus.loading(
+                message = localizedString(R.string.w13_dl_enqueueing_progress_fmt, "正在加入队列 (0/$total)…", 0, total),
+                replaceKey = pillKey,
+            )
+            try {
+                val audioOnly = isBatchAudioDownloadQuality(qualityId)
+                val limiter = kotlinx.coroutines.sync.Semaphore(3)
+                val resolvedCount = java.util.concurrent.atomic.AtomicInteger(0)
+                val resolved = kotlinx.coroutines.coroutineScope {
+                    selected.map { candidate ->
+                        async {
+                            limiter.withPermit {
+                                try {
+                                    val ep = episodes.firstOrNull { item ->
+                                        item.cid == candidate.cid &&
+                                            (item.bvid.ifBlank { "ep${item.id}" } == candidate.bvid)
+                                    }
+                                    if (ep == null) {
+                                        return@withPermit Pair<DownloadTask?, Boolean>(null, false)
+                                    }
+                                    val existing = DownloadManager.findActiveDownload(candidate.bvid, candidate.cid, audioOnly)
+                                    if (existing != null) {
+                                        return@withPermit Pair(null, true)
+                                    }
+                                    val task = buildEpisodeDownloadTask(
+                                        state = state,
+                                        episode = ep,
+                                        episodeSortIndex = candidate.episodeSortIndex,
+                                        episodeCount = candidate.episodeCount,
+                                        requestedQuality = qualityId,
+                                        options = options,
+                                        requireExactQuality = true,
+                                    )
+                                    Pair(task, false)
+                                } finally {
+                                    val done = resolvedCount.incrementAndGet()
+                                    com.android.purebilibili.core.ui.AppStatusPillBus.loading(
+                                        message = localizedString(
+                                            R.string.w13_dl_enqueueing_progress_fmt,
+                                            "正在加入队列 ($done/$total)…",
+                                            done,
+                                            total,
+                                        ),
+                                        replaceKey = pillKey,
+                                    )
+                                }
+                            }
+                        }
+                    }.awaitAll()
                 }
-                if (ep == null) {
-                    failed++
-                    return@forEach
-                }
-                val existing = DownloadManager.findActiveDownload(candidate.bvid, candidate.cid, audioOnly)
-                if (existing != null) {
-                    skippedExisting++
-                    return@forEach
-                }
-                val task = buildEpisodeDownloadTask(
-                    state = state,
-                    episode = ep,
-                    episodeSortIndex = candidate.episodeSortIndex,
-                    episodeCount = candidate.episodeCount,
-                    requestedQuality = qualityId,
-                    options = options,
-                    requireExactQuality = true,
-                )
-                if (task == null) {
-                    failed++
-                } else {
-                    tasksToEnqueue += task
-                }
-            }
-            val (added, duplicates) = DownloadManager.addTasks(tasksToEnqueue)
-            skippedExisting += duplicates
-            _toastEvent.send(
-                summarizeBatchDownloadQueueResult(
+                val tasksToEnqueue = resolved.mapNotNull { it.first }
+                var skippedExisting = resolved.count { it.second }
+                val failed = resolved.count { it.first == null && !it.second }
+                val (added, duplicates) = DownloadManager.addTasks(tasksToEnqueue)
+                skippedExisting += duplicates
+                completed = true
+                val summary = summarizeBatchDownloadQueueResult(
                     BatchDownloadQueueResult(
                         addedCount = added,
                         skippedExistingCount = skippedExisting,
                         failedCount = failed,
                     )
                 )
-            )
+                com.android.purebilibili.core.ui.AppStatusPillBus.dismiss()
+                _toastEvent.send(summary)
+            } finally {
+                if (!completed) com.android.purebilibili.core.ui.AppStatusPillBus.dismiss()
+            }
         }
     }
 
@@ -1405,6 +1464,7 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
                         isHevcSupported = MediaUtils.isHevcSupportedForPlayback(NetworkModule.appContext),
                         isAv1Supported = MediaUtils.isAv1SupportedForPlayback(NetworkModule.appContext),
                         isDolbyVisionSupported = MediaUtils.isDolbyVisionSupported(NetworkModule.appContext),
+                        isDolbyVisionCodecSupported = MediaUtils.dolbyVisionCodecPredicate(NetworkModule.appContext),
                     )
                     val audio = audioSelection?.selected?.track
                     val resolvedCdn = resolveBangumiCdnUrls(
@@ -2227,15 +2287,81 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         }
     }
 
-    private fun flushBangumiPlaybackHeartbeat() {
-        val currentState = _uiState.value as? BangumiPlayerState.Success ?: return
-        viewModelScope.launch {
-            reportBangumiPlaybackHeartbeat(
-                detail = currentState.seasonDetail,
-                episode = currentState.currentEpisode,
-                bvid = currentState.currentEpisode.bvid,
-                requirePlaying = false
+    private data class BangumiHeartbeatSnapshot(
+        val detail: BangumiDetail,
+        val episode: BangumiEpisode,
+        val bvid: String,
+        val currentPositionMs: Long,
+        val durationMs: Long,
+        val isPlaying: Boolean,
+        val writeScope: PlaybackProgressManager.WriteScope?,
+    )
+
+    private fun captureBangumiHeartbeatSnapshot(
+        detail: BangumiDetail,
+        episode: BangumiEpisode,
+        bvid: String,
+        requirePlaying: Boolean,
+    ): BangumiHeartbeatSnapshot {
+        val player = exoPlayer
+        val posMs = player?.currentPosition?.coerceAtLeast(0L) ?: 0L
+        val durMs = player?.duration?.takeIf { it > 0L } ?: episode.duration.coerceAtLeast(0L)
+        val playing = if (requirePlaying) player?.isPlaying == true else true
+        return BangumiHeartbeatSnapshot(
+            detail = detail,
+            episode = episode,
+            bvid = bvid,
+            currentPositionMs = posMs,
+            durationMs = durMs,
+            isPlaying = playing,
+            writeScope = ensureProgressManager()?.captureWriteScope(),
+        )
+    }
+
+    private fun persistBangumiLocalProgress(
+        snapshot: BangumiHeartbeatSnapshot,
+        requirePlaying: Boolean,
+    ) {
+        val manager = ensureProgressManager() ?: return
+        if (shouldSaveBangumiLocalProgressOnHeartbeat(
+                bvid = snapshot.bvid,
+                isPlaying = snapshot.isPlaying,
+                requirePlaying = requirePlaying,
+                currentPositionMs = snapshot.currentPositionMs,
+                epId = snapshot.episode.id,
             )
+        ) {
+            manager.saveBangumiEpisodePosition(
+                seasonId = snapshot.detail.seasonId,
+                epId = snapshot.episode.id,
+                bvid = snapshot.bvid,
+                cid = snapshot.episode.cid,
+                positionMs = snapshot.currentPositionMs,
+                durationMs = snapshot.durationMs,
+                expectedScope = snapshot.writeScope,
+            )
+        } else if (snapshot.detail.seasonId > 0L && snapshot.episode.id > 0L) {
+            manager.saveBangumiLastEpisode(
+                seasonId = snapshot.detail.seasonId,
+                epId = snapshot.episode.id,
+                expectedScope = snapshot.writeScope,
+            )
+        }
+    }
+
+    fun flushBangumiPlaybackHeartbeat() {
+        val currentState = _uiState.value as? BangumiPlayerState.Success ?: return
+        // 必须在主线程、exoPlayer 解绑或 onCleared 取消协程之前同步抓拍进度并落盘本地，
+        // 避免异步执行时 exoPlayer 已置空或 viewModelScope 已取消导致本地进度丢失。
+        val snapshot = captureBangumiHeartbeatSnapshot(
+            detail = currentState.seasonDetail,
+            episode = currentState.currentEpisode,
+            bvid = currentState.currentEpisode.bvid,
+            requirePlaying = false,
+        )
+        persistBangumiLocalProgress(snapshot, requirePlaying = false)
+        viewModelScope.launch {
+            sendBangumiPlaybackHeartbeat(snapshot)
         }
     }
 
@@ -2245,45 +2371,40 @@ class BangumiPlayerViewModel : BasePlayerViewModel() {
         bvid: String,
         requirePlaying: Boolean = true
     ) {
-        val currentPositionMs = getPlayerCurrentPosition()
-        val isPlaying = if (requirePlaying) exoPlayer?.isPlaying == true else true
-        if (shouldSaveBangumiLocalProgressOnHeartbeat(
-                bvid = bvid,
-                isPlaying = isPlaying,
-                requirePlaying = requirePlaying,
-                currentPositionMs = currentPositionMs,
-            )
-        ) {
-            progressManager?.savePosition(
-                bvid = bvid,
-                cid = episode.cid,
-                positionMs = currentPositionMs,
-                durationMs = getPlayerDuration()
-            )
-        }
+        val snapshot = captureBangumiHeartbeatSnapshot(
+            detail = detail,
+            episode = episode,
+            bvid = bvid,
+            requirePlaying = requirePlaying,
+        )
+        persistBangumiLocalProgress(snapshot, requirePlaying = requirePlaying)
+        sendBangumiPlaybackHeartbeat(snapshot)
+    }
+
+    private suspend fun sendBangumiPlaybackHeartbeat(snapshot: BangumiHeartbeatSnapshot) {
         if (!shouldSendBangumiPlaybackHeartbeat(
-                isPlaying = isPlaying,
-                bvid = bvid,
-                cid = episode.cid,
-                currentPositionMs = currentPositionMs,
-                epid = episode.id,
-                sid = detail.seasonId
+                isPlaying = snapshot.isPlaying,
+                bvid = snapshot.bvid,
+                cid = snapshot.episode.cid,
+                currentPositionMs = snapshot.currentPositionMs,
+                epid = snapshot.episode.id,
+                sid = snapshot.detail.seasonId
             )
         ) {
             return
         }
         try {
             com.android.purebilibili.data.repository.VideoRepository.reportPlayHeartbeat(
-                bvid = bvid,
-                cid = episode.cid,
-                playedTime = currentPositionMs.coerceAtLeast(0L) / 1000L,
-                aid = episode.aid,
-                epid = episode.id,
-                sid = detail.seasonId,
+                bvid = snapshot.bvid,
+                cid = snapshot.episode.cid,
+                playedTime = snapshot.currentPositionMs.coerceAtLeast(0L) / 1000L,
+                aid = snapshot.episode.aid,
+                epid = snapshot.episode.id,
+                sid = snapshot.detail.seasonId,
                 videoType = 4,
-                subType = detail.seasonType.takeIf { it > 0 }
+                subType = snapshot.detail.seasonType.takeIf { it > 0 }
             )
-            com.android.purebilibili.core.util.Logger.d("BangumiPlayerVM", "Heartbeat reported for bangumi: $bvid cid=${episode.cid}")
+            com.android.purebilibili.core.util.Logger.d("BangumiPlayerVM", "Heartbeat reported for bangumi: ${snapshot.bvid} cid=${snapshot.episode.cid}")
         } catch (e: Exception) {
             com.android.purebilibili.core.util.Logger.d("BangumiPlayerVM", "Heartbeat failed: ${e.message}")
         }

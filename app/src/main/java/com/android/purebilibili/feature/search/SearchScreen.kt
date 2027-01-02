@@ -655,6 +655,28 @@ internal fun resolveSearchTypeTabLayoutSpec(widthDp: Int): SearchTypeTabLayoutSp
     }
 }
 
+internal enum class SearchReselectAction {
+    IGNORE,
+    RETURN_TO_LANDING_AND_FOCUS,
+    FOCUS_LANDING_INPUT,
+}
+
+internal fun resolveSearchReselectAction(
+    backEnabled: Boolean,
+    searchWindowInteractive: Boolean,
+    showResults: Boolean,
+    searchFieldFocused: Boolean,
+    searchImeVisible: Boolean,
+): SearchReselectAction {
+    if (!backEnabled || !searchWindowInteractive) return SearchReselectAction.IGNORE
+    if (showResults) return SearchReselectAction.RETURN_TO_LANDING_AND_FOCUS
+    return if (!searchFieldFocused || !searchImeVisible) {
+        SearchReselectAction.FOCUS_LANDING_INPUT
+    } else {
+        SearchReselectAction.IGNORE
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class, ExperimentalSharedTransitionApi::class)
 @Composable
 fun SearchScreen(
@@ -686,6 +708,7 @@ fun SearchScreen(
     onBangumiResultClick: ((Long, String) -> Unit)? = null,
     backEnabled: Boolean = true,
     publishBottomBarScroll: Boolean = false,
+    reselectChannel: kotlinx.coroutines.channels.ReceiveChannel<Unit>? = null,
 ) {
     val topChromePolicy = rememberAppTopChromePolicy()
     val semanticVisualPolicy = rememberAppSemanticVisualPolicy()
@@ -1282,6 +1305,36 @@ fun SearchScreen(
         pendingLandingFocusRestore = false
     }
 
+    val latestHandleBottomBarReselect by rememberUpdatedState {
+        when (
+            resolveSearchReselectAction(
+                backEnabled = backEnabled,
+                searchWindowInteractive = searchWindowInteractive,
+                showResults = state.showResults,
+                searchFieldFocused = searchFieldFocused,
+                searchImeVisible = searchImeVisible,
+            )
+        ) {
+            SearchReselectAction.IGNORE -> Unit
+            SearchReselectAction.RETURN_TO_LANDING_AND_FOCUS -> {
+                pendingLandingFocusRestore = true
+                viewModel.exitResultsToLanding()
+                viewModel.onQueryChange(searchInputState.text.toString())
+            }
+            SearchReselectAction.FOCUS_LANDING_INPUT -> {
+                if (searchFieldFocused || runCatching { searchFocusRequester.requestFocus() }.isSuccess) {
+                    keyboardController?.show()
+                }
+            }
+        }
+    }
+    LaunchedEffect(reselectChannel) {
+        val channel = reselectChannel ?: return@LaunchedEffect
+        for (unused in channel) {
+            latestHandleBottomBarReselect()
+        }
+    }
+
     androidx.compose.runtime.SideEffect {
         if (searchWindowInteractive && !pendingSearchImeRestore) {
             restoreVisibleSearchIme = !state.showResults && searchFieldFocused && searchImeVisible
@@ -1404,6 +1457,7 @@ fun SearchScreen(
                 verticalPaddingDp = placement.verticalPaddingDp,
                 trailingActions = trailingActions,
                 onInputBoundsChanged = callbacks.onInputBoundsChanged,
+                isSearching = placement.isSearching,
                 modifier = placement.modifier,
             )
         }
@@ -1598,6 +1652,7 @@ fun SearchScreen(
                                                     miuixBackdrop = topControlBackdrop,
                                                     includeStatusBarPadding = false,
                                                     verticalPaddingDp = topBarVerticalPaddingDp,
+                                                    isSearching = state.isSearching,
                                                     // 返回、输入框和筛选共用前景层，拖拽越过行高时绘制在分类 dock 上方。
                                                     // 只调整兄弟节点绘制顺序，玻璃、MD3 与 Miuix 均保留原有布局和触摸区域。
                                                     modifier = Modifier.zIndex(1f),
@@ -1823,10 +1878,31 @@ fun SearchScreen(
                             key = { page -> resolveSearchTypeForPagerPage(page, searchTabs) },
                         ) { page ->
                             val targetSearchType = resolveSearchTypeForPagerPage(page, searchTabs)
+                            val searchSortKey: Any = when (targetSearchType) {
+                                SearchType.ALL, SearchType.VIDEO -> state.searchOrder
+                                SearchType.UP -> state.upOrder to state.upOrderSort
+                                SearchType.LIVE -> state.liveOrder
+                                SearchType.ARTICLE -> state.articleOrder
+                                SearchType.PHOTO -> state.photoOrder
+                                else -> Unit
+                            }
+                            val searchSortDirection = if (
+                                targetSearchType == SearchType.UP &&
+                                state.upOrderSort == SearchOrderSort.ASC
+                            ) -1 else 1
+                            val searchSortTransitionModifier =
+                                com.android.purebilibili.core.ui.components.rememberListSortBlurTransitionModifier(
+                                    sortKey = searchSortKey,
+                                    scopeKey = state.searchSessionId to targetSearchType,
+                                    direction = searchSortDirection,
+                                    loading = state.isSearching,
+                                )
                             SearchResultStateHost(
                                 source = searchState,
                                 searchType = targetSearchType,
-                                modifier = Modifier.fillMaxSize(),
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .then(searchSortTransitionModifier),
                             ) { pageResultState ->
                                 SearchResultPageContent(
                                     pageResultState = pageResultState,
@@ -2004,6 +2080,7 @@ fun SearchScreen(
                     liquidGlassEnabled = effectiveLiquidGlassEnabled,
                     miuixBackdrop = landingTopControlBackdrop,
                     includeStatusBarPadding = true,
+                    isSearching = state.isSearching,
                     verticalPaddingDp = topBarVerticalPaddingDp,
                     modifier = Modifier
                         .then(
@@ -2132,6 +2209,7 @@ private class SearchTopBarPlacement(
     val includeStatusBarPadding: Boolean,
     val verticalPaddingDp: Int,
     val modifier: Modifier,
+    val isSearching: Boolean = false,
 )
 
 private class SearchTopBarCallbacks(

@@ -41,6 +41,8 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.android.purebilibili.core.theme.AppUiStyle
@@ -206,16 +208,6 @@ fun <T> AppSingleChoicePreference(
                 onSelect = selectWithFeedback,
             )
         }
-        val pressModifier = rememberChoicePopupPressModifier(
-            enabled = enabled && presentation == AppSingleChoicePresentation.WINDOW_POPUP,
-            toWindow = { local ->
-                val currentTopLeft = controlCoords[0]?.takeIf { it.isAttached }
-                    ?.boundsInWindow(clipBounds = false)?.topLeft
-                    ?: androidx.compose.ui.geometry.Offset.Zero
-                currentTopLeft + local
-            },
-            onOpen = { presentChoice(it) },
-        )
         Box(
             modifier = modifier
                 .alpha(if (enabled) 1f else 0.6f)
@@ -232,7 +224,6 @@ fun <T> AppSingleChoicePreference(
                         modifier = Modifier
                             .widthIn(max = 160.dp)
                             .heightIn(min = 32.dp)
-                            .then(pressModifier)
                             .onPlaced {
                                 controlCoords[0] = it
                                 if (!sourceVisible) {
@@ -445,6 +436,7 @@ fun <T> AppSingleChoiceDialog(
     onValueSelected: (T) -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
+    sectionTitleBefore: (@Composable (T) -> String?)? = null,
     optionLeading: (@Composable (T) -> Unit)? = null,
 ) {
     val configuration = LocalConfiguration.current
@@ -457,6 +449,16 @@ fun <T> AppSingleChoiceDialog(
     val choices: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             options.forEach { option ->
+                sectionTitleBefore?.invoke(option.value)?.let { section ->
+                    AppText(
+                        text = section,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = AppContentColors.accent(),
+                        modifier = Modifier
+                            .padding(start = 16.dp, top = 16.dp, bottom = 4.dp)
+                            .semantics { heading() },
+                    )
+                }
                 AppSingleChoiceRow(
                     selected = option.value == selectedValue,
                     onClick = { onValueSelected(option.value) },

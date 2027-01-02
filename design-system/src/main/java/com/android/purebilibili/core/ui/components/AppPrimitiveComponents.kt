@@ -967,9 +967,13 @@ fun AppDropdownMenu(
     glassAnchorBounds: androidx.compose.ui.geometry.Rect? = null,
     canNavigateBack: () -> Boolean = { false },
     onNavigateBack: () -> Unit = {},
+    enableGlass: Boolean = true,
+    miuixAlignment: top.yukonga.miuix.kmp.basic.PopupPositionProvider.Align = top.yukonga.miuix.kmp.basic.PopupPositionProvider.Align.Start,
+    miuixEnableWindowDim: Boolean = true,
+    miuixMaxHeight: Dp? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (properties.focusable && AppGlassMenu(
+    if (enableGlass && properties.focusable && AppGlassMenu(
             expanded = expanded,
             onDismissRequest = onDismissRequest,
             modifier = modifier,
@@ -986,12 +990,16 @@ fun AppDropdownMenu(
     if (LocalAppUiStyle.current == AppUiStyle.MIUIX && LocalAppThemeConfig.current.nativeMiuixPopupsEnabled) {
         WindowListPopup(
             show = expanded,
-            popupModifier = modifier,
+            popupModifier = Modifier,
+            alignment = miuixAlignment,
+            enableWindowDim = miuixEnableWindowDim,
+            maxHeight = miuixMaxHeight,
             onDismissRequest = onDismissRequest,
         ) {
             Column(
                 modifier = Modifier
                     .widthIn(max = 288.dp)
+                    .then(modifier)
                     .verticalScroll(scrollState)
                     .padding(vertical = if (com.android.purebilibili.core.ui.isMiuixNonGlassEnabled()) {
                         DropdownDefaults.FirstLastVerticalPadding - DropdownDefaults.MiddleVerticalPadding

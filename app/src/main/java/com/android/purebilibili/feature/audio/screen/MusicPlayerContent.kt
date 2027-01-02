@@ -22,8 +22,7 @@ import com.android.purebilibili.core.ui.components.appActionClickable
 
 import com.android.purebilibili.core.ui.AppContentColors
 
-import top.yukonga.miuix.kmp.window.WindowListPopup
-import top.yukonga.miuix.kmp.basic.ListPopupDefaults
+import com.android.purebilibili.core.ui.components.withTabularNumbers
 import top.yukonga.miuix.kmp.basic.PopupPositionProvider
 
 import com.android.purebilibili.navigation.animatePagerSelection
@@ -557,6 +556,7 @@ internal fun MusicPlayerContent(
         onSeekTo = onSeek,
     )
     var expandedRightPaneTab by remember { mutableStateOf(ExpandedRightPaneTab.LYRICS) }
+    var compactLandscapeLyrics by rememberSaveable { mutableStateOf(false) }
     var layoutPreferenceName by rememberSaveable {
         mutableStateOf(MusicPlayerLayoutPreference.AUTO.name)
     }
@@ -724,6 +724,7 @@ internal fun MusicPlayerContent(
         .collectAsStateWithLifecycle<SettingsManager.MusicPlayerUiStyle?>(initialValue = null)
     val playerUiStyle = storedPlayerUiStyle ?: SettingsManager.MusicPlayerUiStyle.ALBUM
     val isPodcastPlayerUi = playerUiStyle == SettingsManager.MusicPlayerUiStyle.PODCAST
+    val isLyricsOnlyPlayerUi = playerUiStyle == SettingsManager.MusicPlayerUiStyle.LYRICS_ONLY
     val podcastVideoPreviewEnabled by remember(context) {
         com.android.purebilibili.core.store.AudioLyricsSettingsStore
             .observePodcastVideoPreviewEnabled(context)
@@ -950,9 +951,12 @@ internal fun MusicPlayerContent(
                     atmosphereEnabled = audioSpectrumEnabled,
                     reduceMotion = effectiveReduceMotion,
                     lyricsPageProgress = {
-                        if (layout == MusicPlayerLayout.COMPACT_PAGER) {
-                            (pagerState.currentPage + pagerState.currentPageOffsetFraction).coerceIn(0f, 1f)
-                        } else 0f
+                        when {
+                            isLyricsOnlyPlayerUi -> 1f
+                            layout == MusicPlayerLayout.COMPACT_PAGER ->
+                                (pagerState.currentPage + pagerState.currentPageOffsetFraction).coerceIn(0f, 1f)
+                            else -> 0f
+                        }
                     },
                 )
             }
@@ -987,33 +991,65 @@ internal fun MusicPlayerContent(
             )
 
             MusicPlayerLayout.COMPACT_LANDSCAPE -> {
-                var landscapeLyrics by rememberSaveable { mutableStateOf(false) }
-                val landscapeHeaderHeight = 48.dp
+                androidx.activity.compose.BackHandler(enabled = !isLyricsOnlyPlayerUi && compactLandscapeLyrics) {
+                    compactLandscapeLyrics = false
+                }
                 Row(
                     modifier = Modifier.fillMaxSize().safeDrawingPadding()
-                        .padding(horizontal = 64.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp),
+                        .padding(start = 24.dp, end = 24.dp, top = 52.dp, bottom = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(28.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    if (isLyricsOnlyPlayerUi) {
+                        LyricsOnlyUpperPane(
+                            state = displayState,
+                            glassEnabled = glassEnabled,
+                            onPlayPause = onPlayPause,
+                            onSeek = { positionMs ->
+                                progressSeekRevision += 1
+                                onSeek(positionMs)
+                            },
+                            onPrevious = onPrevious,
+                            onNext = onNext,
+                            onLyricsOffsetChange = onLyricsOffsetChange,
+                            onLyricsRetry = onLyricsRetry,
+                            onOpenLyricsSearch = { showLyricsSearch = true },
+                            onTranslateClick = {
+                                showMusicChrome()
+                                if (subtitleLanguageOptions.isNotEmpty()) showLyricsOffsetSettings = true
+                                else toggleLyricsTranslations()
+                            },
+                            blurEffectsEnabled = lyricsBlurEffectsEnabled,
+                            reduceMotion = effectiveReduceMotion,
+                            glassTintColor = effectiveBaseColor,
+                            isDarkEnvironment = isDarkEnvironment,
+                            liquidGlassTuning = liquidGlassTuning,
+                            miuixBackdrop = musicBackdrop,
+                            progressSeekRevision = progressSeekRevision,
+                            controlsVisible = lyricsControlsVisible,
+                            onControlsVisibleChange = {
+                                lyricsControlsVisible = it
+                                showMusicChrome()
+                            },
+                            playerLayout = layout,
+                            lyricsUiStyle = lyricsUiStyle,
+                            showTranslations = lyricsShowTranslations,
+                            onToggleTranslations = { toggleLyricsTranslations() },
+                            modifier = Modifier.weight(1.05f).fillMaxHeight(),
+                        )
+                    } else {
                     BoxWithConstraints(
-                        modifier = Modifier.weight(0.85f).fillMaxHeight(),
-                        contentAlignment = if (landscapeLyrics) {
-                            Alignment.Center
-                        } else {
-                            Alignment.TopCenter
-                        },
+                        modifier = Modifier.weight(0.95f).fillMaxHeight(),
+                        contentAlignment = Alignment.Center,
                     ) {
-                        val artworkWidth = minOf(maxWidth, maxHeight * 0.70f, 280.dp)
+                        val artworkWidth = resolveCompactLandscapeArtworkWidthDp(
+                            paneWidthDp = maxWidth.value.roundToInt(),
+                            paneHeightDp = maxHeight.value.roundToInt(),
+                            coverStyle = coverStyle,
+                            showLyricsControls = compactLandscapeLyrics,
+                        ).dp
                         Column(
-                            modifier = Modifier
-                                .width(artworkWidth)
-                                .then(
-                                    if (landscapeLyrics) {
-                                        Modifier
-                                    } else {
-                                        Modifier.padding(top = landscapeHeaderHeight)
-                                    }
-                                ),
+                            modifier = Modifier.width(artworkWidth),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             val landscapeLivePositionState = LocalMusicPlaybackPositionState.current
@@ -1055,7 +1091,7 @@ internal fun MusicPlayerContent(
                                         onOpenLyrics = null,
                                         showSubtitleOverlay = resolvePodcastCardSubtitleOverlayVisible(
                                             overlayEnabledByUser = podcastCardSubtitleOverlayEnabled,
-                                            hasAdjacentLyricsPane = landscapeLyrics,
+                                            hasAdjacentLyricsPane = compactLandscapeLyrics,
                                         ),
                                         fitInContainer = false,
                                         modifier = Modifier
@@ -1083,7 +1119,7 @@ internal fun MusicPlayerContent(
                                 },
                             )
                             }
-                            if (landscapeLyrics) {
+                            if (compactLandscapeLyrics) {
                                 Spacer(Modifier.height(8.dp))
                                 MusicProgress(
                                     state = displayState,
@@ -1110,20 +1146,9 @@ internal fun MusicPlayerContent(
                             }
                         }
                     }
-                    Column(modifier = Modifier.weight(1.15f).fillMaxHeight()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(landscapeHeaderHeight),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            AppTextButton(onClick = { landscapeLyrics = !landscapeLyrics }) {
-                                AppText(stringResource(if (landscapeLyrics) R.string.pm_aud_back_to_player else R.string.pm_aud_lyrics), color = MusicContentColor)
-                            }
-                        }
-                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                            if (landscapeLyrics) {
+                    }
+                    Box(modifier = Modifier.weight(if (isLyricsOnlyPlayerUi) 0.95f else 1.05f).fillMaxHeight()) {
+                        if (!isLyricsOnlyPlayerUi && compactLandscapeLyrics) {
                             LyricsPage(
                                 state = displayState,
                                 glassEnabled = glassEnabled,
@@ -1153,49 +1178,49 @@ internal fun MusicPlayerContent(
                                 onToggleTranslations = { toggleLyricsTranslations() },
                                 modifier = Modifier.fillMaxSize()
                             )
-                            } else if (isPodcastPlayerUi) {
-                                PodcastListenVerticalFeed(
-                                    queue = effectiveQueue,
-                                    currentIndex = effectiveCurrentIndex,
-                                    state = displayState,
-                                    artworkBitmap = artworkBitmap,
-                                    chromeSpec = chromeSpec,
-                                    glassEnabled = glassEnabled,
-                                    miuixBackdrop = musicBackdrop,
-                                    liquidGlassTuning = liquidGlassTuning,
-                                    glassTintColor = effectiveBaseColor,
-                                    isDarkEnvironment = isDarkEnvironment,
-                                    reduceMotion = effectiveReduceMotion,
-                                    isLiked = isLiked,
-                                    isLikeStatusKnown = isLikeStatusKnown,
-                                    isFavorited = isFavorited,
-                                    isFollowing = isFollowing,
-                                    followStatusKnown = followStatusKnown,
-                                    sleepTimerValue = sleepTimerValue,
-                                    onPlayPause = onPlayPause,
-                                    onSeek = { positionMs ->
-                                        progressSeekRevision += 1
-                                        onSeek(positionMs)
-                                    },
-                                    onQueueItemSelected = onQueueItemSelected,
-                                    onPlayModeChange = onPlayModeChange,
-                                    onShuffleEnabledChange = onShuffleEnabledChange,
-                                    onLikeClick = onLikeClick,
-                                    onCommentsClick = onCommentsClick,
-                                    onFavoriteClick = onFavoriteClick,
-                                    onShareClick = onShareClick,
-                                    onSpeedClick = onSpeedClick,
-                                    onSpeedSelected = onSpeedSelected,
-                                    onSleepTimerClick = onSleepTimerClick,
-                                    onQueueClick = { showQueue = !showQueue },
-                                    onFollowClick = onFollowClick,
-                                    onAuthorClick = onAuthorClick,
-                                    onOpenLyrics = { landscapeLyrics = true },
-                                    includeArtwork = false,
-                                    isCompactLandscape = true,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                            } else {
+                        } else if (isPodcastPlayerUi) {
+                            PodcastListenVerticalFeed(
+                                queue = effectiveQueue,
+                                currentIndex = effectiveCurrentIndex,
+                                state = displayState,
+                                artworkBitmap = artworkBitmap,
+                                chromeSpec = chromeSpec,
+                                glassEnabled = glassEnabled,
+                                miuixBackdrop = musicBackdrop,
+                                liquidGlassTuning = liquidGlassTuning,
+                                glassTintColor = effectiveBaseColor,
+                                isDarkEnvironment = isDarkEnvironment,
+                                reduceMotion = effectiveReduceMotion,
+                                isLiked = isLiked,
+                                isLikeStatusKnown = isLikeStatusKnown,
+                                isFavorited = isFavorited,
+                                isFollowing = isFollowing,
+                                followStatusKnown = followStatusKnown,
+                                sleepTimerValue = sleepTimerValue,
+                                onPlayPause = onPlayPause,
+                                onSeek = { positionMs ->
+                                    progressSeekRevision += 1
+                                    onSeek(positionMs)
+                                },
+                                onQueueItemSelected = onQueueItemSelected,
+                                onPlayModeChange = onPlayModeChange,
+                                onShuffleEnabledChange = onShuffleEnabledChange,
+                                onLikeClick = onLikeClick,
+                                onCommentsClick = onCommentsClick,
+                                onFavoriteClick = onFavoriteClick,
+                                onShareClick = onShareClick,
+                                onSpeedClick = onSpeedClick,
+                                onSpeedSelected = onSpeedSelected,
+                                onSleepTimerClick = onSleepTimerClick,
+                                onQueueClick = { showQueue = !showQueue },
+                                onFollowClick = onFollowClick,
+                                onAuthorClick = onAuthorClick,
+                                onOpenLyrics = { compactLandscapeLyrics = true },
+                                includeArtwork = false,
+                                isCompactLandscape = true,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        } else {
                             PlayerPage(
                                 liquidGlassTuning = liquidGlassTuning,
                                 state = displayState,
@@ -1231,9 +1256,10 @@ internal fun MusicPlayerContent(
                                     cycleCoverStyle()
                                 },
                                 showLyricsPreview = false,
-                                onOpenLyrics = { landscapeLyrics = true },
+                                onOpenLyrics = if (isLyricsOnlyPlayerUi) null else ({ compactLandscapeLyrics = true }),
                                 isExpandedLayout = true,
                                 compactLandscape = true,
+                                showBottomTitleText = !isLyricsOnlyPlayerUi,
                                 audioQualityLabel = audioQualityValue,
                                 onAudioQualityClick = if (audioQualityOptions.isNotEmpty()) {
                                     { showAudioQuality = true }
@@ -1244,13 +1270,104 @@ internal fun MusicPlayerContent(
                                 onSpeedClick = onSpeedClick,
                                 modifier = Modifier.fillMaxSize()
                             )
-                            }
                         }
                     }
                 }
             }
 
             MusicPlayerLayout.COMPACT_PAGER -> {
+                if (isLyricsOnlyPlayerUi) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        MusicLyricsViewportScrims(modifier = Modifier.matchParentSize())
+                        PlayerPage(
+                            liquidGlassTuning = liquidGlassTuning,
+                            state = displayState,
+                            artworkBitmap = artworkBitmap,
+                            artworkSizeDp = resolveMusicArtworkSizeDp(
+                                availableWidthDp,
+                                availableHeightDp,
+                                targetLayout
+                            ),
+                            chromeSpec = chromeSpec,
+                            glassEnabled = glassEnabled,
+                            reduceMotion = effectiveReduceMotion,
+                            onPlayPause = onPlayPause,
+                            onSeek = { positionMs ->
+                                progressSeekRevision += 1
+                                onSeek(positionMs)
+                            },
+                            onPrevious = onPrevious,
+                            onNext = onNext,
+                            onPlayModeChange = onPlayModeChange,
+                            onShuffleEnabledChange = onShuffleEnabledChange,
+                            isLiked = isLiked,
+                            isLikeStatusKnown = isLikeStatusKnown,
+                            onLikeClick = onLikeClick,
+                            onCommentsClick = onCommentsClick,
+                            onQueueClick = { showQueue = !showQueue },
+                            isQueueActive = showQueue,
+                            miuixBackdrop = musicBackdrop,
+                            glassTintColor = effectiveBaseColor,
+                            isDarkEnvironment = isDarkEnvironment,
+                            coverStyle = coverStyle,
+                            onToggleCoverStyle = {},
+                            showLyricsPreview = false,
+                            onOpenLyrics = null,
+                            showBottomTitleText = false,
+                            upperContentOverride = {
+                                LyricsOnlyUpperPane(
+                                    state = displayState,
+                                    glassEnabled = glassEnabled,
+                                    onPlayPause = onPlayPause,
+                                    onSeek = { positionMs ->
+                                        progressSeekRevision += 1
+                                        onSeek(positionMs)
+                                    },
+                                    onPrevious = onPrevious,
+                                    onNext = onNext,
+                                    onLyricsOffsetChange = onLyricsOffsetChange,
+                                    onLyricsRetry = onLyricsRetry,
+                                    onOpenLyricsSearch = { showLyricsSearch = true },
+                                    onTranslateClick = {
+                                        showMusicChrome()
+                                        if (subtitleLanguageOptions.isNotEmpty()) showLyricsOffsetSettings = true
+                                        else toggleLyricsTranslations()
+                                    },
+                                    blurEffectsEnabled = lyricsBlurEffectsEnabled,
+                                    reduceMotion = effectiveReduceMotion,
+                                    glassTintColor = effectiveBaseColor,
+                                    isDarkEnvironment = isDarkEnvironment,
+                                    liquidGlassTuning = liquidGlassTuning,
+                                    miuixBackdrop = musicBackdrop,
+                                    progressSeekRevision = progressSeekRevision,
+                                    controlsVisible = lyricsControlsVisible,
+                                    onControlsVisibleChange = {
+                                        lyricsControlsVisible = it
+                                        showMusicChrome()
+                                    },
+                                    playerLayout = layout,
+                                    lyricsUiStyle = lyricsUiStyle,
+                                    showTranslations = lyricsShowTranslations,
+                                    onToggleTranslations = { toggleLyricsTranslations() },
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            },
+                            chromeVisible = musicChromeVisible,
+                            chromeHidden = musicChromeHidden,
+                            audioQualityLabel = audioQualityValue,
+                            onAudioQualityClick = if (audioQualityOptions.isNotEmpty()) {
+                                { showAudioQuality = true }
+                            } else null,
+                            audioOutputBadge = musicAudioOutputChipLabel,
+                            isHeadphoneAudioOutput = audioOutputDevice.isHeadphoneLike,
+                            onAudioOutputBadgeClick = { showAudioBluetoothDialog = true },
+                            onSpeedClick = onSpeedClick,
+                            chromeAlphaProvider = { musicChromeAlphaState.value },
+                            onChromeTap = { showMusicChrome() },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+                } else {
                 val pagerScope = rememberCoroutineScope()
                 val openCoverPage: () -> Unit = {
                     showMusicChrome()
@@ -1574,6 +1691,7 @@ internal fun MusicPlayerContent(
                         )
                     }
                 }
+                }
             }
 
             MusicPlayerLayout.TABLETOP -> if (isPodcastPlayerUi) {
@@ -1688,6 +1806,7 @@ internal fun MusicPlayerContent(
                     hingeEndDp
                 } else null,
                 isDarkEnvironment = isDarkEnvironment,
+                hideArtwork = isLyricsOnlyPlayerUi,
                 modifier = Modifier.fillMaxSize()
             )
             }
@@ -1860,6 +1979,7 @@ internal fun MusicPlayerContent(
                                 showLyricsPreview = false,
                                 onOpenLyrics = null,
                                 isExpandedLayout = true,
+                                hideArtwork = isLyricsOnlyPlayerUi,
                                 isQueueActive = expandedRightPaneTab == ExpandedRightPaneTab.QUEUE,
                                 audioQualityLabel = audioQualityValue,
                                 onAudioQualityClick = if (audioQualityOptions.isNotEmpty()) {
@@ -2230,31 +2350,16 @@ internal fun MusicPlayerContent(
                                 title = stringResource(R.string.pm_aud_player_actions),
                                 maxHeight = 440.dp,
                             ) { Column { actionsContent() } }
-                            if (!glassActions && LocalAppUiStyle.current == com.android.purebilibili.core.theme.AppUiStyle.MATERIAL3) {
+                            if (!glassActions) {
                                 com.android.purebilibili.core.ui.components.AppDropdownMenu(
                                     expanded = showActions,
                                     onDismissRequest = { showActions = false },
+                                    enableGlass = false,
+                                    miuixAlignment = PopupPositionProvider.Align.End,
+                                    miuixEnableWindowDim = false,
+                                    miuixMaxHeight = 440.dp,
                                     modifier = Modifier.widthIn(max = 288.dp).heightIn(max = 440.dp),
                                 ) { actionsContent() }
-                            } else if (!glassActions) {
-                                WindowListPopup(
-                                    show = showActions,
-                                    onDismissRequest = { showActions = false },
-                                    alignment = PopupPositionProvider.Align.End,
-                                    popupPositionProvider = ListPopupDefaults.dropdownPositionProvider(
-                                        verticalMargin = 8.dp,
-                                        horizontalMargin = 12.dp,
-                                    ),
-                                    enableWindowDim = false,
-                                    maxHeight = 440.dp,
-                                ) {
-                                    Column(
-                                        modifier = Modifier
-                                            .widthIn(max = 288.dp)
-                                            .heightIn(max = 440.dp)
-                                            .verticalScroll(rememberScrollState()),
-                                    ) { actionsContent() }
-                                }
                             }
                         }
                     }
@@ -2271,21 +2376,91 @@ internal fun MusicPlayerContent(
                 layoutActionLabel = resolveMusicPlayerLayoutPreferenceLabel(
                     nextMusicPlayerLayoutPreference(layoutPreference)
                 ),
-                // 歌词页顶栏：译/搜索与返回、更多同一行同一居中逻辑，杜绝跨容器错位
-                leadingActions = if (layout == MusicPlayerLayout.COMPACT_PAGER) {
-                    {
-                        AnimatedVisibility(
-                            visible = pagerState.currentPage == 1 && !musicChromeHidden,
-                            enter = fadeIn(tween(200)),
-                            exit = fadeOut(tween(200)),
-                        ) {
+                // 歌词页 / 手机横屏顶栏：操作按钮与返回、更多在同一行排布，避免被右上角更多按钮遮挡
+                leadingActions = when {
+                    isLyricsOnlyPlayerUi -> null
+                    layout == MusicPlayerLayout.COMPACT_PAGER -> {
+                        {
+                            AnimatedVisibility(
+                                visible = pagerState.currentPage == 1 && !musicChromeHidden,
+                                enter = fadeIn(tween(200)),
+                                exit = fadeOut(tween(200)),
+                            ) {
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    GlassTextButton(
+                                        label = stringResource(R.string.pm_aud_translate_short),
+                                        isSelected = lyricsShowTranslations,
+                                        glassEnabled = glassEnabled,
+                                        miuixBackdrop = musicBackdrop,
+                                        glassTintColor = effectiveBaseColor,
+                                        isDarkEnvironment = isDarkEnvironment,
+                                        liquidGlassTuning = liquidGlassTuning,
+                                        onClick = {
+                                            showMusicChrome()
+                                            if (subtitleLanguageOptions.isNotEmpty()) showLyricsOffsetSettings = true
+                                            else toggleLyricsTranslations()
+                                        }
+                                    )
+                                    GlassIconButton(
+                                        icon = MusicPlayerIcons.Search,
+                                        description = stringResource(R.string.pm_aud_search_lyrics),
+                                        glassEnabled = glassEnabled,
+                                        miuixBackdrop = musicBackdrop,
+                                        liquidGlassTuning = liquidGlassTuning,
+                                        glassTintColor = effectiveBaseColor,
+                                        isDarkEnvironment = isDarkEnvironment,
+                                        onClick = {
+                                            showMusicChrome()
+                                            showLyricsSearch = true
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    layout == MusicPlayerLayout.COMPACT_LANDSCAPE -> {
+                        {
                             Row(
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
+                                if (compactLandscapeLyrics) {
+                                    GlassTextButton(
+                                        label = stringResource(R.string.pm_aud_translate_short),
+                                        isSelected = lyricsShowTranslations,
+                                        glassEnabled = glassEnabled,
+                                        miuixBackdrop = musicBackdrop,
+                                        glassTintColor = effectiveBaseColor,
+                                        isDarkEnvironment = isDarkEnvironment,
+                                        liquidGlassTuning = liquidGlassTuning,
+                                        onClick = {
+                                            showMusicChrome()
+                                            if (subtitleLanguageOptions.isNotEmpty()) showLyricsOffsetSettings = true
+                                            else toggleLyricsTranslations()
+                                        }
+                                    )
+                                    GlassIconButton(
+                                        icon = MusicPlayerIcons.Search,
+                                        description = stringResource(R.string.pm_aud_search_lyrics),
+                                        glassEnabled = glassEnabled,
+                                        miuixBackdrop = musicBackdrop,
+                                        liquidGlassTuning = liquidGlassTuning,
+                                        glassTintColor = effectiveBaseColor,
+                                        isDarkEnvironment = isDarkEnvironment,
+                                        onClick = {
+                                            showMusicChrome()
+                                            showLyricsSearch = true
+                                        }
+                                    )
+                                }
                                 GlassTextButton(
-                                    label = stringResource(R.string.pm_aud_translate_short),
-                                    isSelected = lyricsShowTranslations,
+                                    label = stringResource(
+                                        if (compactLandscapeLyrics) R.string.pm_aud_back_to_player else R.string.pm_aud_lyrics
+                                    ),
+                                    isSelected = false,
                                     glassEnabled = glassEnabled,
                                     miuixBackdrop = musicBackdrop,
                                     glassTintColor = effectiveBaseColor,
@@ -2293,30 +2468,17 @@ internal fun MusicPlayerContent(
                                     liquidGlassTuning = liquidGlassTuning,
                                     onClick = {
                                         showMusicChrome()
-                                        if (subtitleLanguageOptions.isNotEmpty()) showLyricsOffsetSettings = true
-                                        else toggleLyricsTranslations()
-                                    }
-                                )
-                                GlassIconButton(
-                                    icon = MusicPlayerIcons.Search,
-                                    description = stringResource(R.string.pm_aud_search_lyrics),
-                                    glassEnabled = glassEnabled,
-                                    miuixBackdrop = musicBackdrop,
-                                    liquidGlassTuning = liquidGlassTuning,
-                                    glassTintColor = effectiveBaseColor,
-                                    isDarkEnvironment = isDarkEnvironment,
-                                    onClick = {
-                                        showMusicChrome()
-                                        showLyricsSearch = true
+                                        compactLandscapeLyrics = !compactLandscapeLyrics
                                     }
                                 )
                             }
                         }
                     }
-                } else null,
+                    else -> null
+                },
                 // 主播放页顶栏居中提供双向「听视频 ▾」界面切换胶囊，歌词页保持留白避免拥挤
                 centerContent = if (
-                    (layout != MusicPlayerLayout.COMPACT_PAGER || pagerState.currentPage == 0) &&
+                    (isLyricsOnlyPlayerUi || layout != MusicPlayerLayout.COMPACT_PAGER || pagerState.currentPage == 0) &&
                     (isPodcastPlayerUi || !musicChromeHidden)
                 ) {
                     {
@@ -3491,6 +3653,122 @@ private fun MusicLyricsViewportScrims(modifier: Modifier = Modifier) {
 }
 
 @Composable
+private fun LyricsOnlyUpperPane(
+    state: MusicPlayerUiState,
+    glassEnabled: Boolean,
+    onPlayPause: () -> Unit,
+    onSeek: (Long) -> Unit,
+    onPrevious: (() -> Unit)?,
+    onNext: (() -> Unit)?,
+    onLyricsOffsetChange: (Long) -> Unit,
+    onLyricsRetry: () -> Unit,
+    onOpenLyricsSearch: () -> Unit,
+    onTranslateClick: () -> Unit,
+    blurEffectsEnabled: Boolean,
+    reduceMotion: Boolean,
+    glassTintColor: Color,
+    isDarkEnvironment: Boolean,
+    liquidGlassTuning: LiquidGlassTuning,
+    miuixBackdrop: MiuixBackdrop?,
+    progressSeekRevision: Int,
+    controlsVisible: Boolean,
+    onControlsVisibleChange: (Boolean) -> Unit,
+    playerLayout: MusicPlayerLayout,
+    lyricsUiStyle: SettingsManager.MusicLyricsUiStyle,
+    showTranslations: Boolean,
+    onToggleTranslations: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.Start,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                AppText(
+                    text = state.title,
+                    color = MusicContentColor,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                AppText(
+                    text = state.artist.ifBlank { stringResource(R.string.pm_aud_unknown_artist) },
+                    color = MusicContentColor.copy(alpha = 0.74f),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                GlassTextButton(
+                    label = stringResource(R.string.pm_aud_translate_short),
+                    isSelected = showTranslations,
+                    glassEnabled = glassEnabled,
+                    miuixBackdrop = miuixBackdrop,
+                    glassTintColor = glassTintColor,
+                    isDarkEnvironment = isDarkEnvironment,
+                    liquidGlassTuning = liquidGlassTuning,
+                    onClick = onTranslateClick,
+                )
+                GlassIconButton(
+                    icon = MusicPlayerIcons.Search,
+                    description = stringResource(R.string.pm_aud_search_lyrics),
+                    glassEnabled = glassEnabled,
+                    miuixBackdrop = miuixBackdrop,
+                    liquidGlassTuning = liquidGlassTuning,
+                    glassTintColor = glassTintColor,
+                    isDarkEnvironment = isDarkEnvironment,
+                    onClick = onOpenLyricsSearch,
+                )
+            }
+        }
+        LyricsPage(
+            state = state,
+            glassEnabled = glassEnabled,
+            onPlayPause = onPlayPause,
+            onSeek = onSeek,
+            onPrevious = onPrevious,
+            onNext = onNext,
+            onLyricsOffsetChange = onLyricsOffsetChange,
+            onLyricsRetry = onLyricsRetry,
+            onOpenLyricsSearch = onOpenLyricsSearch,
+            blurEffectsEnabled = blurEffectsEnabled,
+            reduceMotion = reduceMotion,
+            glassTintColor = glassTintColor,
+            isDarkEnvironment = isDarkEnvironment,
+            liquidGlassTuning = liquidGlassTuning,
+            miuixBackdrop = miuixBackdrop,
+            progressSeekRevision = progressSeekRevision,
+            controlsVisible = controlsVisible,
+            onControlsVisibleChange = onControlsVisibleChange,
+            showBottomControls = false,
+            fullScreenLyrics = false,
+            embeddedLyricsPane = true,
+            playerLayout = playerLayout,
+            lyricsUiStyle = lyricsUiStyle,
+            showTranslations = showTranslations,
+            onToggleTranslations = onToggleTranslations,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .clipToBounds(),
+        )
+    }
+}
+
+@Composable
 private fun PlayerPage(
     liquidGlassTuning: LiquidGlassTuning,
     state: MusicPlayerUiState,
@@ -3519,6 +3797,9 @@ private fun PlayerPage(
     onOpenLyrics: (() -> Unit)? = null,
     isExpandedLayout: Boolean = false,
     compactLandscape: Boolean = false,
+    hideArtwork: Boolean = false,
+    showBottomTitleText: Boolean = true,
+    upperContentOverride: (@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit)? = null,
     isQueueActive: Boolean = false,
     chromeVisible: Boolean = true,
     /** 沉浸第二段：真隐藏进度交互/音量/次操作行，仅留细进度线与播放三键。 */
@@ -3538,7 +3819,7 @@ private fun PlayerPage(
     modifier: Modifier = Modifier
 ) {
     val topPadding = if (compactLandscape) 0.dp else if (isExpandedLayout) 36.dp else 56.dp
-    val bottomPadding = if (isExpandedLayout) 16.dp else 12.dp
+    val bottomPadding = if (compactLandscape) 8.dp else if (isExpandedLayout) 16.dp else 12.dp
     val horizontalPadding = if (isExpandedLayout) 16.dp else chromeSpec.horizontalPaddingDp.dp
     // 竖屏封面不再额外放大：1.12 倍会让上半区超出可用高度，
     // 底部「轻点查看完整歌词」预览行被 clipToBounds 裁切
@@ -3558,13 +3839,26 @@ private fun PlayerPage(
                 bottom = bottomPadding
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = if (isExpandedLayout) {
+        verticalArrangement = if (compactLandscape) {
+            Arrangement.spacedBy(14.dp, Alignment.CenterVertically)
+        } else if (isExpandedLayout) {
             Arrangement.spacedBy(20.dp, Alignment.CenterVertically)
         } else {
             Arrangement.SpaceBetween
         }
     ) {
         if (!compactLandscape) {
+            if (upperContentOverride != null) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .clipToBounds(),
+                    horizontalAlignment = Alignment.Start,
+                ) {
+                    upperContentOverride()
+                }
+            } else if (!hideArtwork) {
             // 上半部：封面展示与实时歌词空间；大屏双栏与下方控播同宽居中成一体，竖屏弹性居中占满剩余空间。
             Column(
                 modifier = Modifier
@@ -3632,6 +3926,7 @@ private fun PlayerPage(
                     )
                 }
             }
+            }
 
         }
 
@@ -3684,28 +3979,32 @@ private fun PlayerPage(
                         slideOutVertically(AppMotionTokens.standardSpec()) { it / 2 },
                 ) {
                     Column(Modifier.weight(1f)) {
-                    AppText(
-                        text = state.title,
-                        color = MusicContentColor,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = if (isExpandedLayout) 2 else 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Spacer(Modifier.height(3.dp))
+                    if (showBottomTitleText) {
+                        AppText(
+                            text = state.title,
+                            color = MusicContentColor,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = if (isExpandedLayout) 2 else 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(Modifier.height(3.dp))
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        AppText(
-                            text = state.artist.ifBlank { stringResource(R.string.pm_aud_unknown_artist) },
-                            color = MusicContentColor.copy(alpha = 0.74f),
-                            style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
+                        if (showBottomTitleText) {
+                            AppText(
+                                text = state.artist.ifBlank { stringResource(R.string.pm_aud_unknown_artist) },
+                                color = MusicContentColor.copy(alpha = 0.74f),
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                        }
                         val unknownQualLabel = stringResource(R.string.pm_aud_unknown)
                         val qualityBadge = audioQualityLabel?.trim()?.takeIf { it.isNotEmpty() && it != unknownQualLabel }
                         if (qualityBadge != null) {
@@ -4475,15 +4774,16 @@ private fun MusicProgress(
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             val displayedPositionMs = draggedPosition?.toLong() ?: currentPositionMs
+            val timeTextStyle = MaterialTheme.typography.labelSmall.withTabularNumbers()
             AppText(
                 formatMusicTime(displayedPositionMs),
                 color = MusicContentColor.copy(alpha = 0.85f),
-                style = MaterialTheme.typography.labelSmall
+                style = timeTextStyle
             )
             AppText(
                 "-${formatMusicTime((state.durationMs - displayedPositionMs).coerceAtLeast(0L))}",
                 color = MusicContentColor.copy(alpha = 0.85f),
-                style = MaterialTheme.typography.labelSmall
+                style = timeTextStyle
             )
         }
     }
@@ -4868,8 +5168,10 @@ private fun LyricsPage(
     onToggleTranslations: () -> Unit = {},
     showBottomControls: Boolean = true,
     fullScreenLyrics: Boolean = false,
+    embeddedLyricsPane: Boolean = false,
     playerLayout: MusicPlayerLayout = MusicPlayerLayout.COMPACT_PAGER,
     isDarkEnvironment: Boolean = true,
+    hideArtwork: Boolean = false,
     lyricsUiStyle: SettingsManager.MusicLyricsUiStyle = SettingsManager.MusicLyricsUiStyle.ARC,
     pageVisible: Boolean = true,
     modifier: Modifier = Modifier
@@ -4967,12 +5269,13 @@ private fun LyricsPage(
     // 全屏歌词（听视频紧凑分页）为真正的沉浸式：列表通到屏幕边缘，
     // 顶部/底部由渐变遮罩与悬浮控制负责可读性，这里不再额外缩进。
     val chromeTopPadding = when {
+        embeddedLyricsPane -> 0.dp
         immersiveLyrics -> 0.dp
         fullScreenLyrics -> 0.dp
         showBottomControls -> 72.dp
         else -> 16.dp
     }
-    val chromeBottomPadding = if (immersiveLyrics || fullScreenLyrics) 0.dp else 16.dp
+    val chromeBottomPadding = if (embeddedLyricsPane || immersiveLyrics || fullScreenLyrics) 0.dp else 16.dp
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -5064,6 +5367,7 @@ private fun LyricsPage(
                 config.screenWidthDp,
                 config.screenHeightDp,
                 fullScreenLyrics,
+                embeddedLyricsPane,
                 arcTiltIntensity,
                 arcCurveDirection,
             ) {
@@ -5075,13 +5379,18 @@ private fun LyricsPage(
                         fullScreenLyrics = fullScreenLyrics,
                         tiltScale = arcTiltIntensity.tiltScale,
                         curveDirection = arcCurveDirection,
+                        embeddedLyricsPane = embeddedLyricsPane,
                     )
                 } else {
                     null
                 }
             }
-            val applySystemBarInsets = arcProfile?.applySystemBarInsets
-                ?: (playerLayout != MusicPlayerLayout.TABLETOP && playerLayout != MusicPlayerLayout.COMPACT_LANDSCAPE)
+            val applySystemBarInsets = if (embeddedLyricsPane) {
+                false
+            } else {
+                arcProfile?.applySystemBarInsets
+                    ?: (playerLayout != MusicPlayerLayout.TABLETOP && playerLayout != MusicPlayerLayout.COMPACT_LANDSCAPE)
+            }
             androidx.compose.foundation.layout.Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -5098,7 +5407,7 @@ private fun LyricsPage(
                         if (arcProfile != null) {
                             Modifier
                         } else {
-                            Modifier.padding(horizontal = 28.dp)
+                            Modifier.padding(horizontal = if (embeddedLyricsPane) 8.dp else 28.dp)
                         }
                     )
             ) {
@@ -5148,14 +5457,14 @@ private fun LyricsPage(
                             seekToLyric(line.timeMs)
                         },
                         onLineLongClick = {},
-                        topContentPadding = (arcProfile?.topContentPaddingDp ?: 72).dp,
+                        topContentPadding = (arcProfile?.topContentPaddingDp ?: if (embeddedLyricsPane) 14 else 72).dp,
                         // 全屏歌词时底部让出紧凑 dock 的高度，当前行不被播放键压住
-                        bottomContentPadding = (arcProfile?.bottomContentPaddingDp ?: if (fullScreenLyrics) 200 else 72).dp,
+                        bottomContentPadding = (arcProfile?.bottomContentPaddingDp ?: if (embeddedLyricsPane) 28 else if (fullScreenLyrics) 200 else 72).dp,
                         startContentPadding = (arcProfile?.horizontalPaddingStartDp ?: 0).dp,
                         endContentPadding = (arcProfile?.horizontalPaddingEndDp ?: 0).dp,
-                        lineSpacing = (arcProfile?.lineSpacingDp ?: 25).dp,
+                        lineSpacing = (arcProfile?.lineSpacingDp ?: if (embeddedLyricsPane) 18 else 25).dp,
                         nonCurrentLineBlurEnabled = blurEnabled,
-                        focusOffsetRatio = arcProfile?.focusOffsetRatio ?: if (fullScreenLyrics) 0.40f else 0.24f,
+                        focusOffsetRatio = arcProfile?.focusOffsetRatio ?: if (embeddedLyricsPane) 0.36f else if (fullScreenLyrics) 0.40f else 0.24f,
                         useFocusLeadingPadding = false,
                         arcPerspectiveEnabled = arcLyrics,
                         arcViewportProfile = arcProfile,
@@ -5206,13 +5515,22 @@ private fun LyricsPage(
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                    start = if (showBottomControls || fullScreenLyrics) 28.dp else 12.dp,
-                    top = if (showBottomControls || fullScreenLyrics) 120.dp else 24.dp,
-                    end = if (showBottomControls || fullScreenLyrics) 28.dp else 16.dp,
-                    bottom = 260.dp
-                ),
-                verticalArrangement = Arrangement.spacedBy(22.dp)
+                contentPadding = if (embeddedLyricsPane) {
+                    androidx.compose.foundation.layout.PaddingValues(
+                        start = 4.dp,
+                        top = 16.dp,
+                        end = 4.dp,
+                        bottom = 36.dp,
+                    )
+                } else {
+                    androidx.compose.foundation.layout.PaddingValues(
+                        start = if (showBottomControls || fullScreenLyrics) 28.dp else 12.dp,
+                        top = if (showBottomControls || fullScreenLyrics) 120.dp else 24.dp,
+                        end = if (showBottomControls || fullScreenLyrics) 28.dp else 16.dp,
+                        bottom = 260.dp
+                    )
+                },
+                verticalArrangement = Arrangement.spacedBy(if (embeddedLyricsPane) 16.dp else 22.dp)
             ) {
                 itemsIndexed(
                     items = document.lines,
@@ -6210,6 +6528,24 @@ private fun GlassIconButton(
     }
 }
 
+internal fun resolveMusicGlassTextButtonContainerColor(
+    useLiquidGlass: Boolean,
+    isSelected: Boolean,
+    isDarkEnvironment: Boolean,
+    accentColor: Color,
+    unselectedFallbackColor: Color,
+    liquidGlassTuning: LiquidGlassTuning,
+): Color = when {
+    // biliPaiFloatingDockShell 会用 surfaceAlpha 覆盖传入 alpha；液态玻璃下统一沿用深/浅色底，
+    // 避免白色 accentColor 把「返回播放」等胶囊染成浅灰白玻璃。
+    useLiquidGlass -> resolveBiliPaiBottomBarContainerColor(
+        darkTheme = isDarkEnvironment,
+        liquidGlassTuning = liquidGlassTuning,
+    )
+    isSelected -> accentColor.copy(alpha = 0.26f)
+    else -> unselectedFallbackColor
+}
+
 @Composable
 private fun GlassTextButton(
     label: String,
@@ -6225,11 +6561,14 @@ private fun GlassTextButton(
     val elasticState = rememberAppElasticPressState()
     val useLiquidGlass = glassEnabled && miuixBackdrop != null
     val shape = CircleShape.withGlassCorners(glassEnabled)
-    val containerColor = if (isSelected) {
-        MusicAccentColor.copy(alpha = 0.26f)
-    } else {
-        resolveMusicGlassContainerColor(glassTintColor, isDarkEnvironment)
-    }
+    val containerColor = resolveMusicGlassTextButtonContainerColor(
+        useLiquidGlass = useLiquidGlass,
+        isSelected = isSelected,
+        isDarkEnvironment = isDarkEnvironment,
+        accentColor = MusicAccentColor,
+        unselectedFallbackColor = resolveMusicGlassContainerColor(glassTintColor, isDarkEnvironment),
+        liquidGlassTuning = liquidGlassTuning,
+    )
     val borderColor = if (isSelected) {
         MusicAccentColor.copy(alpha = 0.40f)
     } else {
@@ -6256,7 +6595,13 @@ private fun GlassTextButton(
                 blurEnabled = !glassEnabled,
                 liquidGlassTuning = liquidGlassTuning,
             )
-            .border(0.8.dp, borderColor, shape)
+            .then(
+                if (!useLiquidGlass || isSelected) {
+                    Modifier.border(0.8.dp, borderColor, shape)
+                } else {
+                    Modifier
+                }
+            )
             .appActionClickable(onClick = onClick)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center
@@ -6344,6 +6689,7 @@ private fun TabletopPlayerLayout(
     hingeStartDp: Int? = null,
     hingeEndDp: Int? = null,
     isDarkEnvironment: Boolean = true,
+    hideArtwork: Boolean = false,
     lyricsUiStyle: SettingsManager.MusicLyricsUiStyle = SettingsManager.MusicLyricsUiStyle.ARC,
     showTranslations: Boolean = true,
     onToggleTranslations: () -> Unit = {},
@@ -6409,6 +6755,7 @@ private fun TabletopPlayerLayout(
             horizontalArrangement = Arrangement.spacedBy(28.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            if (!hideArtwork) {
             // 封面在独立左栏内居中，与歌词保留稳定间距。
             Box(
                 modifier = Modifier
@@ -6441,6 +6788,7 @@ private fun TabletopPlayerLayout(
                     modifier = Modifier.width(animatedArtworkWidth.coerceAtLeast(0.dp))
                 )
             }
+            }
 
             // 右侧歌词
             Box(
@@ -6468,6 +6816,7 @@ private fun TabletopPlayerLayout(
                     controlsVisible = false,
                     onControlsVisibleChange = {},
                     showBottomControls = false,
+                    embeddedLyricsPane = hideArtwork,
                     playerLayout = MusicPlayerLayout.TABLETOP,
                     lyricsUiStyle = lyricsUiStyle,
                     showTranslations = showTranslations,

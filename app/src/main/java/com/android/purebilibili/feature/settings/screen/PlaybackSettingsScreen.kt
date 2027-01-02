@@ -225,6 +225,7 @@ private fun PlaybackSettingsContent(
 
 
     var showPipPermissionDialog by remember { mutableStateOf(false) }
+    var showNoControlSurfaceDialog by remember { mutableStateOf(false) }
     val settingsScope = rememberCoroutineScope()
     val fullscreenBrightness = if (detail == SettingsDetail.Fullscreen || page == PlaybackSettingsPage.FULLSCREEN) {
         // 授权结果和设置写入由页面持有，滚动回收亮度所在项时仍可完成。
@@ -239,7 +240,7 @@ private fun PlaybackSettingsContent(
 
     val miniPlayerMode = playbackPreferences.miniPlayerMode
     val stopPlaybackOnExit = playbackPreferences.stopPlaybackOnExit
-    val backgroundPlaybackEnabled = !stopPlaybackOnExit && playbackPreferences.backgroundPlaybackEnabled
+    val backgroundPlaybackEnabled = playbackPreferences.backgroundPlaybackEnabled
     val modeControlsEnabled = backgroundPlaybackEnabled
     var pipPermissionGranted by remember(context) { mutableStateOf<Boolean?>(null) }
     val audioFocusEnabled = playbackPreferences.audioFocusEnabled
@@ -299,6 +300,32 @@ private fun PlaybackSettingsContent(
                     AppText(stringResource(R.string.pb_pip_perm_later), color = AppContentColors.secondaryText())
                 }
             }
+        )
+    }
+
+    if (showNoControlSurfaceDialog) {
+        DisableNowPlayingBarWithoutMiniPlayerDialog(
+            onDismiss = { showNoControlSurfaceDialog = false },
+            onSwitchToStopOnExit = {
+                showNoControlSurfaceDialog = false
+                settingsScope.launch {
+                    SettingsManager.setAudioNowPlayingBarEnabled(context, false)
+                    applyPlaybackExitScenarios(
+                        context = context,
+                        inAppExit = InAppExitBehavior.STOP,
+                        appBackground = resolveAppBackgroundBehavior(
+                            backgroundPlaybackEnabled = backgroundPlaybackEnabled,
+                            miniPlayerMode = miniPlayerMode,
+                        ),
+                    )
+                }
+            },
+            onDisableBarOnly = {
+                showNoControlSurfaceDialog = false
+                settingsScope.launch {
+                    SettingsManager.setAudioNowPlayingBarEnabled(context, false)
+                }
+            },
         )
     }
 
@@ -1044,40 +1071,81 @@ SettingsItemAnchor("playback.data_saver_mode") {
                 }
             }
             miniPlayerPreferenceGroup(PlaybackMiniPlayerGroup.BACKGROUND) {
+                val currentInAppExitBehavior = resolveInAppExitBehavior(
+                    stopPlaybackOnExit = stopPlaybackOnExit,
+                    miniPlayerMode = miniPlayerMode,
+                )
+                val currentAppBackgroundBehavior = resolveAppBackgroundBehavior(
+                    backgroundPlaybackEnabled = backgroundPlaybackEnabled,
+                    miniPlayerMode = miniPlayerMode,
+                )
+                val inAppExitOptions = InAppExitBehavior.entries.map { mode ->
+                    AppSegmentOption(
+                        value = mode,
+                        label = stringResource(mode.labelRes),
+                        description = stringResource(mode.descriptionRes),
+                    )
+                }
+                val appBackgroundOptions = AppBackgroundBehavior.entries.map { mode ->
+                    AppSegmentOption(
+                        value = mode,
+                        label = stringResource(mode.labelRes),
+                        description = stringResource(mode.descriptionRes),
+                    )
+                }
                 SettingsItemAnchor("playback.stop_playback_on_exit") {
-                    SettingsItemAnchor("playback.background_playback_enabled") {
-                        SettingsItemAnchor("playback.mini_player_mode") {
-                            val currentExitBehavior = resolvePlaybackExitBehavior(
-                                stopPlaybackOnExit = stopPlaybackOnExit,
-                                backgroundPlaybackEnabled = backgroundPlaybackEnabled,
-                                miniPlayerMode = miniPlayerMode,
+                    SettingsItemAnchor("playback.mini_player_mode") {
+                        SettingsSingleChoicePreference(
+                            icon = rememberSettingsSemanticIcon(SettingsIconRole.EXIT_PLAYER_MODE),
+                            title = stringResource(R.string.pb_in_app_exit_title),
+                            subtitle = if (
+                            !audioNowPlayingBarEnabled &&
+                            currentInAppExitBehavior == InAppExitBehavior.BACKGROUND_AUDIO
+                        ) {
+                            stringResource(
+                                R.string.w20_pb_no_ctrl_exit_note_fmt,
+                                stringResource(currentInAppExitBehavior.descriptionRes),
                             )
-                            val exitOptions = PlaybackExitBehavior.entries.map { mode ->
-                                AppSegmentOption(
-                                    value = mode,
-                                    label = stringResource(mode.labelRes),
-                                    description = stringResource(mode.descriptionRes),
+                        } else {
+                            stringResource(currentInAppExitBehavior.descriptionRes)
+                        },
+                            options = inAppExitOptions,
+                            selectedValue = currentInAppExitBehavior,
+                            onSelectionChange = { behavior ->
+                                settingsScope.launch {
+                                    applyPlaybackExitScenarios(
+                                        context = context,
+                                        inAppExit = behavior,
+                                        appBackground = currentAppBackgroundBehavior,
+                                    )
+                                }
+                            },
+                        )
+                    }
+                }
+                AppPreferenceDivider()
+                SettingsItemAnchor("playback.background_playback_enabled") {
+                    SettingsSingleChoicePreference(
+                        icon = rememberSettingsSemanticIcon(SettingsIconRole.BACKGROUND_PLAYBACK),
+                        title = stringResource(R.string.pb_app_bg_title),
+                        subtitle = stringResource(currentAppBackgroundBehavior.descriptionRes),
+                        options = appBackgroundOptions,
+                        selectedValue = currentAppBackgroundBehavior,
+                        onSelectionChange = { behavior ->
+                            settingsScope.launch {
+                                applyPlaybackExitScenarios(
+                                    context = context,
+                                    inAppExit = currentInAppExitBehavior,
+                                    appBackground = behavior,
                                 )
                             }
-                            SettingsSingleChoicePreference(
-                                icon = rememberSettingsSemanticIcon(SettingsIconRole.EXIT_PLAYER_MODE),
-                                title = stringResource(R.string.pb_exit_behavior_title),
-                                subtitle = stringResource(currentExitBehavior.descriptionRes),
-                                options = exitOptions,
-                                selectedValue = currentExitBehavior,
-                                onSelectionChange = { behavior ->
-                                    settingsScope.launch {
-                                        applyPlaybackExitBehavior(context, behavior)
-                                    }
-                                    if (behavior.supportsSystemPip &&
-                                        !isPictureInPicturePermissionGranted(context)
-                                    ) {
-                                        showPipPermissionDialog = true
-                                    }
-                                },
-                            )
-                        }
-                    }
+                            if (behavior.supportsSystemPip &&
+                                !isPictureInPicturePermissionGranted(context)
+                            ) {
+                                showPipPermissionDialog = true
+                            }
+                        },
+                    )
                 }
                 AppPreferenceDivider()
                 SettingsItemAnchor("playback.audio_focus_enabled") {
@@ -1146,14 +1214,33 @@ SettingsItemAnchor("playback.data_saver_mode") {
                         title = playbackSettingTitle("playback.audio_now_playing_bar_enabled", context),
                         subtitle = if (audioNowPlayingBarEnabled) {
                             stringResource(R.string.pb_now_playing_bar_on)
+                        } else if (
+                            resolveInAppExitBehavior(
+                                stopPlaybackOnExit = stopPlaybackOnExit,
+                                miniPlayerMode = miniPlayerMode,
+                            ) == InAppExitBehavior.BACKGROUND_AUDIO
+                        ) {
+                            stringResource(
+                                R.string.w20_pb_no_ctrl_bar_note_fmt,
+                                stringResource(R.string.pb_now_playing_bar_off),
+                            )
                         } else {
                             stringResource(R.string.pb_now_playing_bar_off)
                         },
                         checked = audioNowPlayingBarEnabled,
-                        onCheckedChange = {
-                            settingsScope.launch {
-                                com.android.purebilibili.core.store.SettingsManager
-                                    .setAudioNowPlayingBarEnabled(context, it)
+                        onCheckedChange = { enabled ->
+                            val isHiddenBackgroundAudio = !enabled &&
+                                resolveInAppExitBehavior(
+                                    stopPlaybackOnExit = stopPlaybackOnExit,
+                                    miniPlayerMode = miniPlayerMode,
+                                ) == InAppExitBehavior.BACKGROUND_AUDIO
+                            if (isHiddenBackgroundAudio) {
+                                showNoControlSurfaceDialog = true
+                            } else {
+                                settingsScope.launch {
+                                    com.android.purebilibili.core.store.SettingsManager
+                                        .setAudioNowPlayingBarEnabled(context, enabled)
+                                }
                             }
                         },
                         iconTint = AppContentColors.secondaryText()
@@ -1231,18 +1318,26 @@ SettingsItemAnchor("playback.data_saver_mode") {
                     )
                 }
                 if (sleepTimerFadeOutEnabled) {
+                    var showFadeDurationDialog by rememberSaveable { mutableStateOf(false) }
                     AppPreferenceDivider()
                     SettingsItemAnchor("playback.sleep_timer_fade_duration_sec") {
-                        SettingsSingleChoicePreference(
+                        AppPreference(
                             icon = rememberSettingsSemanticIcon(SettingsIconRole.TIME_STATUS),
                             title = playbackSettingTitle("playback.sleep_timer_fade_duration_sec", context),
                             subtitle = stringResource(R.string.pb_sleep_fade_duration_subtitle),
-                            options = listOf(5, 12, 20, 30).map { sec -> AppSegmentOption(sec, stringResource(R.string.pb_duration_sec_spaced, sec)) },
-                            selectedValue = sleepTimerFadeDurationSec,
-                            onSelectionChange = { sec ->
-                                settingsScope.launch { SettingsManager.setSleepTimerFadeDurationSec(context, sec) }
-                            },
+                            value = stringResource(R.string.pb_duration_sec_spaced, sleepTimerFadeDurationSec),
+                            onClick = { showFadeDurationDialog = true },
                             iconTint = AppContentColors.secondaryText(),
+                        )
+                    }
+                    if (showFadeDurationDialog) {
+                        com.android.purebilibili.feature.video.ui.components.SleepTimerFadeDurationDialog(
+                            fadeDurationSec = sleepTimerFadeDurationSec,
+                            onDismiss = { showFadeDurationDialog = false },
+                            onConfirm = { sec ->
+                                settingsScope.launch { SettingsManager.setSleepTimerFadeDurationSec(context, sec) }
+                                showFadeDurationDialog = false
+                            },
                         )
                     }
                 }
@@ -1383,6 +1478,8 @@ SettingsItemAnchor("playback.data_saver_mode") {
                                 stringResource(R.string.pb_music_ui_album_desc)
                             SettingsManager.MusicPlayerUiStyle.PODCAST ->
                                 stringResource(R.string.pb_music_ui_podcast_desc)
+                            SettingsManager.MusicPlayerUiStyle.LYRICS_ONLY ->
+                                stringResource(R.string.pb_music_ui_lyrics_only_desc)
                         },
                         options = listOf(
                             AppSegmentOption(
@@ -1392,6 +1489,10 @@ SettingsItemAnchor("playback.data_saver_mode") {
                             AppSegmentOption(
                                 SettingsManager.MusicPlayerUiStyle.PODCAST,
                                 stringResource(R.string.pb_enum_music_ui_podcast)
+                            ),
+                            AppSegmentOption(
+                                SettingsManager.MusicPlayerUiStyle.LYRICS_ONLY,
+                                stringResource(R.string.pb_enum_music_ui_lyrics_only)
                             ),
                         ),
                         selectedValue = musicPlayerUiStyle,
@@ -1715,10 +1816,10 @@ SettingsItemAnchor("playback.data_saver_mode") {
                 val pipNoDanmakuEnabled = playerConfiguration.pipNoDanmakuEnabled
                 val audioModeAutoPipToggleEnabled =
                     SettingsManager.shouldEnableAudioModeAutoPipToggle(miniPlayerMode) &&
-                        backgroundPlaybackEnabled && !stopPlaybackOnExit
+                        backgroundPlaybackEnabled
                 val pipDanmakuToggleEnabled =
                     SettingsManager.shouldEnablePipNoDanmakuToggle(miniPlayerMode) &&
-                        backgroundPlaybackEnabled && !stopPlaybackOnExit
+                        backgroundPlaybackEnabled
 
                 if (modeControlsEnabled && miniPlayerMode.supportsSystemPip && pipPermissionGranted == false) {
                     Row(
@@ -1760,9 +1861,7 @@ SettingsItemAnchor("playback.data_saver_mode") {
                     AppSwitchPreference(
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.PIP_DANMAKU),
                         title = playbackSettingTitle("playback.pip_no_danmaku_enabled", context),
-                        subtitle = if (stopPlaybackOnExit) {
-                            stringResource(R.string.w9u_require_stop_playback_off)
-                        } else if (!backgroundPlaybackEnabled) {
+                        subtitle = if (!backgroundPlaybackEnabled) {
                             stringResource(R.string.pb_require_bg_play)
                         } else if (miniPlayerMode.supportsSystemPip) {
                             stringResource(if (pipNoDanmakuEnabled) R.string.pb_pip_no_danmaku_on else R.string.pb_pip_no_danmaku_off)
@@ -1788,9 +1887,7 @@ SettingsItemAnchor("playback.data_saver_mode") {
                     AppSwitchPreference(
                         icon = rememberSettingsSemanticIcon(SettingsIconRole.AUDIO_MODE_PIP),
                         title = playbackSettingTitle("playback.audio_mode_auto_pip_enabled", context),
-                        subtitle = if (stopPlaybackOnExit) {
-                            stringResource(R.string.w9u_require_stop_playback_off)
-                        } else if (!backgroundPlaybackEnabled) {
+                        subtitle = if (!backgroundPlaybackEnabled) {
                             stringResource(R.string.pb_require_bg_play)
                         } else if (audioModeAutoPipToggleEnabled) {
                             if (audioModeAutoPipEnabled) {
@@ -2996,6 +3093,7 @@ internal enum class PlaybackFullscreenGroup(private vararg val settingIds: Strin
         "playback.video_detail_chrome_scroll_hide_enabled",
         "playback.pause_on_player_collapse_enabled",
         "playback.portrait_swipe_to_fullscreen_enabled",
+        "playback.portrait_single_tap_action",
         "playback.video_page_story",
         "playback.direct_portrait_story_entry",
         "playback.portrait_only_vertical_recommendations",
@@ -3007,6 +3105,9 @@ internal enum class PlaybackFullscreenGroup(private vararg val settingIds: Strin
         "playback.center_swipe_to_fullscreen_enabled",
         "playback.slide_volume_brightness_enabled",
         "playback.set_system_brightness_enabled",
+        "playback.volume_gesture_max_percent",
+        "playback.volume_gesture_dark_cap_enabled",
+        "playback.volume_gesture_dark_max_percent",
         "playback.fullscreen_swipe_seek_enabled",
         "playback.swipe_seek_seconds",
         "playback.fullscreen_swipe_up_more_enabled",
@@ -3040,6 +3141,7 @@ internal enum class PlaybackFullscreenGroup(private vararg val settingIds: Strin
         "playback.video_ambient_settings.enabled",
         "playback.video_ambient_settings.strength",
         "playback.video_ambient_settings.power_saving",
+        "playback.hdr_softening_enabled",
         "playback.portrait_letterbox_ambient_haze",
         "playback.immersive_video_page_status_bar",
         "playback.auto_enter_fullscreen",
@@ -3388,6 +3490,7 @@ SettingsItemAnchor("playback.seek_backward_seconds") {
         val videoDetailChromeScrollHideEnabled by remember(context) { SettingsManager.getVideoDetailChromeScrollHideEnabled(context) }
         .collectAsStateWithLifecycle(initialValue = true)
         val portraitSwipeToFullscreenEnabled = playerConfiguration.portraitSwipeToFullscreenEnabled
+        val portraitSingleTapAction = playerConfiguration.portraitSingleTapAction
         val directPortraitStoryEntry = playerConfiguration.directPortraitStoryEntry
         val portraitOnlyVerticalRecommendations by remember(context) { com.android.purebilibili.core.store.SettingsManager.getPortraitOnlyVerticalRecommendations(context) }
         .collectAsStateWithLifecycle(initialValue = false)
@@ -3466,6 +3569,37 @@ SettingsItemAnchor("playback.seek_backward_seconds") {
                 iconTint = AppContentColors.secondaryText()
             )
             }
+
+        AppPreferenceDivider()
+        SettingsItemAnchor("playback.portrait_single_tap_action") {
+            SettingsSingleChoicePreference(
+                icon = rememberSettingsSemanticIcon(SettingsIconRole.PORTRAIT_SINGLE_TAP),
+                title = playbackSettingTitle("playback.portrait_single_tap_action", context),
+                subtitle = when (portraitSingleTapAction) {
+                    com.android.purebilibili.core.store.PortraitSingleTapAction.TOGGLE_CONTROLS ->
+                        stringResource(R.string.pb_portrait_single_tap_controls_desc)
+                    com.android.purebilibili.core.store.PortraitSingleTapAction.TOGGLE_PLAY_PAUSE ->
+                        stringResource(R.string.pb_portrait_single_tap_play_pause_desc)
+                },
+                options = listOf(
+                    AppSegmentOption(
+                        com.android.purebilibili.core.store.PortraitSingleTapAction.TOGGLE_CONTROLS,
+                        stringResource(R.string.pb_enum_portrait_tap_controls),
+                    ),
+                    AppSegmentOption(
+                        com.android.purebilibili.core.store.PortraitSingleTapAction.TOGGLE_PLAY_PAUSE,
+                        stringResource(R.string.pb_enum_portrait_tap_play_pause),
+                    ),
+                ),
+                selectedValue = portraitSingleTapAction,
+                onSelectionChange = { action ->
+                    scope.launch {
+                        SettingsManager.setPortraitSingleTapAction(context, action)
+                    }
+                },
+                iconTint = AppContentColors.secondaryText(),
+            )
+        }
 
         AppPreferenceDivider()
         SettingsItemAnchor("playback.video_page_story") {
@@ -3646,7 +3780,10 @@ SettingsItemAnchor("playback.seek_backward_seconds") {
                 subtitle = when {
                     !slideVolumeBrightnessEnabled -> stringResource(R.string.pb_sys_brightness_need_slide)
                     setSystemBrightnessEnabled && brightness.canWriteSystemSettings ->
-                        stringResource(R.string.pb_sys_brightness_on)
+                        stringResource(
+                            R.string.w20_pb_sys_bright_on_note_fmt,
+                            stringResource(R.string.pb_sys_brightness_on),
+                        )
                     else -> stringResource(R.string.pb_sys_brightness_off)
                 },
                 checked = setSystemBrightnessEnabled && brightness.canWriteSystemSettings,
@@ -3658,6 +3795,15 @@ SettingsItemAnchor("playback.seek_backward_seconds") {
                 iconTint = AppContentColors.secondaryText()
             )
             }
+        AppPreferenceDivider()
+        VolumeGestureCapSettingsBlock(
+            context = context,
+            scope = scope,
+            enabled = slideVolumeBrightnessEnabled,
+            maxPercent = playerConfiguration.volumeGestureMaxPercent,
+            darkCapEnabled = playerConfiguration.volumeGestureDarkCapEnabled,
+            darkMaxPercent = playerConfiguration.volumeGestureDarkMaxPercent,
+        )
 
         AppPreferenceDivider()
         SettingsItemAnchor("playback.fullscreen_swipe_seek_enabled") {
@@ -4026,6 +4172,7 @@ SettingsItemAnchor("playback.fullscreen_mode") {
         )
 }
         AppPreferenceDivider()
+        FullscreenAspectRatioLivePreview(aspectRatio = fullscreenAspectRatio)
 SettingsItemAnchor("playback.fullscreen_aspect_ratio") {
         SettingsSingleChoicePreference(
             icon = rememberSettingsSemanticIcon(SettingsIconRole.HORIZONTAL_ADAPTATION),
@@ -4064,9 +4211,22 @@ SettingsItemAnchor("playback.fullscreen_aspect_ratio") {
         val autoEnterFullscreen = playerConfiguration.autoEnterFullscreenEnabled
         val videoAmbientSettings by remember(context) { SettingsManager.getVideoAmbientSettings(context) }
             .collectAsStateWithLifecycle(initialValue = com.android.purebilibili.feature.video.ambient.AmbientSettings())
+        val hdrSofteningEnabled by remember(context) { SettingsManager.getHdrSofteningEnabled(context) }
+            .collectAsStateWithLifecycle(initialValue = true)
         val immersiveVideoPageStatusBar by remember(context) { com.android.purebilibili.core.store.SettingsManager.getHideVideoPageStatusBar(context) }
             .collectAsStateWithLifecycle(initialValue = false)
 
+        AppPreferenceDivider()
+        SettingsItemAnchor("playback.hdr_softening_enabled") {
+            AppSwitchPreference(
+                icon = rememberSettingsSemanticIcon(SettingsIconRole.HDR_SOFTENING),
+                title = playbackSettingTitle("playback.hdr_softening_enabled", context),
+                subtitle = stringResource(R.string.pb_hdr_softening_subtitle),
+                checked = hdrSofteningEnabled,
+                onCheckedChange = { enabled -> scope.launch { SettingsManager.setHdrSofteningEnabled(context, enabled) } },
+                iconTint = AppContentColors.secondaryText(),
+            )
+        }
         AppPreferenceDivider()
         SettingsItemAnchor("playback.video_ambient_settings.enabled") {
             AppSwitchPreference(
@@ -4250,6 +4410,11 @@ SettingsItemAnchor("playback.video_ambient_settings.power_saving") {
             SettingsManager.getGlobalScreenshotShareOverlayEnabled(context)
         }.collectAsStateWithLifecycle(initialValue = true)
 
+        FullscreenButtonsLayoutLivePreview(
+            showCenterPlay = !hideCenterPlayback,
+            showLock = showFullscreenLockButton,
+            showScreenshot = showFullscreenScreenshotButton,
+        )
         AppPreferenceDivider()
         SettingsItemAnchor("playback.show_center_playback_button") {
             AppSwitchPreference(
@@ -4396,6 +4561,12 @@ SettingsItemAnchor("playback.app_screenshot_capture_mode") {
         val showFullscreenActionItems by remember(context) { com.android.purebilibili.core.store.SettingsManager.getShowFullscreenActionItems(context) }.collectAsStateWithLifecycle(initialValue = true)
         val showOnlineCount by remember(context) { com.android.purebilibili.core.store.SettingsManager.getShowOnlineCount(context) }.collectAsStateWithLifecycle(initialValue = false)
 
+        FullscreenTopInfoLayoutLivePreview(
+            showOnlineCount = showOnlineCount,
+            showBattery = showFullscreenBatteryLevel,
+            showTime = showFullscreenTime,
+            showActionItems = showFullscreenActionItems,
+        )
         AppPreferenceDivider()
         SettingsItemAnchor("playback.show_online_count") {
             AppSwitchPreference(
@@ -4483,6 +4654,12 @@ SettingsItemAnchor("playback.app_screenshot_capture_mode") {
         val progressRelativeDragEnabled by remember(context) { SettingsManager.getProgressRelativeDragEnabled(context) }
             .collectAsStateWithLifecycle(initialValue = false)
 
+        PlayerProgressLayoutLivePreview(
+            chapterDisplayMode = chapterDisplayMode,
+            chapterBarPosition = chapterBarPosition,
+            bottomProgressBehavior = bottomProgressBehavior,
+            showPeakDanmakuCurve = progressPeakDanmakuEnabled,
+        )
         AppPreferenceDivider()
         SettingsItemAnchor("playback.chapter_display_mode") {
             SettingsSingleChoicePreference(
@@ -5516,4 +5693,136 @@ private fun playbackOrientationPreferences(context: Context): PlaybackOrientatio
             autoRotate, horizontal, mode,
         )
     }
+}
+
+@Composable
+private fun VolumeGestureCapSettingsBlock(
+    context: Context,
+    scope: CoroutineScope,
+    enabled: Boolean,
+    maxPercent: Int,
+    darkCapEnabled: Boolean,
+    darkMaxPercent: Int,
+) {
+    val unlimitedLabel = stringResource(R.string.w20_pb_vol_cap_unlimited)
+    val unlimitedOptDesc = stringResource(R.string.w20_pb_vol_cap_opt_unlimited_desc)
+    val capOptions = listOf(100, 90, 80, 70, 60, 50, 40, 30, 20).map { pct ->
+        AppSegmentOption(
+            value = pct,
+            label = if (pct >= 100) unlimitedLabel else "$pct%",
+            description = if (pct >= 100) {
+                unlimitedOptDesc
+            } else {
+                stringResource(R.string.w20_pb_vol_cap_opt_pct_desc_fmt, pct)
+            },
+        )
+    }
+    SettingsItemAnchor("playback.volume_gesture_max_percent") {
+        SettingsSingleChoicePreference(
+            icon = rememberSettingsSemanticIcon(SettingsIconRole.SLIDE_VOLUME_BRIGHTNESS),
+            title = playbackSettingTitle("playback.volume_gesture_max_percent", context),
+            subtitle = when {
+                !enabled -> stringResource(R.string.w20_pb_vol_cap_need_slide)
+                maxPercent >= 100 -> stringResource(R.string.w20_pb_vol_cap_sub_unlimited)
+                else -> stringResource(R.string.w20_pb_vol_cap_sub_pct_fmt, maxPercent)
+            },
+            options = capOptions,
+            selectedValue = capOptions.minByOrNull { kotlin.math.abs(it.value - maxPercent) }?.value ?: 100,
+            enabled = enabled,
+            onSelectionChange = { selected ->
+                scope.launch {
+                    SettingsManager.setVolumeGestureMaxPercent(context, selected)
+                }
+            },
+        )
+    }
+    AppPreferenceDivider()
+    SettingsItemAnchor("playback.volume_gesture_dark_cap_enabled") {
+        AppSwitchPreference(
+            icon = rememberSettingsSemanticIcon(SettingsIconRole.SYSTEM_BRIGHTNESS),
+            title = playbackSettingTitle("playback.volume_gesture_dark_cap_enabled", context),
+            subtitle = when {
+                !enabled -> stringResource(R.string.w20_pb_vol_cap_need_slide)
+                darkCapEnabled -> stringResource(
+                    R.string.w20_pb_vol_cap_dark_on_fmt,
+                    if (darkMaxPercent >= 100) unlimitedLabel else "$darkMaxPercent%",
+                )
+                else -> stringResource(R.string.w20_pb_vol_cap_dark_off)
+            },
+            checked = darkCapEnabled,
+            enabled = enabled,
+            onCheckedChange = { checked ->
+                scope.launch {
+                    SettingsManager.setVolumeGestureDarkCapEnabled(context, checked)
+                }
+            },
+            iconTint = AppContentColors.secondaryText(),
+        )
+    }
+    if (darkCapEnabled) {
+        AppPreferenceDivider()
+        SettingsItemAnchor("playback.volume_gesture_dark_max_percent") {
+            SettingsSingleChoicePreference(
+                icon = rememberSettingsSemanticIcon(SettingsIconRole.SLIDE_VOLUME_BRIGHTNESS),
+                title = playbackSettingTitle("playback.volume_gesture_dark_max_percent", context),
+                subtitle = if (darkMaxPercent >= 100) {
+                    stringResource(R.string.w20_pb_vol_cap_dark_val_unlimited)
+                } else {
+                    stringResource(R.string.w20_pb_vol_cap_dark_val_pct_fmt, darkMaxPercent)
+                },
+                options = capOptions,
+                selectedValue = capOptions.minByOrNull { kotlin.math.abs(it.value - darkMaxPercent) }?.value ?: 50,
+                enabled = enabled,
+                onSelectionChange = { selected ->
+                    scope.launch {
+                        SettingsManager.setVolumeGestureDarkMaxPercent(context, selected)
+                    }
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun DisableNowPlayingBarWithoutMiniPlayerDialog(
+    onDismiss: () -> Unit,
+    onSwitchToStopOnExit: () -> Unit,
+    onDisableBarOnly: () -> Unit,
+) {
+    com.android.purebilibili.core.ui.AppAlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            AppText(
+                text = stringResource(R.string.w20_pb_no_ctrl_dlg_title),
+                color = AppContentColors.primaryText(),
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                AppText(
+                    text = stringResource(R.string.w20_pb_no_ctrl_dlg_msg),
+                    color = AppContentColors.secondaryText(),
+                )
+                com.android.purebilibili.core.ui.components.AppTextButton(
+                    onClick = onDisableBarOnly,
+                    modifier = Modifier.align(Alignment.End),
+                ) {
+                    AppText(
+                        stringResource(R.string.w20_pb_no_ctrl_keep_bg),
+                        color = AppContentColors.secondaryText(),
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onSwitchToStopOnExit) {
+                AppText(stringResource(R.string.w20_pb_no_ctrl_switch_stop))
+            }
+        },
+        dismissButton = {
+            com.android.purebilibili.core.ui.AppDialogAction(onClick = onDismiss) {
+                AppText(stringResource(R.string.common_cancel), color = AppContentColors.secondaryText())
+            }
+        },
+    )
 }

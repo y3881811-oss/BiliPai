@@ -480,6 +480,7 @@ internal object SettingsShareRegistry {
             BooleanShareablePreferenceDefinition(KEY_MODAL_SHEET_DEPTH_ENABLED, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_INTERACTIVE_IME_SCROLL_ENABLED, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(KEY_SEEK_PREVIEW_PENDULUM_ENABLED, SettingsShareSection.APPEARANCE),
+            BooleanShareablePreferenceDefinition(KEY_COMMENT_SORT_BLUR_ENABLED, SettingsShareSection.APPEARANCE),
             BooleanShareablePreferenceDefinition(
                 com.android.purebilibili.core.store.navigation.liquidIndicatorWobblePreferencesKey,
                 SettingsShareSection.APPEARANCE,
@@ -548,6 +549,10 @@ internal object SettingsShareRegistry {
             IntShareablePreferenceDefinition(ContentDisplayPreferences.previewQualityKey, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(ContentDisplayPreferences.darkDimKey, SettingsShareSection.APPEARANCE),
             IntShareablePreferenceDefinition(ContentDisplayPreferences.springKey, SettingsShareSection.APPEARANCE),
+            StringShareablePreferenceDefinition(
+                com.android.purebilibili.core.store.navigation.NavigationSettingsStore.keyPagerSwipeSensitivity,
+                SettingsShareSection.GESTURE,
+            ),
             BooleanShareablePreferenceDefinition(ContentDisplayPreferences.keepRecommendKey, SettingsShareSection.NAVIGATION),
             IntShareablePreferenceDefinition(ContentDisplayPreferences.homeBackgroundAutoRefreshMinutesKey, SettingsShareSection.NAVIGATION),
             BooleanShareablePreferenceDefinition(KEY_HOME_REFRESH_TIP_VISIBLE, SettingsShareSection.APPEARANCE),
@@ -596,6 +601,7 @@ internal object SettingsShareRegistry {
             StringShareablePreferenceDefinition(KEY_LISTEN_VIDEO_DEFAULT_SECTION, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_AUDIO_NOW_PLAYING_BAR_ENABLED, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_ENABLED, SettingsShareSection.PLAYBACK),
+            BooleanShareablePreferenceDefinition(KEY_HDR_SOFTENING_ENABLED, SettingsShareSection.PLAYBACK),
             IntShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_STRENGTH, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_VIDEO_AMBIENT_SAVING, SettingsShareSection.PLAYBACK),
             BooleanShareablePreferenceDefinition(KEY_RESILIENT_VIDEO_BUFFER, SettingsShareSection.PLAYBACK),
@@ -702,6 +708,9 @@ internal object SettingsShareRegistry {
             FloatShareablePreferenceDefinition(KEY_GESTURE_SENSITIVITY, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_SLIDE_VOLUME_BRIGHTNESS_ENABLED, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_SET_SYSTEM_BRIGHTNESS, SettingsShareSection.GESTURE),
+            IntShareablePreferenceDefinition(KEY_VOLUME_GESTURE_MAX_PERCENT, SettingsShareSection.GESTURE),
+            BooleanShareablePreferenceDefinition(KEY_VOLUME_GESTURE_DARK_CAP_ENABLED, SettingsShareSection.GESTURE),
+            IntShareablePreferenceDefinition(KEY_VOLUME_GESTURE_DARK_MAX_PERCENT, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_DOUBLE_TAP_SEEK_ENABLED, SettingsShareSection.GESTURE),
             IntShareablePreferenceDefinition(KEY_SEEK_FORWARD_SECONDS, SettingsShareSection.GESTURE),
             IntShareablePreferenceDefinition(KEY_SEEK_BACKWARD_SECONDS, SettingsShareSection.GESTURE),
@@ -731,6 +740,7 @@ internal object SettingsShareRegistry {
             IntShareablePreferenceDefinition(KEY_PORTRAIT_PLAYER_COLLAPSE_MODE, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_PAUSE_ON_PLAYER_COLLAPSE, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_PORTRAIT_SWIPE_TO_FULLSCREEN, SettingsShareSection.GESTURE),
+            StringShareablePreferenceDefinition(KEY_PORTRAIT_SINGLE_TAP_ACTION, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_CENTER_SWIPE_TO_FULLSCREEN, SettingsShareSection.GESTURE),
             BooleanShareablePreferenceDefinition(KEY_FULLSCREEN_SWIPE_SEEK_ENABLED, SettingsShareSection.GESTURE),
             IntShareablePreferenceDefinition(KEY_SWIPE_SEEK_SECONDS, SettingsShareSection.GESTURE),
@@ -1196,6 +1206,12 @@ internal object SettingsShareRegistry {
                 putString(CACHE_KEY_LONG_PRESS_SPEED_HINT_STYLE, LongPressSpeedHintStyle.fromStorageValue(it).storageValue)
             }
         }.apply()
+        imported(KEY_PORTRAIT_SINGLE_TAP_ACTION, PortraitSingleTapAction.TOGGLE_CONTROLS.storageValue)?.let {
+            context.getSharedPreferences(PORTRAIT_INTERACTION_CACHE_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(CACHE_KEY_PORTRAIT_SINGLE_TAP_ACTION, PortraitSingleTapAction.fromStorageValue(it).storageValue)
+                .apply()
+        }
         fun syncToggle(key: Preferences.Key<Boolean>, file: String, cacheKey: String, default: Boolean) {
             imported(key, default)?.let {
                 context.getSharedPreferences(file, Context.MODE_PRIVATE).edit().putBoolean(cacheKey, it).apply()

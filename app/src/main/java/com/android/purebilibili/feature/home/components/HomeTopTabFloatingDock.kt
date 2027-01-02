@@ -313,7 +313,7 @@ internal fun HomeTopTabFloatingDock(
     )
     val selectedContentColor = if (shouldUseOfficialMiuixHomeTopTabs(LocalAppUiStyle.current, liquidGlassEffectsEnabled)) {
         com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation()?.selectedContent
-            ?: top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onBackground
+            ?: com.android.purebilibili.core.ui.AppSurfaceTokens.onSurface()
     } else resolveHomeTopTabSelectedContentColor(
         accent = AppContentColors.selectionAccent(liquidGlassEffectsEnabled),
         shellColor = shellColor,
@@ -340,7 +340,6 @@ internal fun HomeTopTabFloatingDock(
         Modifier.liquidDockScrollViewport(
             scrollState = scrollState,
             verticalOverflow = captureInsets.verticalDp.dp,
-            horizontalBloomOverflow = captureInsets.horizontalDp.dp,
         )
     } else Modifier
     BottomBarFloatingSegmentedControl(
@@ -365,7 +364,7 @@ internal fun HomeTopTabFloatingDock(
         indicatorIdleSurfaceColorOverride = if (
             LocalAppUiStyle.current == AppUiStyle.MIUIX && !liquidGlassEffectsEnabled
         ) com.android.purebilibili.core.ui.AppInteractionColors.nativeNavigation()?.selectedContainer
-            ?: top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.surfaceContainer else null,
+            ?: com.android.purebilibili.core.ui.AppSurfaceTokens.surfaceContainer() else null,
         selectedTextColorOverride = selectedContentColor,
         unselectedTextColorOverride = unselectedContentColor,
         indicatorPositionProvider = indicatorPositionProvider,
@@ -378,6 +377,7 @@ internal fun HomeTopTabFloatingDock(
         liquidGlassTuningOverride = liquidGlassTuning,
         onItemReselected = onReselected,
         scrollState = scrollState,
+        liquidGlassAllowHorizontalOverflow = false,
         adaptIndicatorToLabel = showText,
         itemContent = { index, label, selected ->
             val contentColor = LocalFloatingBottomBarContentColor.current

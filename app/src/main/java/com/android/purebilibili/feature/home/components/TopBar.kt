@@ -2027,12 +2027,17 @@ private fun LightweightHomeTopTabs(
                 } else null
                 SideEffect {
                     topTabCaptureHighlight?.drawPositionProvider = { size ->
-                        // The capture row is in content coordinates; its layer already
-                        // applies padding/scroll. Keep tap light on the moving capsule.
-                        androidx.compose.ui.geometry.Offset(
-                            (topTabContentPositionState.value + 0.5f) * with(density) { itemWidth.toPx() },
-                            size.height / 2f,
-                        )
+                        if (topTabIndicatorDirectDragActive || topTabIndicatorPressed) {
+                            // 拖拽或按压顶栏指示器时交由指针坐标驱动光斑。
+                            null
+                        } else {
+                            // The capture row is in content coordinates; its layer already
+                            // applies padding/scroll. Keep tap light on the moving capsule.
+                            androidx.compose.ui.geometry.Offset(
+                                (topTabContentPositionState.value + 0.5f) * with(density) { itemWidth.toPx() },
+                                size.height / 2f,
+                            )
+                        }
                     }
                 }
                 Box(
@@ -3074,7 +3079,7 @@ private fun LightweightTopTabItem(
     val uiStyle = LocalAppUiStyle.current
     val isDarkTheme = resolveBottomBarDarkTheme(AppSurfaceTokens.background())
     val isMiuixNonGlass = com.android.purebilibili.core.ui.isMiuixNonGlassEnabled()
-    val miuixContainerColor = if (isMiuixNonGlass) top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.surfaceContainer else Color.Transparent
+    val miuixContainerColor = if (isMiuixNonGlass) AppSurfaceTokens.surfaceContainer() else Color.Transparent
     val readSelectionFraction = selectionFractionProvider ?: { selectionFraction }
     val selected by remember(index, selectedIndex, selectionFractionProvider, selectionFraction) {
         derivedStateOf {
@@ -3094,7 +3099,7 @@ private fun LightweightTopTabItem(
     )
     val selectedColor = when {
         skinPlainStyle -> skinPlainContentColor ?: colorScheme.onSurface
-        isMiuixNonGlass -> top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onBackground
+        isMiuixNonGlass -> AppSurfaceTokens.onSurface()
         uiStyle == AppUiStyle.MIUIX -> colorScheme.onSurface
         presentation == AppTopTabPresentation.MOVING_CAPSULE ->
             resolveIosTopTabSelectedContentColor(colorScheme, uiStyle)

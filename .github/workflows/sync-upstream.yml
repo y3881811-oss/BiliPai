@@ -7,9 +7,10 @@ on:
     - cron: '0 4 * * *'   # UTC 04:00 = 北京时间 12:00
   workflow_dispatch:     # 也可在 Actions 页面手动点 Run workflow
 
-# 说明：同步会 push 含 workflow 文件的提交到本 fork。
-# GITHUB_TOKEN 无权创建/修改 workflow 文件（GitHub 限制），
-# 因此 checkout / gh / push 统一使用有 workflow scope 的 PAT（secrets.SYNC_PAT）。
+# 说明：
+# - 默认使用 GITHUB_TOKEN。
+# - 只有本次同步改到 .github/workflows/ 下的文件时才改用 secrets.SYNC_PAT
+#   （GITHUB_TOKEN 无权推送 workflow 文件改动）。
 
 permissions:
   contents: write
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.SYNC_PAT }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 配置 git
         run: |
@@ -36,7 +37,8 @@ jobs:
       - name: 检查上游更新并开 PR
         id: sync
         env:
-          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_PAT: ${{ secrets.SYNC_PAT }}
         run: |
           set -e
           git remote add upstream https://github.com/jay3-yy/BiliPai.git
@@ -68,14 +70,80 @@ jobs:
           BRANCH="sync/upstream-$(date +%Y%m%d-%H%M)"
           git checkout -b "$BRANCH"
 
-          # 合并上游；一旦有冲突立即 abort 并退出，绝不把带冲突标记的文件提交/推送
-          if ! git merge FETCH_HEAD --no-edit -m "chore: sync upstream (${UP_SHA:0:8})"; then
-            echo "::error::merge 存在冲突，已中止同步；请本地手动同步并解决冲突后重试"
-            git merge --abort || true
-            exit 1
+          # 合并上游；有冲突时逐个检查 fork 改动是否已包含在上游更新中：
+          # 是 → 采用上游版本自动完成合并；否 → abort 并失败，留待人工解决
+          MERGE_OK=0
+          if git merge FETCH_HEAD --no-edit -m "chore: sync upstream (${UP_SHA:0:8})"; then
+            MERGE_OK=1
+          fi
+          if [ "$MERGE_OK" = "0" ]; then
+            if [ -z "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "::error::merge 失败（非冲突原因），已中止同步"
+              exit 1
+            fi
+            echo "merge 存在冲突，检查 fork 改动是否已包含在上游更新中"
+            MB=$(git merge-base HEAD MERGE_HEAD)
+            UNRESOLVED=0
+            for f in $(git diff --name-only --diff-filter=U); do
+              if git show ":2:$f" > /tmp/sync_ours 2>/dev/null \
+                 && git show ":3:$f" > /tmp/sync_theirs 2>/dev/null \
+                 && git show ":1:$f" > /tmp/sync_base 2>/dev/null; then
+                git diff "$MB" HEAD -- "$f" \
+                  | awk '/^\+\+\+/{next} /^\+/{print substr($0,2)}' \
+                  | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' | sort -u > /tmp/sync_added || true
+                git diff "$MB" HEAD -- "$f" \
+                  | awk '/^---/{next} /^-/{print substr($0,2)}' \
+                  | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' | sort -u > /tmp/sync_removed || true
+                sed 's/^[[:space:]]*//;s/[[:space:]]*$//' /tmp/sync_theirs | sort -u > /tmp/sync_theirs_lines
+                ok=1
+                # fork 新增的行必须都已出现在上游版本中
+                if [ -s /tmp/sync_added ] && grep -Fxv -f /tmp/sync_theirs_lines /tmp/sync_added >/dev/null; then ok=0; fi
+                # fork 删除的行必须在上游版本中也不存在
+                if [ -s /tmp/sync_removed ] && grep -Fxf /tmp/sync_theirs_lines /tmp/sync_removed >/dev/null; then ok=0; fi
+                # fork 对该文件没有任何改动时不自动处理
+                if [ ! -s /tmp/sync_added ] && [ ! -s /tmp/sync_removed ]; then ok=0; fi
+                if [ "$ok" = "1" ]; then
+                  echo "  $f: fork 改动已包含在上游，采用上游版本"
+                  git checkout --theirs -- "$f"
+                  git add "$f"
+                else
+                  echo "  $f: fork 有上游未包含的改动，需人工解决"
+                  UNRESOLVED=1
+                fi
+              else
+                echo "  $f: 无法读取冲突三方版本，需人工解决"
+                UNRESOLVED=1
+              fi
+            done
+            if [ "$UNRESOLVED" = "1" ]; then
+              echo "::error::merge 存在冲突且包含 fork 独有改动，已中止同步；请本地手动同步并解决冲突后重试"
+              git merge --abort || true
+              exit 1
+            fi
+            git commit --no-edit
+            echo "冲突文件均已采用上游版本，自动完成合并"
           fi
 
-          git push -u origin "$BRANCH"
+          # 只有改到 workflow 文件时才需要 PAT（GITHUB_TOKEN 无权推送 workflow 改动）
+          NEED_PAT=0
+          if git diff --name-only "$BASE_SHA" HEAD | grep -qE '^\.github/workflows/'; then
+            NEED_PAT=1
+          fi
+          if [ "$NEED_PAT" = "1" ]; then
+            echo "本次同步包含 workflow 文件改动，使用 SYNC_PAT 推送"
+            if [ -z "${SYNC_PAT:-}" ]; then
+              echo "::error::未配置 secrets.SYNC_PAT，无法推送 workflow 文件改动"
+              git merge --abort || true
+              exit 1
+            fi
+            git config --local --unset-all http.https://github.com/.extraheader || true
+            AUTH=$(printf 'x-access-token:%s' "$SYNC_PAT" | base64 -w0)
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" push origin "$BRANCH"
+            export GH_TOKEN="$SYNC_PAT"
+          else
+            echo "本次仅代码文件改动，使用默认 GITHUB_TOKEN 推送"
+            git push -u origin "$BRANCH"
+          fi
 
           BODY="自动检测到此 fork 落后于 jay3-yy/BiliPai。fork main: $BASE_SHA；上游 main: $UP_SHA。请 review 后合并，如有冲突请在 PR 分支解决。"
 
@@ -88,7 +156,7 @@ jobs:
 
       - name: 清理旧的同步分支
         env:
-          GH_TOKEN: ${{ secrets.SYNC_PAT }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           # 保留：当前分支 + 仍有关联开放 PR 的分支；其余 sync/upstream-* 全部删除

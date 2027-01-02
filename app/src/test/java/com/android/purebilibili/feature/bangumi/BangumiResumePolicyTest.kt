@@ -219,4 +219,106 @@ class BangumiResumePolicyTest {
         assertEquals(extras, resolveBangumiPlaybackEpisodes(detail, 31L))
     }
 
+    @Test
+    fun `local last episode takes precedence when server progress is absent or stale`() {
+        val detailWithoutServerProgress = BangumiDetail(
+            seasonId = 77L,
+            episodes = listOf(
+                BangumiEpisode(id = 101L),
+                BangumiEpisode(id = 102L),
+                BangumiEpisode(id = 103L),
+            ),
+            userStatus = UserStatus(progress = null),
+        )
+        assertEquals(
+            103L,
+            resolveBangumiCurrentEpisodeId(
+                detail = detailWithoutServerProgress,
+                routeEpisodeId = 0L,
+                localLastEpisodeId = 103L,
+            )
+        )
+        assertEquals(
+            103L,
+            resolveBangumiInitialEpisode(
+                detail = detailWithoutServerProgress,
+                preferredAid = 0L,
+                routeEpId = 0L,
+                autoResumeEnabled = true,
+                localLastEpisodeId = 103L,
+            )?.epId
+        )
+        // 本地最新进度优先于可能滞后的服务端进度，显式路由进度最高优先
+        assertEquals(
+            180_000L,
+            resolveBangumiPlaybackStartPositionMs(
+                routeResumePositionMs = 0L,
+                savedEpisodePositionMs = 180_000L,
+                serverResumePositionMs = 45_000L,
+            )
+        )
+        assertEquals(
+            45_000L,
+            resolveBangumiPlaybackStartPositionMs(
+                routeResumePositionMs = 0L,
+                savedEpisodePositionMs = 0L,
+                serverResumePositionMs = 45_000L,
+            )
+        )
+    }
+
+    @Test
+    fun `section episode routing follows PiliPlus UGC and ep_id rules without misclassifying courses`() {
+        val ugcNoCid = BangumiEpisode(
+            id = 999L,
+            aid = 170001L,
+            bvid = "BV17x411w7KC",
+            cid = 0L,
+            cover = "https://img/cover.jpg",
+        )
+        assertEquals(
+            com.android.purebilibili.navigation3.BiliPaiNavKey.VideoDetail(
+                bvid = "BV17x411w7KC",
+                cid = 0L,
+                coverUrl = "https://img/cover.jpg",
+            ),
+            resolveBangumiEpisodeNavKey(seasonId = 48000L, episode = ugcNoCid),
+        )
+
+        val ugcByLink = BangumiEpisode(
+            id = 888L,
+            epId = 888L,
+            bvid = "BV17x411w7KC",
+            cid = 123456L,
+            link = "https://www.bilibili.com/video/BV1xx411c7mD",
+            playable = true,
+        )
+        assertEquals(
+            com.android.purebilibili.navigation3.BiliPaiNavKey.VideoDetail(
+                bvid = "BV1xx411c7mD",
+                cid = 123456L,
+                coverUrl = "",
+            ),
+            resolveBangumiEpisodeNavKey(seasonId = 48000L, episode = ugcByLink),
+        )
+
+        val pgcSectionEp = BangumiEpisode(
+            id = 1001L,
+            epId = 2002L,
+            aid = 55555L,
+            cid = 66666L,
+            playable = true,
+            episodeCanView = true,
+        )
+        assertEquals(
+            com.android.purebilibili.navigation3.BiliPaiNavKey.BangumiPlayer(
+                seasonId = 48000L,
+                epId = 2002L,
+                preferredAid = 55555L,
+                isCourse = false,
+            ),
+            resolveBangumiEpisodeNavKey(seasonId = 48000L, episode = pgcSectionEp),
+        )
+    }
+
 }
